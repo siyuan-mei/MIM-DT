@@ -1,0 +1,9 @@
+# E19 boundary-condition comparison at constant load (knee 25 deg, activation 0.4 / 0.9 held 1 s); loads identical per pair
+B0_c500_a0.4    3.5 -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002
+B0_c500_a0.9    3.5 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002
+B0_c5k_a0.9     3.5 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002
+B2h_c5k_a0.4    3.5 -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+B2c_c500_a0.4   3.5 -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+B2c_c5k_a0.4    3.5 -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+B2c_c5k_a0.9    3.5 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+B3c_c5k_a0.9    3.5 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10 -prox $FV/prox_strip_nodes.txt

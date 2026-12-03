@@ -3,20 +3,20 @@
 Public: https://siyuan-mei.github.io/MIM-DT/ — built, tested (vitest, Playwright e2e) and deployed by `.github/workflows/deploy-pages.yml`
 on every push to `main` (screenshots uploaded as the `e2e-screenshots` artifact).
 
-## Structure (three layers, English / 简体中文)
+## Structure (English / 简体中文)
 | Page | Entry | Source | Content |
 |---|---|---|---|
-| Product demo | `/` | `web/index.html`, `src/home.ts` | 0 final system demonstration (teaser + interactive twin `src/twin.ts`) · 1 anatomy (RQ1, MRI inspector `src/mri.ts`) · 2 fusion & motion (RQ2, signal charts) · 3 deformation (RQ3, lab `src/lab.ts`) · 4 validation & generalization · 5 project management |
-| Research proposal | `/proposal/` | `src/proposal.ts`, `src/proposal_content.ts` | r0–r8: summary, architecture, multimodal processing, reconstruction & deformation equations, model selection, datasets & experiments, metrics/risks, 12-week PoC, verifiable engineering |
-| Technical documentation | `/docs/` | `src/docs.ts` | document list, traceability (result → code → data → output → doc), status, quantitative tables, reproducibility |
-| (legacy) | `/report.html`, `/#validation` … | | redirects to `docs/` / new section anchors |
+| Home | `/` | `web/index.html`, `src/home.ts`, `src/hero.ts`, `src/locales/home.ts` | one hero result: whole limb (bones rigid from the clip's per-frame body transforms) + VL from exact FEM frames, synchronized femur-fixed inset, q(t)/a(t) strip, play/scrub/rotate, active ↔ activation-off switch, squat clip; options on demand (rigid reference, rigid context muscles, displacement colour at 1×); poster + MP4 fallback; anatomy explorer (`twin.ts`) and FEM-state lab (`lab.ts`) lazily on demand |
+| Research Proposal | `/proposal/` | `src/proposal.ts`, `src/proposal_content.ts`, `src/locales/proposal.ts` | Q1–Q4, D1–D7, crosswalk, architecture, plan, budget |
+| Exp Logs | `/logs/` | `src/logs.ts`, `docs/exp_logs.json` → `scripts/17_export_exp_logs.py` | experiment archive E01–E22, traceability, reproducibility |
+| (legacy) | `/docs/`, `/report.html`, `/#s1`…`/#s5`, `/#validation` … | `src/home.legacy.ts` | redirects to Exp Logs / proposal anchors |
 
-- **Data:** every number comes from `demo-data/facts.json`, `manifest.json` (`scripts/12_export_manifest.py`) and
-  `planning.json` (`scripts/15_project_planning.py`); nothing is typed in by hand. Asset provenance: `docs/data_provenance.md`.
-- **Evidence classes** (badges): Implemented and evaluated · Implemented, not independently validated · Blocked by missing conditions · Planned.
-- **i18n:** `src/i18n.ts` + `src/locales/{en,en2,zh,zh2}.ts` (key parity tested). Language switch re-renders text only:
-  camera, sequence, time, selection, tab, labels, lab state are unchanged (asserted in e2e). Choice persists across pages
-  (`localStorage` key `mimdt.lang`, default English; the browser locale is not used).
+- **Clips** (`demo-data/clips/`): exported by `scripts/18_fem_trajectory_analysis.py --clips configs/clips.json` from driven ArtiSynth runs
+  (`VLFemTrajectory`, `scripts/08g_fem_trajectory_runs.sh`). VL surface frames are int16 displacements from `V0_femur_frame` (decode
+  tolerance stored per clip); the bone transform is applied exactly once in the browser: `world = Δ_femur(t) · femRef · x_femurFrame(t)`.
+- **Video fallback**: `scripts/web_capture_video.sh` renders the hero frame by frame in headless Chromium (same assets, same camera) and
+  encodes H.264 (`clips/hero.mp4`, `clips/hero_poster.jpg`). Used without WebGL (`?nowebgl` forces it), when an asset fails, and as poster.
+- **i18n:** `src/i18n.ts` + page dictionaries registered with `registerDict` (key parity tested). Language switch re-renders text only.
 
 ## Offline package
 Download `MIM-DT-demo-offline.tar.gz` from release [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc), then

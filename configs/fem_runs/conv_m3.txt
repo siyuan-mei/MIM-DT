@@ -1,0 +1,3 @@
+# E20 convergence checks for M3 (bounded, one run each): interior mesh hmax 4 mm (same surface) at the strongest static load; time step 1 ms on the UCI cycle
+M3h4_st_k25_a0.9   3.5 -dir $W/fem/vl_h4 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $W/fem/vl_h4/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_uci_cycle_dt1ms 4.2 -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10

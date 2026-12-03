@@ -1,0 +1,255 @@
+{
+ "trajectories": [
+  {
+   "name": "uci_full",
+   "n": 765,
+   "duration_s": 15.28,
+   "knee_range_deg": [
+    20.7,
+    75.2
+   ],
+   "activation_range": [
+    0.0,
+    0.9829
+   ],
+   "note": "UCI EMG subject N1 seated knee extension (CC BY 4.0), goniometer + sEMG same device; VM activation as VL proxy; other person than MRI"
+  },
+  {
+   "name": "uci_full_passive",
+   "n": 765,
+   "duration_s": 15.28,
+   "knee_range_deg": [
+    20.7,
+    75.2
+   ],
+   "activation_range": [
+    0.0,
+    0.0
+   ],
+   "note": "UCI EMG subject N1 seated knee extension (CC BY 4.0), goniometer + sEMG same device; VM activation as VL proxy; other person than MRI; activation set to 0 (control)"
+  },
+  {
+   "name": "uci_cycle",
+   "n": 110,
+   "duration_s": 2.1800000000000015,
+   "knee_range_deg": [
+    21.0,
+    71.6
+   ],
+   "activation_range": [
+    0.0755,
+    0.9733
+   ],
+   "note": "UCI EMG subject N1 seated knee extension (CC BY 4.0), goniometer + sEMG same device; VM activation as VL proxy; other person than MRI; cycle t = 11.28-13.46 s of the trial (peak a = 0.973 at 12.08 s, median of 4 peaks)"
+  },
+  {
+   "name": "uci_cycle_passive",
+   "n": 110,
+   "duration_s": 2.1800000000000015,
+   "knee_range_deg": [
+    21.0,
+    71.6
+   ],
+   "activation_range": [
+    0.0,
+    0.0
+   ],
+   "note": "UCI EMG subject N1 seated knee extension (CC BY 4.0), goniometer + sEMG same device; VM activation as VL proxy; other person than MRI; cycle t = 11.28-13.46 s of the trial (peak a = 0.973 at 12.08 s, median of 4 peaks); activation 0 (control)"
+  },
+  {
+   "name": "opencap_passive",
+   "n": 198,
+   "duration_s": 3.2833,
+   "knee_range_deg": [
+    0.0,
+    88.886
+   ],
+   "activation_range": [
+    0.0,
+    0.0
+   ],
+   "note": "OpenCap public session squats (provided IK of another person, raw video not rerun); no EMG exists -> passive (activation 0)"
+  },
+  {
+   "name": "st_k25_a0.0",
+   "n": 2,
+   "duration_s": 1.0,
+   "knee_range_deg": [
+    25.0,
+    25.0
+   ],
+   "activation_range": [
+    0.0,
+    0.0
+   ],
+   "note": "static protocol: knee 25 deg, activation 0.0 held 1 s after a 1 s activation ramp"
+  },
+  {
+   "name": "st_k25_a0.4",
+   "n": 2,
+   "duration_s": 1.0,
+   "knee_range_deg": [
+    25.0,
+    25.0
+   ],
+   "activation_range": [
+    0.4,
+    0.4
+   ],
+   "note": "static protocol: knee 25 deg, activation 0.4 held 1 s after a 1 s activation ramp"
+  },
+  {
+   "name": "st_k25_a0.9",
+   "n": 2,
+   "duration_s": 1.0,
+   "knee_range_deg": [
+    25.0,
+    25.0
+   ],
+   "activation_range": [
+    0.9,
+    0.9
+   ],
+   "note": "static protocol: knee 25 deg, activation 0.9 held 1 s after a 1 s activation ramp"
+  },
+  {
+   "name": "st_k70_a0.0",
+   "n": 2,
+   "duration_s": 1.0,
+   "knee_range_deg": [
+    70.0,
+    70.0
+   ],
+   "activation_range": [
+    0.0,
+    0.0
+   ],
+   "note": "static protocol: knee 70 deg, activation 0.0 held 1 s after a 1 s activation ramp"
+  },
+  {
+   "name": "st_k70_a0.4",
+   "n": 2,
+   "duration_s": 1.0,
+   "knee_range_deg": [
+    70.0,
+    70.0
+   ],
+   "activation_range": [
+    0.4,
+    0.4
+   ],
+   "note": "static protocol: knee 70 deg, activation 0.4 held 1 s after a 1 s activation ramp"
+  }
+ ],
+ "uci_cycle": {
+  "cycle_index_range": [
+   564,
+   673
+  ],
+  "peaks_idx": [
+   101,
+   258,
+   439,
+   604
+  ],
+  "peaks_a": [
+   0.9085,
+   0.9829,
+   0.6139,
+   0.9733
+  ]
+ },
+ "initial_penetration": {
+  "femur": {
+   "watertight": true,
+   "n_faces": 6000,
+   "vl_vertices_inside": 2,
+   "vl_vertices_inside_frac": 0.0013315579227696406,
+   "max_penetration_mm": 0.35463348838848685,
+   "p99_penetration_mm": 0.0,
+   "vl_vertices_within_1p5mm": 33
+  },
+  "vastus_intermedius": {
+   "watertight": true,
+   "n_faces": 6000,
+   "vl_vertices_inside": 102,
+   "vl_vertices_inside_frac": 0.06790945406125166,
+   "max_penetration_mm": 0.36430174254737197,
+   "p99_penetration_mm": 0.1655858555345844,
+   "vl_vertices_within_1p5mm": 501,
+   "obstacle_adjusted": {
+    "moved_vertices": 887,
+    "max_move_mm": 1.0541212080219196,
+    "vl_vertices_inside_after": 5,
+    "max_penetration_after_mm": 0.16019804082054792
+   }
+  }
+ },
+ "attachments": {
+  "definition_current": "proximal = VL surface within 2.5 mm of femur and height > 15 % of VL length; distal = within 2.5 mm of quadriceps tendon/patella",
+  "current_prox_surface_vertices": 43,
+  "current_dist_surface_vertices": 23,
+  "current_prox_height_fraction": [
+   0.7915098770616779,
+   0.9729797510204736
+  ],
+  "current_dist_height_fraction": [
+   0.11947533476351221,
+   0.2390816325438817
+  ],
+  "opensim_P1_to_current_prox_mm": 92.31121452711015,
+  "opensim_P2_to_current_prox_mm": 166.79323440519988,
+  "candidates_by_distance_mm": {
+   "2.5": {
+    "n_surface_vertices": 43,
+    "surface_fraction": 0.02862849533954727,
+    "height_fraction_range": [
+     0.7915098770616779,
+     0.9729797510204736
+    ],
+    "dist_P1_to_patch_mm": 92.31121452711015
+   },
+   "4.0": {
+    "n_surface_vertices": 53,
+    "surface_fraction": 0.035286284953395475,
+    "height_fraction_range": [
+     0.7915098770616779,
+     0.9729797510204736
+    ],
+    "dist_P1_to_patch_mm": 92.31121452711015
+   },
+   "6.0": {
+    "n_surface_vertices": 64,
+    "surface_fraction": 0.0426098535286285,
+    "height_fraction_range": [
+     0.7903195955018911,
+     0.9879920074041182
+    ],
+    "dist_P1_to_patch_mm": 92.31121452711015
+   }
+  },
+  "vl_vi_interface": {
+   "vertices_within_1p5mm_of_VI": 501,
+   "fraction": 0.33355525965379496,
+   "height_fraction_range": [
+    0.0022276552377181735,
+    0.9323247968414802
+   ]
+  },
+  "vl_femur_within_1p5mm": 33,
+  "variant_origin_strip": {
+   "definition": "VL surface within 10 mm of femur, 45-97 % height, plus the 2.5 mm trochanteric patch",
+   "provenance": "anatomical prior (linea aspera / septum origin), not image-confirmed",
+   "n_surface_vertices": 90,
+   "surface_fraction": 0.05992010652463382,
+   "height_fraction_range": [
+    0.7580762987968308,
+    0.9729797510204736
+   ],
+   "dist_P1_to_patch_mm": 81.9851497594156,
+   "dist_P2_to_patch_mm": 156.48202752819992
+  }
+ },
+ "mri_figure": true,
+ "frame": "ground (x anterior, y superior, z right), m, MRI pose; femur fixed (simulation frame)"
+}

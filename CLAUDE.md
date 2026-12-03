@@ -34,6 +34,9 @@ diff review → secrets/size check (`scripts/publication_check.py`) → tests �
 No force-push. Identity is repo-local (GitHub noreply address).
 
 ## Current state (2026-12-03) — see docs/implementation_status.md
+- V3 (branch v3-mechanics-home): Home = one hero clip (exact FEM frames, `src/hero.ts`), `/proposal/` (Q1–Q4, D1–D7), `/logs/`
+  (Exp Logs from `docs/exp_logs.json` via script 17; `/docs/` redirects). FEM main model M3 = `VLFemTrajectory` with femur + VI
+  compliant contact; clips only from COMPLETED runs (`scripts/18 … --clips configs/clips.json`); browser readback test must pass.
 - V2 website: three bilingual layers `/` (sections 0–5), `/proposal/`, `/docs/`; numbers only from `facts.json`/`planning.json`
   (scripts 12, 15). EN/ZH dictionaries must keep key parity (unit test). Language switch must never change view state.
 - Pages deployed by GitHub Actions (`deploy-pages.yml`) on every push to `main`; `tests.yml` runs unit + web tests.

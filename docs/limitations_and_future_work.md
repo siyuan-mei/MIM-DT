@@ -7,7 +7,7 @@
 4. **Attachments:** contact proxies and TPS-warped atlas points, not image-confirmed insertions.
 5. **Joint models:** 1-DOF knee and pin ankle/subtalar cannot reproduce S01's MRI configuration (tibia 8 mm/12°; foot > 30 mm).
 6. **Fibres and materials:** Laplacian prior, no DTI; c10 and tendon stiffness are priors (sensitivity reported).
-7. **FEM:** single isolated muscle, no fascia/neighbour contact/sliding; large displacements; a = 1.0 diverged; 10 mm interior mesh diverged.
+7. **FEM:** single VL with frictionless compliant contact against the femur and a rigid (passive) VI obstacle (V3, E19); no fascia, no deformable VL–VI coupling; contact-induced passive tension (168 N at 25°, up to 955 N in the deep squat) is a model property, not validated; hard contact failed under knee motion; nodal-incompressible linear tets allow local nodal volume changes up to 18–30 % at a few nodes. V1 states (lab) penetrate VI by up to 14.6 mm and are labelled as such.
 8. **No dynamic ground truth:** deformation is Category B/C only.
 9. **Generalization:** not demonstrated (one case).
 10. **Browser:** precomputed states only; integrated-GPU performance not measured (only headless Chromium with SwiftShader software rendering).

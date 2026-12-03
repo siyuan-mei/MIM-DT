@@ -1,0 +1,18 @@
+{
+ "clip": "uci_cycle_active",
+ "frames": 55,
+ "step": 2,
+ "fps": 25,
+ "poster_frame": 20,
+ "camera": [
+  0.9388,
+  -0.1242,
+  1.6305
+ ],
+ "viewport": [
+  1280,
+  860
+ ],
+ "wall_s": 7.075,
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

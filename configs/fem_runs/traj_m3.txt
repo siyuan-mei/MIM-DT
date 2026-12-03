@@ -1,0 +1,12 @@
+# E17/E18/E20 driven FEM, main model M3 = femur + VI frictionless COMPLIANT contact (1e-5 m/N, 10 Ns/m), c10 5 kPa. (M1 hard contact failed in dynamic knee motion: see traj_main.)
+# B0 = V1 boundary conditions (no contact), reference only. Activation = processed VM a(t) used directly as bundle excitation.
+M3_uci_cycle          4.2  -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_uci_cycle_passive  4.2  -traj $TR/uci_cycle_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_uci_full           17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_uci_full_passive   17.3 -traj $TR/uci_full_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_opencap_passive    5.3  -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_st_k25_a0.0        3.5  -traj $TR/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_st_k25_a0.9        3.5  -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_st_k25_a0.4        3.5  -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_st_k70_a0.4        3.5  -traj $TR/st_k70_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+M3_st_k70_a0.0        3.5  -traj $TR/st_k70_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10

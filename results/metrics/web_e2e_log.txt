@@ -1,11 +1,15 @@
 v22.12.0
 Version 1.49.1
 
-Running 3 tests using 1 worker
+Running 8 tests using 3 workers
 
-PERF {"domContentLoaded_ms":134.10000000149012,"load_ms":135.29999999701977,"transferred_bytes":9906479,"js_heap_MB":18.405914306640625,"twin_ready_ms":476,"playback_fps_software_webgl":17,"before_play":{"seq":"uci_seated_extension","time":6.418,"selected":"rectus_femoris","repr":"reference","tab":"selected","labels":true,"cam":[1.2293,-0.0765,1.6254],"hidden":[],"soft":1},"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
-  ✓  1 demo.spec.ts:20:1 › product demo: six sections, twin, signals, lab, language switch keeps state (12.7s)
-  ✓  2 demo.spec.ts:78:1 › research proposal and technical documentation, both languages (698ms)
-  ✓  3 demo.spec.ts:102:1 › responsive layouts: laptop and mobile (798ms)
+  ✓  1 logs.spec.ts:18:1 › exp logs: index, filters, details, language switch keeps filter and position (2.7s)
+  ✓  4 logs.spec.ts:57:1 › exp logs: direct experiment URL and legacy docs/report redirects (703ms)
+  ✓  5 logs.spec.ts:66:1 › exp logs: mobile layout has no horizontal overflow (393ms)
+  ✓  3 proposal.spec.ts:17:1 › proposal: anchors, header, architecture, plan, both languages, reading position kept (3.9s)
+  ✓  6 proposal.spec.ts:45:1 › proposal: legacy anchors redirect; phone layout has no horizontal overflow (427ms)
+  ✓  2 demo.spec.ts:49:1 › home: one hero result, controls, readback of drawn FEM frames, language keeps state (6.8s)
+  ✓  7 demo.spec.ts:130:1 › home: fallbacks (no WebGL, failed assets, reduced motion) and legacy routes (1.5s)
+  ✓  8 demo.spec.ts:153:1 › home: phone and laptop layouts, no horizontal overflow (675ms)
 
-  3 passed (15.6s)
+  8 passed (10.1s)

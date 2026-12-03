@@ -1,7 +1,7 @@
 // 简体中文 — V2 主页（六部分叙事）、项目管理与 PoC 计划。
 export const zh2: Record<string, string> = {
   'nav.s0': '演示', 'nav.s1': '解剖', 'nav.s2': '融合', 'nav.s3': '形变', 'nav.s4': '验证', 'nav.s5': '管理',
-  'nav.proposal': '研究方案', 'nav.docs': '技术文档',
+  'nav.logs': '实验日志', 'nav.proposal': '研究方案', 'nav.docs': '技术文档',
   's0.motion_emg': '运动 + 肌电', 's0.deformation': '形变',
   'teaser.caption.short': '解剖、运动和肌电分别来自三个不同的人。',
   'demo.ghost': '参考形状', 'demo.strip.static': '选择一段运动以启动共享时钟（同时驱动此视图和第 2 部分的信号面板）。',

@@ -21,8 +21,9 @@ describe('i18n dictionaries', () => {
       if (Z[k] !== undefined) expect(ph(Z[k]), k).toBe(ph(E[k]));
     }
   });
-  it('proposal covers requirements 1–8 with bilingual text', () => {
-    expect(PROPOSAL.map((s) => s.id)).toEqual(['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8']);
+  it('proposal: four questions, seven deliverables, bilingual titles (details in proposal.test.ts)', () => {
+    const ids = PROPOSAL.map((s) => s.id);
+    for (const id of ['summary', 'crosswalk', 'arch', 'q1', 'q2', 'q3', 'q4', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7']) expect(ids, id).toContain(id);
     for (const s of PROPOSAL) { expect(s.title.en).toBeTruthy(); expect(s.title.zh).toBeTruthy(); }
   });
 });

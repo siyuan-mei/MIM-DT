@@ -19,7 +19,11 @@ for f in files:
     p = ROOT / f
     if not p.is_file():
         continue
-    if p.suffix.lower() in BLOCK_EXT or f.endswith(".nii.gz"):
+    # exception: the homepage fallback video is a rendering of our own derived (CC0 meshes + derived joint angles) clip frames,
+    # produced by scripts/web_capture_video.sh — not a source recording. Allowed only here and only if small.
+    if f.startswith("web/public/demo-data/clips/") and p.suffix.lower() == ".mp4" and p.stat().st_size < 2 * 2**20:
+        pass
+    elif p.suffix.lower() in BLOCK_EXT or f.endswith(".nii.gz"):
         bad.append(f"restricted/binary data type: {f}")
     mb = p.stat().st_size / 2**20
     if mb > MAX_MB:

@@ -24,6 +24,11 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | P9 | Website, Pages workflow, offline package, screenshots | ✅ | see README / web_demo.md |
 | P10 | Docs 01–04, research log, roadmap | ✅ | |
 | V2 | Three-layer bilingual website (demo / proposal / docs), evidence classes, traceability | ✅ | E15; e2e 1533116 (local) + 1533123 (live); Actions deploy-pages 47054641156, tests 47054641238 |
+| V3 | Export-chain audit (identity, units, coverage, penetration of V1 states) | ✅ | E16, `scripts/16_audit_deformation_export.py` |
+| V3 | Trajectory-driven VL FEM (UCI cycle + full trace, active vs activation-off; OpenCap passive) | ✅ | E17/E18, `VLFemTrajectory`, model M3 (femur + VI compliant contact) |
+| V3 | Interfaces: femur contact + VI passive obstacle, sliding measured | 🟡 | E19; deformable VL–VI coupling and image-confirmed attachments not done |
+| V3 | Local mechanics + convergence (dt, mesh) | ✅ | E20 |
+| V3 | Browser readback with negative controls; homepage + video fallback; Proposal Q1–Q4; Exp Logs archive | ✅ | E21/E22 |
 | V2 | Project management (data/annotation budget, PoC Gantt, resources, budget) | ✅ | `scripts/15_project_planning.py`, planning assumptions |
 | — | Integrated-GPU browser benchmark | ⬜ | no such hardware available |
 | — | Cross-subject generalization | ⬜ | designed only (docs/04) |
@@ -50,6 +55,12 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1532657 | e2e against deployed site | ✅ |
 | 1533097, 1533109, 1533116 | V2 web build + vitest + Playwright e2e | 1533109 ❌ (test race, fixed) → 1533116 ✅ |
 | 1533123 | V2 e2e against deployed site (commit dfb8115) | ✅ 3/3 |
+| 1534244 | E19 boundary-condition matrix (8 runs) | ✅ all completed |
+| 1534280 | traj_main (M1 hard contact / M2 / B0) | M1 knee-motion runs ❌ (documented), M2 + B0 cycle ✅ |
+| 1534296 | traj_m3 (main model, 10 runs) | ✅ except OpenCap dt 2 ms ❌ |
+| 1534322 | OpenCap retry dt 1 ms | ✅ |
+| 1534339 | convergence (dt 1 ms, mesh h4) | ✅ |
+| 1534460, 1534497 | video capture; web build + vitest 25/25 + Playwright 8/8 under /MIM-DT/ | ✅ |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed

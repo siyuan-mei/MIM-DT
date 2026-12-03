@@ -254,3 +254,101 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
 - **Deployment:** commit `dfb8115`. GitHub Actions `deploy-pages` (run 47054641156) and `tests` (run 47054641238) both
   succeeded. `/`, `/proposal/`, `/docs/`, `/report.html` and the data files return HTTP 200, and
   `demo-data/build-info.json` reports `dfb8115`. The live Playwright e2e passed 3/3 (job 1533123, log `results/metrics/web_e2e_deployed_log.txt`).
+
+## E16 — 2026-12-03 · V3 audit of the deformation export chain (`scripts/16_audit_deformation_export.py`)
+Starting point `f40f0d0`. Followed the bytes from the solver to the renderer, recomputing from the current assets.
+- **Mesh identity is correct:**
+  - The web VL surface equals FEM `nodes[surface_to_fem]` mapped to the femur frame (max mismatch 5·10⁻⁵ mm).
+  - The triangles are identical.
+  - `fem_states.bin` holds absolute femur-frame positions in metres (the rest state equals V0 to 7·10⁻⁵ mm).
+  - The Model A `.bin` files hold int16 displacements from V0.
+- **The V1 state grid** has 25 states: at 0° knee, a ∈ {0, .05, .1, .2, .3, .5, .75}; at 10–90°, a ∈ {0, .2}.
+  - 284 of 765 UCI samples lie outside it (knee 20.7–75.2°, a up to 0.98).
+  - So no rectangular (knee × activation) interpolation was built.
+- **Readback** at 0°, a = 0 vs a = 0.75, after the best proper rigid fit (det R = +1, no scale):
+  - residual RMS 19.68 mm (p95 29.4 mm), on top of 4.8° rotation and 23.7 mm translation;
+  - ΔV +0.442 %, det F 0.410–1.627, no inverted elements.
+- **Root causes of the disconnect:**
+  1. The homepage animated the VL only with geometric Model A, while the FEM existed only as separate states in the lab. Non-VL soft tissue followed one bone, and the rigid ghost was on by default.
+  2. Every activated or flexed V1 FEM state penetrates the vastus intermedius (4.6–14.6 mm) and the femur (up to 8.7 mm). The isolated muscle had no neighbour interface, so the large "deformation" was largely the VL sinking through VI.
+  3. The element det F extremes come with ArtiSynth's soft incompressibility `AUTO`, which uses nodal-averaged volume for linear tets. Element J alone is therefore not a volume measure; nodal J is reported from now on.
+- **Export bug found and fixed:** the clip exporter accepted partial frames of a failed run. Clips are now exported only from COMPLETED runs.
+
+## E17 — 2026-12-03 · Trajectory-driven FEM, UCI seated extension (Slurm 1534244, 1534280, 1534296, 1534339)
+- **Driver:** `VLFemTrajectory` (new ArtiSynth model) reads rows of (t, knee, a). Phases:
+  1. pre-roll of 1.5 s (knee 0 → q(0), a = 0);
+  2. settle of 0.5 s (a 0 → a(0));
+  3. the recorded trace at 50 Hz (UCI N1: goniometer + VM activation on one device clock; the VM signal stands in for VL).
+- **Activation semantics:** a(t) from script 10 is already filtered by first-order activation dynamics. ArtiSynth FEM muscle bundles have no excitation dynamics, so a(t) is passed directly as the bundle excitation and the filter is applied once.
+- **Main model M3:**
+  - geometry, fibres and attachments as in V1;
+  - frictionless compliant contact with the femur and VI (1·10⁻⁵ m/N, 10 N·s/m);
+  - c10 = 5 kPa (10× V1), κ = 10⁷ Pa, k_tendon = 2·10⁵ N/m, dt = 2 ms.
+- **Representative cycle** (trial t = 11.28–13.46 s; peak a = 0.973, the median-amplitude contraction):
+  - completed, as did its activation-off control;
+  - pose-matched, rigid-aligned active vs passive difference: up to 16.5 mm RMS (at knee 26.6°, a = 0.92), back to 3.0 mm at the end of the cycle;
+  - tendon force 135–641 N active vs 103–213 N passive.
+- **Full usable trace** (15.3 s, four contractions):
+  - completed active and passive;
+  - active vs passive difference up to 15.9 mm RMS;
+  - active: nodal J 0.82–1.30, element det F ≥ 0.035 (element 8740, t = 10.34 s, close to inversion), global |ΔV| ≤ 0.7 %.
+- **Loading vs unloading:** 19 frame pairs matched in knee (< 1°) and a (< 0.02) but with opposite da/dt differ by a median of 0.39 mm (max 1.13 mm). A quasi-static (knee, a) lookup would represent this trajectory to about 1 mm under the present damping.
+- **Variants, with loads unchanged:**
+  - M1 (hard contact) failed in every run with knee motion beyond about 21°: passive pre-roll inversion, e.g. element 10108 at knee 47.6°, with Pardiso perturbed pivots. It completed only the static 25° cases.
+  - M2 (compliant contact, original c10 = 500 Pa) completed the cycle (element det F ≥ 0.19).
+  - B0 (V1 boundary conditions) completed the cycle but penetrated VI by up to 15.0 mm.
+- **Run times:** solver wall time 127 s (cycle) and 491 s (full trace) with 4 solver threads; offline export a few seconds; browser playback measured separately (E21).
+
+## E18 — 2026-12-03 · OpenCap squat, passive (no EMG exists for this trial)
+- **First run** (M3, dt = 2 ms): failed at τ = 2.068 s (knee 35.7°, ascent at about 225°/s). Element 624 inverted, with min J dropping from 0.59 to −0.27 within one 16.7 ms frame.
+- **Single bounded retry** at dt = 1 ms: completed (197 frames).
+  - Passive tendon force reached 83–955 N.
+  - VI penetration ≤ 4.5 mm at deep flexion (compliant contact).
+- **Interpretation:** the large passive force is tension induced by contact as the VL wraps over the rigid VI obstacle. It is not validated (see E19).
+
+## E19 — 2026-12-03 · Attachments and anatomical interfaces (`scripts/08f_prepare_fem_trajectories.py`, figure `fem_attachment_patches_mri.png`)
+- **Patch extent:** the proximal patch (2.5 mm contact proxy) is 43 surface vertices (2.9 %) at 79–97 % of VL height. It sits on the trochanteric region, 92 mm from the TPS-warped OpenSim VL origin P1. The distal patch is 23 vertices (1.5 %) at 12–24 % height.
+- **Interfaces:** 33 % of the VL surface lies within 1.5 mm of VI over the whole length, but only 33 vertices are within 1.5 mm of the femur. VL reaches the femur only proximally.
+- **Origin-strip variant** (anatomical prior: VL within 10 mm of the femur at 45–97 % height): adds only vertices at 76–97 %, because VI lies between VL and femur below that. It changes the shape by 1.6 mm RMS and was not adopted.
+- **Initial overlap:** 102 VL rest vertices lay inside VI (≤ 0.36 mm, segmentation partial volume). VI was moved ≤ 1.05 mm along the VL normal, leaving 5 vertices inside (≤ 0.16 mm).
+- **Boundary-condition comparison** at constant load (knee 25°, a = 0.4 / 0.9):
+  - VI penetration drops from 11.6–12.9 mm without contact to ≤ 0.99 mm (compliant) or 0.03 mm (hard).
+  - Contact changes the shape by 7.4–8.4 mm RMS.
+  - Tendon force at a = 0.4 rises from 286 to 353 N (compliant) and to 458 N (hard).
+  - Hard contact with c10 = 500 Pa inverts 302 elements at activation onset; the failing elements are distal (4–15 % height) next to VI and the distal plate.
+- **Sliding:** during the UCI cycle, VL vertices within 1 mm of VI accumulate a median tangential path of 17 mm (p95 63 mm) active vs 7.6 mm passive. Normal separation is held by contact (penetration ≤ 2.0 mm). This is sliding against a passive rigid obstacle, not deformable VL–VI coupling.
+- **Passive tension with contact:** 168 N at knee 25° (M3), 343 N with hard contact, vs about 13 N in V1 at 30°. It comes from the rigid VI obstacle plus the line-of-action distal target, and is not validated.
+- **Not done in this revision:** deformable VI coupling (a VI FEM with its own attachments).
+
+## E20 — 2026-12-03 · Local mechanics of M3 (`scripts/18_fem_trajectory_analysis.py`, `scripts/18b_fem_convergence.py`)
+- **Volume:**
+  - global |ΔV| ≤ 0.67 % (cycle) and ≤ 0.7 % (full trace);
+  - nodal J 0.90–1.29 (cycle); 3.1 % of the volume has element |J − 1| > 5 % at the peak;
+  - element det F 0.18–2.0. Element-level extremes alongside near-constant nodal volumes are the signature of nodal soft incompressibility.
+- **Fibres:** fibre stretch λ_f = |F f₀| median 0.84–1.09 over the active cycle and 0.83 for static a = 0.9. The median current fibre angle to the line of action is 8.8–12.8° (rest 12.2°). The Laplace field f₀ is a rule-based prior.
+- **Mid-belly cross-section** (femur-frame height 50 %):
+  - knee 25°, a 0 → 0.9: CSA 27.6 → 31.0 cm², thickness 46.0 → 51.8 mm, shape 16.1 mm RMS;
+  - two postures at matched a = 0.4 (25° vs 70°): CSA 30.4 vs 29.0 cm², 8.5 mm RMS (attachment 12.3, belly 8.3).
+- **Boundary residuals:** proximal ≤ 1·10⁻⁵ mm; distal plate rigid ≤ 2·10⁻⁵ mm.
+- **Force balance:** with the logged conventions, prox_R + tendon_F + contact = 0. The residual is ≤ 0.7 % of tendon force in static runs and ≤ 15 % in the dynamic cycle (inertia and damping not in the balance).
+- **Convergence:**
+  - dt 1 ms vs 2 ms: surface RMS ≤ 0.28 mm, tendon force transient ≤ 14 %, final force equal;
+  - interior mesh 4 mm (31,879 tets) vs 6 mm (10,855 tets): surface RMS 1.3 mm, tendon force 3.5 %.
+
+## E21 — 2026-12-03 · Browser consumption checks (Playwright `demo.spec.ts`, Slurm 1534497, final 1534549)
+- **Readback through the ordinary homepage path:** drawn VL vertices, after undoing the renderer's femur transform once, equal the decoded exported frame to 1.6–2.0·10⁻⁷ m (at frames of a = 0.08 and 0.97).
+- **Negative controls, all detected:**
+  - not undoing the transform: 0.30–0.36 m;
+  - undoing it twice (a duplicated parent): 0.30–0.36 m;
+  - a synthetic 1°/1 mm rigid change: 5.8–6.5 mm.
+- **Active vs passive:** at the same frame the bones are identical (|ΔM| < 10⁻⁹) and the surfaces differ by up to 31 mm.
+- **UI path:** the scrub moves the cursor and the geometry together, and the keyboard controls work. The language switch leaves the snapshot unchanged.
+- **Export round trip:** all five clips match the full solver mesh over every frame to ≤ 0.81 µm (int16 tolerance). Pose time alignment is exact.
+- **Performance** (headless Chromium + SwiftShader software WebGL, two viewports): hero ready in 1.6 s, playback 42 fps, 8.4 MB transferred. This is not a GPU-laptop measurement.
+
+## E22 — 2026-12-03 · Homepage, poster and video fallback (`scripts/web_capture_video.sh`)
+- **Homepage:** one title, one caption and one animated result (whole limb + femur-fixed inset, q(t)/a(t) strip).
+  - Controls: play/pause, scrub, rotate, active ↔ activation-off, seated extension / full trial / squat.
+  - Options: rigid reference, rigid context muscles, displacement colour at 1×.
+  - The anatomy explorer and FEM-state lab are retained on demand.
+- **Poster and video:** rendered frame by frame by the real viewer (same assets, same camera; 55 frames at 25 fps, H.264, 51 kB; poster = peak-activation frame). Used without WebGL, when an asset fails (tested by aborting the clip binary), and under reduced motion (no autoplay).

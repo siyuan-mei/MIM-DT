@@ -1,0 +1,418 @@
+{
+ "inputs": {},
+ "mesh_identity": {
+  "n_surface_vertices_web": 1502,
+  "n_surface_vertices_fem": 1502,
+  "n_tris_web": 3000,
+  "tris_identical": true,
+  "max_vertex_mismatch_mm": 5.0383890261296305e-05,
+  "note": "web V0 = FEM rest nodes[surface_to_fem] mapped ground->femur frame with femur_ref_pose^-1"
+ },
+ "fem_states": {
+  "n_states": 25,
+  "shape": [
+   25,
+   1502,
+   3
+  ],
+  "units": "m",
+  "semantics": "absolute positions, femur frame",
+  "rest_vs_a0_k0_max_mm": 6.585922240898157e-05,
+  "grid": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.05
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.2
+   ],
+   [
+    0.0,
+    0.3
+   ],
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.0,
+    0.75
+   ],
+   [
+    10.0,
+    0.0
+   ],
+   [
+    10.0,
+    0.2
+   ],
+   [
+    20.0,
+    0.0
+   ],
+   [
+    20.0,
+    0.2
+   ],
+   [
+    30.0,
+    0.0
+   ],
+   [
+    30.0,
+    0.2
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.2
+   ],
+   [
+    50.0,
+    0.0
+   ],
+   [
+    50.0,
+    0.2
+   ],
+   [
+    60.0,
+    0.0
+   ],
+   [
+    60.0,
+    0.2
+   ],
+   [
+    70.0,
+    0.0
+   ],
+   [
+    70.0,
+    0.2
+   ],
+   [
+    80.0,
+    0.0
+   ],
+   [
+    80.0,
+    0.2
+   ],
+   [
+    90.0,
+    0.0
+   ],
+   [
+    90.0,
+    0.2
+   ]
+  ],
+  "activations_per_knee_deg": {
+   "0.0": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.75
+   ],
+   "10.0": [
+    0.0,
+    0.2
+   ],
+   "20.0": [
+    0.0,
+    0.2
+   ],
+   "30.0": [
+    0.0,
+    0.2
+   ],
+   "40.0": [
+    0.0,
+    0.2
+   ],
+   "50.0": [
+    0.0,
+    0.2
+   ],
+   "60.0": [
+    0.0,
+    0.2
+   ],
+   "70.0": [
+    0.0,
+    0.2
+   ],
+   "80.0": [
+    0.0,
+    0.2
+   ],
+   "90.0": [
+    0.0,
+    0.2
+   ]
+  }
+ },
+ "active_vs_passive_k0": {
+  "rms_mm": 19.67629575235156,
+  "p95_mm": 29.428613261156503,
+  "max_mm": 40.94311876119273,
+  "rotation_deg": 4.813988404839979,
+  "translation_mm": 23.669179087100506,
+  "det_R": 0.9999999999999997,
+  "surface_volume_change_rel": 0.004421767983079583,
+  "reported_volume_change_rel": 0.00442177,
+  "reported_min_detF": 0.410045,
+  "reported_max_detF": 1.626998,
+  "reported_inverted": 0
+ },
+ "geometric_knee": {
+  "semantics": "int16 displacement from V0 (femur frame), decode = q*scale (m)",
+  "scale_m": 1.662112578779244e-06,
+  "max_abs_disp_mm": 53.18760252093581,
+  "encoding_tolerance_mm": 0.000831056289389622
+ },
+ "uci_coverage": {
+  "n_samples": 765,
+  "knee_range_deg": [
+   20.7,
+   75.2
+  ],
+  "activation_range": [
+   0.0,
+   0.9829
+  ],
+  "samples_above_0.2": 284,
+  "samples_outside_exported_grid": 284,
+  "conclusion": "rectangular (knee x activation) interpolation over the trial is NOT supported by the exported grid"
+ },
+ "attachments": {
+  "n_nodes": 2629,
+  "prox_fixed_nodes": 43,
+  "dist_plate_nodes": 23,
+  "prox_surface_fraction": 0.02862849533954727,
+  "dist_surface_fraction": 0.015312916111850865
+ },
+ "v1_states_penetration": {
+  "rows": [
+   {
+    "knee_deg": 0.0,
+    "activation": 0.05,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 14.154206080052548,
+    "VI_n_inside": 473
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 0.16021791981795963,
+    "VI_n_inside": 5
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.1,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 14.305284639187901,
+    "VI_n_inside": 477
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.2,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 13.40052256387922,
+    "VI_n_inside": 493
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.3,
+    "femur_max_mm": 0.38591261178299885,
+    "femur_n_inside": 5,
+    "VI_max_mm": 13.324181917460441,
+    "VI_n_inside": 489
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.5,
+    "femur_max_mm": 2.980275356734882,
+    "femur_n_inside": 40,
+    "VI_max_mm": 12.403138248885984,
+    "VI_n_inside": 463
+   },
+   {
+    "knee_deg": 0.0,
+    "activation": 0.75,
+    "femur_max_mm": 4.96768841582345,
+    "femur_n_inside": 66,
+    "VI_max_mm": 12.803525569751647,
+    "VI_n_inside": 446
+   },
+   {
+    "knee_deg": 10.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 4.636964857730175,
+    "VI_n_inside": 350
+   },
+   {
+    "knee_deg": 20.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 8.117650426374539,
+    "VI_n_inside": 381
+   },
+   {
+    "knee_deg": 30.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 10.707306874209756,
+    "VI_n_inside": 400
+   },
+   {
+    "knee_deg": 40.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 12.019160817788924,
+    "VI_n_inside": 393
+   },
+   {
+    "knee_deg": 50.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 12.460835099164122,
+    "VI_n_inside": 388
+   },
+   {
+    "knee_deg": 60.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 13.025422694991036,
+    "VI_n_inside": 392
+   },
+   {
+    "knee_deg": 70.0,
+    "activation": 0.0,
+    "femur_max_mm": 0.840078681977841,
+    "femur_n_inside": 7,
+    "VI_max_mm": 12.331455897712312,
+    "VI_n_inside": 384
+   },
+   {
+    "knee_deg": 80.0,
+    "activation": 0.0,
+    "femur_max_mm": 2.3330383379837265,
+    "femur_n_inside": 20,
+    "VI_max_mm": 12.290015111576263,
+    "VI_n_inside": 370
+   },
+   {
+    "knee_deg": 90.0,
+    "activation": 0.0,
+    "femur_max_mm": 4.209515725825996,
+    "femur_n_inside": 33,
+    "VI_max_mm": 12.881556278907047,
+    "VI_n_inside": 361
+   },
+   {
+    "knee_deg": 10.0,
+    "activation": 0.2,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 13.379719962855617,
+    "VI_n_inside": 477
+   },
+   {
+    "knee_deg": 20.0,
+    "activation": 0.2,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 13.751480303999788,
+    "VI_n_inside": 468
+   },
+   {
+    "knee_deg": 30.0,
+    "activation": 0.2,
+    "femur_max_mm": 0.35463919612801337,
+    "femur_n_inside": 2,
+    "VI_max_mm": 14.525387072970881,
+    "VI_n_inside": 455
+   },
+   {
+    "knee_deg": 40.0,
+    "activation": 0.2,
+    "femur_max_mm": 0.7084883084355695,
+    "femur_n_inside": 9,
+    "VI_max_mm": 14.491009467829771,
+    "VI_n_inside": 425
+   },
+   {
+    "knee_deg": 50.0,
+    "activation": 0.2,
+    "femur_max_mm": 2.1450856612945874,
+    "femur_n_inside": 24,
+    "VI_max_mm": 14.607210309333238,
+    "VI_n_inside": 412
+   },
+   {
+    "knee_deg": 60.0,
+    "activation": 0.2,
+    "femur_max_mm": 3.6696321932149654,
+    "femur_n_inside": 34,
+    "VI_max_mm": 14.35513400741658,
+    "VI_n_inside": 405
+   },
+   {
+    "knee_deg": 70.0,
+    "activation": 0.2,
+    "femur_max_mm": 5.159221032294612,
+    "femur_n_inside": 43,
+    "VI_max_mm": 14.572773321141263,
+    "VI_n_inside": 403
+   },
+   {
+    "knee_deg": 80.0,
+    "activation": 0.2,
+    "femur_max_mm": 6.454280316426976,
+    "femur_n_inside": 56,
+    "VI_max_mm": 14.071141890442542,
+    "VI_n_inside": 385
+   },
+   {
+    "knee_deg": 90.0,
+    "activation": 0.2,
+    "femur_max_mm": 8.65664139250741,
+    "femur_n_inside": 68,
+    "VI_max_mm": 14.348212680335484,
+    "VI_n_inside": 372
+   }
+  ],
+  "VI_max_mm": 14.607210309333238,
+  "femur_max_mm": 8.65664139250741,
+  "note": "VI obstacle = vi_ground.obj (VI surface de-overlapped from the VL rest surface by <= 1.05 mm)"
+ }
+}

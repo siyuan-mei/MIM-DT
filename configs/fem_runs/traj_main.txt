@@ -1,0 +1,14 @@
+# E17/E18/E20 driven FEM. M1 = femur + VI frictionless hard contact, c10 5 kPa (main); M2 = compliant contact (1e-5 m/N), c10 500 Pa (original material, sensitivity);
+# B0 = V1 boundary conditions (no contact), reference only. Activation = processed VM a(t) used directly as bundle excitation.
+M1_uci_cycle          4.2  -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_uci_cycle_passive  4.2  -traj $TR/uci_cycle_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M2_uci_cycle          4.2  -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+B0_uci_cycle          4.2  -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002
+M1_uci_full           17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_uci_full_passive   17.3 -traj $TR/uci_full_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_opencap_passive    5.3  -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_st_k25_a0.0        3.5  -traj $TR/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_st_k25_a0.9        3.5  -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_st_k25_a0.4        3.5  -traj $TR/st_k25_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_st_k70_a0.4        3.5  -traj $TR/st_k70_a0.4.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj
+M1_st_k70_a0.0        3.5  -traj $TR/st_k70_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj

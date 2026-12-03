@@ -79,12 +79,21 @@ export class Viewer {
   }
 
   /** Frame an explicit world-space box (e.g. the union of posed meshes over a motion sequence). */
-  frameBox(box: THREE.Box3, dir = new THREE.Vector3(0.15, 0.1, 1)) {
+  frameBox(box: THREE.Box3, dir = new THREE.Vector3(0.15, 0.1, 1), margin = 1.08, fitFrac = 1) {
     if (box.isEmpty()) return;
-    const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-    const r = Math.max(s.x, s.y, s.z) * 0.5;
-    const dist = r / Math.tan((this.camera.fov * Math.PI) / 360) * 1.15;
-    this.home.target.copy(c); this.home.pos.copy(c).add(dir.normalize().multiplyScalar(dist));
+    const c = box.getCenter(new THREE.Vector3()); const d = dir.clone().normalize();
+    // camera basis for this view direction; fit the projected box extents to BOTH the vertical and horizontal field of view
+    const up = new THREE.Vector3(0, 1, 0); const right = new THREE.Vector3().crossVectors(up, d).normalize(); const u = new THREE.Vector3().crossVectors(d, right);
+    let hw = 0, hh = 0, hd = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
+      hw = Math.max(hw, Math.abs(p.dot(right))); hh = Math.max(hh, Math.abs(p.dot(u))); hd = Math.max(hd, Math.abs(p.dot(d)));
+    }
+    const tv = Math.tan((this.camera.fov * Math.PI) / 360), th = tv * this.camera.aspect;
+    const dist = Math.max(hh / tv, hw / (th * fitFrac)) * margin + hd;
+    // content occupies the left fitFrac of the view (e.g. an inset covers the right part): shift the view to the right
+    const shift = right.clone().multiplyScalar((dist - hd) * th * (1 - fitFrac));
+    this.home.target.copy(c).add(shift); this.home.pos.copy(c).add(shift).add(d.multiplyScalar(dist));
     this.resetCamera();
   }
 

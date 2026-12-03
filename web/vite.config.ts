@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     target: 'es2020', chunkSizeWarningLimit: 900, assetsInlineLimit: 0, outDir: process.env.MIMDT_DIST || 'dist', emptyOutDir: true,
     rollupOptions: { input: { main: resolve(__dirname, 'index.html'), proposal: resolve(__dirname, 'proposal/index.html'),
+      logs: resolve(__dirname, 'logs/index.html'),
       docs: resolve(__dirname, 'docs/index.html'), report: resolve(__dirname, 'report.html') } },
   },
   test: { environment: 'node', include: ['tests/unit/**/*.test.ts'] },

@@ -7,13 +7,13 @@
 offline demo: [release v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)
 
 ### ▶ Website (English / 简体中文)
-| Layer | URL | Content |
+| Page | URL | Content |
 |---|---|---|
-| Product demo | <https://siyuan-mei.github.io/MIM-DT/> | final system demonstration (interactive twin) and sections 1–5: anatomy (RQ1), fusion & motion (RQ2), deformation (RQ3), validation, project management |
-| Research proposal | <https://siyuan-mei.github.io/MIM-DT/proposal/> | architecture, multimodal processing, equations, model selection, datasets & experiments, metrics/risks, 12-week PoC plan, verifiable engineering |
-| Technical documentation | <https://siyuan-mei.github.io/MIM-DT/docs/> | traceability (result → code → data → output → doc), status, quantitative tables, reproducibility |
+| Home | <https://siyuan-mei.github.io/MIM-DT/> | one animated result: the MRI-derived lower limb moving with a recorded knee angle while the vastus lateralis is solved by FEM (recorded activation vs activation-off control), with a femur-fixed close-up; anatomy explorer and FEM-state lab on demand |
+| Research Proposal | <https://siyuan-mei.github.io/MIM-DT/proposal/> | the four assignment questions (anatomy, multimodal fusion, deformation, validation), seven deliverables, architecture (offline build / online path), 12-week PoC plan and budget |
+| Exp Logs | <https://siyuan-mei.github.io/MIM-DT/logs/> | every experiment with code, inputs/outputs, command, Slurm jobs, metric, baseline, result, failures and blockers; traceability and reproducibility (`/docs/` redirects here) |
 
-![Product demo, first screen](results/figures/web_screenshots_v2/v2_en_first_screen.png)
+![Home](results/figures/web_screenshots_v3/v3_en_home.png)
 
 ## Motivation and scope
 Muscle digital twins need subject-specific anatomy, motion, activation and tissue mechanics in one consistent

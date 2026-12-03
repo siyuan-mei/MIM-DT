@@ -73,3 +73,9 @@ export function mountSwitch(el: HTMLElement) {
 }
 
 export function initI18n() { setLang(lang); }
+
+/** Page modules register their own dictionaries (e.g. locales/proposal.ts, locales/logs.ts) so pages can be
+ *  developed independently; keys must be unique across modules (checked by the unit test). */
+export function registerDict(enD: Record<string, string>, zhD: Record<string, string>) {
+  Object.assign(enAll, enD); Object.assign(DICTS.en, enD); Object.assign(DICTS.zh, zhD); Object.assign(zh, zhD);
+}

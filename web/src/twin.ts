@@ -40,7 +40,7 @@ export class Twin {
   private centroids = new Map<THREE.Mesh, THREE.Vector3>();
 
   constructor(readonly root: HTMLElement, readonly opts: { signalsRoot?: HTMLElement } = {}) {}
-  ghostOn = true; private ghost: THREE.Mesh | null = null; stripCharts: LineChart[] = [];
+  ghostOn = false; private ghost: THREE.Mesh | null = null; stripCharts: LineChart[] = [];
 
   // ------------------------------------------------------------------ layout
   async load() {

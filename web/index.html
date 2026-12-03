@@ -3,93 +3,44 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mimdt-root" content="./" />
   <title>MIM-DT · Multimodal Individualized Muscle Digital Twin</title>
-  <meta name="description" content="MIM-DT: a training-free research prototype connecting MRI-derived anatomy, video-derived motion, surface-EMG activation and finite-element muscle mechanics." />
+  <meta name="description" content="As the knee moves, what happens to the vastus lateralis, and which input caused it? MRI-derived individual anatomy, recorded knee motion and muscle activation, finite-element muscle mechanics." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='8' ry='14' fill='%23b5483f'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./demo-data/clips/hero_poster.jpg" />
 </head>
 <body class="home">
   <header class="topbar">
     <div class="wrap bar">
-      <a class="brand" href="#top">MIM-DT</a>
-      <nav aria-label="Sections" class="secnav">
-        <a href="#s0" data-i18n="nav.s0">Demo</a><a href="#s1" data-i18n="nav.s1">Anatomy</a><a href="#s2" data-i18n="nav.s2">Fusion</a>
-        <a href="#s3" data-i18n="nav.s3">Deformation</a><a href="#s4" data-i18n="nav.s4">Validation</a><a href="#s5" data-i18n="nav.s5">Management</a>
-      </nav>
+      <a class="brand" href="./">MIM-DT</a>
       <nav aria-label="Pages" class="pagenav">
         <a class="pn" href="proposal/" data-i18n="nav.proposal">Research Proposal</a>
-        <a class="pn" href="docs/" data-i18n="nav.docs">Technical Documentation</a>
+        <a class="pn" href="logs/" data-i18n="nav.logs">Exp Logs</a>
         <a class="pn" href="https://github.com/siyuan-mei/MIM-DT" data-i18n="nav.github">GitHub</a>
         <span class="lang" id="lang-switch" data-i18n-aria="nav.lang"></span>
       </nav>
     </div>
   </header>
-
-  <main id="top">
-    <!-- 0 · Final system demonstration -->
-    <section id="s0" class="s0">
-      <div class="wrap hero">
-        <h1><span class="h1-mark">MIM-DT</span> <span class="h1-title" data-i18n="hdr.title">Multimodal Individualized Muscle Digital Twin</span></h1>
-        <p class="hero-sub" data-i18n="hdr.subtitle"></p>
-        <p class="hero-status" id="hero-status"></p>
-      </div>
-      <div class="wrap teaser-sec">
-        <div class="teaser" id="teaser-grid"></div>
-        <div class="teaser-foot"><div class="role-legend" id="role-legend"></div>
-          <a class="small" href="demo-data/teaser/teaser_composite.png" download data-i18n="teaser.download">High-resolution teaser</a></div>
-      </div>
-      <div class="wrap-wide"><div id="twin-root"></div></div>
+  <main class="wrap hm">
+    <h1 class="hm-title"><span class="accent">MIM-DT</span> <span data-i18n="hm.title">Multimodal Individualized Muscle Digital Twin</span></h1>
+    <p class="hm-cap" data-i18n="hm.cap">As this knee moves, what happens to the muscle, and which input caused it?</p>
+    <section id="hero" class="hero" aria-labelledby="hero-h">
+      <h2 id="hero-h" class="sr-only" data-i18n="hm.hero.h">Simulated vastus lateralis during recorded knee motion</h2>
+      <div id="hero-root"></div>
+      <figure id="hero-fallback" class="hero-fallback" hidden>
+        <video id="hero-video" controls playsinline muted loop preload="metadata" poster="./demo-data/clips/hero_poster.jpg">
+          <source src="./demo-data/clips/hero.mp4" type="video/mp4" />
+        </video>
+        <figcaption id="hero-fallback-cap" class="small muted"></figcaption>
+      </figure>
+      <noscript><img src="./demo-data/clips/hero_poster.jpg" alt="MIM-DT: simulated vastus lateralis on the MRI-derived lower limb" style="width:100%" /></noscript>
     </section>
-
-    <!-- 1 · Individualized anatomical reconstruction (RQ1) -->
-    <section id="s1" class="wrap sci">
-      <header class="sh"><span class="sn">1</span><div><h2 data-i18n="s1.title"></h2><p class="rq" data-i18n="s1.rq"></p></div></header>
-      <div class="sci-grid">
-        <div class="sci-vis" id="s1-vis"></div>
-        <div class="sci-side"><h3 data-i18n="common.pipeline"></h3><div id="s1-diagram" class="pipe"></div>
-          <h3 data-i18n="common.evidence"></h3><div id="s1-metrics"></div></div>
-      </div>
-      <div class="gap" id="s1-gap"></div>
-    </section>
-
-    <!-- 2 · Multimodal fusion and motion driving (RQ2) -->
-    <section id="s2" class="wrap sci">
-      <header class="sh"><span class="sn">2</span><div><h2 data-i18n="s2.title"></h2><p class="rq" data-i18n="s2.rq"></p></div></header>
-      <div id="s2-diagram" class="pipe wide"></div>
-      <div id="s2-signals" class="s2-signals"></div>
-      <div class="sci-grid">
-        <div id="s2-details"></div>
-        <div id="s2-metrics"></div>
-      </div>
-      <div class="gap" id="s2-gap"></div>
-    </section>
-
-    <!-- 3 · Biomechanical muscle deformation (RQ3) -->
-    <section id="s3" class="wrap sci">
-      <header class="sh"><span class="sn">3</span><div><h2 data-i18n="s3.title"></h2><p class="rq" data-i18n="s3.rq"></p></div></header>
-      <div id="lab-root"></div>
-      <div class="sci-grid">
-        <div><h3 data-i18n="common.pipeline"></h3><div id="s3-diagram" class="pipe"></div><div id="s3-families"></div></div>
-        <div><h3 data-i18n="common.evidence"></h3><div id="s3-metrics"></div><details class="settings"><summary data-i18n="s3.settings"></summary><div id="s3-settings"></div></details></div>
-      </div>
-      <div class="gap" id="s3-gap"></div>
-    </section>
-
-    <!-- 4 · Validation and generalization (RQ4) -->
-    <section id="s4" class="wrap sci">
-      <header class="sh"><span class="sn">4</span><div><h2 data-i18n="s4.title"></h2><p class="rq" data-i18n="s4.rq"></p></div></header>
-      <div id="s4-classes" class="ev-legend"></div>
-      <div id="s4-matrix"></div>
-      <div class="sci-grid"><figure class="plot" id="s4-plot"></figure><div id="s4-missing"></div></div>
-      <div id="s4-prov"></div>
-    </section>
-
-    <!-- 5 · Project management -->
-    <section id="s5" class="wrap sci">
-      <header class="sh"><span class="sn">5</span><div><h2 data-i18n="s5.title"></h2><p class="rq" data-i18n="s5.lede"></p></div></header>
-      <div id="s5-root"></div>
+    <p class="hm-note" id="hm-note"></p>
+    <section id="explore" class="hm-explore">
+      <details id="x-anatomy"><summary data-i18n="hm.x.anatomy">Explore the individual anatomy (static MRI-derived model, MRI slices)</summary><div id="twin-root" class="x-body"></div><div id="twin-signals"></div></details>
+      <details id="x-lab"><summary data-i18n="hm.x.lab">Inspect solved FEM states (knee × activation grid, geometric Model A, differences)</summary><div id="lab-root" class="x-body"></div></details>
     </section>
   </main>
-
   <footer class="foot"><div class="wrap" id="foot-root"></div></footer>
   <script type="module" src="/src/home.ts"></script>
 </body>

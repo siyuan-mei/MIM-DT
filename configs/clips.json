@@ -1,0 +1,152 @@
+{
+ "_doc": "Homepage clips exported by scripts/18_fem_trajectory_analysis.py --clips configs/clips.json (matrix traj_m3). offset = index of trajectory t=0 in the web motion file.",
+ "default": "uci_cycle_active",
+ "clips": [
+  {
+   "id": "uci_cycle_active",
+   "action": "uci_cycle",
+   "mode": "active",
+   "tag": "M3_uci_cycle",
+   "offset": 564,
+   "pair": "uci_cycle_passive",
+   "label": {
+    "en": "Seated knee extension, recorded activation",
+    "zh": "坐姿伸膝，记录的激活"
+   },
+   "provenance": {
+    "en": "MRI anatomy · transferred knee angle and VM signal (UCI N1, one device clock) · simulated VL (FEM, femur + VI contact)",
+    "zh": "MRI 解剖 · 迁移的膝角与股内侧肌信号（UCI N1，同一设备时钟）· 仿真股外侧肌（有限元，与股骨及股中间肌接触）"
+   },
+   "variant": {
+    "model": "M3",
+    "contact": "femur + vastus intermedius, frictionless, compliant 1e-5 m/N",
+    "contact_damping_Nspm": 10,
+    "c10_Pa": 5000,
+    "kappa_Pa": 10000000.0,
+    "k_tendon_Npm": 200000.0
+   },
+   "numerics": {
+    "dt_s": 0.002,
+    "frameDt_s": 0.02
+   }
+  },
+  {
+   "id": "uci_cycle_passive",
+   "action": "uci_cycle",
+   "mode": "passive",
+   "tag": "M3_uci_cycle_passive",
+   "offset": 564,
+   "pair": "uci_cycle_active",
+   "label": {
+    "en": "Seated knee extension, activation off (control)",
+    "zh": "坐姿伸膝，关闭激活（对照）"
+   },
+   "provenance": {
+    "en": "MRI anatomy · transferred knee angle (UCI N1) · activation set to 0 · simulated VL (FEM, same model)",
+    "zh": "MRI 解剖 · 迁移的膝角（UCI N1）· 激活设为 0 · 仿真股外侧肌（有限元，同一模型）"
+   },
+   "variant": {
+    "model": "M3",
+    "contact": "femur + vastus intermedius, frictionless, compliant 1e-5 m/N",
+    "contact_damping_Nspm": 10,
+    "c10_Pa": 5000,
+    "kappa_Pa": 10000000.0,
+    "k_tendon_Npm": 200000.0
+   },
+   "numerics": {
+    "dt_s": 0.002,
+    "frameDt_s": 0.02
+   }
+  },
+  {
+   "id": "uci_full_active",
+   "action": "uci_full",
+   "mode": "active",
+   "tag": "M3_uci_full",
+   "offset": 0,
+   "pair": "uci_full_passive",
+   "label": {
+    "en": "Full seated-extension trial (15.3 s, 4 contractions), recorded activation",
+    "zh": "完整坐姿伸膝试次（15.3 秒，4 次收缩），记录的激活"
+   },
+   "provenance": {
+    "en": "MRI anatomy · transferred knee angle and VM signal (UCI N1, one device clock) · simulated VL (FEM, femur + VI contact)",
+    "zh": "MRI 解剖 · 迁移的膝角与股内侧肌信号（UCI N1，同一设备时钟）· 仿真股外侧肌（有限元，与股骨及股中间肌接触）"
+   },
+   "variant": {
+    "model": "M3",
+    "contact": "femur + vastus intermedius, frictionless, compliant 1e-5 m/N",
+    "contact_damping_Nspm": 10,
+    "c10_Pa": 5000,
+    "kappa_Pa": 10000000.0,
+    "k_tendon_Npm": 200000.0
+   },
+   "numerics": {
+    "dt_s": 0.002,
+    "frameDt_s": 0.02,
+    "exported_every": 2
+   },
+   "frame_step": 2
+  },
+  {
+   "id": "uci_full_passive",
+   "action": "uci_full",
+   "mode": "passive",
+   "tag": "M3_uci_full_passive",
+   "offset": 0,
+   "pair": "uci_full_active",
+   "label": {
+    "en": "Full seated-extension trial, activation off (control)",
+    "zh": "完整坐姿伸膝试次，关闭激活（对照）"
+   },
+   "provenance": {
+    "en": "MRI anatomy · transferred knee angle (UCI N1) · activation set to 0 · simulated VL (FEM, same model)",
+    "zh": "MRI 解剖 · 迁移的膝角（UCI N1）· 激活设为 0 · 仿真股外侧肌（有限元，同一模型）"
+   },
+   "variant": {
+    "model": "M3",
+    "contact": "femur + vastus intermedius, frictionless, compliant 1e-5 m/N",
+    "contact_damping_Nspm": 10,
+    "c10_Pa": 5000,
+    "kappa_Pa": 10000000.0,
+    "k_tendon_Npm": 200000.0
+   },
+   "numerics": {
+    "dt_s": 0.002,
+    "frameDt_s": 0.02,
+    "exported_every": 2
+   },
+   "frame_step": 2
+  },
+  {
+   "id": "opencap_passive",
+   "action": "opencap",
+   "mode": "passive",
+   "tag": "M3_opencap_passive_dt1ms",
+   "offset": 0,
+   "pair": null,
+   "label": {
+    "en": "Squat, passive (no EMG exists for this trial)",
+    "zh": "深蹲，被动（该试次无肌电）"
+   },
+   "provenance": {
+    "en": "MRI anatomy · transferred squat knee angle (OpenCap example, video-derived IK of another person) · no activation · simulated VL (FEM)",
+    "zh": "MRI 解剖 · 迁移的深蹲膝角（OpenCap 示例，另一人视频推导的逆运动学）· 无激活 · 仿真股外侧肌（有限元）"
+   },
+   "variant": {
+    "model": "M3",
+    "contact": "femur + vastus intermedius, frictionless, compliant 1e-5 m/N",
+    "contact_damping_Nspm": 10,
+    "c10_Pa": 5000,
+    "kappa_Pa": 10000000.0,
+    "k_tendon_Npm": 200000.0
+   },
+   "numerics": {
+    "dt_s": 0.001,
+    "frameDt_s": 0.016666666666666666,
+    "note": "single bounded retry; dt 2 ms run failed (element 624 inverted at tau 2.068 s, fast ascent)"
+   },
+   "matrix": "traj_m3_retry"
+  }
+ ]
+}

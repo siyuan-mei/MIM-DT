@@ -12,5 +12,5 @@ case "$1" in
   run)
     model=$2; T=$3; shift 3
     apptainer exec --env MIMDT_CLS=$CLS "$SIF_ARTI" bash -c \
-      "export CLASSPATH=$CLS:\$CLASSPATH; cd \$TMPDIR 2>/dev/null || cd /tmp; java -Xmx${MIMDT_JAVA_MEM:-8g} -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED artisynth.core.driver.Launcher -noGui -model mimdt.$model [ $* ] -playFor $T -exitOnBreak" ;;
+      "export CLASSPATH=$CLS:\$CLASSPATH; cd \$TMPDIR 2>/dev/null || cd /tmp; java -Xmx${MIMDT_JAVA_MEM:-8g} -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED artisynth.core.driver.Launcher -noGui -numSolverThreads ${MIMDT_SOLVER_THREADS:-4} -model mimdt.$model [ $* ] -playFor $T -exitOnBreak" ;;
 esac

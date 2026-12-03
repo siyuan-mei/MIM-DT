@@ -1,7 +1,7 @@
 // English — V2 landing page (six-section narrative), project management and PoC plan.
 export const en2: Record<string, string> = {
   'nav.s0': 'Demo', 'nav.s1': 'Anatomy', 'nav.s2': 'Fusion', 'nav.s3': 'Deformation', 'nav.s4': 'Validation', 'nav.s5': 'Management',
-  'nav.proposal': 'Research Proposal', 'nav.docs': 'Technical Documentation',
+  'nav.logs': 'Exp Logs', 'nav.proposal': 'Research Proposal', 'nav.docs': 'Technical Documentation',
   's0.motion_emg': 'motion + EMG', 's0.deformation': 'deformation',
   'teaser.caption.short': 'Anatomy, motion and EMG come from three different people.',
   'demo.ghost': 'Reference shape', 'demo.strip.static': 'Choose a motion to start the shared clock (drives this view and the signal panels in section 2).',

@@ -1,0 +1,1358 @@
+{
+ "schema_version": 1,
+ "repository": "https://github.com/siyuan-mei/MIM-DT",
+ "source_note": "Curated from docs/research_log.md, docs/implementation_status.md and results/. Values are quoted as recorded there; validated and exported by scripts/17_export_exp_logs.py.",
+ "experiments": [
+  {
+   "id": "E01",
+   "date": "2026-12-03",
+   "stage": "P0",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Environment audit and container build",
+    "zh": "环境审计与容器构建"
+   },
+   "status": "completed",
+   "evidence": [],
+   "source": "Helma HPC workspace (/hnvme inode quota), host tooling, RRZE DockerHub mirror",
+   "code": [
+    "environments/build_containers.sh",
+    "environments/mimdt-imaging.def",
+    "environments/mimdt-opensim.def",
+    "environments/mimdt-artisynth.def",
+    "env.sh"
+   ],
+   "inputs": [
+    {
+     "path": "environments/mimdt-imaging.def",
+     "units": "Apptainer definition"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "$MIMDT_ENV_DIR/*.sif",
+     "units": "SIF images + SHA-256 sums (not published)"
+    }
+   ],
+   "command": "bash environments/build_containers.sh",
+   "slurm": [],
+   "metric": "Images build; version probes via apptainer exec succeed; workspace stays below the 61 K-file soft quota.",
+   "baseline": "Standard conda / node_modules setup in the workspace (would exceed the quota: 10^4–10^5 files).",
+   "result": "~54 K of 61 K files already used before the project; all runtimes as single-file SIFs. Imaging: Py 3.11.9, torch 2.4.1+cu121, MONAI 1.3.2, VTK 9.3.1, PyVista 0.44.2, gmsh 4.13.1, SimpleITK 2.4.0, dcm2niix v1.0.20250505; OpenSim 4.5.2; ArtiSynth 0c5c573d + OpenJDK 17; Node 20.18.1.",
+   "interpretation": {
+    "en": "Inode quota, not compute, drove the environment design: every runtime is one SIF file and heavy data live in $MIMDT_WORK.",
+    "zh": "环境设计的约束来自 inode 配额而非算力：所有运行环境均为单文件 SIF，大体量数据存放在 $MIMDT_WORK。"
+   },
+   "failures": [
+    {
+     "run": "imaging image pip resolve",
+     "reason": "fast-simplification==0.1.9 conflicts with the NumPy 1.24 pin required by MuscleMap",
+     "resolution": "dropped; VTK vtkQuadricDecimation used instead"
+    },
+    {
+     "run": "OpenSim conda image",
+     "reason": "Apptainer fakeroot daemon failed to start",
+     "resolution": "built with --ignore-fakeroot-command"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "date": "2026-12-03",
+   "stage": "P1",
+   "rq": [
+    "RQ1",
+    "RQ2"
+   ],
+   "title": {
+    "en": "Data audit: UM MRI, OpenCap, UCI EMG",
+    "zh": "数据审计：UM MRI、OpenCap、UCI 肌电"
+   },
+   "status": "completed",
+   "evidence": [
+    "measured"
+   ],
+   "source": "UM dataset doi:10.22452/RD/5T6TZ7 v1.2 (CC0); OpenCap public session 7272a71a, trial squats; UCI EMG dataset in Lower Limb (CC BY 4.0)",
+   "code": [
+    "scripts/extract_archive_libarchive.py",
+    "data/manifest.json"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/*/raw",
+     "units": "original archives (read-only, MD5-checked)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "data/manifest.json",
+     "units": "machine-readable provenance"
+    }
+   ],
+   "command": "python3 scripts/extract_archive_libarchive.py <archive> <dest>",
+   "slurm": [],
+   "metric": "MD5 against Dataverse API metadata; content counts against readme; licence check.",
+   "baseline": "Task brief assumption: DICOM + segmentation + 67 STL parts, CC0.",
+   "result": "All MD5 match; 67 STL parts (13 bones, 4 cartilage, 5 ligaments, 42 muscles, 1 meniscus, 2 tendons). Segmentation-label.nrrd holds only 65 labels (quadriceps tendon, patellar ligament absent) → Segmentation.seg.nrrd (67 segments) is the lossless reference. UCI: RF, BF, VM, ST sEMG (mV, 1 kHz) + goniometer, synchronous; no VL channel, no MVC. OpenCap calibration trial status 'error'.",
+   "interpretation": {
+    "en": "No public same-subject MRI + video + EMG exists; V1 is a one-anatomy, cross-subject-driven twin and labels motion/EMG as cross_subject_transfer.",
+    "zh": "不存在公开的同一受试者 MRI + 视频 + 肌电数据；V1 是单一解剖、跨受试者驱动的孪生体，运动与肌电均标注为跨受试者迁移。"
+   },
+   "blocker": {
+    "attempted": "Searched public datasets (Stansfield et al. worked example, OpenCap public sessions, UCI) for same-subject MRI + motion + EMG.",
+    "reason": "Stansfield EMG/dynamic trials only on request and no LICENSE; OpenCap public sessions contain no EMG; UCI has no imaging.",
+    "best_result": "UM MRI (anatomy) + OpenCap squat (motion, other person) + UCI N1 (EMG + goniometer, synchronized, other person).",
+    "missing_input": "One session of the MRI subject with calibrated multi-view video, sEMG (incl. VL) and a shared trigger.",
+    "acceptance_test": "Clock offset < 2 ms between video and EMG; video-IK knee RMSE vs marker mocap reported on the same subject."
+   }
+  },
+  {
+   "id": "E03",
+   "date": "2026-12-03",
+   "stage": "P2",
+   "rq": [
+    "RQ1"
+   ],
+   "title": {
+    "en": "MuscleMap label audit and mapping table",
+    "zh": "MuscleMap 标签审计与映射表"
+   },
+   "status": "completed",
+   "evidence": [],
+   "source": "MuscleMap v1.4 weights JSON (Zenodo 10.5281/zenodo.21929873, MIT) vs UM reference segments",
+   "code": [
+    "configs/anatomy_mapping.csv",
+    "src/mimdt/anatomy.py",
+    "tests/test_anatomy_mapping.py"
+   ],
+   "inputs": [
+    {
+     "path": "configs/anatomy_mapping.csv",
+     "units": "one row per reference structure"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "configs/anatomy_mapping.csv",
+     "units": "eval_group rows grp_edl_ehl, grp_gemelli_quadratus_femoris"
+    }
+   ],
+   "command": "mimdt_py img -m pytest -q tests/test_anatomy_mapping.py",
+   "slurm": [],
+   "metric": "Label semantics consistent between model JSON and reference; non-comparable structures excluded explicitly.",
+   "baseline": "MuscleMap README label list.",
+   "result": "Label 8192 = extensor digitorum / hallucis longus (README: EDL only); 6152 = ilium only (reference: hemipelvis); 6222 merges gemelli + quadratus femoris; plantaris (8222) has no reference; no tendon/ligament/cartilage labels.",
+   "interpretation": {
+    "en": "Scoring requires an explicit mapping; partial-overlap and reference-missing structures are reported, not scored.",
+    "zh": "评分需要显式映射；部分重叠或缺少参考的结构仅报告、不计分。"
+   }
+  },
+  {
+   "id": "E04",
+   "date": "2026-12-03",
+   "stage": "P1",
+   "rq": [
+    "RQ1"
+   ],
+   "title": {
+    "en": "MRI ingestion and geometric verification",
+    "zh": "MRI 导入与几何校验"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical",
+    "published"
+   ],
+   "source": "UM case S01, 7 DICOM series, stitched NRRDs, 3-layer Segmentation.seg.nrrd, STL (SPACE=LPS)",
+   "code": [
+    "scripts/01_ingest_um.py",
+    "src/mimdt/io_medical.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/raw",
+     "units": "DICOM, NRRD, STL (LPS, mm)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/ingest_report.json",
+     "units": "voxel identity fraction, Dice, mm"
+    },
+    {
+     "path": "results/figures/ingest_qc_overlays.png",
+     "units": "figure"
+    }
+   ],
+   "command": "sbatch slurm/cpu.sbatch img scripts/01_ingest_um.py",
+   "slurm": [
+    "1532244",
+    "1532249"
+   ],
+   "metric": "Voxel-exact identity NIfTI vs stitched NRRD through a signed-permutation affine; Dice between the two published reference versions; laterality from physical coordinates.",
+   "baseline": "Published stitched NRRD and STL.",
+   "result": "7/7 series identical voxel-for-voxel (fraction 1.000). DIXON_W and DIXON FS byte-identical (6 distinct contrasts). Reference versions: median Dice 0.956; ACL 0.50, PCL 0.62, MCL 0.67, LCL 0.70, menisci 0.72. Right limb confirmed. Femur 397.3 vs 397.8 mL (seg.nrrd vs STL).",
+   "interpretation": {
+    "en": "No resampling in ingestion. The disagreement between the two published label versions sets an empirical floor for thin-structure reference uncertainty.",
+    "zh": "导入过程无重采样。两个已发布标签版本之间的差异为细小结构的参考不确定度给出了经验下限。"
+   },
+   "failures": [
+    {
+     "run": "1532244",
+     "reason": "/usr/bin/time missing in the job environment",
+     "resolution": "fixed, rerun as 1532249 (5 min, 18.2 GiB)"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "date": "2026-12-03",
+   "stage": "P2",
+   "rq": [
+    "RQ1"
+   ],
+   "title": {
+    "en": "MuscleMap v0 failure analysis (storage-order chunking)",
+    "zh": "MuscleMap v0 失败分析（存储顺序分块）"
+   },
+   "status": "failed",
+   "evidence": [
+    "published"
+   ],
+   "source": "UM S01 Dixon water, native sagittal storage (axis codes P,S,R; 176 slices along R)",
+   "code": [
+    "scripts/02_musclemap_infer.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1",
+     "units": "NIfTI, mm"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/segmentation_summary_v0_sagittal_storage_FAILED.json",
+     "units": "Dice, HD95 mm"
+    },
+    {
+     "path": "results/metrics/segmentation_benchmark_v0_sagittal_storage_FAILED.csv",
+     "units": "per structure"
+    },
+    {
+     "path": "results/figures/seg_dice_per_structure_v0_FAILED.png",
+     "units": "figure"
+    }
+   ],
+   "command": "sbatch slurm/gpu.sbatch scripts/02_musclemap_infer.py",
+   "slurm": [
+    "1532264",
+    "1532275",
+    "1532295",
+    "1532347"
+   ],
+   "metric": "Dice / HD95 vs published reference (v0 kept as evidence).",
+   "baseline": "Degraded copy of the same image (mean Dice 0.81).",
+   "result": "v0 mean Dice 0.53, median HD95 39.7 mm; VL predicted 104 mL vs 717 mL reference; 90.5 % of reference VL voxels predicted background (native) vs 9.5 % (degraded). Root cause: run_inference chunks along the last stored axis before RAS reorientation (71-mm sagittal slabs). Fix: lossless canonical RAS reorientation before inference.",
+   "interpretation": {
+    "en": "A pretrained-model 'failure' on a new site was an interface (data-layout) failure, not a model-capacity failure.",
+    "zh": "预训练模型在新站点上的“失败”实为接口（数据布局）问题，而非模型能力不足。"
+   },
+   "failures": [
+    {
+     "run": "1532264, 1532275",
+     "reason": "$WORK not visible on h100 nodes",
+     "resolution": "stage code + weights into $TMPDIR"
+    },
+    {
+     "run": "1532295 (v0)",
+     "reason": "chunking along sagittal storage axis",
+     "resolution": "canonical RAS reorientation; v0 outputs preserved"
+    },
+    {
+     "run": "1532347",
+     "reason": "flawed sanity assertion",
+     "resolution": "exact check"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "date": "2026-12-03",
+   "stage": "P2",
+   "rq": [
+    "RQ1"
+   ],
+   "title": {
+    "en": "Segmentation benchmark and resolution robustness",
+    "zh": "分割基准与分辨率鲁棒性"
+   },
+   "status": "completed",
+   "evidence": [
+    "published"
+   ],
+   "source": "UM S01; MuscleMap v1.4 pretrained (no training) on native, degraded (2.31×2.31×3.0 mm) and in-phase inputs",
+   "code": [
+    "scripts/02_musclemap_infer.py",
+    "scripts/03_benchmark_segmentation.py",
+    "src/mimdt/seg_metrics.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1",
+     "units": "NIfTI labels on the reference grid (LPS, 1.154×1.154×1.2 mm)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/segmentation_benchmark.csv",
+     "units": "Dice, IoU, HD95 mm, ASSD mm, RVE"
+    },
+    {
+     "path": "results/metrics/segmentation_summary.json",
+     "units": "summary"
+    },
+    {
+     "path": "results/figures/seg_dice_per_structure.png",
+     "units": "figure"
+    },
+    {
+     "path": "results/figures/seg_resolution_robustness.png",
+     "units": "figure"
+    }
+   ],
+   "command": "sbatch slurm/gpu.sbatch scripts/02_musclemap_infer.py && sbatch slurm/cpu.sbatch img scripts/03_benchmark_segmentation.py",
+   "slurm": [
+    "1532353",
+    "1532354"
+   ],
+   "metric": "Per-structure Dice, HD95, ASSD, |RVE| vs the published expert segmentation (38 scored structures).",
+   "baseline": "Published reference self-agreement (median Dice 0.956); v0 run (0.53).",
+   "result": "Mean Dice 0.838 (median 0.855; muscles 0.833, bones 0.886), median HD95 5.9 mm, median ASSD 1.7 mm, median |RVE| 9.4 %. VL Dice 0.917, HD95 5.8 mm. Degraded: 0.807 (−0.031), loss vs size Spearman ρ = −0.39 (p = 0.015). In-phase: 0.805. Inference 46/11/40 s (H100).",
+   "interpretation": {
+    "en": "Agreement with a published annotation on one subject; not a multi-subject validation. Errors concentrate at thin/deep structures and inter-muscle boundaries.",
+    "zh": "这是单一受试者上与已发布标注的一致性，而非多受试者验证。误差集中在细小/深部结构和肌间边界。"
+   },
+   "failures": [
+    {
+     "run": "first mesh run",
+     "reason": "reference affine applied to predictions stored on the RAS grid (757 mm offsets)",
+     "resolution": "shared lossless grid-mapping helper io_medical.labels_on_reference_grid"
+    }
+   ],
+   "sensitivity": [
+    {
+     "parameter": "input resolution / contrast",
+     "values": "native, 2.31×2.31×3.0 mm degraded, in-phase",
+     "effect": "mean Dice 0.838 / 0.807 / 0.805"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "date": "2026-12-03",
+   "stage": "P3",
+   "rq": [
+    "RQ1"
+   ],
+   "title": {
+    "en": "Surface reconstruction and mesh QA",
+    "zh": "表面重建与网格质控"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical",
+    "published"
+   ],
+   "source": "UM S01 reference labels (67) and MuscleMap predictions (40)",
+   "code": [
+    "scripts/04_reconstruct_meshes.py",
+    "src/mimdt/meshing.py",
+    "tests/test_meshing.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1",
+     "units": "labels (LPS, mm)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/mesh_qa.csv",
+     "units": "watertight, mm, mL"
+    },
+    {
+     "path": "results/metrics/mesh_summary.json",
+     "units": "summary"
+    },
+    {
+     "path": "results/metrics/mesh_penetration.json",
+     "units": "fraction of vertices"
+    },
+    {
+     "path": "$MIMDT_WORK/meshes",
+     "units": "VTP surfaces (not published)"
+    }
+   ],
+   "command": "sbatch --cpus-per-task=32 slurm/cpu.sbatch img scripts/04_reconstruct_meshes.py",
+   "slurm": [
+    "1532355",
+    "1532371"
+   ],
+   "metric": "Watertightness; distance to published STL (mm); mesh vs voxel volume; penetration fraction between neighbours.",
+   "baseline": "Published STL (produced by an equivalent label→surface pipeline).",
+   "result": "67/67 reference and 40/40 predicted meshes watertight; median distance to published STL 0.09 mm (raw 0.17 mm); mesh vs voxel volume −0.6 % (median). Penetration VL→VI 2.4 % (MIM-DT) vs 9.6 % (published STL).",
+   "interpretation": {
+    "en": "A consistency check against the published pipeline, not an independent anatomical validation; a reference-derived mesh is never scored against itself as a prediction.",
+    "zh": "这是与已发布流程的一致性检查，而非独立的解剖验证；由参考标签生成的网格从不作为预测与自身比较。"
+   }
+  },
+  {
+   "id": "E08",
+   "date": "2026-12-03",
+   "stage": "P4",
+   "rq": [
+    "RQ2"
+   ],
+   "title": {
+    "en": "Functional personalization (ICP + TPS, MRI-pose fit)",
+    "zh": "功能个体化（ICP + TPS，MRI 姿态拟合）"
+   },
+   "status": "partial",
+   "evidence": [
+    "numerical",
+    "measured"
+   ],
+   "source": "UM S01 bone meshes; generic Rajagopal OpenSim bones and muscle paths",
+   "code": [
+    "scripts/05_register_bones_tps.py",
+    "src/mimdt/geometry.py",
+    "tests/test_geometry.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/meshes/reference",
+     "units": "VTP (LPS, mm)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/personalization/registration.json",
+     "units": "transforms (m / mm), scales, surface distances mm"
+    },
+    {
+     "path": "results/personalization/warped_muscle_points.json",
+     "units": "m"
+    }
+   ],
+   "command": "sbatch slurm/cpu.sbatch img scripts/05_register_bones_tps.py",
+   "slurm": [
+    "1532356",
+    "1532428"
+   ],
+   "metric": "Surface distance after similarity and TPS (mm); TPS hold-out error (20 % controls); landmark distances to image-derived HJC / knee / ankle centres (mm); MRI-pose residuals (mm, °).",
+   "baseline": "Similarity-only registration; generic joint centres.",
+   "result": "Scales pelvis 0.958, femur 0.976, tibia 0.985, patella 0.869, talus 1.155, calcaneus 0.979. Similarity 1.6–3.1 mm → TPS 0.6–1.3 mm; hold-out 0.2–1.4 mm. HJC 9.7 mm (femur) / 11.2 mm (pelvis) from sphere fit (r = 22.0 mm, residual 0.64 mm) → replaced by image value; knee 5.4 mm; ankle 4.2 mm. MRI pose: tibia 8.0 mm / 11.9°, patella 14 mm / 21° (check), foot > 30 mm.",
+   "interpretation": {
+    "en": "Surfaces fit well, but the 1-DOF knee and pin ankle cannot reproduce the MRI configuration; foot registration unreliable.",
+    "zh": "表面拟合良好，但单自由度膝关节和销钉踝关节无法复现 MRI 构型；足部配准不可靠。"
+   },
+   "failures": [
+    {
+     "run": "1532356 (tibia)",
+     "reason": "free-scale trimmed ICP drifted to scale 1.12 (HD95 22 mm)",
+     "resolution": "rigid stage at length-based scale, then similarity; ±20° multi-start"
+    },
+    {
+     "run": "joint MRI-pose fit",
+     "reason": "foot dragged hip rotation to −27° and femur error to 25°",
+     "resolution": "proximal→distal hierarchical fit within coordinate ranges"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "date": "2026-12-03",
+   "stage": "P5",
+   "rq": [
+    "RQ2"
+   ],
+   "title": {
+    "en": "Motion: OpenCap IK reproduction and transfer",
+    "zh": "运动：OpenCap 逆运动学复现与迁移"
+   },
+   "status": "partial",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "OpenCap public session 7272a71a, trial squats (other subject, 1.96 m, 80 kg; processed markers + IK, 60 Hz); UCI N1 goniometer",
+   "code": [
+    "scripts/07_opensim_personalize_motion.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA",
+     "units": "OpenCap .trc (mm), .mot (deg), UCI goniometer (deg)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/motion/opensim_report.json",
+     "units": "RMSE deg"
+    },
+    {
+     "path": "results/motion/motion_opencap_squats.json",
+     "units": "s, rad, m"
+    },
+    {
+     "path": "results/motion/motion_uci_seated_extension.json",
+     "units": "s, rad, m"
+    },
+    {
+     "path": "results/motion/knee_sweep.json",
+     "units": "deg, transforms (m)"
+    }
+   ],
+   "command": "sbatch slurm/cpu.sbatch osim scripts/07_opensim_personalize_motion.py",
+   "slurm": [
+    "1532429",
+    "1532446"
+   ],
+   "metric": "RMSE of reproduced IK vs published OpenCap IK (deg).",
+   "baseline": "Published OpenCap IK (.mot).",
+   "result": "≤0.33° RMSE (198 frames, 3.9 s). Joint angles transferred to the MRI-personalized model (pelvis translation fixed at MRI pose); seated extension: UCI goniometer → knee, hip 90° (protocol assumption).",
+   "interpretation": {
+    "en": "Reproducibility of a published processing step from provided markers, not raw-video processing; motion is cross-subject transfer.",
+    "zh": "这是基于已提供标记点复现已发表的处理步骤，而非原始视频处理；运动属于跨受试者迁移。"
+   },
+   "blocker": {
+    "attempted": "Re-run video keypoint inference and triangulation for the public OpenCap session.",
+    "reason": "The calibration trial of the public session has status 'error'; camera extrinsics are unavailable, so triangulation cannot be reproduced.",
+    "best_result": "OpenSim IK on the published marker file reproduces the published IK within 0.33°.",
+    "missing_input": "Calibrated multi-view video (intrinsics + extrinsics) of a trial, ideally of the MRI subject.",
+    "acceptance_test": "Reprojection error reported per camera; video-IK knee angle vs marker-based mocap RMSE on the same trial."
+   }
+  },
+  {
+   "id": "E10",
+   "date": "2026-12-03",
+   "stage": "P6",
+   "rq": [
+    "RQ2"
+   ],
+   "title": {
+    "en": "EMG processing and activation dynamics",
+    "zh": "肌电处理与激活动力学"
+   },
+   "status": "completed",
+   "evidence": [
+    "measured",
+    "numerical"
+   ],
+   "source": "UCI EMG subject N1, seated knee extension (RF, BF, VM, ST sEMG 1 kHz + goniometer, one device clock)",
+   "code": [
+    "scripts/10_emg_activation.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/extracted",
+     "units": "sEMG mV, knee deg"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/motion/emg_report.json",
+     "units": "µV RMS, PSD ratios, r"
+    },
+    {
+     "path": "results/figures/emg_processing.png",
+     "units": "figure"
+    }
+   ],
+   "command": "sbatch slurm/cpu.sbatch img scripts/10_emg_activation.py",
+   "slurm": [
+    "1532494",
+    "1532509"
+   ],
+   "metric": "Signal QC (RMS, 60 Hz PSD peak/neighbour ratio); correlation of activation with seated gravitational demand cos(knee) (descriptive).",
+   "baseline": "Correlation with knee velocity (poor descriptor).",
+   "result": "Knee 20.7–75.2°; VM 28 µV RMS, RF 18 µV, BF/ST ≈ 3 µV (noise level). 60 Hz ratio 37 (RF), 38 (VM), 123 (BF), 366 (ST) → notch 60/120/180 Hz. r = 0.73 at zero lag, max 0.83 with demand lagging activation by 290 ms.",
+   "interpretation": {
+    "en": "Trial-peak normalization (no MVC) gives relative activation only; it cannot identify absolute force. VM is a proxy for the unrecorded VL.",
+    "zh": "按试次峰值归一化（无 MVC）只能得到相对激活，无法确定绝对肌力。VM 作为未记录的 VL 的代理。"
+   },
+   "sensitivity": [
+    {
+     "parameter": "τ_act/τ_deact",
+     "values": "10/40, 20/60 ms vs 15/50 ms",
+     "effect": "≤0.03 max abs activation change"
+    },
+    {
+     "parameter": "τ_deact",
+     "values": "100 ms",
+     "effect": "0.10"
+    },
+    {
+     "parameter": "envelope cutoff",
+     "values": "10 Hz vs 6 Hz",
+     "effect": "0.29 (dominant uncertainty)"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "date": "2026-12-03",
+   "stage": "P7",
+   "rq": [
+    "RQ3"
+   ],
+   "title": {
+    "en": "Geometric deformation model A (attachment-aware skinning + volume)",
+    "zh": "几何形变模型 A（附着感知蒙皮 + 体积约束）"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "UM S01 VL surface (reference labels); OpenSim FK of the personalized model",
+   "code": [
+    "scripts/09_geometric_deformation.py",
+    "src/mimdt/boundary.py",
+    "tests/test_boundary.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl/vl_sim.npz",
+     "units": "surface (m)"
+    },
+    {
+     "path": "results/motion/knee_sweep.json",
+     "units": "deg, transforms"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/geometric_model.json",
+     "units": "volume error %, stretch, ms/frame"
+    },
+    {
+     "path": "results/deformation/distal_boundary_trajectory.json",
+     "units": "m"
+    }
+   ],
+   "command": "sbatch slurm/cpu.sbatch img scripts/09_geometric_deformation.py",
+   "slurm": [
+    "1532463",
+    "1532487"
+   ],
+   "metric": "Volume error (%), attachment residual (mm), flipped triangles, vertices inside femur (%), line-of-action stretch, runtime per frame.",
+   "baseline": "Skinning without volume constraint; first version with distal region rigid to the patella.",
+   "result": "Volume error 0 (exact constraint) vs up to +14 % for skinning alone; attachment residuals 0; no flipped triangles; ≤0.7 % vertices inside the femur; 6 ms/frame (Python); stretch 1.18 at 90–100°.",
+   "interpretation": {
+    "en": "A geometric model, no activation physics; numerically consistent but not independently validated.",
+    "zh": "几何模型，不含激活力学；数值上自洽但未经独立验证。"
+   },
+   "failures": [
+    {
+     "run": "1532463 (v1)",
+     "reason": "distal VL rigid to patella frame → 168 mm displacement, stretch 1.51 at 120°",
+     "resolution": "line-of-action-driven distal boundary shared by Models A and B"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "date": "2026-12-03",
+   "stage": "P8",
+   "rq": [
+    "RQ3"
+   ],
+   "title": {
+    "en": "ArtiSynth FEM: beam verification and MRI-derived VL",
+    "zh": "ArtiSynth 有限元：梁验证与 MRI 股外侧肌"
+   },
+   "status": "partial",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Analytic muscle beam; UM S01 VL (Gmsh tets, Laplacian fibre prior), femur-fixed frame, kinematic patella target via 4 springs",
+   "code": [
+    "src/artisynth/mimdt/VLFemModel.java",
+    "src/artisynth/mimdt/MuscleBeamVerification.java",
+    "scripts/08a_fem_beam_verification.sh",
+    "scripts/08b_vl_volume_mesh.py",
+    "scripts/08c_prepare_fem_inputs.py",
+    "scripts/08d_fem_vl_runs.sh",
+    "scripts/08e_fem_retry_full_activation.sh",
+    "scripts/artisynth.sh"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl",
+     "units": "nodes (m, ground frame at MRI pose), tets, fibres, attachment node sets"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/fem_summary.json",
+     "units": "N, relative volume change, det F, mm"
+    },
+    {
+     "path": "results/deformation/vl_volume_mesh.json",
+     "units": "mesh stats"
+    },
+    {
+     "path": "$MIMDT_WORK/fem/vl_runs/main",
+     "units": "state files (surface positions m), runs_index.txt"
+    }
+   ],
+   "command": "bash scripts/artisynth.sh compile && sbatch --partition=preempt_cpu --cpus-per-task=16 --time=04:00:00 --wrap=\"bash scripts/08d_fem_vl_runs.sh\"",
+   "slurm": [
+    "1532369",
+    "1532415",
+    "1532432",
+    "1532482",
+    "1532488",
+    "1532567"
+   ],
+   "metric": "Beam: isometric reaction vs σ·a·A; VL: tendon (spring) force N, |ΔV/V|, node speed (quasi-static check), min/max det F, inverted elements.",
+   "baseline": "Analytic beam force; geometric Model A (passive comparison).",
+   "result": "Beam within 0.4 % (a = 0.1…1.0); refinement 59.51 → 59.88 N. VL fixed pose: tendon force 36 → 435 N for a = 0.05 → 0.75, |ΔV/V| ≤ 0.44 %, node speed ≤ 6·10⁻¹⁰ m/s; max displacement 23–51 mm. Knee sweeps 0 → 90°: passive 13 → 44 N (30 → 90°); a = 0.2: 155 → 177 N; femur contact engages only at ≥ 80°. Geometric vs FEM passive RMS 2.8 mm (10°) → 12.3 mm (90°).",
+   "interpretation": {
+    "en": "Numerical verification only. The state grid covers a ≤ 0.75 at 0° and a ∈ {0, 0.2} at 10–90°; the isolated muscle is under-constrained (large displacements).",
+    "zh": "仅为数值验证。状态网格在 0° 覆盖 a ≤ 0.75，在 10–90° 仅覆盖 a ∈ {0, 0.2}；孤立肌肉约束不足（位移较大）。"
+   },
+   "failures": [
+    {
+     "run": "act_a1.0 (1532488)",
+     "reason": "1 inverted element (#3447)",
+     "resolution": "kept as failure"
+    },
+    {
+     "run": "act_a1.0_retry (1532567; dt 1 ms, 2 s ramp; retry 1 of 1)",
+     "reason": "same element inverts",
+     "resolution": "bounded retry exhausted; modelling change required"
+    },
+    {
+     "run": "mesh_h10_a0.2",
+     "reason": "149 inverted elements (interior hmax 10 mm)",
+     "resolution": "kept as failure; 4 mm mesh converged"
+    },
+    {
+     "run": "1532482",
+     "reason": "cancelled for boundary fix",
+     "resolution": "rerun as 1532488"
+    }
+   ],
+   "sensitivity": [
+    {
+     "parameter": "c10",
+     "values": "500 / 5000 / 20000 Pa at a = 0.2",
+     "effect": "c10 = 500 Pa needs dt = 2 ms (diverges at 10 ms); 5 kPa time-step independent"
+    },
+    {
+     "parameter": "kappa",
+     "values": "1e7 / 1e8 Pa at a = 0.2",
+     "effect": "volume error ∝ 1/κ (beam: 8.6 % at 5·10⁵ Pa)"
+    },
+    {
+     "parameter": "k_tendon",
+     "values": "5e4 / 2e5 / 1e6 N/m at a = 0.2",
+     "effect": "see fem_summary.json"
+    },
+    {
+     "parameter": "interior hmax",
+     "values": "10 / default / 4 mm at a = 0.2",
+     "effect": "10 mm diverged; 4 mm converged"
+    }
+   ],
+   "blocker": {
+    "attempted": "a = 1.0 at 0° with dt 2 ms / 1 s ramp, then one retry with dt 1 ms / 2 s ramp; fibre-field hypothesis tested (fibre tangential, 77° to face normal, |cos| ≥ 0.97 with neighbours: refuted).",
+    "reason": "Element #3447 lies in a region with very low |∇u| (2nd percentile), far from both attachment patches; active fibres anchored only through the very soft matrix (c10 = 500 Pa) — the isolated muscle is under-constrained (no aponeurosis sheet, fascia lata/ITB or neighbour contact).",
+    "best_result": "25 converged states: a ≤ 0.75 at 0°, a ∈ {0, 0.2} at 10–90°.",
+    "missing_input": "A modelling change (attachment/aponeurosis representation, neighbour contact), not new data.",
+    "acceptance_test": "Converged states for a = 0–1 with min det F > 0.2 and no inverted elements; see E17/E19."
+   }
+  },
+  {
+   "id": "E13",
+   "date": "2026-12-03",
+   "stage": "P9",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Website and HPC infrastructure",
+    "zh": "网站与 HPC 基础设施"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "All exported web assets",
+   "code": [
+    "scripts/06_export_web_anatomy.py",
+    "scripts/11_export_web_dynamic.py",
+    "scripts/13_render_figures.py",
+    "scripts/run_export_phase.sh",
+    "scripts/web_test_job.sh"
+   ],
+   "inputs": [
+    {
+     "path": "results",
+     "units": "scientific outputs"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/demo-data",
+     "units": "GLB, JSON, int16/float32 bins (m)"
+    },
+    {
+     "path": "results/metrics/web_and_summary_stats.json",
+     "units": "MB, triangles, mm"
+    }
+   ],
+   "command": "sbatch scripts/run_export_phase.sh && sbatch scripts/web_test_job.sh",
+   "slurm": [
+    "1532568",
+    "1532583",
+    "1532595",
+    "1532638",
+    "1532641"
+   ],
+   "metric": "Asset volume (MB), triangle count, web-vs-scientific mesh deviation (mm).",
+   "baseline": "Scientific meshes in $MIMDT_WORK.",
+   "result": "2.9 MB to the first interactive view, 15.8 MB total; 161 k triangles initial scene; max web-vs-scientific mesh deviation 0.09 mm.",
+   "interpretation": {
+    "en": "Infrastructure quirks were resolved: $WORK not mounted on h100 nodes (staging into $TMPDIR), autofs access before apptainer, VTK needs xvfb (imaging-v2).",
+    "zh": "已解决基础设施问题：h100 节点未挂载 $WORK（改为暂存到 $TMPDIR）、apptainer 前需访问 autofs、VTK 需要 xvfb（imaging-v2）。"
+   }
+  },
+  {
+   "id": "E14",
+   "date": "2026-12-03",
+   "stage": "P9",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Deployment to GitHub Pages",
+    "zh": "部署到 GitHub Pages"
+   },
+   "status": "completed",
+   "evidence": [],
+   "source": "Repository siyuan-mei/MIM-DT, GitHub Actions",
+   "code": [
+    "scripts/web_test_deployed.sh"
+   ],
+   "inputs": [
+    {
+     "path": "web",
+     "units": "site sources"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/web_e2e_deployed_log.txt",
+     "units": "Playwright log"
+    }
+   ],
+   "command": "sbatch scripts/web_test_deployed.sh",
+   "slurm": [
+    "1532657"
+   ],
+   "metric": "HTTP 200 for all assets under /MIM-DT/; Playwright e2e against the public URL.",
+   "baseline": "—",
+   "result": "Initially the token lacked the workflow scope → dist/ pushed to gh-pages as documented fallback; live e2e passed (job 1532657; 8.25 MB transferred, no console errors). After the workflow scope was added: workflows merged (606a224), tests (28 s) and deploy-pages (7 min 45 s) succeeded. Offline package release v1.0.0-poc (11.6 MB).",
+   "interpretation": {
+    "en": "Deployment verified by HTTP checks and a live browser test, not only by a successful push.",
+    "zh": "部署通过 HTTP 检查和线上浏览器测试验证，而不仅是推送成功。"
+   },
+   "failures": [
+    {
+     "run": "push .github/workflows",
+     "reason": "OAuth token scopes repo, gist, read:org (no workflow)",
+     "resolution": "gh-pages fallback, later device-flow scope refresh"
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "date": "2026-12-03",
+   "stage": "V2",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "V2 website: demo, proposal, documentation",
+    "zh": "V2 网站：演示、研究方案、技术文档"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "facts.json / planning.json computed from results/",
+   "code": [
+    "scripts/12_export_manifest.py",
+    "scripts/14_render_teaser.py",
+    "scripts/15_project_planning.py",
+    "web/src/home.ts",
+    "web/src/twin.ts",
+    "web/src/lab.ts"
+   ],
+   "inputs": [
+    {
+     "path": "results",
+     "units": "scientific outputs"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/web_perf.json",
+     "units": "ms, MB, fps (SwiftShader)"
+    },
+    {
+     "path": "docs/project_management.md",
+     "units": "planning assumptions"
+    },
+    {
+     "path": "results/figures/web_screenshots_v2",
+     "units": "screenshots"
+    }
+   ],
+   "command": "sbatch scripts/web_test_job.sh",
+   "slurm": [
+    "1533097",
+    "1533109",
+    "1533116",
+    "1533123"
+   ],
+   "metric": "vitest + Playwright e2e pass; language switch leaves twin snapshot unchanged; no horizontal overflow at 390/1366 px; performance in headless Chromium + SwiftShader.",
+   "baseline": "V1 single-page site.",
+   "result": "vitest 8/8, Playwright 3/3 (1533116); live e2e 3/3 (1533123, commit dfb8115). 9.9 MB transferred, twin interactive after 476 ms, JS heap 18.4 MB, playback 17 fps (software WebGL). 1533109 failed by a navigation-abort test race (fixed).",
+   "interpretation": {
+    "en": "Performance numbers are software-rendering measurements on a CPU node, not integrated-GPU measurements. Planning figures are assumptions.",
+    "zh": "性能数据为 CPU 节点上的软件渲染测量，并非集成显卡测量。规划数据为假设。"
+   },
+   "failures": [
+    {
+     "run": "1533109",
+     "reason": "docs page manifest.json fetch aborted by the test's next navigation (net::ERR_ABORTED)",
+     "resolution": "ignore ERR_ABORTED only; HTTP ≥ 400 still fails"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ3"
+   ],
+   "title": {
+    "en": "Web deformation audit and export repair",
+    "zh": "网页形变审计与导出修复"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Existing exported assets of f40f0d0: web/public/demo-data/deformation/* (V1 FEM states, Model A), FEM inputs in $MIMDT_WORK/fem/vl, UCI motion + EMG",
+   "code": [
+    "scripts/16_audit_deformation_export.py",
+    "scripts/11_export_web_dynamic.py",
+    "scripts/09_geometric_deformation.py",
+    "web/src/twin.ts",
+    "web/src/lab.ts"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/deformation/fem_states.bin",
+     "units": "float32, absolute positions, femur frame, m"
+    },
+    {
+     "path": "web/public/demo-data/deformation/vl_surface.json",
+     "units": "V0 femur frame (m), triangles, femur_ref_pose"
+    },
+    {
+     "path": "$MIMDT_WORK/fem/vl",
+     "units": "FEM nodes (m, ground/MRI pose), surface_to_fem, obstacles"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/audit_export.json",
+     "units": "mm, relative volume, counts"
+    }
+   ],
+   "command": "srun -n1 -p preempt_cpu -c2 apptainer exec $SIF_IMG python scripts/16_audit_deformation_export.py",
+   "slurm": [],
+   "metric": "Mesh identity (max vertex mismatch, triangle equality); semantics of each binary; coverage of the UCI trajectory by the exported (knee, a) grid; rigid-aligned residual (proper rotation, det +1, no scale); signed penetration of exported states into femur / VI.",
+   "baseline": "Expected: identical surfaces, documented units, no penetration of neighbouring structures.",
+   "result": "Mesh identity OK (5e-5 mm, triangles identical); fem_states.bin absolute femur-frame m, Model A int16 displacements. Grid: 0 deg a in {0,.05,.1,.2,.3,.5,.75}, 10-90 deg a in {0,.2}; 284/765 UCI samples outside. a=0 vs a=.75 at 0 deg: rigid residual RMS 19.68 mm (rot 4.8 deg, trans 23.7 mm), dV +0.442 %, det F 0.410-1.627. Every activated/flexed V1 state penetrates VI by 4.6-14.6 mm and the femur by up to 8.7 mm. Exporter bug (partial frames of failed runs accepted) fixed.",
+   "interpretation": {
+    "en": "Root causes: (1) the homepage showed only geometric Model A while the FEM lived in a separate lab; (2) the V1 FEM had no neighbour interface, so much of its \"deformation\" was the VL sinking through VI; (3) element det F extremes reflect nodal soft incompressibility, so nodal J is reported. No rectangular state interpolation was built.",
+    "zh": "根因：(1) 首页只显示几何模型 A，有限元仅在独立实验室中；(2) V1 有限元无邻接界面，大部分“形变”是股外侧肌穿入股中间肌；(3) 单元 det F 极值源于节点软不可压缩，因此改报节点 J。未建立矩形状态插值。"
+   }
+  },
+  {
+   "id": "E17",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ2",
+    "RQ3"
+   ],
+   "title": {
+    "en": "UCI seated extension: trajectory-driven FEM",
+    "zh": "UCI 坐姿伸膝：轨迹驱动有限元"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "UCI EMG subject N1 seated knee extension (goniometer + VM activation on one device clock; VM = proxy for VL; other person than the MRI); MRI-derived VL (UM S01)",
+   "code": [
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "scripts/08f_prepare_fem_trajectories.py",
+    "scripts/08g_fem_trajectory_runs.sh",
+    "scripts/18_fem_trajectory_analysis.py",
+    "configs/fem_runs/traj_m3.txt",
+    "configs/fem_runs/traj_main.txt",
+    "configs/fem_runs/contact_bc.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/traj/uci_cycle.txt",
+     "units": "t (s), knee (deg), activation (0-1), 50 Hz"
+    },
+    {
+     "path": "$MIMDT_WORK/fem/traj/uci_full.txt",
+     "units": "15.28 s, 765 samples"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/fem_traj_traj_m3.json",
+     "units": "mm, N, J, cm^2"
+    },
+    {
+     "path": "results/deformation/fem_traj_traj_main.json",
+     "units": "variants M1/M2/B0"
+    },
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/traj_m3",
+     "units": "nodes float32 (m) per frame, frames.csv"
+    }
+   ],
+   "command": "sbatch -p cpu --cpus-per-task=48 --mem=150G --export=ALL,MIMDT_JAVA_MEM=6g,MIMDT_SOLVER_THREADS=4 scripts/08g_fem_trajectory_runs.sh configs/fem_runs/traj_m3.txt 10",
+   "slurm": [
+    "1534280",
+    "1534296"
+   ],
+   "metric": "Run status; pose-matched active vs activation-off shape difference after rigid alignment (RMS, mm); tendon force (N); nodal/element J; loading vs unloading shape difference at matched (knee, a).",
+   "baseline": "Activation-off control on the identical trajectory (same pose, same time); rigid MRI shape carried by the femur.",
+   "result": "Cycle (a peak 0.973) and full trace (15.3 s) completed active and passive with M3 (femur + VI compliant frictionless contact, c10 5 kPa). Active vs passive: up to 16.5 mm RMS (cycle; 3.0 mm at its end), 15.9 mm (full). Tendon force 135-641 N vs 103-213 N. Full trace: nodal J 0.82-1.30, element det F >= 0.035, |dV| <= 0.7 %. Loading vs unloading: median 0.39 mm, max 1.13 mm (19 pairs). Solver wall 127 s (cycle), 491 s (full).",
+   "interpretation": {
+    "en": "A genuinely trajectory-driven simulation of the recorded seated extension: the visible change of the VL is caused by activation (pose-matched control), on top of the passive response to knee motion. Numerical evidence only; MRI, motion and EMG are from different people.",
+    "zh": "真正由轨迹驱动的坐姿伸膝仿真：股外侧肌的可见变化由激活引起（姿态匹配对照），叠加在膝运动的被动响应之上。仅为数值证据；MRI、运动与肌电来自不同个体。"
+   },
+   "failures": [
+    {
+     "run": "M1_* (hard contact)",
+     "reason": "element inversion during passive knee pre-roll (e.g. element 10108 at knee 47.6 deg), Pardiso perturbed pivots",
+     "resolution": "compliant contact (M3); M1 kept as documented failure"
+    }
+   ],
+   "sensitivity": [
+    {
+     "parameter": "contact / material",
+     "values": "M3 compliant c10 5 kPa; M2 compliant c10 500 Pa; B0 no contact",
+     "effect": "M2 cycle completes (element det F >= 0.19); B0 completes but penetrates VI by 15.0 mm"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ2",
+    "RQ3"
+   ],
+   "title": {
+    "en": "OpenCap squat: passive trajectory FEM",
+    "zh": "OpenCap 深蹲：被动轨迹有限元"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "OpenCap public session squats (provided video-derived IK of another person; raw video not rerun); no EMG exists -> passive",
+   "code": [
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "configs/fem_runs/traj_m3.txt",
+    "configs/fem_runs/traj_m3_retry.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/traj/opencap_passive.txt",
+     "units": "t (s), knee 0-88.9 deg, activation 0"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/demo-data/clips/opencap_passive.json",
+     "units": "197 frames, int16 displacement (m)"
+    }
+   ],
+   "command": "sbatch -p preempt_cpu --cpus-per-task=8 --mem=24G scripts/08g_fem_trajectory_runs.sh configs/fem_runs/traj_m3_retry.txt 1",
+   "slurm": [
+    "1534296",
+    "1534322"
+   ],
+   "metric": "Run status; tendon force (N); penetration (mm); nodal J.",
+   "baseline": "Same model on the UCI trajectory.",
+   "result": "dt 2 ms run failed at tau 2.068 s (knee 35.7 deg, ascent ~225 deg/s; element 624 min J 0.59 -> -0.27 in one 16.7 ms frame). Single bounded retry dt 1 ms completed: tendon force 83-955 N passive, VI penetration <= 4.5 mm, nodal J 0.86-1.29.",
+   "interpretation": {
+    "en": "The squat is shown passively and labelled so. The large passive force at deep flexion is contact-induced tension against a rigid VI obstacle and is not validated.",
+    "zh": "深蹲以被动方式显示并如此标注。深屈时较大的被动力来自与刚性股中间肌障碍的接触张力，未经验证。"
+   },
+   "failures": [
+    {
+     "run": "M3_opencap_passive (dt 2 ms)",
+     "reason": "inverted element 624 during fast ascent",
+     "resolution": "one retry at dt 1 ms (completed)"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ1",
+    "RQ3"
+   ],
+   "title": {
+    "en": "Attachments and contact interfaces",
+    "zh": "附着与接触界面"
+   },
+   "status": "partial",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "VL simulation surface vs reference femur and vastus intermedius meshes (UM expert labels), TPS-warped OpenSim VL path points, source MRI (Dixon water)",
+   "code": [
+    "scripts/08f_prepare_fem_trajectories.py",
+    "scripts/08b_vl_volume_mesh.py",
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "configs/fem_runs/contact_bc.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl",
+     "units": "surface, prox/dist node sets, femur_ground.obj"
+    },
+    {
+     "path": "$MIMDT_WORK/meshes/reference",
+     "units": "VI, femur meshes (LPS mm)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/fem_trajectory_inputs.json",
+     "units": "vertex counts, fractions, mm"
+    },
+    {
+     "path": "results/figures/fem_attachment_patches_mri.png",
+     "units": "figure"
+    },
+    {
+     "path": "results/deformation/fem_traj_contact_bc.json",
+     "units": "mm, N, J"
+    }
+   ],
+   "command": "sbatch scripts/08g_fem_trajectory_runs.sh configs/fem_runs/contact_bc.txt 8",
+   "slurm": [
+    "1534244"
+   ],
+   "metric": "Patch extent/location; signed penetration (mm); shape change from contact at constant load (rigid-aligned RMS, mm); tendon force (N); cumulative tangential slip of contacting vertices (mm).",
+   "baseline": "V1 boundary conditions (proximal 2.5 mm patch, distal plate on springs, no contact) under identical loads.",
+   "result": "Proximal patch 43 vertices (2.9 %) at 79-97 % height, 92 mm from OpenSim P1; distal 23 (1.5 %). 33 % of the VL surface within 1.5 mm of VI. Contact cuts VI penetration from 11.6-12.9 mm to <= 0.99 mm (compliant) / 0.03 mm (hard), changes shape by 7.4-8.4 mm RMS, raises tendon force at a=0.4 from 286 to 353 N (compliant) / 458 N (hard). Sliding along VI in the UCI cycle: median cumulative tangential path 17 mm (p95 63 mm). Origin-strip prior adds only 76-97 % height (1.6 mm effect), not adopted. Passive tension with contact at 25 deg: 168 N (M3).",
+   "interpretation": {
+    "en": "Bone contact (femur) and a passive neighbour obstacle (VI) are represented; deformable VL-VI coupling and image-confirmed attachments are not. The contact-induced passive tension is a model property, not a validated quantity.",
+    "zh": "已表示骨接触（股骨）与被动邻接障碍（股中间肌）；未表示可变形的股外侧肌–股中间肌耦合及影像确认的附着。接触引起的被动张力是模型性质，非经验证的量。"
+   },
+   "failures": [
+    {
+     "run": "B2 hard contact, c10 500 Pa",
+     "reason": "302 inverted elements at activation onset (distal, next to VI and the distal plate)",
+     "resolution": "compliant contact or c10 5 kPa"
+    }
+   ],
+   "sensitivity": [
+    {
+     "parameter": "contact formulation",
+     "values": "none / compliant 1e-5 m/N / hard",
+     "effect": "tendon force 286 / 353 / 458 N at a=0.4; penetration 12.8 / 0.99 / 0.03 mm"
+    },
+    {
+     "parameter": "origin patch",
+     "values": "2.5 mm proxy vs 10 mm strip prior",
+     "effect": "1.6 mm RMS"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ3"
+   ],
+   "title": {
+    "en": "Local mechanics verification",
+    "zh": "局部力学验证"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "M3 driven and static runs (E17, E18) and convergence runs",
+   "code": [
+    "scripts/18_fem_trajectory_analysis.py",
+    "scripts/18b_fem_convergence.py",
+    "configs/fem_runs/conv_m3.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/traj_m3",
+     "units": "node positions (m) per frame"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/fem_traj_traj_m3.json",
+     "units": "J, lambda_f, deg, cm^2, mm, N"
+    },
+    {
+     "path": "results/deformation/fem_convergence_m3.json",
+     "units": "mm, relative force"
+    }
+   ],
+   "command": "apptainer exec $SIF_IMG python scripts/18_fem_trajectory_analysis.py traj_m3 --step 5 --clips configs/clips.json --compare ...; python scripts/18b_fem_convergence.py",
+   "slurm": [
+    "1534339"
+   ],
+   "metric": "Element and nodal J distributions; fibre stretch |F f0| and fibre angle to the current line of action; CSA and thickness at the 50 % femur-frame height; boundary residuals; force balance residual; dt and mesh convergence.",
+   "baseline": "Rest state; activation-off control; 6 mm vs 4 mm interior mesh; 2 ms vs 1 ms time step.",
+   "result": "|dV| <= 0.7 %; nodal J 0.90-1.29 (cycle), element det F 0.18-2.0; fibre stretch median 0.84-1.09; mid-belly a 0 -> 0.9 at 25 deg: CSA 27.6 -> 31.0 cm^2, thickness 46.0 -> 51.8 mm; matched a=0.4, 25 vs 70 deg: 30.4 vs 29.0 cm^2. Residuals: proximal <= 1e-5 mm, distal plate rigid <= 2e-5 mm; force balance <= 0.7 % (static), <= 15 % (dynamic). Convergence: dt RMS <= 0.28 mm; mesh 1.3 mm RMS, force 3.5 %.",
+   "interpretation": {
+    "en": "Mechanics are internally consistent and converged to about 1 mm, far below the 16 mm activation effect. Local nodal volume changes up to 18-30 % at a few nodes remain a numerical limitation of linear tets with nodal incompressibility. None of this is in-vivo validation.",
+    "zh": "力学内部自洽，收敛到约 1 mm，远小于 16 mm 的激活效应。少数节点 18–30% 的局部体积变化仍是线性四面体加节点不可压缩的数值局限。以上均非在体验证。"
+   }
+  },
+  {
+   "id": "E21",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "RQ3"
+   ],
+   "title": {
+    "en": "Browser readback of FEM geometry",
+    "zh": "浏览器端有限元几何回读"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Homepage hero rendering the exported clips (production build served under /MIM-DT/)",
+   "code": [
+    "web/src/hero.ts",
+    "web/tests/e2e/demo.spec.ts",
+    "web/tests/unit/clips.test.ts",
+    "tests/test_fem_export.py"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/index.json",
+     "units": "clip list"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/web_perf.json",
+     "units": "m, ms, fps, bytes"
+    }
+   ],
+   "command": "sbatch scripts/web_test_job.sh",
+   "slurm": [
+    "1534497",
+    "1534549"
+   ],
+   "metric": "Max distance between drawn VL vertices (after undoing the renderer femur transform once) and the decoded exported frame; negative controls (identity, double transform, synthetic rigid change); active vs passive at the same frame; full-mesh offline round trip.",
+   "baseline": "Encoding tolerance of each clip (<= 0.81 um).",
+   "result": "Drawn = exported to 1.6-2.0e-7 m; identity 0.30-0.36 m, double transform 0.30-0.36 m, synthetic 1 deg / 1 mm change 5.8-6.5 mm (all detected); passive vs active: bones identical (< 1e-9), surfaces differ up to 31 mm; all clips match the solver mesh <= 0.81 um. Hero ready 1.6 s, 42 fps (SwiftShader software WebGL), 8.4 MB.",
+   "interpretation": {
+    "en": "The browser draws exactly the solved surfaces with the bone transform applied once; the activation switch changes geometry, not only the signal cursor. FPS is a software-rendering figure, not a GPU laptop measurement.",
+    "zh": "浏览器准确绘制已求解的表面，骨骼变换只应用一次；激活开关改变几何，而不只是信号游标。帧率为软件渲染数据，非 GPU 笔记本实测。"
+   }
+  },
+  {
+   "id": "E22",
+   "date": "2026-12-03",
+   "stage": "V3",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Homepage and video fallback",
+    "zh": "主页与视频降级方案"
+   },
+   "status": "completed",
+   "evidence": [],
+   "source": "Homepage redesign and fallback assets generated from the accepted clips",
+   "code": [
+    "web/index.html",
+    "web/src/home.ts",
+    "web/src/hero.ts",
+    "web/src/home.css",
+    "scripts/web_capture_video.sh",
+    "web/tests/capture/capture_video.mjs"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "clip"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/demo-data/clips/hero.mp4",
+     "units": "H.264, 25 fps"
+    },
+    {
+     "path": "web/public/demo-data/clips/hero_poster.jpg",
+     "units": "JPEG"
+    }
+   ],
+   "command": "sbatch scripts/web_capture_video.sh && sbatch scripts/web_test_job.sh",
+   "slurm": [
+    "1534460",
+    "1534548",
+    "1534549"
+   ],
+   "metric": "Fallback paths (no WebGL, failed asset, reduced motion), legacy routes, layouts 390-1366 px, both languages.",
+   "baseline": "Previous six-section homepage (V2).",
+   "result": "One title, caption and animated result; poster + 55-frame H.264 video (51 kB) from the real viewer with the same camera; fallbacks, legacy anchors, docs/report redirects and layouts pass in Playwright.",
+   "interpretation": {
+    "en": "The first screen answers the question visually; detailed material moved to the Research Proposal and Exp Logs.",
+    "zh": "首屏以视觉方式回答问题；详细内容移至研究方案与实验日志。"
+   }
+  }
+ ]
+}

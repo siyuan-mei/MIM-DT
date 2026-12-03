@@ -1,0 +1,110 @@
+{
+ "default": "uci_cycle_active",
+ "clips": [
+  {
+   "id": "uci_cycle_active",
+   "file": "clips/uci_cycle_active.json",
+   "action": "uci_cycle",
+   "mode": "active",
+   "kind": "fem",
+   "label": {
+    "en": "Seated knee extension, recorded activation",
+    "zh": "\u5750\u59ff\u4f38\u819d\uff0c\u8bb0\u5f55\u7684\u6fc0\u6d3b"
+   },
+   "provenance": {
+    "en": "MRI anatomy \u00b7 transferred knee angle and VM signal (UCI N1, one device clock) \u00b7 simulated VL (FEM, femur + VI contact)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\u4e0e\u80a1\u5185\u4fa7\u808c\u4fe1\u53f7\uff08UCI N1\uff0c\u540c\u4e00\u8bbe\u5907\u65f6\u949f\uff09\u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u4e0e\u80a1\u9aa8\u53ca\u80a1\u4e2d\u95f4\u808c\u63a5\u89e6\uff09"
+   },
+   "n_frames": 110,
+   "bytes": 991320,
+   "roundtrip_max_err_mm": 0.0007549893008896354,
+   "encoding_tolerance_mm": 0.000754991709274026,
+   "time_alignment_max_err_s": 1.5543122344752192e-15,
+   "matrix": "traj_m3"
+  },
+  {
+   "id": "uci_cycle_passive",
+   "file": "clips/uci_cycle_passive.json",
+   "action": "uci_cycle",
+   "mode": "passive",
+   "kind": "fem",
+   "label": {
+    "en": "Seated knee extension, activation off (control)",
+    "zh": "\u5750\u59ff\u4f38\u819d\uff0c\u5173\u95ed\u6fc0\u6d3b\uff08\u5bf9\u7167\uff09"
+   },
+   "provenance": {
+    "en": "MRI anatomy \u00b7 transferred knee angle (UCI N1) \u00b7 activation set to 0 \u00b7 simulated VL (FEM, same model)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\uff08UCI N1\uff09\u00b7 \u6fc0\u6d3b\u8bbe\u4e3a 0 \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u540c\u4e00\u6a21\u578b\uff09"
+   },
+   "n_frames": 110,
+   "bytes": 991320,
+   "roundtrip_max_err_mm": 0.000756405475389136,
+   "encoding_tolerance_mm": 0.0007564076353621673,
+   "time_alignment_max_err_s": 1.5543122344752192e-15,
+   "matrix": "traj_m3"
+  },
+  {
+   "id": "uci_full_active",
+   "file": "clips/uci_full_active.json",
+   "action": "uci_full",
+   "mode": "active",
+   "kind": "fem",
+   "label": {
+    "en": "Full seated-extension trial (15.3 s, 4 contractions), recorded activation",
+    "zh": "\u5b8c\u6574\u5750\u59ff\u4f38\u819d\u8bd5\u6b21\uff0815.3 \u79d2\uff0c4 \u6b21\u6536\u7f29\uff09\uff0c\u8bb0\u5f55\u7684\u6fc0\u6d3b"
+   },
+   "provenance": {
+    "en": "MRI anatomy \u00b7 transferred knee angle and VM signal (UCI N1, one device clock) \u00b7 simulated VL (FEM, femur + VI contact)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\u4e0e\u80a1\u5185\u4fa7\u808c\u4fe1\u53f7\uff08UCI N1\uff0c\u540c\u4e00\u8bbe\u5907\u65f6\u949f\uff09\u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u4e0e\u80a1\u9aa8\u53ca\u80a1\u4e2d\u95f4\u808c\u63a5\u89e6\uff09"
+   },
+   "n_frames": 383,
+   "bytes": 3451596,
+   "roundtrip_max_err_mm": 0.0007742551103601808,
+   "encoding_tolerance_mm": 0.0007742563194012827,
+   "time_alignment_max_err_s": 0.0,
+   "matrix": "traj_m3"
+  },
+  {
+   "id": "uci_full_passive",
+   "file": "clips/uci_full_passive.json",
+   "action": "uci_full",
+   "mode": "passive",
+   "kind": "fem",
+   "label": {
+    "en": "Full seated-extension trial, activation off (control)",
+    "zh": "\u5b8c\u6574\u5750\u59ff\u4f38\u819d\u8bd5\u6b21\uff0c\u5173\u95ed\u6fc0\u6d3b\uff08\u5bf9\u7167\uff09"
+   },
+   "provenance": {
+    "en": "MRI anatomy \u00b7 transferred knee angle (UCI N1) \u00b7 activation set to 0 \u00b7 simulated VL (FEM, same model)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\uff08UCI N1\uff09\u00b7 \u6fc0\u6d3b\u8bbe\u4e3a 0 \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u540c\u4e00\u6a21\u578b\uff09"
+   },
+   "n_frames": 383,
+   "bytes": 3451596,
+   "roundtrip_max_err_mm": 0.0007744333815149634,
+   "encoding_tolerance_mm": 0.0007744341407333515,
+   "time_alignment_max_err_s": 0.0,
+   "matrix": "traj_m3"
+  },
+  {
+   "id": "opencap_passive",
+   "file": "clips/opencap_passive.json",
+   "action": "opencap",
+   "mode": "passive",
+   "kind": "fem",
+   "label": {
+    "en": "Squat, passive (no EMG exists for this trial)",
+    "zh": "\u6df1\u8e72\uff0c\u88ab\u52a8\uff08\u8be5\u8bd5\u6b21\u65e0\u808c\u7535\uff09"
+   },
+   "provenance": {
+    "en": "MRI anatomy \u00b7 transferred squat knee angle (OpenCap example, video-derived IK of another person) \u00b7 no activation \u00b7 simulated VL (FEM)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u6df1\u8e72\u819d\u89d2\uff08OpenCap \u793a\u4f8b\uff0c\u53e6\u4e00\u4eba\u89c6\u9891\u63a8\u5bfc\u7684\u9006\u8fd0\u52a8\u5b66\uff09\u00b7 \u65e0\u6fc0\u6d3b \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff09"
+   },
+   "n_frames": 197,
+   "bytes": 1775364,
+   "roundtrip_max_err_mm": 0.0008143826346821001,
+   "encoding_tolerance_mm": 0.0008143843191325561,
+   "time_alignment_max_err_s": 0.001000000000000334,
+   "matrix": "traj_m3_retry"
+  }
+ ]
+}

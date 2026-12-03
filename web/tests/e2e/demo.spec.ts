@@ -14,98 +14,148 @@ function watch(page: Page) {
 }
 const clean = (e: string[]) => e.filter((x) => !/WebGL|GPU stall|swiftshader|GL Driver/i.test(x));
 async function missing(page: Page) { return page.evaluate(() => [...((window as any).__mimdtMissingI18n ?? [])]); }
+const ready = (page: Page) => page.waitForFunction(() => (window as any).__mimdt?.heroReady === true, null, { timeout: 90_000 });
+const snap = (page: Page) => page.evaluate(() => (window as any).__mimdt.hero.snapshot());
 
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { if (!sessionStorage.getItem('__mimdt_init')) { localStorage.removeItem('mimdt.lang'); sessionStorage.setItem('__mimdt_init', '1'); } } catch {} }); });
 
-test('product demo: six sections, twin, signals, lab, language switch keeps state', async ({ page }) => {
+/** Readback of the DRAWN VL surface: undo the renderer's femur transform once and compare with the decoded exported frame. */
+async function readback(page: Page, clip: string, frames: number[]) {
+  return page.evaluate(async ({ clip, frames }) => {
+    const h = (window as any).__mimdt.hero; await h.setClip(clip); h.pause();
+    const c = await (await fetch(`demo-data/clips/${clip}.json`)).json();
+    const q = new Int16Array(await (await fetch(`demo-data/${c.vl.bin}`)).arrayBuffer());
+    const V0: number[] = (await (await fetch('demo-data/deformation/vl_surface.json')).json()).V0_femur_frame.flat();
+    const n = V0.length / 3, idx = [0, 1, 250, 500, 751, 1000, 1250, n - 1];
+    const inv = (M: number[]) => { // rigid 4x4, column-major (THREE.toArray): world = R x + t  ->  x = R^T (w - t)
+      const R = [[M[0], M[4], M[8]], [M[1], M[5], M[9]], [M[2], M[6], M[10]]], t = [M[12], M[13], M[14]];
+      return (w: number[]) => [0, 1, 2].map((j) => R[0][j] * (w[0] - t[0]) + R[1][j] * (w[1] - t[1]) + R[2][j] * (w[2] - t[2]));
+    };
+    const out: any[] = [];
+    for (const f of frames) {
+      h.setFrame(f);
+      const W: number[][] = h.drawnWorld(idx), M: number[] = h.femurWorld(), u = inv(M);
+      const exp = idx.map((k) => [0, 1, 2].map((d) => V0[3 * k + d] + q[f * 3 * n + 3 * k + d] * c.vl.scale_m));
+      const once = W.map(u), twice = once.map(u);
+      const err = (A: number[][], B: number[][]) => Math.max(...A.map((a, i) => Math.hypot(a[0] - B[i][0], a[1] - B[i][1], a[2] - B[i][2])));
+      const th = 0.01745, rot = exp.map((p) => [Math.cos(th) * p[0] - Math.sin(th) * p[1] + 0.001, Math.sin(th) * p[0] + Math.cos(th) * p[1], p[2]]);  // synthetic rigid motion (1°, 1 mm)
+      out.push({ f, knee: c.knee_deg[f], a: c.activation ? c.activation[f] : 0, err_once_m: err(once, exp), err_identity_m: err(W, exp), err_twice_m: err(twice, exp),
+        err_synthetic_rigid_m: err(once, rot), femur: M, local: once, tol_m: c.vl.tolerance_m });
+    }
+    return out;
+  }, { clip, frames });
+}
+
+test('home: one hero result, controls, readback of drawn FEM frames, language keeps state', async ({ page }) => {
   const w = watch(page); const t0 = Date.now();
-  await page.goto('./');
-  for (const id of ['s0', 's1', 's2', 's3', 's4', 's5']) await expect(page.locator(`#${id}`)).toBeVisible();
-  await expect(page.locator('.pagenav a[href="proposal/"]')).toBeVisible();
-  await expect(page.locator('.pagenav a[href="docs/"]')).toBeVisible();
-  await page.waitForFunction(() => (window as any).__mimdt?.twinReady === true, null, { timeout: 90_000 });
-  const tReady = Date.now() - t0;
-  await shot(page, 'v2_en_first_screen');
-  // anatomy interaction
-  await page.locator('.tw-tabs button').nth(1).click();
-  await page.locator('.tw-struct .tissue-bone input').uncheck(); await page.locator('.tw-struct .tissue-bone input').check();
-  await page.locator('.tw-struct .slist a', { hasText: 'Rectus femoris' }).click();
-  await expect(page.locator('.tw-sel h3')).toContainText('Rectus femoris');
-  // motion with synchronized EMG
-  await page.locator('.tw-bar select').first().selectOption('uci_seated_extension');
-  await expect(page.locator('#s2-signals .chart-box').nth(3)).toBeVisible({ timeout: 30_000 });
-  await page.locator('.tw-bar .scrub').fill('420'); await page.locator('.tw-bar .scrub').dispatchEvent('input');
-  await expect(page.locator('.tw-bar .readout')).toContainText('knee');
-  const before = await page.evaluate(() => (window as any).__mimdt.twin.snapshot());
-  // FPS during playback (software WebGL here — NOT an integrated-GPU measurement)
-  await page.locator('.tw-bar button.primary').click();
-  const f0 = await page.evaluate(() => (window as any).__mimdt.twin.viewer.frames); await page.waitForTimeout(3000);
-  const f1 = await page.evaluate(() => (window as any).__mimdt.twin.viewer.frames);
-  await page.locator('.tw-bar button.primary').click();
-  const st = await page.evaluate(() => (window as any).__mimdt.twin.snapshot());
-  await shot(page, 'v2_en_twin', '#s0');
-  await page.locator('#s2').scrollIntoViewIfNeeded(); await shot(page, 'v2_en_s2', '#s2');
-  // language switch preserves state
+  await page.goto('./?paused');
+  // header: MIM-DT, Research Proposal, Exp Logs, GitHub, EN/中文 — nothing else
+  await expect(page.locator('.topbar .brand')).toHaveText('MIM-DT');
+  await expect(page.locator('.pagenav a.pn')).toHaveText(['Research Proposal', 'Exp Logs', 'GitHub']);
+  await expect(page.locator('#lang-switch button')).toHaveCount(2);
+  await ready(page); const readyMs = Date.now() - t0;
+  await expect(page.locator('.hero-vp canvas')).toHaveCount(2);
+  await expect(page.locator('.hero-prov')).toContainText('simulated VL');
+  await expect(page.locator('#hero-fallback')).toBeHidden();
+  // first view only: no teaser grid, no numbered chapters, no budget tables
+  for (const sel of ['#teaser-grid', '#s1', '#s5-root', '.secnav']) await expect(page.locator(sel)).toHaveCount(0);
+  await shot(page, 'v3_en_home');
+  const idx = await page.evaluate(() => { const c = (window as any).__mimdt.hero.cur; const a: number[] = c.activation;
+    let lo = 0, hi = 0; a.forEach((x, i) => { if (x < a[lo]) lo = i; if (x > a[hi]) hi = i; }); return { lo, hi, n: a.length }; });
+  // ---- readback (active clip): drawn surface == exported frame within float error; negative controls must fail
+  const rb = await readback(page, 'uci_cycle_active', [idx.lo, idx.hi]);
+  for (const r of rb) {
+    expect(r.err_once_m).toBeLessThan(2e-6);                 // bone transform applied exactly once; geometry = exported frame
+    expect(r.err_identity_m).toBeGreaterThan(1e-2);          // not undoing the parent transform is detected
+    expect(r.err_twice_m).toBeGreaterThan(1e-2);             // a duplicated parent transform would be detected
+    expect(r.err_synthetic_rigid_m).toBeGreaterThan(5e-4);   // a 1°/1 mm rigid change of the surface is detected
+  }
+  // active geometry changes between low and high activation (femur frame) — not a static buffer
+  const dLocal = Math.max(...rb[0].local.map((p: number[], i: number) => Math.hypot(p[0] - rb[1].local[i][0], p[1] - rb[1].local[i][1], p[2] - rb[1].local[i][2])));
+  expect(dLocal).toBeGreaterThan(1e-3);
+  // pose/activation decoupling: passive control at the same frame has identical bones, different VL
+  const rp = await readback(page, 'uci_cycle_passive', [idx.hi]);
+  expect(rp[0].err_once_m).toBeLessThan(2e-6);
+  expect(Math.max(...rp[0].femur.map((x: number, i: number) => Math.abs(x - rb[1].femur[i])))).toBeLessThan(1e-9);
+  const dAP = Math.max(...rp[0].local.map((p: number[], i: number) => Math.hypot(p[0] - rb[1].local[i][0], p[1] - rb[1].local[i][1], p[2] - rb[1].local[i][2])));
+  expect(dAP).toBeGreaterThan(1e-3);
+  // ---- ordinary UI path: play/scrub/keyboard; cursor and geometry move together
+  await page.locator('.seg button[data-mode="active"]').click();
+  const pos = async () => page.evaluate(() => (window as any).__mimdt.hero.drawnWorld([300])[0]);
+  const scrub = page.locator('.hero-scrub');
+  await scrub.fill(String(idx.lo)); const pLo = await pos(); const cLo = await page.locator('.hero-strip line.chart-cursor').first().getAttribute('x1');
+  await scrub.fill(String(idx.hi)); const pHi = await pos(); const cHi = await page.locator('.hero-strip line.chart-cursor').first().getAttribute('x1');
+  expect(Math.hypot(pHi[0] - pLo[0], pHi[1] - pLo[1], pHi[2] - pLo[2])).toBeGreaterThan(1e-4); expect(cHi).not.toBe(cLo);
+  await page.locator('.hero-vp').focus(); await page.keyboard.press('Home'); expect((await snap(page)).frame).toBe(0);
+  await page.keyboard.press('ArrowRight'); expect((await snap(page)).frame).toBe(1);
+  await page.keyboard.press('Space'); expect((await snap(page)).playing).toBe(true);
+  const f0 = (await snap(page)).frame; await page.waitForTimeout(1500); const f1 = (await snap(page)).frame; expect(f1).not.toBe(f0);
+  const fr0 = await page.evaluate(() => (window as any).__mimdt.hero.main.frames); await page.waitForTimeout(2000);
+  const fps = ((await page.evaluate(() => (window as any).__mimdt.hero.main.frames)) - fr0) / 2;
+  await page.keyboard.press('Space'); expect((await snap(page)).playing).toBe(false);
+  // passive/active switch keeps time and camera
+  const sA = await snap(page); await page.locator('.seg button[data-mode="passive"]').click(); const sP = await snap(page);
+  expect(sP.clip).toBe('uci_cycle_passive'); expect(sP.cam).toEqual(sA.cam); expect(Math.abs(sP.time - sA.time)).toBeLessThan(0.021);
+  await expect(page.locator('.hero-prov')).toContainText('activation set to 0');
+  await page.locator('.seg button[data-mode="active"]').click();
+  // optional layers on demand
+  await page.locator('.hero-more summary').click();
+  await page.locator('input[data-opt="ghost"]').check(); await page.locator('select[data-opt="color"]').selectOption('disp');
+  await shot(page, 'v3_en_home_options', '.hero');
+  // language switch keeps every piece of state
+  const before = await snap(page);
   await page.locator('#lang-switch button[data-lang="zh"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  const after = await page.evaluate(() => (window as any).__mimdt.twin.snapshot());
-  expect(after).toEqual(st);
-  await expect(page.locator('#s1 h2')).toContainText('个体化解剖重建');
-  await expect(page.locator('.tw-sel h3, .tw-panel h3').first()).toBeVisible();
-  await page.locator('#s0').scrollIntoViewIfNeeded(); await shot(page, 'v2_zh_twin', '#s0');
-  for (const id of ['s1', 's3', 's4', 's5']) { await page.locator(`#${id}`).scrollIntoViewIfNeeded(); await page.waitForTimeout(600); await shot(page, `v2_zh_${id}`, `#${id}`); }
-  await page.waitForFunction(() => (window as any).__mimdt?.labReady === true, null, { timeout: 60_000 });
-  await page.locator('#lab-root .tw-tabs button').nth(2).click();
-  const knee = page.locator('#lab-root input[type=range]').nth(0); await knee.fill('0'); await knee.dispatchEvent('input');
-  const act = page.locator('#lab-root input[type=range]').nth(1); const mx = await act.getAttribute('max'); await act.fill(mx ?? '0'); await act.dispatchEvent('input');
-  await expect(page.locator('#lab-root .tw-panel')).toContainText('ArtiSynth');
-  await shot(page, 'v2_zh_lab', '#s3');
-  await page.locator('#lang-switch button[data-lang="en"]').click();
-  for (const id of ['s1', 's3', 's4', 's5']) { await page.locator(`#${id}`).scrollIntoViewIfNeeded(); await page.waitForTimeout(400); await shot(page, `v2_en_${id}`, `#${id}`); }
+  await expect(page.locator('.pagenav a.pn').first()).toHaveText('研究方案');
+  expect(await snap(page)).toEqual(before);
+  await shot(page, 'v3_zh_home');
+  await page.locator('#lang-switch button[data-lang="en"]').click(); expect(await snap(page)).toEqual(before);
+  // squat (passive, other action): reframes, provenance changes
+  await page.locator('.seg button[data-action="opencap"]').click();
+  await expect(page.locator('.hero-prov')).toContainText('OpenCap'); expect((await snap(page)).clip).toBe('opencap_passive');
+  await expect(page.locator('.hero-strip svg')).toHaveCount(1);       // no activation strip for a passive clip
+  // retained tools on demand: static anatomy viewer and FEM state lab
+  await page.locator('#x-anatomy summary').click(); await page.waitForFunction(() => (window as any).__mimdt.twinReady === true, null, { timeout: 90_000 });
   expect(await missing(page)).toEqual([]);
-  const perf = await page.evaluate(() => {
-    const nav = performance.getEntriesByType('navigation')[0] as any; const res = performance.getEntriesByType('resource') as any[];
-    return { domContentLoaded_ms: nav?.domContentLoadedEventEnd, load_ms: nav?.loadEventEnd, transferred_bytes: res.reduce((a, r) => a + (r.transferSize || r.encodedBodySize || 0), 0),
-      js_heap_MB: (performance as any).memory ? (performance as any).memory.usedJSHeapSize / 2 ** 20 : null };
-  });
-  const out = { ...perf, twin_ready_ms: tReady, playback_fps_software_webgl: (f1 - f0) / 3, before_play: before, ua: await page.evaluate(() => navigator.userAgent),
-    renderer: await page.evaluate(() => { const g = (window as any).__mimdt.twin.viewer.renderer.getContext(); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown'; }) };
-  console.log('PERF ' + JSON.stringify(out));
+  const perf = await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    const r = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    return { domContentLoaded_ms: n.domContentLoadedEventEnd, transferred_bytes: r.reduce((s, x) => s + (x.transferSize || 0), 0) + (n.transferSize || 0),
+      js_heap_MB: ((performance as any).memory?.usedJSHeapSize ?? 0) / 1048576, renderer: (() => { const gl = document.createElement('canvas').getContext('webgl'); const e = gl?.getExtension('WEBGL_debug_renderer_info'); return e ? gl!.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'n/a'; })() }; });
+  const out = { ...perf, hero_ready_ms: readyMs, playback_fps_software_webgl: fps, readback: rb.map((r) => ({ frame: r.f, knee_deg: r.knee, activation: r.a, err_once_m: r.err_once_m,
+    err_identity_m: r.err_identity_m, err_twice_m: r.err_twice_m, err_synthetic_rigid_m: r.err_synthetic_rigid_m })), active_vs_passive_max_mm: dAP * 1e3, low_vs_high_activation_max_mm: dLocal * 1e3 };
   if (process.env.PERF_OUT) writeFileSync(process.env.PERF_OUT, JSON.stringify(out, null, 1));
   expect(w.failed).toEqual([]); expect(clean(w.errors)).toEqual([]);
 });
 
-test('research proposal and technical documentation, both languages', async ({ page }) => {
-  const w = watch(page);
-  await page.goto('./proposal/');
-  await page.waitForFunction(() => (window as any).__mimdt?.ready === true);
-  for (const id of ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8']) await expect(page.locator(`#${id}`)).toBeAttached();
-  await expect(page.locator('#r7 .gantt svg')).toBeVisible();
-  await shot(page, 'v2_en_proposal');
-  await page.locator('#lang-switch button[data-lang="zh"]').click();
-  await expect(page.locator('#r1 h2')).toContainText('总体架构');
-  await page.locator('#r4').scrollIntoViewIfNeeded(); await shot(page, 'v2_zh_proposal_r4');
-  expect(await missing(page)).toEqual([]);
-  await page.goto('./docs/');
-  await page.waitForFunction(() => (window as any).__mimdt?.ready === true);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');   // language choice persists across pages
-  await expect(page.locator('#doc-list a', { hasText: 'research_log.md' })).toBeVisible();
-  await expect(page.locator('#trace-root table')).toBeVisible();
-  await expect(page.locator('#validation-root table').first()).toBeVisible();
-  await shot(page, 'v2_zh_docs');
-  expect(await missing(page)).toEqual([]);
-  await page.goto('./report.html#validation'); await page.waitForURL(/docs\/(#validation)?$/);
-  await page.goto('./#validation'); await expect(page).toHaveURL(/#s4$/);
-  expect(w.failed).toEqual([]); expect(clean(w.errors)).toEqual([]);
+test('home: fallbacks (no WebGL, failed assets, reduced motion) and legacy routes', async ({ page, browser }) => {
+  await page.goto('./?nowebgl');
+  await expect(page.locator('#hero-fallback')).toBeVisible();
+  await expect(page.locator('#hero-video source')).toHaveAttribute('src', /clips\/hero\.mp4$/);
+  const ok = await page.evaluate(async () => [(await fetch('demo-data/clips/hero.mp4', { method: 'HEAD' })).status, (await fetch('demo-data/clips/hero_poster.jpg', { method: 'HEAD' })).status]);
+  expect(ok).toEqual([200, 200]);
+  await shot(page, 'v3_home_nowebgl');
+  // failed asset -> same video fallback, no crash
+  const p2 = await browser.newPage();
+  await p2.route('**/clips/*_vl.bin', (r) => r.abort());
+  await p2.goto(new URL('./', page.url()).href); await expect(p2.locator('#hero-fallback')).toBeVisible({ timeout: 60_000 }); await p2.close();
+  // reduced motion: interactive but not auto-playing
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1200, height: 800 } }); const p3 = await ctx.newPage();
+  await p3.goto(new URL('./', page.url()).href); await ready(p3); expect((await snap(p3)).playing).toBe(false); await ctx.close();
+  // legacy anchors of the former single page
+  await page.goto('./#validation'); await expect(page).toHaveURL(/proposal\/#q4$/);
+  await page.goto('./#s1'); await expect(page).toHaveURL(/proposal\/#q1$/);
+  await page.goto('./#s5'); await expect(page).toHaveURL(/proposal\/#plan$/);
+  await page.goto('./#lab'); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
+  await page.goto('./report.html#validation'); await page.waitForURL(/logs\/(#validation)?$/);
+  await page.goto('./docs/'); await page.waitForURL(/logs\/$/);
 });
 
-test('responsive layouts: laptop and mobile', async ({ page }) => {
-  for (const [wd, ht, name] of [[1366, 768, 'laptop_1366'], [390, 844, 'mobile_390']] as const) {
-    await page.setViewportSize({ width: wd, height: ht });
-    await page.goto('./'); await page.waitForFunction(() => (window as any).__mimdt?.twinReady === true, null, { timeout: 90_000 });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (overflow > 1) console.log('OVERFLOW', await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).slice(0, 8).map((e) => `${e.tagName}.${(e as HTMLElement).className}`.slice(0, 80))));
-    expect(overflow, `horizontal overflow at ${wd}px`).toBeLessThanOrEqual(1);
-    await shot(page, `v2_${name}`);
+test('home: phone and laptop layouts, no horizontal overflow', async ({ page }) => {
+  for (const [w, h, name] of [[1366, 768, 'v3_laptop_1366'], [390, 844, 'v3_mobile_390']] as const) {
+    await page.setViewportSize({ width: w, height: h }); await page.goto('./?paused'); await ready(page);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(ov).toBeLessThanOrEqual(0);
+    await expect(page.locator('.hero-vp')).toBeVisible(); await expect(page.locator('.hero-bar button.primary')).toBeVisible();
+    await shot(page, name);
   }
 });

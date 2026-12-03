@@ -101,7 +101,8 @@ export class Lab {
     this.ui = { kl: el('span', { class: 'small' }), al: el('span', { class: 'small' }) };
     const failed = (this.lab.fem.failed_runs ?? []).map((f: string) => f.split(' ')[0]).join(', ');
     this.side.replaceChildren(tabs, el('label', {}, t('lab.knee'), knee, this.ui.kl), el('label', {}, t('lab.act'), act, this.ui.al), el('label', {}, t('lab.scalar'), sc), att, this.info,
-      failed ? el('p', { class: 'small muted' }, t('lab.failed', { f: failed })) : '');
+      failed ? el('p', { class: 'small muted' }, t('lab.failed', { f: failed })) : '',
+      this.mode !== 'geometric' ? el('p', { class: 'small warn' }, t('hm.lab.v1')) : '');
     this.renderSideLabels();
   }
   private ui: Record<string, HTMLElement> = {};
