@@ -1,0 +1,71 @@
+canonical_id,role,name,tissue,side,ref_label,ref_segment,musclemap_label,opensim,mm_mapping,mm_confidence,notes
+pelvis,structure,Hip bone (os coxae),bone,right,1,Bone_Pelvis,6152,pelvis,partial_overlap,low,MuscleMap 6152 = ilium only; reference 'Hip' covers the hemipelvis -> excluded from Dice; also 6160 sacrum not in reference
+femur,structure,Femur,bone,right,3,Bone_Femur,6172,femur_r,one_to_one,high,
+patella,structure,Patella,bone,right,8,Bone_Patella,7232,patella_r,one_to_one,high,
+tibia,structure,Tibia,bone,right,17,Bone_Tibia,8162,tibia_r,one_to_one,high,OpenSim tibia_r body also carries fibula geometry
+fibula,structure,Fibula,bone,right,18,Bone_Fibula,8172,tibia_r,one_to_one,high,fibula rigidly attached to tibia_r in Rajagopal
+talus,structure,Talus,bone,right,24,Bone_Talus,,talus_r,unavailable,,
+calcaneus,structure,Calcaneus,bone,right,23,Bone_Calcaneus,,calcn_r,unavailable,,
+navicular,structure,Navicular,bone,right,25,Bone_Navicular,,calcn_r,unavailable,,
+cuboid,structure,Cuboid,bone,right,26,Bone_Cuboid,,calcn_r,unavailable,,
+lateral_cuneiform,structure,Lateral cuneiform,bone,right,27,Bone_Lateral Cuneiform,,calcn_r,unavailable,,
+intermediate_cuneiform,structure,Intermediate cuneiform,bone,right,28,Bone_Intermediate Cuneiform,,calcn_r,unavailable,,
+medial_cuneiform,structure,Medial cuneiform,bone,right,29,Bone_Medial Cuneiform,,calcn_r,unavailable,,
+phalanges,structure,Phalanges (grouped),bone,right,30,Bone_Phalanges,,toes_r,unavailable,,reference groups all phalanges (and metatarsals?) into one segment
+cart_femur_head,structure,Femoral head cartilage,cartilage,right,2,Cartilage_Femur Head ,,,unavailable,,
+cart_patella,structure,Patellar cartilage,cartilage,right,9,Cartilage_Patella,,,unavailable,,
+cart_femur_distal,structure,Distal femoral cartilage,cartilage,right,14,Cartilage_Femur Distal ,,,unavailable,,
+cart_tibia,structure,Tibial cartilage,cartilage,right,16,Cartilage_Tibia ,,,unavailable,,
+acl,structure,Anterior cruciate ligament,ligament,right,10,Ligament_ACL,,,unavailable,,
+pcl,structure,Posterior cruciate ligament,ligament,right,11,Ligament_PCL,,,unavailable,,
+lcl,structure,Lateral collateral ligament,ligament,right,12,Ligament_LCL,,,unavailable,,
+mcl,structure,Medial collateral ligament,ligament,right,13,Ligament_MCL,,,unavailable,,
+patellar_ligament,structure,Patellar ligament,ligament,right,,Tendon_Patella ,,patellofemoral_r (kinematic coupling),unavailable,,only in Segmentation.seg.nrrd/STL (not in Segmentation-label.nrrd); STL named Ligament_Patella
+meniscus,structure,Menisci (grouped),meniscus,right,15,Meniscus_Knee,,,unavailable,,medial+lateral menisci in one segment
+quadriceps_tendon,structure,Quadriceps tendon,tendon,right,,Tendon_Quadriceps ,,recfem_r|vasint_r|vaslat_r|vasmed_r (tendon slack length),unavailable,,only in Segmentation.seg.nrrd/STL
+achilles_tendon,structure,Achilles tendon,tendon,right,22,Tendon_Archilles ,,gasmed_r|gaslat_r|soleus_r (tendon slack length),unavailable,,
+gluteus_maximus,structure,Gluteus maximus,muscle,right,41,Muscle_Gluteus Maximus,6122,glmax1_r|glmax2_r|glmax3_r,one_to_one,high,OpenSim splits into 3 lines of action
+gluteus_medius,structure,Gluteus medius,muscle,right,55,Muscle_Gluteus Medius,6112,glmed1_r|glmed2_r|glmed3_r,one_to_one,high,
+gluteus_minimus,structure,Gluteus minimus,muscle,right,56,Muscle_Gluteus Minimus,6102,glmin1_r|glmin2_r|glmin3_r,one_to_one,high,
+tensor_fasciae_latae,structure,Tensor fasciae latae,muscle,right,57,Muscle_Tensor Fasciae Latae,6132,tfl_r,one_to_one,high,
+iliacus,structure,Iliacus,muscle,right,58,Muscle_Illiacus,6142,iliacus_r,one_to_one,high,
+psoas_major,structure,Psoas major,muscle,right,59,Muscle_Psoas Major,5122,psoas_r,one_to_one,medium,reference coverage of psoas may be truncated superiorly (FOV starts at pelvis)
+piriformis,structure,Piriformis,muscle,right,54,Muscle_Piriformis,6182,piri_r,one_to_one,high,
+pectineus,structure,Pectineus,muscle,right,60,Muscle_Pectineus,6192,,one_to_one,high,not in Rajagopal
+obturator_internus,structure,Obturator internus,muscle,right,62,Muscle_Obturator Internus,6202,,one_to_one,high,not in Rajagopal
+obturator_externus,structure,Obturator externus,muscle,right,61,Muscle_Obturator Externus,6212,,one_to_one,high,not in Rajagopal
+grp_gemelli_quadratus_femoris,eval_group,Gemelli + quadratus femoris (grouped),muscle,right,63|64|65,Muscle_Quadratis Femoris|Muscle_Inferior Gemellus|Muscle_Superior Gemellus,6222,,many_to_one,medium,MuscleMap merges 3 reference structures; reference labels unioned for comparison
+quadratus_femoris,structure,Quadratus femoris,muscle,right,63,Muscle_Quadratis Femoris,,,grouped_in_6222,,evaluated only via grp_gemelli_quadratus_femoris
+inferior_gemellus,structure,Inferior gemellus,muscle,right,64,Muscle_Inferior Gemellus,,,grouped_in_6222,,evaluated only via grp_gemelli_quadratus_femoris
+superior_gemellus,structure,Superior gemellus,muscle,right,65,Muscle_Superior Gemellus,,,grouped_in_6222,,evaluated only via grp_gemelli_quadratus_femoris
+vastus_lateralis,structure,Vastus lateralis,muscle,right,7,Muscle_Vastus Lateralis,7102,vaslat_r,one_to_one,high,PRIMARY ACTIVE MUSCLE
+vastus_intermedius,structure,Vastus intermedius,muscle,right,6,Muscle_Vastus Intermedius,7112,vasint_r,one_to_one,high,
+vastus_medialis,structure,Vastus medialis,muscle,right,5,Muscle_Vastus Medialis,7122,vasmed_r,one_to_one,high,
+rectus_femoris,structure,Rectus femoris,muscle,right,4,Muscle_Rectus Femoris,7132,recfem_r,one_to_one,high,
+sartorius,structure,Sartorius,muscle,right,42,Muscle_Sartorius,7142,sart_r,one_to_one,high,
+gracilis,structure,Gracilis,muscle,right,43,Muscle_Gracilis,7152,grac_r,one_to_one,high,
+semimembranosus,structure,Semimembranosus,muscle,right,44,Muscle_Semimembranosus,7162,semimem_r,one_to_one,high,
+semitendinosus,structure,Semitendinosus,muscle,right,45,Muscle_Semitendinosus,7172,semiten_r,one_to_one,high,
+biceps_femoris_lh,structure,Biceps femoris long head,muscle,right,40,Muscle_Bicep Femoris Longhead,7182,bflh_r,one_to_one,high,
+biceps_femoris_sh,structure,Biceps femoris short head,muscle,right,39,Muscle_Bicep Femoris Shorthead,7192,bfsh_r,one_to_one,high,
+adductor_magnus,structure,Adductor magnus,muscle,right,46,Muscle_Adductor Magnus,7202,addmagDist_r|addmagIsch_r|addmagMid_r|addmagProx_r,one_to_one,high,OpenSim splits into 4 lines of action
+adductor_longus,structure,Adductor longus,muscle,right,47,Muscle_Adductor Longus,7212,addlong_r,one_to_one,high,
+adductor_brevis,structure,Adductor brevis,muscle,right,48,Muscle_Adductor Brevis,7222,addbrev_r,one_to_one,high,
+tibialis_anterior,structure,Tibialis anterior,muscle,right,31,Muscle_Tibialis Anterior,8102,tibant_r,one_to_one,high,
+tibialis_posterior,structure,Tibialis posterior,muscle,right,32,Muscle_Tibialis Posterior,8112,tibpost_r,one_to_one,high,
+peroneus_longus,structure,Peroneus longus,muscle,right,33,Muscle_Peroneus Longus,8122,perlong_r,one_to_one,medium,reference may include peroneus brevis (no separate brevis segment); OpenSim has perbrev_r separately
+soleus,structure,Soleus,muscle,right,19,Muscle_Soleus,8132,soleus_r,one_to_one,high,
+gastrocnemius_medial,structure,Gastrocnemius medial head,muscle,right,20,Muscle_Gastrocnemius Medial,8142,gasmed_r,one_to_one,high,
+gastrocnemius_lateral,structure,Gastrocnemius lateral head,muscle,right,21,Muscle_Gastrocnemius Lateral,8152,gaslat_r,one_to_one,high,
+flexor_hallucis_longus,structure,Flexor hallucis longus,muscle,right,36,Muscle_Flexor Hallucis Longus,8182,fhl_r,one_to_one,high,
+extensor_digitorum_longus,structure,Extensor digitorum longus,muscle,right,38,Muscle_Extensor Digitorum Longus,,edl_r,grouped_in_8192,,"MuscleMap v1.4 label 8192 = ""extensor digitorum / hallucis longus"" (README says EDL only); evaluated via grp_edl_ehl"
+grp_edl_ehl,eval_group,Extensor digitorum longus + extensor hallucis longus (grouped),muscle,right,38|37,Muscle_Extensor Digitorum Longus|Muscle_Extensor Hallucis Longus,8192,edl_r|ehl_r,many_to_one,medium,label semantics verified from model JSON v1.4
+flexor_digitorum_longus,structure,Flexor digitorum longus,muscle,right,35,Muscle_Flexor Digitorum Longus,8202,fdl_r,one_to_one,high,
+popliteus,structure,Popliteus,muscle,right,34,Muscle_Popliteus,8212,,one_to_one,high,not in Rajagopal
+plantaris,structure,Plantaris,muscle,right,,,8222,,reference_unavailable,,predicted by MuscleMap but not annotated in reference -> cannot be evaluated
+extensor_hallucis_longus,structure,Extensor hallucis longus,muscle,right,37,Muscle_Extensor Hallucis Longus,,ehl_r,grouped_in_8192,,evaluated via grp_edl_ehl
+abductor_hallucis,structure,Abductor hallucis,muscle,right,49,Muscle_Abductor Hallucis,,,unavailable,,foot intrinsic
+quadratus_plantae,structure,Quadratus plantae,muscle,right,50,Muscle_Quadratus Plantae ,,,unavailable,,foot intrinsic
+flexor_digitorum_brevis,structure,Flexor digitorum brevis,muscle,right,51,Muscle_Flexor Digitorum Brevis,,,unavailable,,foot intrinsic
+abductor_digiti_minimi,structure,Abductor digiti minimi,muscle,right,52,Muscle_Abductor Digiti Minimi,,,unavailable,,foot intrinsic
+extensor_digitorum_brevis,structure,Extensor digitorum brevis,muscle,right,53,Muscle_Extensor Digitorum Brevis,,,unavailable,,foot intrinsic

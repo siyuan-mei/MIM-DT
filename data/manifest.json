@@ -1,0 +1,130 @@
+{
+ "schema": "mimdt-manifest/1",
+ "updated": "2026-12-03",
+ "datasets": [
+  {
+   "key": "um_lower_limb",
+   "title": "A Three-Dimensional Lower Extremity Musculoskeletal Geometry Model of An Asian Male",
+   "doi": "10.22452/RD/5T6TZ7",
+   "source_url": "https://researchdata.um.edu.my/dataset.xhtml?persistentId=doi:10.22452/RD/5T6TZ7",
+   "version": "1.2 (released 2026-05-06)",
+   "license": "CC0 1.0",
+   "redistribution": "permitted (CC0); derived meshes/figures published",
+   "download_status": "downloaded+verified",
+   "files": {
+    "readme.txt": {
+     "dataverse_id": 593,
+     "md5": "d938e8bb8d460acd0ba7bbceefb93901"
+    },
+    "DICOM.zip": {
+     "dataverse_id": 594,
+     "md5": "81b3dc12ab6b29d58d11996e3db26e27",
+     "n_entries": 1235
+    },
+    "Final model segmentation.zip": {
+     "dataverse_id": 595,
+     "md5": "d3243c26dd5a94be1118f03a12c1b080",
+     "n_entries": 31
+    },
+    "Final Model STL files.zip": {
+     "dataverse_id": 596,
+     "md5": "d7f066d2fd3fc21c21f64ad3d5a985fd",
+     "n_entries": 68
+    }
+   },
+   "case_id": "UM-5T6TZ7-S01",
+   "subject": "single healthy adult Asian male (no further identifiers)",
+   "anatomical_region": "right lower limb, pelvis to foot",
+   "modality": "MRI 3T Siemens Prisma, 7 sagittal sequences, 3 stations stitched",
+   "coordinates": "LPS mm (DICOM/NRRD)",
+   "ground_truth": "expert semi-automatic segmentation (3D Slicer grow-from-seeds), radiologist-reviewed; 67 structures",
+   "provenance": [
+    "published_reference",
+    "image_derived"
+   ],
+   "same_individual_as_motion": false,
+   "same_session_as_motion": false
+  },
+  {
+   "key": "opencap_squats",
+   "title": "OpenCap public example session (subject 'afalisse'), trial 'squats'",
+   "source_url": "https://api.opencap.ai/sessions/7272a71a-e70a-4794-a253-39e11cb7542c/",
+   "session_id": "7272a71a-e70a-4794-a253-39e11cb7542c",
+   "trial_id": "679bd7e9-cfdf-4042-ad56-233affdbb714",
+   "license": "public session on OpenCap (no explicit data license); opencap-processing code Apache-2.0",
+   "redistribution": "derived joint-angle trajectories only, with attribution; raw videos/markers not redistributed",
+   "download_status": "downloaded (marker .trc, IK .mot, scaled LaiUhlrich2022 .osim, settings)",
+   "files_md5": {
+    "squats_ik.mot": "d090d18efae18f39aa7dcc1dc2ecd74f",
+    "squats_markers.trc": "418426a8fb65ac50c09a7873d31ceaff",
+    "LaiUhlrich2022_scaled.osim": "959624cfdca0d8fcd7153c8cccf0c632"
+   },
+   "modality": "2-camera smartphone video -> HRNet 2D pose -> triangulation -> marker augmenter v0.3 -> OpenSim IK (processed by OpenCap)",
+   "frame_rate_hz": 60,
+   "subject": "adult male, 1.96 m, 80 kg (session metadata)",
+   "raw_video_inference_reproduced": false,
+   "reason": "calibration trial status=error in public session; no camera extrinsics available",
+   "provenance": [
+    "measured_motion",
+    "cross_subject_transfer"
+   ],
+   "same_individual_as_mri": false,
+   "emg": false
+  },
+  {
+   "key": "uci_emg_lower_limb",
+   "title": "EMG dataset in Lower Limb (Sanchez & Sotelo, 2014)",
+   "doi": "10.24432/C5ZW3P",
+   "source_url": "https://archive.ics.uci.edu/dataset/278/emg+dataset+in+lower+limb",
+   "license": "CC BY 4.0",
+   "redistribution": "permitted with attribution",
+   "download_status": "downloaded",
+   "files_md5": {
+    "emg_dataset_lower_limb.zip": "c65b8062e7d7496c61ba75d713a2c220"
+   },
+   "modality": "sEMG 4 ch (RF, BF, VM, ST) mV @1000 Hz, 14 bit, Biometrics DataLOG MWX8 + knee goniometer (50 Hz upsampled to 1000 Hz)",
+   "used_trial": "N_TXT/1Nsen.txt (normal subject 1, seated knee extension)",
+   "mvc_available": false,
+   "provenance": [
+    "measured_emg",
+    "measured_motion",
+    "cross_subject_transfer"
+   ],
+   "same_individual_as_mri": false,
+   "note": "EMG and goniometer are synchronized within one recording; neither corresponds to the MRI subject. VL not recorded; VM used as quadriceps proxy."
+  }
+ ],
+ "models": [
+  {
+   "key": "musclemap",
+   "repo": "https://github.com/MuscleMap/MuscleMap",
+   "commit": "35a2138a4a3a63be713bae5584632ffc6433b960",
+   "license": "MIT (code)",
+   "weights": "contrast_agnostic_wholebody_model, Zenodo concept record 19631184 (version recorded at inference)",
+   "provenance": [
+    "model_inferred"
+   ]
+  },
+  {
+   "key": "rajagopal_tps_template",
+   "repo": "https://github.com/katya-stanzy/thin-plate-spline_personalised_muscoloskeletal_model",
+   "commit": "d215a656137dcc29002851e448679069477c9a63",
+   "license": "no LICENSE file in repository (used by reference; not redistributed)",
+   "provenance": [
+    "atlas_prior"
+   ]
+  },
+  {
+   "key": "opencap_processing",
+   "repo": "https://github.com/opencap-org/opencap-processing",
+   "commit": "72b5416bf6172fe3d9b42b01e1a02252362b20fc",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "artisynth_core",
+   "repo": "https://github.com/artisynth/artisynth_core",
+   "commit": "0c5c573d7f639d055fa5b0c6b7d330f07e1cf45c",
+   "license": "BSD-2-Clause (see upstream)"
+  }
+ ]
+}

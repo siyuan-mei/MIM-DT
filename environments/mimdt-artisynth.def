@@ -1,0 +1,24 @@
+# MIM-DT ArtiSynth (Java) environment: JDK + compiled artisynth_core (headless batch use)
+Bootstrap: docker
+From: dockerhub-mirror.rrze.uni-erlangen.de/library/eclipse-temurin:17-jdk-jammy
+
+%environment
+    export ARTISYNTH_HOME=/opt/artisynth_core
+    export PATH=$ARTISYNTH_HOME/bin:$PATH
+    export CLASSPATH=$ARTISYNTH_HOME/classes:$ARTISYNTH_HOME/lib/*
+    export LD_LIBRARY_PATH=$ARTISYNTH_HOME/lib/Linux64:$LD_LIBRARY_PATH
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends git make ca-certificates \
+        libgl1 libglu1-mesa libxrender1 libxtst6 libxi6 libgomp1 xvfb xauth python3 && rm -rf /var/lib/apt/lists/*
+    git clone https://github.com/artisynth/artisynth_core.git /opt/artisynth_core
+    cd /opt/artisynth_core && git checkout ${ARTISYNTH_COMMIT:-HEAD} && git rev-parse HEAD > /opt/artisynth_core/COMMIT
+    export ARTISYNTH_HOME=/opt/artisynth_core
+    ./bin/updateArtisynthLibs || true
+    make -j8 >/tmp/make.log 2>&1 || (tail -50 /tmp/make.log; exit 1)
+    ls /opt/artisynth_core/lib | head -50
+
+%labels
+    Project MIM-DT
+    Component artisynth

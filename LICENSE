@@ -1,0 +1,20 @@
+Copyright (c) 2026 Siyuan Mei. All Rights Reserved.
+
+MIM-DT (Multimodal Individualized Muscle Digital Twin) — original source code,
+documentation, figures and web application in this repository.
+
+The source code in this repository is made PUBLICLY VIEWABLE for the purposes of
+scientific transparency, review and evaluation. Public visibility does NOT grant
+an open-source license. No permission is granted to copy, modify, merge, publish,
+distribute, sublicense, or sell copies of the original MIM-DT code, in whole or in
+part, without prior written permission from the copyright holder, except where
+applicable law expressly permits such use (e.g. viewing via the hosting platform,
+or forking within the platform as permitted by the GitHub Terms of Service).
+
+Third-party software, models, datasets and derived assets referenced or used by
+this project remain under their own licenses; see THIRD_PARTY_NOTICES.md.
+Nothing in this notice relicenses any third-party material.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+It is a research prototype and is NOT a medical device; it must not be used for
+clinical diagnosis or treatment decisions.

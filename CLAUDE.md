@@ -1,0 +1,34 @@
+# MIM-DT — persistent project instructions (for Claude Code sessions)
+
+MIM-DT V1.0: **Multimodal Individualized Muscle Digital Twin**, training-free proof of concept.
+Public repo: https://github.com/siyuan-mei/MIM-DT (default branch `main`, public, All Rights Reserved).
+Website: https://siyuan-mei.github.io/MIM-DT/ (GitHub Pages via Actions, `web/`).
+
+## Hard rules
+- **No training / fine-tuning** of any network; pretrained inference (MuscleMap) only.
+- Never fabricate results, ground truth, data availability or subject correspondence.
+- Original datasets are read-only (`$MIMDT_DATA/*/raw`). Processed outputs go to versioned dirs.
+- Every result carries a provenance category (see `src/mimdt/provenance.py`).
+- Cross-subject motion/EMG must be labeled `cross_subject_transfer` everywhere (docs + web).
+- Do not publish raw MRI/DICOM, videos, third-party weights, or large binaries. UM dataset is CC0
+  (derived meshes publishable); OpenCap: only derived joint angles; UCI EMG: CC BY 4.0 (attribute).
+- Do not commit: `*.nii*, *.nrrd, *.sif, *.zip`, caches, `node_modules`, raw Slurm logs.
+
+## Helma specifics (verified 2026-12-03)
+- `/hnvme` workspace **inode quota is nearly exhausted** (~54K of 61K soft). Keep file counts tiny:
+  SIF images in `envs/mimdt/`, raw data as zips; extracted data, external clones, caches,
+  node_modules and heavy intermediates live under `$WORK/mimdt` (`MIMDT_WORK`).
+- Account `iwi5`. GPU: `h100` partition (1 GPU max for this project). CPU: `preempt_cpu`/`cpu`.
+- No host pip/java/node. All tooling runs in Apptainer images (`environments/*.def`,
+  built on frontend via `environments/build_containers.sh`, RRZE DockerHub mirror).
+- `source env.sh` before running anything; use `mimdt_py img|osim ...` helpers.
+
+## Pipeline & interfaces (file-based)
+data ingest (img) → MuscleMap seg (img, GPU job) → benchmark → meshes (img) → web assets (img)
+→ landmarks/frames + OpenSim personalization (osim) → motion (osim) → EMG/activation (img)
+→ geometric deformation (img) → ArtiSynth FEM (artisynth) → web export → `web/` build (node).
+
+## Protocol after each milestone
+diff review → secrets/size check (`scripts/publication_check.py`) → tests → update
+`docs/implementation_status.md` + `docs/research_log.md` → commit → push → verify remote.
+No force-push. Identity is repo-local (GitHub noreply address).

@@ -1,0 +1,45 @@
+# MIM-DT V1.0 case configuration (single anatomical case, training-free PoC)
+version: "1.0"
+anatomy_case:
+  id: UM-5T6TZ7-S01              # anonymized case id (single subject of the UM dataset)
+  dataset_dir: MIMDT_UM_5T6TZ7_v1.2   # relative to $MIMDT_DATA
+  doi: 10.22452/RD/5T6TZ7
+  side: right                    # verified from physical coordinates, see docs/research_log.md
+  mri_sequence_primary: "T1 SAG VIBE DIXON_W"   # water image; native grid of reference labels
+  mri_dicom_folder: "RT T1 SAG VIBE DIXON_W L-LIMB"
+  mri_nrrd_stitched: "108 T1 SAG VIBE DIXON_W L-LIMB.nrrd"
+  reference_labelmap: "Segmentation-label.nrrd"
+  reference_segmentation: "Segmentation.seg.nrrd"
+  reference_stl_dir: "Final Model STL files"
+coordinates:
+  imaging: LPS_mm               # DICOM/NRRD patient space
+  nifti: RAS_mm                 # NIfTI convention; conversion explicit in src/mimdt/geometry.py
+  biomech: opensim_m            # OpenSim body frames, meters
+primary_active_muscle: vastus_lateralis
+structures_fem: [vastus_lateralis]
+segmentation:
+  model: musclemap_wholebody
+  model_version: "1.4"
+  overlap: 90
+  degraded_experiment:
+    factor_inplane: 2.0         # 1.154 mm -> 2.308 mm (sagittal in-plane)
+    factor_slice: 2.5           # 1.2 mm -> 3.0 mm slice thickness
+motion:
+  primary: opencap_squats       # video-derived, cross-subject
+  opencap_session: 7272a71a-e70a-4794-a253-39e11cb7542c
+  opencap_trial: squats
+  secondary: uci_emg_seated_extension
+emg:
+  dataset_dir: MIMDT_UCI_EMG_LowerLimb_278
+  subject_file: "N_TXT/1Nsen.txt"  # normal subject 1, seated knee extension
+  fs_hz: 1000
+  channels: {RF: 0, BF: 1, VM: 2, ST: 3, knee_flexion_deg: 4}
+  quadriceps_proxy_for_VL: VM
+  bandpass_hz: [20, 450]
+  envelope_lowpass_hz: 6
+  normalization: relative_peak   # no MVC trial available
+  activation_tau_act_s: 0.015
+  activation_tau_deact_s: 0.050
+outputs:
+  results: results
+  web_demo_data: web/public/demo-data

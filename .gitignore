@@ -1,0 +1,44 @@
+# --- large / restricted data (never commit) ---
+*.dcm
+DICOM/
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.sif
+*.sqfs
+*.zip
+*.rar
+*.h5
+*.hdf5
+*.vtu
+*.msh
+*.npz
+!web/public/demo-data/**/*.bin
+work/
+external/*
+!external/README.md
+data/raw/
+data/interim/
+results/**/raw/
+results/**/large/
+logs/slurm/
+logs/*.out
+logs/*.err
+# --- caches / environments ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+node_modules/
+web/node_modules
+web/dist/
+web/test-results/
+web/playwright-report/
+.venv/
+*.egg-info/
+# --- secrets ---
+.env
+*.pem
+*token*
+!**/tokens.css

@@ -1,0 +1,18 @@
+# MIM-DT OpenSim / biomechanics environment (OpenSim conda package, opensim-org channel)
+Bootstrap: docker
+From: dockerhub-mirror.rrze.uni-erlangen.de/condaforge/miniforge3:24.9.2-0
+
+%environment
+    export PATH=/opt/conda/envs/osim/bin:$PATH
+    export MPLBACKEND=Agg
+    export PYTHONNOUSERSITE=1
+
+%post
+    mamba create -y -n osim -c opensim-org -c conda-forge python=3.11 opensim=4.5.2 \
+        numpy scipy pandas matplotlib h5py pyyaml pytest
+    mamba clean -afy
+    /opt/conda/envs/osim/bin/python -c "import opensim; print('opensim', opensim.GetVersion())"
+
+%labels
+    Project MIM-DT
+    Component opensim
