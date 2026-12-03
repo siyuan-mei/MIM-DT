@@ -99,6 +99,12 @@ test('home: 390 px without WebGL, reduced motion, legacy routes', async ({ brows
   // matched crops first, side by side, with readable labels
   const [a, b] = [await p.locator('.f1-a img').boundingBox(), await p.locator('.f1-p img').boundingBox()];
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(1); expect(a!.width).toBeGreaterThan(150);
+  // robust to font metrics: a header that wraps to more lines in one panel must not shift its image against the other
+  const t0 = await p.locator('.f1-p .f1-t').textContent();
+  await p.locator('.f1-p .f1-t').evaluate((e) => { e.textContent = 'Activation off · a = 0 · forced long label that wraps onto several lines'; });
+  const [a2, b2] = [await p.locator('.f1-a img').boundingBox(), await p.locator('.f1-p img').boundingBox()];
+  expect(Math.abs(a2!.y - b2!.y)).toBeLessThan(1);
+  await p.locator('.f1-p .f1-t').evaluate((e, s) => { e.textContent = s; }, t0);
   expect(await p.locator('.f1-a .f1-t').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(11);
   await expect(p.locator('#fig2 .mfig-narrow svg')).toBeVisible(); await expect(p.locator('#fig2 .mfig-wide svg')).toBeHidden();
   // reduced motion: the paired video does not autoplay on page load
