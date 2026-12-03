@@ -1,0 +1,9 @@
+{
+ "segmentation_spearman_volume_vs_drop": {
+  "rho": -0.3910926306669058,
+  "p": 0.015186360856866294
+ },
+ "initial_bytes": 3017132,
+ "total_bytes": 15820259,
+ "files": 167
+}

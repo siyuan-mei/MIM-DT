@@ -1,0 +1,1225 @@
+{
+ "schema": "mimdt-web/1",
+ "overview": {
+  "full_title": "Design of an Individualized Muscle Digital Twin System Based on Multimodal Data Fusion",
+  "title_zh": "基于多模态数据融合的个体化肌肉数字孪生系统设计",
+  "summary": "A training-free proof of concept built on one real right-lower-limb MRI case (CC0): pretrained segmentation with a per-structure benchmark, 3-D reconstruction, MRI-personalized OpenSim kinematics, video-derived motion and measured sEMG from other subjects (clearly labelled), and two deformation models of the vastus lateralis — geometric and activation-driven FEM. Everything below is an actual project output.",
+  "key_results": [
+   {
+    "value": "0.838",
+    "label": "mean Dice, 38 structures (MuscleMap vs published reference)",
+    "evidence": "Category A · independent annotation"
+   },
+   {
+    "value": "0.917",
+    "label": "vastus lateralis Dice (HD95 5.8 mm)",
+    "evidence": "Category A"
+   },
+   {
+    "value": "0.09 mm",
+    "label": "median surface distance of MIM-DT meshes to published STL",
+    "evidence": "Category A/B"
+   },
+   {
+    "value": "9.7 mm",
+    "label": "hip-joint-centre error of the registered model vs femoral-head sphere fit",
+    "evidence": "Category A (landmark not used in fit)"
+   },
+   {
+    "value": "≤0.33°",
+    "label": "OpenSim IK reproduction of the published OpenCap trial",
+    "evidence": "Category B · reproducibility"
+   },
+   {
+    "value": "0.4 %",
+    "label": "max error of FEM isometric force vs analytic σ·a·A",
+    "evidence": "Category B · numerical verification"
+   }
+  ],
+  "status": [
+   {
+    "stage": "P0 Environment (Apptainer: imaging, OpenSim, ArtiSynth, Node, Playwright)",
+    "status": "done",
+    "note": "inode-limited workspace → single-file SIF images"
+   },
+   {
+    "stage": "P1 MRI case ingestion & geometric verification",
+    "status": "done",
+    "note": "DICOM→NIfTI voxel-exact vs stitched NRRD; right limb verified"
+   },
+   {
+    "stage": "P2 Pretrained segmentation (MuscleMap v1.4) + benchmark",
+    "status": "done",
+    "note": "38 structures scored; mean Dice 0.838"
+   },
+   {
+    "stage": "P2 Resolution-robustness experiment",
+    "status": "done",
+    "note": "2.3×2.3×3 mm: mean Dice 0.807"
+   },
+   {
+    "stage": "P3 Surface reconstruction + mesh QA",
+    "status": "done",
+    "note": "67 reference + 40 predicted meshes"
+   },
+   {
+    "stage": "P3 Tetrahedral VL mesh (Gmsh)",
+    "status": "done",
+    "note": "10855 tets, 0 inverted"
+   },
+   {
+    "stage": "P4 OpenSim functional personalization (TPS)",
+    "status": "partial",
+    "note": "pelvis/femur/tibia/patella registered; foot joint model inconsistent with MRI pose"
+   },
+   {
+    "stage": "P5 Video-derived motion (OpenCap)",
+    "status": "partial",
+    "note": "processed IK reproduced; raw-video inference not reproducible (no calibration); cross-subject"
+   },
+   {
+    "stage": "P6 Measured sEMG → activation",
+    "status": "done",
+    "note": "UCI VM channel as VL proxy; relative normalization (no MVC); cross-subject"
+   },
+   {
+    "stage": "P7 Geometric deformation (Model A)",
+    "status": "done",
+    "note": "volume-constrained, attachment-exact"
+   },
+   {
+    "stage": "P8 Active FEM of MRI-derived VL (Model B, ArtiSynth)",
+    "status": "partial",
+    "note": "converged for activation 0–0.75, knee 0–90°; a=1.0 diverged; isolated muscle (no fascia/neighbours)"
+   },
+   {
+    "stage": "P9 Static website + GitHub Pages + offline package",
+    "status": "done",
+    "note": "see Reproducibility"
+   },
+   {
+    "stage": "Cross-subject generalization",
+    "status": "not demonstrated",
+    "note": "single anatomical case — designed, not claimed"
+   }
+  ],
+  "architecture_svg": "<svg viewBox=\"0 0 820 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter,system-ui,sans-serif\" font-size=\"11\"><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 z\" fill=\"#777\"/></marker></defs><line x1=\"150\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"310\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"60\" x2=\"190\" y2=\"100\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"310\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"470\" y1=\"120\" x2=\"490\" y2=\"120\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"570\" y1=\"60\" x2=\"570\" y2=\"100\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"730\" y1=\"60\" x2=\"730\" y2=\"100\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"570\" y1=\"140\" x2=\"570\" y2=\"180\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"650\" y1=\"140\" x2=\"590\" y2=\"180\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"730\" y1=\"140\" x2=\"730\" y2=\"180\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"490\" y1=\"200\" x2=\"470\" y2=\"200\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"410\" y1=\"60\" x2=\"410\" y2=\"180\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"140\" x2=\"330\" y2=\"190\" stroke=\"#777\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><rect x=\"10\" y=\"20\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#e9e2d0\" stroke=\"#999\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" fill=\"#222\">MRI (UM, CC0)</text><text x=\"80\" y=\"50\" text-anchor=\"middle\" fill=\"#222\">Dixon water</text><rect x=\"170\" y=\"20\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"240\" y=\"37\" text-anchor=\"middle\" fill=\"#222\">MuscleMap v1.4</text><text x=\"240\" y=\"50\" text-anchor=\"middle\" fill=\"#222\">(pretrained, GPU)</text><rect x=\"330\" y=\"20\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#efe0f2\" stroke=\"#999\"/><text x=\"400\" y=\"37\" text-anchor=\"middle\" fill=\"#222\">Benchmark vs</text><text x=\"400\" y=\"50\" text-anchor=\"middle\" fill=\"#222\">published labels</text><rect x=\"170\" y=\"100\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"240\" y=\"117\" text-anchor=\"middle\" fill=\"#222\">Surface meshes</text><text x=\"240\" y=\"130\" text-anchor=\"middle\" fill=\"#222\">(Flying Edges)</text><rect x=\"330\" y=\"100\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"400\" y=\"117\" text-anchor=\"middle\" fill=\"#222\">Similarity-ICP + TPS</text><text x=\"400\" y=\"130\" text-anchor=\"middle\" fill=\"#222\">bone registration</text><rect x=\"490\" y=\"100\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"560\" y=\"117\" text-anchor=\"middle\" fill=\"#222\">OpenSim 4.5</text><text x=\"560\" y=\"130\" text-anchor=\"middle\" fill=\"#222\">personalized Rajagopal</text><rect x=\"490\" y=\"20\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#e9e2d0\" stroke=\"#999\"/><text x=\"560\" y=\"37\" text-anchor=\"middle\" fill=\"#222\">OpenCap squats</text><text x=\"560\" y=\"50\" text-anchor=\"middle\" fill=\"#222\">(other subject)</text><rect x=\"650\" y=\"20\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#e9e2d0\" stroke=\"#999\"/><text x=\"720\" y=\"37\" text-anchor=\"middle\" fill=\"#222\">UCI sEMG + goniometer</text><text x=\"720\" y=\"50\" text-anchor=\"middle\" fill=\"#222\">(other subject)</text><rect x=\"650\" y=\"100\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"720\" y=\"117\" text-anchor=\"middle\" fill=\"#222\">EMG → activation</text><text x=\"720\" y=\"130\" text-anchor=\"middle\" fill=\"#222\">(1st-order dynamics)</text><rect x=\"490\" y=\"180\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"560\" y=\"197\" text-anchor=\"middle\" fill=\"#222\">Model A: geometric</text><text x=\"560\" y=\"210\" text-anchor=\"middle\" fill=\"#222\">VL deformation</text><rect x=\"650\" y=\"180\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#dbe7f3\" stroke=\"#999\"/><text x=\"720\" y=\"197\" text-anchor=\"middle\" fill=\"#222\">Model B: ArtiSynth</text><text x=\"720\" y=\"210\" text-anchor=\"middle\" fill=\"#222\">VL FEM (Gmsh tets)</text><rect x=\"330\" y=\"180\" width=\"140\" height=\"40\" rx=\"7\" fill=\"#f6dcd6\" stroke=\"#999\"/><text x=\"400\" y=\"197\" text-anchor=\"middle\" fill=\"#222\">Static web demo</text><text x=\"400\" y=\"210\" text-anchor=\"middle\" fill=\"#222\">(Three.js, Pages)</text></svg>"
+ },
+ "validation": {
+  "blocks": [
+   {
+    "title": "Segmentation benchmark (per structure, physical units)",
+    "evidence": "A — independent published annotation",
+    "text": "Dice/IoU/HD95/ASSD on the reference grid (1.154×1.154×1.2 mm). Only semantically compatible labels are scored (38: 36 one-to-one + 2 grouped). The ilium-only pelvis label, plantaris (no reference) and all tendons/ligaments/cartilage (no MuscleMap label) are reported as not evaluable. The two published reference versions themselves agree only to median Dice 0.956 (thin ligaments 0.50–0.70), which bounds interpretable accuracy.",
+    "table": {
+     "headers": [
+      "Variant",
+      "Input",
+      "Mean Dice",
+      "Median Dice",
+      "Median HD95 (mm)",
+      "Median ASSD (mm)",
+      "Median |RVE|"
+     ],
+     "rows": [
+      [
+       "w",
+       "T1 Dixon water (native)",
+       "0.838",
+       "0.855",
+       "5.9",
+       "1.72",
+       "9.4 %"
+      ],
+      [
+       "w_lowres",
+       "T1 Dixon water, degraded 2.3x2.3x3.0 mm",
+       "0.807",
+       "0.819",
+       "5.9",
+       "1.96",
+       "13.1 %"
+      ],
+      [
+       "in_phase",
+       "T1 Dixon in-phase",
+       "0.805",
+       "0.823",
+       "6.3",
+       "2.06",
+       "9.1 %"
+      ],
+      [
+       "w (v0, failed run)",
+       "native, sagittal storage order (chunking bug)",
+       "0.529",
+       "0.597",
+       "39.7",
+       "7.31",
+       "43.8 %"
+      ]
+     ]
+    },
+    "figure": "figures/seg_dice_per_structure.png",
+    "caption": "Per-structure Dice for native, degraded and in-phase inputs.",
+    "download": [
+     "metrics/segmentation_benchmark.csv",
+     "metrics/segmentation_benchmark_v0_sagittal_storage_FAILED.csv"
+    ]
+   },
+   {
+    "title": "Per-structure results (native Dixon water vs degraded)",
+    "evidence": "A — independent published annotation",
+    "table": {
+     "headers": [
+      "Structure",
+      "Tissue",
+      "Ref. volume (mL)",
+      "Dice",
+      "Dice degraded",
+      "HD95 (mm)",
+      "ASSD (mm)",
+      "RVE"
+     ],
+     "rows": [
+      [
+       "Obturator internus",
+       "muscle",
+       "72.0",
+       "0.701",
+       "0.661",
+       "27.8",
+       "4.19",
+       "-35.2 %"
+      ],
+      [
+       "Gemelli + quadratus femoris (grouped)",
+       "muscle",
+       "43.9",
+       "0.708",
+       "0.698",
+       "8.4",
+       "2.62",
+       "0.3 %"
+      ],
+      [
+       "Flexor digitorum longus",
+       "muscle",
+       "34.3",
+       "0.715",
+       "0.656",
+       "5.9",
+       "2.00",
+       "37.8 %"
+      ],
+      [
+       "Adductor brevis",
+       "muscle",
+       "163.7",
+       "0.730",
+       "0.721",
+       "20.3",
+       "3.97",
+       "-37.5 %"
+      ],
+      [
+       "Obturator externus",
+       "muscle",
+       "67.8",
+       "0.737",
+       "0.704",
+       "9.1",
+       "3.10",
+       "-35.1 %"
+      ],
+      [
+       "Popliteus",
+       "muscle",
+       "15.1",
+       "0.738",
+       "0.721",
+       "6.0",
+       "1.94",
+       "44.0 %"
+      ],
+      [
+       "Extensor digitorum longus + extensor hallucis longus (grouped)",
+       "muscle",
+       "79.7",
+       "0.775",
+       "0.762",
+       "6.2",
+       "2.08",
+       "28.0 %"
+      ],
+      [
+       "Pectineus",
+       "muscle",
+       "74.8",
+       "0.788",
+       "0.766",
+       "7.0",
+       "2.49",
+       "-13.1 %"
+      ],
+      [
+       "Tibialis posterior",
+       "muscle",
+       "99.5",
+       "0.789",
+       "0.779",
+       "9.7",
+       "2.25",
+       "23.1 %"
+      ],
+      [
+       "Iliacus",
+       "muscle",
+       "145.2",
+       "0.792",
+       "0.773",
+       "11.8",
+       "2.74",
+       "-0.5 %"
+      ],
+      [
+       "Piriformis",
+       "muscle",
+       "20.5",
+       "0.795",
+       "0.721",
+       "6.9",
+       "1.86",
+       "-17.5 %"
+      ],
+      [
+       "Gluteus minimus",
+       "muscle",
+       "119.5",
+       "0.799",
+       "0.771",
+       "9.9",
+       "2.46",
+       "-17.7 %"
+      ],
+      [
+       "Biceps femoris short head",
+       "muscle",
+       "84.9",
+       "0.801",
+       "0.747",
+       "10.4",
+       "2.29",
+       "-2.6 %"
+      ],
+      [
+       "Fibula",
+       "bone",
+       "35.0",
+       "0.808",
+       "0.757",
+       "3.3",
+       "1.12",
+       "28.5 %"
+      ],
+      [
+       "Flexor hallucis longus",
+       "muscle",
+       "98.5",
+       "0.812",
+       "0.791",
+       "5.8",
+       "2.01",
+       "2.5 %"
+      ],
+      [
+       "Tensor fasciae latae",
+       "muscle",
+       "47.7",
+       "0.821",
+       "0.777",
+       "4.2",
+       "1.58",
+       "-3.0 %"
+      ],
+      [
+       "Psoas major",
+       "muscle",
+       "73.2",
+       "0.839",
+       "0.820",
+       "5.9",
+       "1.75",
+       "-15.4 %"
+      ],
+      [
+       "Gracilis",
+       "muscle",
+       "105.3",
+       "0.842",
+       "0.783",
+       "3.3",
+       "1.25",
+       "-13.0 %"
+      ],
+      [
+       "Sartorius",
+       "muscle",
+       "121.3",
+       "0.848",
+       "0.783",
+       "2.7",
+       "1.23",
+       "-13.6 %"
+      ],
+      [
+       "Gastrocnemius lateral head",
+       "muscle",
+       "182.7",
+       "0.862",
+       "0.826",
+       "5.8",
+       "1.61",
+       "-14.7 %"
+      ],
+      [
+       "Gluteus medius",
+       "muscle",
+       "273.0",
+       "0.876",
+       "0.870",
+       "8.4",
+       "2.13",
+       "5.9 %"
+      ],
+      [
+       "Biceps femoris long head",
+       "muscle",
+       "220.9",
+       "0.878",
+       "0.849",
+       "8.5",
+       "2.06",
+       "-9.3 %"
+      ],
+      [
+       "Peroneus longus",
+       "muscle",
+       "149.1",
+       "0.878",
+       "0.833",
+       "3.8",
+       "1.32",
+       "-2.4 %"
+      ],
+      [
+       "Patella",
+       "bone",
+       "17.2",
+       "0.879",
+       "0.818",
+       "2.3",
+       "1.13",
+       "-14.6 %"
+      ],
+      [
+       "Tibialis anterior",
+       "muscle",
+       "138.3",
+       "0.879",
+       "0.858",
+       "5.8",
+       "1.45",
+       "-4.1 %"
+      ],
+      [
+       "Adductor longus",
+       "muscle",
+       "227.7",
+       "0.881",
+       "0.854",
+       "5.3",
+       "1.99",
+       "-12.4 %"
+      ],
+      [
+       "Semitendinosus",
+       "muscle",
+       "153.0",
+       "0.885",
+       "0.857",
+       "4.0",
+       "1.43",
+       "6.3 %"
+      ],
+      [
+       "Adductor magnus",
+       "muscle",
+       "564.8",
+       "0.886",
+       "0.878",
+       "9.0",
+       "2.48",
+       "7.0 %"
+      ],
+      [
+       "Vastus intermedius",
+       "muscle",
+       "504.4",
+       "0.892",
+       "0.880",
+       "5.9",
+       "1.70",
+       "2.7 %"
+      ],
+      [
+       "Soleus",
+       "muscle",
+       "406.2",
+       "0.893",
+       "0.878",
+       "5.9",
+       "1.68",
+       "9.5 %"
+      ],
+      [
+       "Gastrocnemius medial head",
+       "muscle",
+       "209.1",
+       "0.895",
+       "0.847",
+       "7.4",
+       "1.47",
+       "7.1 %"
+      ],
+      [
+       "Semimembranosus",
+       "muscle",
+       "284.3",
+       "0.897",
+       "0.854",
+       "5.2",
+       "1.62",
+       "-14.6 %"
+      ],
+      [
+       "Rectus femoris",
+       "muscle",
+       "261.1",
+       "0.905",
+       "0.861",
+       "3.5",
+       "1.44",
+       "-5.0 %"
+      ],
+      [
+       "Vastus lateralis",
+       "muscle",
+       "717.2",
+       "0.917",
+       "0.896",
+       "5.8",
+       "1.64",
+       "-7.2 %"
+      ],
+      [
+       "Vastus medialis",
+       "muscle",
+       "435.3",
+       "0.919",
+       "0.898",
+       "3.5",
+       "1.41",
+       "-5.9 %"
+      ],
+      [
+       "Femur",
+       "bone",
+       "397.8",
+       "0.927",
+       "0.911",
+       "2.6",
+       "1.09",
+       "-3.0 %"
+      ],
+      [
+       "Tibia",
+       "bone",
+       "246.1",
+       "0.931",
+       "0.889",
+       "2.6",
+       "0.92",
+       "-1.7 %"
+      ],
+      [
+       "Gluteus maximus",
+       "muscle",
+       "968.0",
+       "0.942",
+       "0.929",
+       "4.9",
+       "1.38",
+       "-7.8 %"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Resolution robustness",
+    "evidence": "A — same model, same protocol",
+    "text": "Physically degraded input (PSF broadening + resampling to 2.31×2.31×3.0 mm): mean Dice 0.838 → 0.807. Dice loss correlates negatively with structure volume (Spearman ρ = -0.39, p = 0.015): small structures lose more.",
+    "figure": "figures/seg_resolution_robustness.png"
+   },
+   {
+    "title": "Surface reconstruction and mesh quality",
+    "evidence": "A/B — published STL as independent target; topology checks",
+    "text": "All 67 reference meshes and 40 predicted meshes are watertight. Median mean distance to the published STL: 0.09 mm (reference labels) vs 1.75 mm (automatic). Web meshes are decimated copies (max mean deviation 0.09 mm).",
+    "download": [
+     "metrics/mesh_qa.csv"
+    ]
+   },
+   {
+    "title": "Functional registration (generic Rajagopal bones → MRI bones)",
+    "evidence": "A for landmark checks, B for fit residuals",
+    "text": "Independent landmarks (not used in fitting): hip joint centre 9.7 mm (femoral-head sphere radius 22.0 mm), knee 5.4 mm, ankle 4.2 mm. Last column: residual between the OpenSim joint model (fitted to the MRI pose, proximal→distal) and the registered bone frames.",
+    "table": {
+     "headers": [
+      "Body",
+      "Scale",
+      "ICP RMS (mm)",
+      "Similarity mean dist (mm)",
+      "TPS mean dist (mm)",
+      "TPS hold-out (mm)",
+      "MRI-pose residual (mm / °)"
+     ],
+     "rows": [
+      [
+       "pelvis",
+       "0.958",
+       "3.52",
+       "partial target",
+       "partial target",
+       "1.43",
+       "0.0 / 0.0"
+      ],
+      [
+       "femur_r",
+       "0.976",
+       "3.25",
+       "3.05",
+       "0.87",
+       "1.10",
+       "0.0 / 0.0"
+      ],
+      [
+       "tibia_r",
+       "0.985",
+       "2.99",
+       "2.81",
+       "1.27",
+       "1.34",
+       "8.0 / 11.9"
+      ],
+      [
+       "patella_r",
+       "0.869",
+       "1.39",
+       "1.55",
+       "0.56",
+       "0.22",
+       "14.4 / 20.6"
+      ],
+      [
+       "talus_r",
+       "1.155",
+       "2.31",
+       "2.42",
+       "0.83",
+       "0.37",
+       "35.5 / 38.3"
+      ],
+      [
+       "calcn_r",
+       "0.979",
+       "3.43",
+       "partial target",
+       "partial target",
+       "1.39",
+       "85.9 / 40.1"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Motion pipeline reproduction (OpenCap squats)",
+    "evidence": "B — reproduces the published processing, not mocap validation",
+    "text": "OpenSim Setup_IK_shoulder.xml on the published marker trajectories with the published scaled model reproduces the published joint angles (RMSE ≤ 0.33°, 198 frames). Raw-video pose estimation could not be re-run (calibration trial failed in the public session).",
+    "table": {
+     "headers": [
+      "Coordinate",
+      "RMSE vs published IK (°)"
+     ],
+     "rows": [
+      [
+       "hip_flexion_r",
+       "0.333"
+      ],
+      [
+       "hip_adduction_r",
+       "0.081"
+      ],
+      [
+       "hip_rotation_r",
+       "0.097"
+      ],
+      [
+       "knee_angle_r",
+       "0.331"
+      ],
+      [
+       "ankle_angle_r",
+       "0.187"
+      ],
+      [
+       "pelvis_tilt",
+       "0.160"
+      ],
+      [
+       "hip_flexion_l",
+       "0.245"
+      ],
+      [
+       "knee_angle_l",
+       "0.150"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "sEMG processing evidence",
+    "evidence": "C — descriptive; no independent activation ground truth",
+    "text": "Mains interference detected (60 Hz peak/neighbour ratio 38.5 in VM) → notch applied by rule. VM activation correlates with the seated gravitational demand cos(knee) (r = 0.73 at zero lag; max 0.83 at 290 ms). BF/ST are at noise level (~3 µV RMS) during the task.",
+    "figure": "figures/emg_processing.png"
+   },
+   {
+    "title": "FEM numerical verification — fibre-reinforced beam",
+    "evidence": "B — analytic reference",
+    "table": {
+     "headers": [
+      "Activation",
+      "Reaction (N)",
+      "Analytic σ·a·A (N)",
+      "Error"
+     ],
+     "rows": [
+      [
+       "0.10",
+       "11.99",
+       "12.0",
+       "0.06 %"
+      ],
+      [
+       "0.25",
+       "29.97",
+       "30.0",
+       "0.12 %"
+      ],
+      [
+       "0.50",
+       "59.87",
+       "60.0",
+       "0.22 %"
+      ],
+      [
+       "0.75",
+       "89.71",
+       "90.0",
+       "0.32 %"
+      ],
+      [
+       "1.00",
+       "119.49",
+       "120.0",
+       "0.42 %"
+      ]
+     ]
+    },
+    "text": "Mesh refinement (res 2→6): reaction 59.51→59.88 N at a=0.5. Volume error scales with 1/κ (8.6 % at κ=5·10⁵ Pa, 0.5 % at 10⁷, 0.05 % at 10⁸). A traction-free distal end inverts elements for a ≥ 0.1 (unloaded shortening), motivating a compliant tendon/aponeurosis boundary."
+   },
+   {
+    "title": "MRI-derived vastus lateralis FEM (ArtiSynth) — fixed pose activation",
+    "evidence": "B — numerical consistency only; in-vivo accuracy unvalidated",
+    "table": {
+     "headers": [
+      "Activation",
+      "Tendon force (N)",
+      "Volume change",
+      "Max displacement (mm)",
+      "min det F",
+      "Max node speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.00",
+       "0.0",
+       "0.000 %",
+       "0.0",
+       "1.000",
+       "1.4e-15"
+      ],
+      [
+       "0.05",
+       "36.3",
+       "0.037 %",
+       "22.8",
+       "0.834",
+       "6.2e-10"
+      ],
+      [
+       "0.10",
+       "70.8",
+       "0.072 %",
+       "30.5",
+       "0.747",
+       "4.5e-11"
+      ],
+      [
+       "0.20",
+       "136.0",
+       "0.138 %",
+       "38.2",
+       "0.642",
+       "2.3e-13"
+      ],
+      [
+       "0.30",
+       "197.5",
+       "0.200 %",
+       "42.5",
+       "0.573",
+       "3.2e-13"
+      ],
+      [
+       "0.50",
+       "311.7",
+       "0.315 %",
+       "47.5",
+       "0.484",
+       "4.9e-13"
+      ],
+      [
+       "0.75",
+       "439.8",
+       "0.442 %",
+       "51.2",
+       "0.410",
+       "6.8e-13"
+      ],
+      [
+       "1.0",
+       "diverged",
+       "—",
+       "—",
+       "—",
+       "1 inverted elements"
+      ],
+      [
+       "1.0_retry",
+       "diverged",
+       "—",
+       "—",
+       "—",
+       "1 inverted elements"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "FEM parameter and mesh sensitivity (a = 0.2)",
+    "evidence": "B",
+    "table": {
+     "headers": [
+      "Run",
+      "Tendon force (N)",
+      "Volume change",
+      "Max displacement (mm)",
+      "min det F"
+     ],
+     "rows": [
+      [
+       "sens_c10_5000",
+       "127.3",
+       "0.131 %",
+       "32.6",
+       "0.685"
+      ],
+      [
+       "sens_c10_20000",
+       "110.1",
+       "0.117 %",
+       "25.8",
+       "0.736"
+      ],
+      [
+       "sens_kappa_1e8",
+       "138.5",
+       "0.013 %",
+       "23.9",
+       "0.892"
+      ],
+      [
+       "sens_ktendon_5e4",
+       "134.0",
+       "0.134 %",
+       "41.3",
+       "0.655"
+      ],
+      [
+       "sens_ktendon_1e6",
+       "136.6",
+       "0.138 %",
+       "37.0",
+       "0.637"
+      ],
+      [
+       "mesh_h10_a0.2",
+       "diverged",
+       "—",
+       "—",
+       "149 inverted elements"
+      ],
+      [
+       "mesh_h4_a0.2",
+       "135.4",
+       "0.137 %",
+       "42.3",
+       "0.457"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Passive knee flexion: FEM vs geometric model",
+    "evidence": "C — model-to-model comparison, no dynamic ground truth",
+    "table": {
+     "headers": [
+      "Knee (°)",
+      "FEM passive tendon force (N)",
+      "FEM volume change",
+      "FEM max displacement (mm)",
+      "|A−B| RMS / max (mm)"
+     ],
+     "rows": [
+      [
+       "10",
+       "3.5",
+       "0.004 %",
+       "8.4",
+       "2.8 / 5.0"
+      ],
+      [
+       "20",
+       "8.1",
+       "0.009 %",
+       "16.4",
+       "5.1 / 8.8"
+      ],
+      [
+       "30",
+       "13.5",
+       "0.016 %",
+       "24.0",
+       "6.9 / 11.6"
+      ],
+      [
+       "40",
+       "19.6",
+       "0.023 %",
+       "31.2",
+       "8.2 / 14.2"
+      ],
+      [
+       "50",
+       "25.7",
+       "0.031 %",
+       "37.8",
+       "9.3 / 16.7"
+      ],
+      [
+       "60",
+       "31.8",
+       "0.039 %",
+       "43.9",
+       "10.3 / 18.8"
+      ],
+      [
+       "70",
+       "37.0",
+       "0.046 %",
+       "49.4",
+       "11.1 / 20.5"
+      ],
+      [
+       "80",
+       "41.1",
+       "0.051 %",
+       "54.1",
+       "11.7 / 21.7"
+      ],
+      [
+       "90",
+       "43.7",
+       "0.055 %",
+       "58.1",
+       "12.3 / 22.4"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Runtime and web assets",
+    "evidence": "B — measured",
+    "text": "MuscleMap inference on one H100: 46 s (native), 11 s (degraded). Geometric model: 6.0 ms/frame (Python, CPU). FEM: ~20 s per activation state, ~100 s for a 0–90° passive sweep (8 CPU cores). Web demo: 2.9 MB to the first interactive anatomy view, 15.1 MB in total; 161,233 triangles in the initial scene. Browser frame rates on an integrated-GPU laptop were NOT measured in this environment."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "rq": "RQ1",
+   "title": "Individualized 3-D muscle reconstruction",
+   "category": "A — independent annotation",
+   "doc": "docs/01_anatomical_reconstruction.md",
+   "questions": [
+    "How can bones, muscles, and tendons be segmented from CT/MRI?",
+    "How can surfaces and spatial structure be reconstructed in 3-D?",
+    "How can blurred boundaries, poorly separated tissues and limited resolution be handled?",
+    "How can anatomical correctness be established beyond visual similarity?"
+   ],
+   "problem": "Obtain subject-specific bone/muscle/tendon geometry from one MRI without training.",
+   "method": "Pretrained MuscleMap v1.4 (2-D residual UNet, slice-wise) on the Dixon water image; label-preserving surface extraction (VTK discrete Flying Edges + windowed-sinc); published tendon labels where no model exists (hybrid anatomy, labelled).",
+   "io": "NIfTI 420×923×176 @1.154×1.154×1.2 mm (LPS) → label map (113 labels) → per-structure watertight surfaces (VTP, mm) → web GLB (m).",
+   "why": "Contrast-agnostic, openly licensed (MIT), covers thigh and leg muscles individually; Flying Edges is a deterministic, topology-consistent isosurface.",
+   "implemented": "Full ingestion with voxel-exact verification, inference on 3 inputs, per-structure benchmark, 107 meshes with QA, distance to published STL.",
+   "observed": "A first run failed (mean Dice 0.53) because the tool chunks along the last stored axis (sagittal storage) — an interface bug, fixed by lossless reorientation. After the fix: mean Dice 0.838, VL 0.917; smallest for small deep muscles (obturator internus 0.70, popliteus 0.74).",
+   "evidence": "Per-structure Dice/HD95/ASSD; degradation lowers Dice by 0.031 on average with stronger losses for small structures (Spearman ρ=-0.39); two published reference versions differ (median Dice 0.956; ligaments 0.50–0.70) — the reference itself is uncertain at thin boundaries.",
+   "limitation": "No automatic tendon/ligament segmentation; correctness of topology/attachments is not established by Dice alone; single scanner/subject.",
+   "future": "Region-specific tendon models trained on labelled MRI; boundary/SDF-aware 3-D segmentation for anisotropic data; topology priors (adjacency graph) as post-hoc checks."
+  },
+  {
+   "rq": "RQ2",
+   "title": "Multimodal fusion and motion driving",
+   "category": "B — reproducibility; C for transfer",
+   "doc": "docs/02_multimodal_fusion.md",
+   "questions": [
+    "How can video, EMG and 3-D anatomy be aligned in space and time?",
+    "How can activation be estimated from sEMG and related to contraction?",
+    "How can skeletal motion be estimated from video?",
+    "How can motion, activation and deformation be integrated in one dynamic model?"
+   ],
+   "problem": "Drive the MRI anatomy with joint motion and muscle activation on one timeline.",
+   "method": "Bone-wise similarity ICP + 3-D TPS maps the Rajagopal OpenSim model onto the MRI bones; OpenCap IK joint angles re-targeted by coordinates; sEMG → envelope → first-order activation; all on one clock.",
+   "io": "MRI bone surfaces (mm, LPS) + generic osim → personalized osim (m); q(t) (deg) → body transforms T(t), MTU length; EMG (mV, 1 kHz) → a(t)∈[0,1] (50 Hz).",
+   "why": "Joint-coordinate transfer avoids fitting mismatched markers of a different person; TPS personalizes attachment priors smoothly; activation dynamics separates excitation from activation.",
+   "implemented": "Registration with independent landmark checks, hierarchical MRI-pose fit, OpenSim IK reproduction, two transferred sequences, EMG pipeline with 60 Hz notch decision and sensitivity.",
+   "observed": "HJC error 9.7 mm before replacing it by the image-derived sphere fit; IK reproduction ≤0.33°; MRI-pose residuals reveal knee/foot joint-model limits (tibia 8.0 mm / 11.9°). Personalization changes the VL MTU length by only 1.7 mm vs the scaled generic model.",
+   "evidence": "Landmark errors (A), IK RMSE (B), EMG notch rule + gravity-demand correlation (C, descriptive).",
+   "limitation": "No same-subject video/EMG; no clock synchronization problem could be studied between devices; activation is not force.",
+   "future": "Same-session acquisition (video + sEMG + dynamometer), EMG-driven calibration (e.g. CEINMS), knee model with axial rotation, MRI-based tibiofemoral kinematics."
+  },
+  {
+   "rq": "RQ3",
+   "title": "Realistic muscle deformation",
+   "category": "B — numerical verification; C — illustrative",
+   "doc": "docs/03_muscle_deformation.md",
+   "questions": [
+    "How can volume change, bulging, fibre re-orientation and sliding be modelled?",
+    "Which problems suit skinning, blend shapes, neural models and FEM?",
+    "How can realism, efficiency and real-time display be balanced?",
+    "How can deformation models be trained/validated without dynamic MRI?"
+   ],
+   "problem": "Deform the MRI-derived vastus lateralis with skeletal pose and activation.",
+   "method": "Model A: attachment-aware blend skinning with an exact incompressibility constraint (skeleton-driven only). Model B: ArtiSynth FEM (Mooney–Rivlin matrix + Blemker muscle, Laplacian fibre prior, compliant tendon, OpenSim-driven boundary).",
+   "io": "VL surface (1,502 vertices) / tets (Gmsh), femur & patella transforms, a(t) → deformed vertices, volume, tendon force, det F.",
+   "why": "A is fast (ms/frame) and interpretable; B represents activation-dependent mechanics. Both share one surface topology for direct comparison.",
+   "implemented": "A for 2 motion sequences + knee sweep; B: beam verification, activation sweep, knee sweeps (passive, active, with femur contact), parameter and mesh sensitivity.",
+   "observed": "Unloaded activation inverts elements → tendon compliance required. VL tendon force rises 36→440 N (a 0.05→0.75) with volume change ≤0.44 %; the isolated muscle shows large displacements (under-constrained). A vs B passive difference: RMS 12.3 mm at 90°.",
+   "evidence": "Analytic beam force within 0.4 %; time-step independence; quasi-static node speeds; sensitivity tables.",
+   "limitation": "No fascia/neighbour contact or sliding; a=1.0 diverged; fibre field and material are priors; no in-vivo deformation validation.",
+   "future": "Multi-muscle FEM with sliding contact and fascia; FEM-supervised neural surrogate conditioned on pose/activation/shape for real time; validation by ultrasound + dynamometry."
+  },
+  {
+   "rq": "RQ4",
+   "title": "Validation and generalization",
+   "category": "A/B/C separated explicitly",
+   "doc": "docs/04_validation_generalization.md",
+   "questions": [
+    "How can agreement between predicted and real motion be established?",
+    "Which metrics separately evaluate anatomy, motion, deformation and physiology?",
+    "How can future models generalize across anatomy, body size and movement?"
+   ],
+   "problem": "Separate independent validation from numerical verification and illustration.",
+   "method": "Evidence categories A/B/C attached to every result; metrics per layer (Dice/HD95/ASSD/RVE; landmark errors; IK RMSE; volume/attachment/detF/force; EMG descriptive checks).",
+   "io": "All metrics machine-readable in results/ and downloadable on this page.",
+   "why": "A single Dice or a plausible animation cannot establish functional correctness; each layer needs its own reference.",
+   "implemented": "Automated benchmark, registration checks, IK reproduction, FEM verification suite, web data contract tests.",
+   "observed": "Most evidence for deformation is Category B/C: no measured deformation of this subject exists.",
+   "evidence": "See section F.",
+   "limitation": "One subject: no generalization claim.",
+   "future": "Multi-subject cohort with same-session MRI/video/EMG/ultrasound; leave-subject-out evaluation; shape-conditioned surrogates; reporting by anatomy, body size and task."
+  }
+ ],
+ "limitations": {
+  "items": [
+   {
+    "title": "No same-subject multimodal data",
+    "text": "MRI, motion (OpenCap) and EMG (UCI) come from three different people; all motion/activation is cross-subject transfer."
+   },
+   {
+    "title": "Segmentation labels",
+    "text": "MuscleMap has no tendon/ligament/cartilage labels; EDL+EHL and gemelli+quadratus femoris are merged; the pelvis label is ilium-only."
+   },
+   {
+    "title": "Attachment regions",
+    "text": "Proximal/distal VL regions are contact proxies (≤2.5 mm from femur/tendon), not image-confirmed insertions; OpenSim path points are atlas priors warped by TPS."
+   },
+   {
+    "title": "Fibre architecture",
+    "text": "Laplacian rule-based fibre field; no DTI; pennation not individualized."
+   },
+   {
+    "title": "Material parameters",
+    "text": "Passive matrix (c10) and tendon stiffness are order-of-magnitude priors with sensitivity analysis; Blemker active/fibre parameters are ArtiSynth defaults following Blemker et al. 2005."
+   },
+   {
+    "title": "FEM scope",
+    "text": "Single isolated muscle: no fascia lata/ITB, no muscle–muscle contact or sliding; large displacements (≥2 cm at a=0.05) indicate under-constraint; full activation (a=1.0) diverged."
+   },
+   {
+    "title": "No dynamic ground truth",
+    "text": "No dynamic MRI/ultrasound of the subject: deformation results are numerically verified (Category B) or illustrative (Category C), not validated in vivo."
+   },
+   {
+    "title": "Foot and knee joint models",
+    "text": "MRI-pose residuals (tibia ~8 mm/12°, foot >30 mm) show that the generic 1-DOF knee and pin ankle/subtalar joints do not reproduce the subject's bone configuration."
+   },
+   {
+    "title": "Generalization",
+    "text": "One anatomical case: cross-subject generalization is designed (see docs/04) but not demonstrated."
+   },
+   {
+    "title": "Browser playback",
+    "text": "Precomputed states only; knee/activation controls snap to computed states; no interpolation beyond them."
+   }
+  ],
+  "acquisition": [
+   {
+    "what": "Static high-resolution MRI (3D T1/Dixon, ≤1 mm) of the same subject",
+    "why": "anatomy, segmentation reference, attachment visibility",
+    "priority": "1 (have, other subject)"
+   },
+   {
+    "what": "Calibrated multi-view RGB video + markers in the same session",
+    "why": "video-motion validation against mocap for the MRI subject",
+    "priority": "1"
+   },
+   {
+    "what": "Synchronized sEMG incl. vastus lateralis + MVC trials",
+    "why": "subject-specific excitation, MVC normalization",
+    "priority": "1"
+   },
+   {
+    "what": "Isometric dynamometry at fixed knee angles, several contraction levels",
+    "why": "activation→force calibration (e.g. CEINMS), FEM force check",
+    "priority": "1"
+   },
+   {
+    "what": "B-mode ultrasound of VL thickness / pennation / fascicle length at the same contractions",
+    "why": "local deformation validation without dynamic MRI",
+    "priority": "1"
+   },
+   {
+    "what": "DTI of the thigh",
+    "why": "subject-specific fibre directions instead of the Laplacian prior",
+    "priority": "2"
+   },
+   {
+    "what": "Multi-pose (or dynamic) MRI at 2–3 knee angles",
+    "why": "validation of whole-muscle 3-D deformation and attachment sliding",
+    "priority": "2"
+   },
+   {
+    "what": "Shear-wave elastography (relaxed/active)",
+    "why": "passive/active material priors",
+    "priority": "3"
+   }
+  ]
+ },
+ "motion": {
+  "sequences": [
+   {
+    "id": "opencap_squats",
+    "label": "Squats — OpenCap public session (video-derived IK), transferred to the MRI subject",
+    "file": "motion/opencap_squats.json",
+    "provenance": [
+     "measured_motion",
+     "cross_subject_transfer"
+    ],
+    "n_frames": 198,
+    "duration_s": 3.2833333
+   },
+   {
+    "id": "uci_seated_extension",
+    "label": "Seated knee extension — UCI sEMG dataset subject N1 (goniometer)",
+    "file": "motion/uci_seated_extension.json",
+    "provenance": [
+     "measured_motion",
+     "cross_subject_transfer"
+    ],
+    "n_frames": 765,
+    "duration_s": 15.28
+   }
+  ]
+ },
+ "deformation_intro": "<p>Four ways to deform muscle, and what this demo actually contains:</p><ul><li><b>Skeletal animation</b> moves bones rigidly (section D) — no soft-tissue mechanics.</li><li><b>Model A — geometric</b>: attachment-aware blend skinning driven only by the skeleton, plus an exact volume constraint. It does <em>not</em> respond to activation; no phenomenological bulging is added.</li><li><b>Model B — FEM (ArtiSynth)</b>: precomputed quasi-static states of a near-incompressible, activation-driven finite element model. Controls snap to computed states; this is a cached viewer, not a live solver.</li><li><b>Neural surrogates</b> (future work): would be trained on FEM states like these to run in real time — none are used here.</li></ul>",
+ "fallback_figures": {
+  "anatomy-body": "figures/render_anatomy.png",
+  "motion-body": "figures/render_motion.png",
+  "deform-body": "figures/render_deformation.png"
+ },
+ "repro": {
+  "repository": "https://github.com/siyuan-mei/MIM-DT",
+  "version": "V1.0",
+  "commit": "7b5e7ad2ba94926d1e63111df53b1452475edc98",
+  "build_time": "2026-12-03 05:01 UTC (data export)",
+  "containers": [
+   "mimdt-imaging (PyTorch 2.4.1, MONAI 1.3.2, VTK 9.3.1, gmsh 4.13.1)",
+   "mimdt-opensim (OpenSim 4.5.2)",
+   "mimdt-artisynth (artisynth_core 0c5c573, JDK 17)",
+   "node 20.18.1",
+   "playwright 1.49.1"
+  ],
+  "datasets": [
+   "UM lower-limb MRI doi:10.22452/RD/5T6TZ7 v1.2 (CC0)",
+   "OpenCap public session 7272a71a (derived angles only)",
+   "UCI EMG Lower Limb doi:10.24432/C5ZW3P (CC BY 4.0)"
+  ],
+  "models": [
+   "MuscleMap 35a2138 + weights v1.4 (MIT)",
+   "Rajagopal 2016 via Stansfield TPS template (reference use)",
+   "OpenCap IK setup (Apache-2.0)"
+  ],
+  "licenses": "MIM-DT code: publicly viewable, All Rights Reserved. Third-party: see THIRD_PARTY_NOTICES.md",
+  "commands": [
+   "source env.sh",
+   "sbatch slurm/cpu.sbatch img scripts/01_ingest_um.py",
+   "sbatch slurm/gpu.sbatch scripts/02_musclemap_infer.py",
+   "sbatch slurm/cpu.sbatch img scripts/03_benchmark_segmentation.py   # … 04–12, see docs/environment_setup.md",
+   "bash scripts/web_local.sh build   # static site → web/dist"
+  ]
+ },
+ "web_assets": {
+  "initial_bytes": 3017132,
+  "total_bytes": 15820259
+ }
+}

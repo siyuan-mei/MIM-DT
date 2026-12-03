@@ -4,7 +4,7 @@ Bootstrap: docker
 From: dockerhub-mirror.rrze.uni-erlangen.de/pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
 
 %environment
-    export VTK_DEFAULT_OPENGL_WINDOW=vtkOSOpenGLRenderWindow
+    # off-screen rendering: run scripts under xvfb-run (VTK 9.3 wheels have no runtime OSMesa selection)
     export MPLBACKEND=Agg
     export PYTHONNOUSERSITE=1
 
@@ -12,7 +12,7 @@ From: dockerhub-mirror.rrze.uni-erlangen.de/pytorch/pytorch:2.4.1-cuda12.1-cudnn
     export DEBIAN_FRONTEND=noninteractive
     apt-get update && apt-get install -y --no-install-recommends \
         libgl1 libglu1-mesa libosmesa6 libegl1 libxrender1 libxext6 libxcursor1 libxft2 libxinerama1 \
-        libgomp1 git ca-certificates && rm -rf /var/lib/apt/lists/*
+        libgomp1 git ca-certificates xvfb xauth && rm -rf /var/lib/apt/lists/*
     pip install --no-cache-dir \
         monai==1.3.2 numpy==1.24.4 nibabel==5.2.1 scikit-learn==1.3.2 pandas==2.0.3 \
         scikit-image==0.21.0 transforms3d==0.4.2 tqdm==4.67.1 matplotlib==3.9.4 psutil==6.1.1 \

@@ -307,6 +307,22 @@ def main():
         curves["generic_scaled"].append(float(gmodel.getMuscles().get("vaslat_r").getLength(gstate)))
         curves["personalized_moment_arm_m"].append(float(model.getMuscles().get("vaslat_r").getGeometryPath().computeMomentArm(state, model.getCoordinateSet().get("knee_angle_r"))))
     rep["vl_mtu_curves"] = curves
+    # ---- reference (MRI-pose) FK body transforms and knee sweep of the patella relative to the femur ----
+    set_q(model, state, q_mri)
+    ref_bodies = {b: T_of(model.getBodySet().get(b), state)[:3, :].round(8).tolist() for b in EXPORT_BODIES}
+    sweep = {"knee_deg": [], "patella_in_femur": [], "tibia_in_femur": [], "vl_mtu_length_m": [],
+             "note": "FK of the personalized model with hip/ankle at MRI-pose values; transforms are 3x4 row-major, femur frame"}
+    for kd in np.arange(0.0, 120.01, 2.5):
+        q = dict(q_mri); q["knee_angle_r"] = math.radians(kd); set_q(model, state, q)
+        Tf = T_of(model.getBodySet().get("femur_r"), state); Tfi = np.linalg.inv(Tf)
+        sweep["knee_deg"].append(float(kd))
+        sweep["patella_in_femur"].append((Tfi @ T_of(model.getBodySet().get("patella_r"), state))[:3, :].round(8).tolist())
+        sweep["tibia_in_femur"].append((Tfi @ T_of(model.getBodySet().get("tibia_r"), state))[:3, :].round(8).tolist())
+        sweep["vl_mtu_length_m"].append(float(model.getMuscles().get("vaslat_r").getLength(state)))
+    sweep["reference_pose_bodies"] = ref_bodies; sweep["knee_mri_deg"] = math.degrees(q_mri["knee_angle_r"])
+    json.dump(sweep, open(OUT / "knee_sweep.json", "w"), indent=1)
+    for f in ["motion_opencap_squats.json", "motion_uci_seated_extension.json"]:
+        d = json.load(open(OUT / f)); d["reference_pose_bodies"] = ref_bodies; json.dump(d, open(OUT / f, "w"))
     rep["vl_mtu_personalized_minus_generic_mm"] = {"mean": float(np.mean(np.subtract(curves["personalized"], curves["generic_scaled"])) * 1000),
                                                    "max_abs": float(np.max(np.abs(np.subtract(curves["personalized"], curves["generic_scaled"]))) * 1000)}
     json.dump(rep, open(OUT / "opensim_report.json", "w"), indent=1)

@@ -6,10 +6,11 @@ export MIMDT_MODELS=${MIMDT_MODELS:-$MIMDT_ROOT/../../models/mimdt}  # pinned co
 export MIMDT_ENV_DIR=${MIMDT_ENV_DIR:-$MIMDT_ROOT/../../envs/mimdt} # SIF images
 export MIMDT_WORK=${MIMDT_WORK:-${WORK:-$MIMDT_ROOT/work}/mimdt}    # extracted data, externals, heavy intermediates
 export MIMDT_EXTERNAL=${MIMDT_EXTERNAL:-$MIMDT_WORK/external}
-export SIF_IMG=$MIMDT_ENV_DIR/mimdt-imaging.sif
+export SIF_IMG=$MIMDT_ENV_DIR/mimdt-imaging-v2.sif   # v2 = v1 + xvfb (identical Python pins); v1 produced the 2026-12-03 P1-P3 results
 export SIF_OSIM=$MIMDT_ENV_DIR/mimdt-opensim.sif
 export SIF_ARTI=$MIMDT_ENV_DIR/mimdt-artisynth.sif
 export SIF_NODE=$MIMDT_ENV_DIR/mimdt-node.sif
+export SIF_PW=$MIMDT_ENV_DIR/mimdt-playwright.sif
 export PIP_CACHE_DIR=$MIMDT_WORK/cache/pip XDG_CACHE_HOME=$MIMDT_WORK/cache \
        HF_HOME=$MIMDT_WORK/cache/hf TORCH_HOME=$MIMDT_WORK/cache/torch \
        npm_config_cache=$MIMDT_WORK/cache/npm MPLCONFIGDIR=$MIMDT_WORK/cache/mpl

@@ -22,7 +22,8 @@ from mimdt import ROOT
 from mimdt import meshing as M
 
 WM = Path(os.environ["MIMDT_WORK"]) / "meshes" / "reference"
-OUTW = Path(os.environ["MIMDT_WORK"]) / "fem" / "vl"
+SUFFIX = os.environ.get("VL_SUFFIX", "")
+OUTW = Path(os.environ["MIMDT_WORK"]) / "fem" / f"vl{SUFFIX}"
 OUTR = ROOT / "results" / "deformation"
 M_LPS2G = np.array([[0, -1, 0], [0, 0, 1], [-1, 0, 0]], float)
 TARGET_TRIS = int(os.environ.get("VL_TRIS", 3000))
@@ -141,7 +142,7 @@ def main():
            "fibres": {"method": "Laplace-Dirichlet field u (0 proximal, 1 distal), direction = grad(u)/|grad(u)|",
                       "provenance": "atlas_prior / rule-based (no DTI)", "grad_norm_p05_p95": [float(np.percentile(gnorm, 5)), float(np.percentile(gnorm, 95))]},
            "frame": "ground (x anterior, y superior, z right), m; origin = registered pelvis origin", "runtime_s": round(time.time() - t0, 1)}
-    json.dump(rep, open(OUTR / "vl_volume_mesh.json", "w"), indent=1)
+    json.dump(rep, open(OUTR / f"vl_volume_mesh{SUFFIX}.json", "w"), indent=1)
     print(json.dumps(rep, indent=1))
 
 

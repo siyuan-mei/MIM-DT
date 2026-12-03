@@ -1,7 +1,7 @@
 // Post-build verification: required files exist, manifest references resolve, report sizes.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = (process.env.MIMDT_DIST ? process.env.MIMDT_DIST.replace(/\/?$/, '/') : new URL('../dist/', import.meta.url).pathname);
 const must = ['index.html', 'demo-data/manifest.json'];
 let ok = true;
 for (const f of must) if (!existsSync(join(dist, f))) { console.error('MISSING', f); ok = false; }

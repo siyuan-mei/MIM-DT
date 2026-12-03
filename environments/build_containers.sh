@@ -9,16 +9,18 @@ mkdir -p "$MIMDT_ENV_DIR" "$BUILD_TMP"
 export APPTAINER_TMPDIR=$BUILD_TMP APPTAINER_CACHEDIR=$BUILD_TMP/cache
 build() {
   local name=$1
-  if [ "$name" = node ]; then
+  if [ "$name" = playwright ]; then
+    apptainer pull --force "$MIMDT_ENV_DIR/mimdt-playwright.sif" docker://mcr.microsoft.com/playwright:v1.49.1-jammy
+  elif [ "$name" = node ]; then
     apptainer pull --force "$MIMDT_ENV_DIR/mimdt-node.sif" \
       docker://dockerhub-mirror.rrze.uni-erlangen.de/library/node:20.18.1-bookworm-slim
   else
     local extra=""
     # opensim/conda builds need no apt; the injected fakeroot daemon fails on Helma for them
     [ "$name" = opensim ] && extra="--ignore-fakeroot-command"
-    apptainer build --force $extra "$MIMDT_ENV_DIR/mimdt-$name.sif" "$HERE/mimdt-$name.def"
+    apptainer build --force $extra "$MIMDT_ENV_DIR/mimdt-$name${SIF_SUFFIX:-}.sif" "$HERE/mimdt-$name.def"
   fi
-  sha256sum "$MIMDT_ENV_DIR/mimdt-$name.sif" | tee "$MIMDT_ENV_DIR/mimdt-$name.sif.sha256"
+  sha256sum "$MIMDT_ENV_DIR/mimdt-$name${SIF_SUFFIX:-}.sif" | tee "$MIMDT_ENV_DIR/mimdt-$name${SIF_SUFFIX:-}.sif.sha256"
 }
 target=${1:-all}
 if [ "$target" = all ]; then for n in imaging opensim artisynth node; do build $n; done; else build "$target"; fi

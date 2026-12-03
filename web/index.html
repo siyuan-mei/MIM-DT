@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIM-DT — Multimodal Individualized Muscle Digital Twin</title>
+  <meta name="description" content="MIM-DT V1.0: training-free proof of concept of an individualized muscle digital twin from MRI, video-derived motion and sEMG." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='8' ry='14' fill='%23b5483f'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="brand"><span class="logo"></span><div><strong>MIM-DT</strong><span class="ver">V1.0 · training-free proof of concept</span></div></div>
+      <nav>
+        <a href="#overview">Overview</a><a href="#anatomy">Anatomy</a><a href="#mri">MRI</a><a href="#motion">Motion &amp; EMG</a>
+        <a href="#deformation">Deformation</a><a href="#validation">Validation</a><a href="#findings">Research questions</a>
+        <a href="#limitations">Limitations</a><a href="#repro">Reproducibility</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview"><div id="overview-body"><p class="muted">Loading…</p></div></section>
+    <section id="anatomy"><h2>B · Interactive anatomy explorer</h2><p class="lede" id="anatomy-lede"></p><div id="anatomy-body"></div></section>
+    <section id="mri"><h2>C · MRI and segmentation inspector</h2><p class="lede">Real slices of the T1 VIBE Dixon water image with the published reference annotation and the fully automatic MuscleMap prediction. Reference-assisted geometry is never shown as automatic segmentation.</p><div id="mri-body"></div></section>
+    <section id="motion"><h2>D · Motion and physiological signals</h2><p class="lede">One playback clock drives the skeleton, the deforming vastus lateralis and every signal panel. Motion and EMG come from <em>other</em> people than the MRI subject — this is a cross-subject transfer, labelled as such.</p><div id="motion-body"></div></section>
+    <section id="deformation"><h2>E · Muscle deformation laboratory</h2><div id="deform-intro"></div><div id="deform-body"></div></section>
+    <section id="validation"><h2>F · Experimental validation</h2><div id="validation-body"></div></section>
+    <section id="findings"><h2>G · Research questions and findings</h2><div id="findings-body"></div></section>
+    <section id="limitations"><h2>H · Limitations and future work</h2><div id="limitations-body"></div></section>
+    <section id="repro"><h2>I · Reproducibility</h2><div id="repro-body"></div></section>
+  </main>
+  <footer class="site"><div class="wrap" id="footer"></div></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

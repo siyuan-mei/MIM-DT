@@ -1,0 +1,88 @@
+{
+ "source": "UCI EMG dataset in Lower Limb (doi:10.24432/C5ZW3P, CC BY 4.0), file N_TXT/1Nsen.txt",
+ "fs_hz": 1000.0,
+ "duration_s": 15.299,
+ "n_samples": 15300,
+ "knee_goniometer_deg": {
+  "min": 20.7,
+  "max": 75.2
+ },
+ "provenance": [
+  "measured_emg",
+  "measured_motion",
+  "cross_subject_transfer"
+ ],
+ "channels": {
+  "RF": {
+   "raw_rms_mV": 0.01809403470157953,
+   "peak_envelope_mV": 0.04220072552822338,
+   "median_power_freq_hz": 49.8046875,
+   "power_frac_below_20hz": 0.013721806111648662,
+   "power_frac_above_450hz": 5.4208492558347415e-05
+  },
+  "BF": {
+   "raw_rms_mV": 0.0034163788989006356,
+   "peak_envelope_mV": 0.006573012642222387,
+   "median_power_freq_hz": 60.05859375,
+   "power_frac_below_20hz": 0.03038462934146797,
+   "power_frac_above_450hz": 0.0008865233930423435
+  },
+  "VM": {
+   "raw_rms_mV": 0.028392136234548622,
+   "peak_envelope_mV": 0.06437849642971354,
+   "median_power_freq_hz": 57.12890625,
+   "power_frac_below_20hz": 0.010184588997539745,
+   "power_frac_above_450hz": 1.740313407396691e-05
+  },
+  "ST": {
+   "raw_rms_mV": 0.002866883390113086,
+   "peak_envelope_mV": 0.003100601708838446,
+   "median_power_freq_hz": 60.05859375,
+   "power_frac_below_20hz": 0.026015524850649736,
+   "power_frac_above_450hz": 0.0010738799680813922
+  }
+ },
+ "mains_60hz_peak_to_neighbour_ratio": {
+  "RF": 37.19004870654601,
+  "BF": 122.94421880611269,
+  "VM": 38.4990281512961,
+  "ST": 365.86282282548626
+ },
+ "notch_applied": {
+  "on": true,
+  "rule": "IIR notch (Q=30) at 60/120/180 Hz if peak/neighbour PSD ratio > 5 in VM or RF"
+ },
+ "vm_activation_sensitivity": {
+  "tau_act=0.01,tau_deact=0.04": {
+   "max_abs_diff": 0.034622042129762276,
+   "rmse": 0.007196628397587937
+  },
+  "tau_act=0.02,tau_deact=0.06": {
+   "max_abs_diff": 0.03181249601001612,
+   "rmse": 0.006519238535005331
+  },
+  "tau_act=0.015,tau_deact=0.1": {
+   "max_abs_diff": 0.10912563765382355,
+   "rmse": 0.023222776820349393
+  },
+  "envelope_lp=4.0Hz": {
+   "max_abs_diff": 0.11717982386390968,
+   "rmse": 0.019137478883999342
+  },
+  "envelope_lp=10.0Hz": {
+   "max_abs_diff": 0.2914759199347599,
+   "rmse": 0.07190940902473145
+  }
+ },
+ "vm_activation_vs_knee_extension_velocity": {
+  "max_corr": 0.8021217979895566,
+  "lag_ms": -460.0,
+  "note": "lag<0: activation lags velocity; descriptive only"
+ },
+ "vm_activation_vs_gravity_demand": {
+  "corr_at_zero_lag": 0.7292010316731103,
+  "max_corr": 0.8269306071976771,
+  "lag_ms_demand_after_activation": 290.0,
+  "note": "demand proxy cos(knee flexion) for a seated shank; descriptive plausibility check within the same recording, NOT independent validation of activation or force"
+ }
+}

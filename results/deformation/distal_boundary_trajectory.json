@@ -1,0 +1,255 @@
+{
+ "insertion_point": "vaslat_r-P3 (TPS-personalized, patella-fixed)",
+ "c_prox_femur_frame_m": [
+  -0.009438111499748873,
+  -0.05592212819013674,
+  0.04913116723713655
+ ],
+ "rows": [
+  {
+   "knee_deg": 0.0,
+   "insertion_disp_mm": 1.835592639588155e-05,
+   "line_of_action_ratio": 1.0000000347563216
+  },
+  {
+   "knee_deg": 2.5,
+   "insertion_disp_mm": 2.248027839407868,
+   "line_of_action_ratio": 1.0054446490447262
+  },
+  {
+   "knee_deg": 5.0,
+   "insertion_disp_mm": 4.444059151863861,
+   "line_of_action_ratio": 1.0110377377444217
+  },
+  {
+   "knee_deg": 7.5,
+   "insertion_disp_mm": 6.591409225067847,
+   "line_of_action_ratio": 1.0167242923050448
+  },
+  {
+   "knee_deg": 10.0,
+   "insertion_disp_mm": 8.69582387083156,
+   "line_of_action_ratio": 1.022464938769569
+  },
+  {
+   "knee_deg": 12.5,
+   "insertion_disp_mm": 10.76370136925887,
+   "line_of_action_ratio": 1.028228474997866
+  },
+  {
+   "knee_deg": 15.0,
+   "insertion_disp_mm": 12.80015041714408,
+   "line_of_action_ratio": 1.0339821376997933
+  },
+  {
+   "knee_deg": 17.5,
+   "insertion_disp_mm": 14.808909651878446,
+   "line_of_action_ratio": 1.0396937473885495
+  },
+  {
+   "knee_deg": 20.0,
+   "insertion_disp_mm": 16.792114740794332,
+   "line_of_action_ratio": 1.0453304532608538
+  },
+  {
+   "knee_deg": 22.5,
+   "insertion_disp_mm": 18.751573972456892,
+   "line_of_action_ratio": 1.0508655175151018
+  },
+  {
+   "knee_deg": 25.0,
+   "insertion_disp_mm": 20.693859814397957,
+   "line_of_action_ratio": 1.0563045078731115
+  },
+  {
+   "knee_deg": 27.5,
+   "insertion_disp_mm": 22.625072653896858,
+   "line_of_action_ratio": 1.061655153388225
+  },
+  {
+   "knee_deg": 30.0,
+   "insertion_disp_mm": 24.548713563944933,
+   "line_of_action_ratio": 1.0669169674553178
+  },
+  {
+   "knee_deg": 32.5,
+   "insertion_disp_mm": 26.46406244569013,
+   "line_of_action_ratio": 1.0720782884993063
+  },
+  {
+   "knee_deg": 35.0,
+   "insertion_disp_mm": 28.363144538502905,
+   "line_of_action_ratio": 1.0771115129205837
+  },
+  {
+   "knee_deg": 37.5,
+   "insertion_disp_mm": 30.23659665049062,
+   "line_of_action_ratio": 1.0819854209804285
+  },
+  {
+   "knee_deg": 40.0,
+   "insertion_disp_mm": 32.07516570210144,
+   "line_of_action_ratio": 1.0866680766089696
+  },
+  {
+   "knee_deg": 42.5,
+   "insertion_disp_mm": 33.87242359373858,
+   "line_of_action_ratio": 1.0911375789957103
+  },
+  {
+   "knee_deg": 45.0,
+   "insertion_disp_mm": 35.632557594925785,
+   "line_of_action_ratio": 1.0954136046750464
+  },
+  {
+   "knee_deg": 47.5,
+   "insertion_disp_mm": 37.36201922577048,
+   "line_of_action_ratio": 1.0995257459120888
+  },
+  {
+   "knee_deg": 50.0,
+   "insertion_disp_mm": 39.06665648932385,
+   "line_of_action_ratio": 1.1035027484360564
+  },
+  {
+   "knee_deg": 52.5,
+   "insertion_disp_mm": 40.74981781415731,
+   "line_of_action_ratio": 1.107363307825379
+  },
+  {
+   "knee_deg": 55.0,
+   "insertion_disp_mm": 42.406919481565524,
+   "line_of_action_ratio": 1.111087980101534
+  },
+  {
+   "knee_deg": 57.5,
+   "insertion_disp_mm": 44.03153945521971,
+   "line_of_action_ratio": 1.11464748137847
+  },
+  {
+   "knee_deg": 60.0,
+   "insertion_disp_mm": 45.617463224218305,
+   "line_of_action_ratio": 1.1180122239182073
+  },
+  {
+   "knee_deg": 62.5,
+   "insertion_disp_mm": 47.160228076795995,
+   "line_of_action_ratio": 1.1211586275107401
+  },
+  {
+   "knee_deg": 65.0,
+   "insertion_disp_mm": 48.66166118983435,
+   "line_of_action_ratio": 1.124087910470793
+  },
+  {
+   "knee_deg": 67.5,
+   "insertion_disp_mm": 50.12495649141871,
+   "line_of_action_ratio": 1.1268071530212271
+  },
+  {
+   "knee_deg": 70.0,
+   "insertion_disp_mm": 51.55319884878722,
+   "line_of_action_ratio": 1.1293232187757911
+  },
+  {
+   "knee_deg": 72.5,
+   "insertion_disp_mm": 52.948316308925385,
+   "line_of_action_ratio": 1.1316410222248288
+  },
+  {
+   "knee_deg": 75.0,
+   "insertion_disp_mm": 54.30838928574301,
+   "line_of_action_ratio": 1.1337592020948657
+  },
+  {
+   "knee_deg": 77.5,
+   "insertion_disp_mm": 55.63019819048996,
+   "line_of_action_ratio": 1.1356743583964386
+  },
+  {
+   "knee_deg": 80.0,
+   "insertion_disp_mm": 56.91013751194209,
+   "line_of_action_ratio": 1.1373825456902276
+  },
+  {
+   "knee_deg": 82.5,
+   "insertion_disp_mm": 58.14505094746624,
+   "line_of_action_ratio": 1.1388799771218543
+  },
+  {
+   "knee_deg": 85.0,
+   "insertion_disp_mm": 59.334800727749595,
+   "line_of_action_ratio": 1.1401651321843418
+  },
+  {
+   "knee_deg": 87.5,
+   "insertion_disp_mm": 60.480018809070806,
+   "line_of_action_ratio": 1.14123700480057
+  },
+  {
+   "knee_deg": 90.0,
+   "insertion_disp_mm": 61.58128497529064,
+   "line_of_action_ratio": 1.1420945114413523
+  },
+  {
+   "knee_deg": 92.5,
+   "insertion_disp_mm": 62.639721981933626,
+   "line_of_action_ratio": 1.1427398100853599
+  },
+  {
+   "knee_deg": 95.0,
+   "insertion_disp_mm": 63.65867086775942,
+   "line_of_action_ratio": 1.1431884158627699
+  },
+  {
+   "knee_deg": 97.5,
+   "insertion_disp_mm": 64.64165667593545,
+   "line_of_action_ratio": 1.1434590332454728
+  },
+  {
+   "knee_deg": 100.0,
+   "insertion_disp_mm": 65.59176220699376,
+   "line_of_action_ratio": 1.1435702469170117
+  },
+  {
+   "knee_deg": 102.5,
+   "insertion_disp_mm": 66.51124858287862,
+   "line_of_action_ratio": 1.143540796782801
+  },
+  {
+   "knee_deg": 105.0,
+   "insertion_disp_mm": 67.40052748268302,
+   "line_of_action_ratio": 1.1433911145698321
+  },
+  {
+   "knee_deg": 107.5,
+   "insertion_disp_mm": 68.25896686350966,
+   "line_of_action_ratio": 1.143141654889077
+  },
+  {
+   "knee_deg": 110.0,
+   "insertion_disp_mm": 69.08526584883225,
+   "line_of_action_ratio": 1.1428125739030528
+  },
+  {
+   "knee_deg": 112.5,
+   "insertion_disp_mm": 69.87754016243623,
+   "line_of_action_ratio": 1.1424237277670592
+  },
+  {
+   "knee_deg": 115.0,
+   "insertion_disp_mm": 70.63362781485714,
+   "line_of_action_ratio": 1.1419943958324976
+  },
+  {
+   "knee_deg": 117.5,
+   "insertion_disp_mm": 71.3509260461858,
+   "line_of_action_ratio": 1.1415436659869735
+  },
+  {
+   "knee_deg": 120.0,
+   "insertion_disp_mm": 72.0262705446199,
+   "line_of_action_ratio": 1.1410905537599119
+  }
+ ]
+}

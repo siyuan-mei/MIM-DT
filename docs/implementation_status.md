@@ -1,36 +1,50 @@
-# Implementation status (resume point for future sessions)
+# Implementation status (resume point for future sessions) — 2026-12-03
 
-Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⏳ in progress · ⬜ not started
+Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ not started
 
 | Stage | Item | Status | Evidence / notes |
 |---|---|---|---|
-| P0 | Helma audit, inode constraint, SIF environments | ✅ | `docs/research_log.md` E01, `environments/` |
-| P0 | Git repo + GitHub remote (`main`) | ✅ | first push 2026-12-03 |
-| P1 | UM dataset download + MD5 verification | ✅ | `data/manifest.json` |
-| P1 | DICOM→NIfTI, geometry verification, reference decode | ⏳ | `scripts/01_ingest_um.py` |
-| P1 | OpenCap squat trial + UCI EMG download | ✅ | manifest; cross-subject |
-| P2 | MuscleMap v1.4 inference | ⬜ | weights cached (md5 verified) |
-| P2 | Per-structure benchmark | ⬜ | |
-| P2 | Resolution-degradation experiment | ⬜ | |
-| P3 | Surface reconstruction + mesh QA | ⬜ | |
-| P3 | Gmsh tetrahedral mesh (VL) | ⬜ | |
-| P3 | Web anatomy explorer | ⬜ | |
-| P4 | Bone frames, OpenSim personalization | ⬜ | |
-| P5 | Motion (OpenCap IK verification, transfer) | ⬜ | |
-| P6 | EMG → activation | ⬜ | |
-| P7 | Geometric deformation baseline | ⬜ | |
-| P8 | ArtiSynth minimal + MRI-derived VL FEM | ⬜ | |
-| P9 | Website complete + Pages deployment + offline pkg | ⬜ | |
-| P10 | Reports RQ1–RQ4, roadmap | ⬜ | |
+| P0 | Helma audit, inode constraint, 5 SIF environments | ✅ | research_log E01, `environments/` |
+| P0 | Git repo + GitHub remote (`main`), Pages (Actions source) | ✅ | Pages enabled via API 2026-12-03 |
+| P1 | UM dataset download + MD5, DICOM→NIfTI voxel-exact, reference decode, laterality | ✅ | E02, E04 |
+| P1 | OpenCap squat trial + UCI EMG | ✅ | cross-subject, `data/manifest.json` |
+| P2 | MuscleMap v1.4 inference (3 inputs) | ✅ | v0 failure documented (E05) |
+| P2 | Per-structure benchmark, robustness experiment | ✅ | mean Dice 0.838 / 0.807 |
+| P3 | Surface reconstruction + mesh QA (67 ref + 40 pred) | ✅ | E07 |
+| P3 | Gmsh tetrahedral VL mesh | ✅ | 10,855 tets, 0 inverted |
+| P3/P9 | Web anatomy explorer | ✅ | e2e test passed |
+| P4 | Bone registration + TPS + landmark checks | ✅ | E08 |
+| P4 | Personalized OpenSim model | 🟡 | HJC personalized; knee/foot joint model inconsistent with MRI pose; .osim not redistributed |
+| P5 | Motion: OpenCap IK reproduction + transfer | 🟡 | raw-video inference not reproducible (no calibration) |
+| P6 | EMG → activation | ✅ | relative normalization; VM proxy |
+| P7 | Geometric deformation (Model A) | ✅ | E11 |
+| P8 | ArtiSynth minimal verification | ✅ | beam within 0.4 % |
+| P8 | MRI-derived VL FEM | 🟡 | a ≤ 0.75 and knee 0–90° converged; a = 1.0 ❌ (1 retry); 10 mm mesh ❌ |
+| P9 | Website, Pages workflow, offline package, screenshots | ✅ | see README / web_demo.md |
+| P10 | Docs 01–04, research log, roadmap | ✅ | |
+| — | Integrated-GPU browser benchmark | ⬜ | no such hardware available |
+| — | Cross-subject generalization | ⬜ | designed only (docs/04) |
+
+## Slurm job record (main jobs)
+| Job | Stage | Result |
+|---|---|---|
+| 1532244 | ingest | failed (`/usr/bin/time` missing) → fixed |
+| 1532249 | ingest | ✅ 5 min, 18.2 GiB |
+| 1532264, 1532275 | MuscleMap | failed: `$WORK` not visible on h100 → staging |
+| 1532295 | MuscleMap v0 | ran; results invalid (chunking/storage-order bug), kept as evidence |
+| 1532347 | MuscleMap | failed (flawed sanity assertion) → exact check |
+| 1532353 | MuscleMap (RAS) | ✅ 46/11/40 s inference |
+| 1532354, 1532371 | benchmark, meshes | ✅ |
+| 1532356 → 1532428 | registration | ✅ after two fixes (E08) |
+| 1532429 → 1532446 | OpenSim | ✅ after hierarchical fit + bounds |
+| 1532369/415/432 | FEM beam | ✅ |
+| 1532482 | FEM VL | cancelled (boundary fix) |
+| 1532488 | FEM VL matrix | ✅ except a=1.0, h10 |
+| 1532567 | a=1.0 retry | ❌ same element |
+| 1532487, 1532509 | geometric model, EMG | ✅ |
+| 1532568, 1532583/95 | export + renders | ✅ |
+| 1532638, 1532641 | web build + Playwright e2e | ✅ (after flattening fix) |
 
 ## Environment quick reference
-- `source env.sh`; images in `$MIMDT_ENV_DIR` (`mimdt-imaging|opensim|artisynth|node.sif`).
-- Raw data: `$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/raw` (zips, read-only); processed: `…/processed_v1`.
-- Heavy/extracted data: `$MIMDT_WORK` (= `$WORK/mimdt`).
-- Slurm: `sbatch slurm/cpu.sbatch img|osim script.py`, `sbatch slurm/gpu.sbatch script.py`.
-
-## Slurm job record
-| Job ID | Stage | Partition | Result |
-|---|---|---|---|
-| 1532244 | ingest | preempt_cpu | failed immediately: `/usr/bin/time` missing on compute node (wrapper fixed) |
-| 1532249 | ingest | preempt_cpu | running |
+`source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed
+`MIMDT_UM_5T6TZ7_v1.2/processed_v1`; heavy data `$MIMDT_WORK`. See `environment_setup.md`.

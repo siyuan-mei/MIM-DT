@@ -111,3 +111,100 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
   layout assumptions), not a model-capacity failure. Upstream issue worth reporting to MuscleMap.
 - Runtime (H100): 48 s native inference, 6 s degraded; reported peak GPU memory ~90 GiB is caused by the
   `-c auto` heuristic that sizes chunks to fill free memory, not by a model requirement.
+
+## E06 — 2026-12-03 · P2 after the fix · RQ1.1, RQ1.3 (Slurm 1532353, bench 1532354)
+- **Result:** MuscleMap v1.4 on canonical-RAS Dixon water: mean Dice **0.838** (median 0.855; muscles 0.833,
+  bones 0.886), median HD95 5.9 mm, median ASSD 1.7 mm, median |RVE| 9.4 % over 38 scored structures.
+  Primary muscle VL: Dice 0.917, HD95 5.8 mm. Lowest: obturator internus 0.70, gemelli+QF group 0.71,
+  FDL 0.72, adductor brevis 0.73, popliteus 0.74.
+- **Robustness experiment** (PSF broadening + 2.31×2.31×3.0 mm sampling): mean Dice 0.807 (−0.031).
+  Loss correlates with structure size (Spearman ρ = −0.39, p = 0.015): piriformis −0.074, patella −0.061,
+  gracilis −0.059 vs gluteus maximus −0.013, adductor magnus −0.008. In-phase contrast: 0.805.
+- **Interpretation:** at this resolution the dominant errors are at thin/deep structures and inter-muscle
+  boundaries; given the published reference self-agreement (median 0.956), the automatic result is
+  within ~0.1 Dice of the annotation uncertainty for large muscles.
+- A first mesh run applied the reference affine to predictions stored on the RAS grid (757 mm offsets);
+  fixed by a shared lossless grid-mapping helper (`io_medical.labels_on_reference_grid`).
+
+## E07 — 2026-12-03 · P3 surface reconstruction · RQ1.2, RQ1.4 (Slurm 1532355/1532371)
+- Flying Edges + windowed-sinc (20 it., passband 0.1): 67/67 reference meshes and 40/40 predicted meshes
+  watertight; median distance to the published STL 0.09 mm (raw, unsmoothed: 0.17 mm) → the published STL
+  were produced by an equivalent label→surface pipeline; this is a *consistency* check, not an
+  independent anatomical validation. Mesh vs voxel volume −0.6 % (median).
+- Multi-component structures in the *reference* labels (phalanges 14, tibialis anterior 13, FDL 6, …)
+  are kept as annotated (no hole filling or component removal).
+- Penetration (fraction of vertices of A inside B): VL→VI 2.4 % (MIM-DT mesh) vs 9.6 % (published STL).
+
+## E08 — 2026-12-03 · P4 functional personalization · RQ2.1, RQ2.4 (Slurm 1532356 → 1532428)
+- **Problem 1:** tibia similarity scale 1.12 although knee–ankle distance implies ~0.96; ICP hit the
+  iteration cap (HD95 22 mm). *Root cause:* scale drift of free-scale trimmed ICP from a poor local
+  minimum. *Fix:* rigid stage at the length-based scale, then similarity; ±20° multi-start about the long
+  axis; selection by symmetric distance. (A first attempt multiplied the initial scale by 1000 twice —
+  caught by the implausible output and fixed.)
+- **Result:** scales pelvis 0.958, femur 0.976, tibia 0.985, patella 0.869, talus 1.155, calcaneus 0.979;
+  similarity mean surface distance 1.6–3.1 mm → TPS 0.6–1.3 mm; TPS hold-out error 0.2–1.4 mm.
+  Independent landmarks: HJC 9.7 mm (femur reg.) / 11.2 mm (pelvis reg.) from the femoral-head sphere fit
+  (r = 22.0 mm, residual 0.64 mm) → HJC replaced by the image-derived value; knee 5.4 mm; ankle 4.2 mm.
+- **MRI-pose fit, problem 2:** a joint least-squares fit over all bodies produced hip rotation −27° and a
+  25° femur error — dragged by the foot (tibia→talus relative rotation 42° incl. ~21° axial, not
+  representable by the ankle pin joint). *Fix:* proximal→distal hierarchical fit within coordinate ranges.
+  Result: pelvis/femur exact; tibia 8.0 mm / 11.9° (axial rotation not representable by the 1-DOF knee);
+  patella 14 mm / 21° (check, not fitted); foot > 30 mm → foot joint model/registration unreliable.
+- MRI pose: hip −4.8° flexion, −5.6° adduction, −2.5° rotation, knee 0°, ankle −23.7° (plantarflexed).
+- Personalized vs scaled-generic VL MTU length differs by only 1.7 mm (max 2.1 mm); VL MTU 290 → 343 mm
+  for 0 → 90° knee flexion; knee-extension moment arm 39 → 19 mm.
+
+## E09 — 2026-12-03 · P5 motion · RQ2.3 (Slurm 1532446)
+- OpenSim IK (opencap-core `Setup_IK_shoulder.xml`, published scaled model) on the published marker file
+  reproduces the published OpenCap IK with ≤0.33° RMSE (198 frames, 3.9 s). Category B (reproducibility).
+- Raw-video re-inference not possible: calibration trial of the public session has status `error`.
+- Transfer: joint angles of the squat (other subject, 1.96 m) applied to the MRI-personalized model; pelvis
+  translation fixed at the MRI-pose position. Seated-extension sequence: UCI goniometer → knee angle,
+  hip 90° (protocol assumption).
+
+## E10 — 2026-12-03 · P6 EMG → activation · RQ2.2 (Slurm 1532494 → 1532509)
+- Knee goniometer 20.7–75.2°; VM 28 µV RMS, RF 18 µV, BF/ST ≈ 3 µV (noise level, antagonists inactive).
+- Median power frequency exactly at 60 Hz for the noise-level channels → **mains interference**
+  (Colombia, 60 Hz): PSD peak/neighbour ratio 37 (RF), 38 (VM), 123 (BF), 366 (ST) → IIR notch at
+  60/120/180 Hz applied by an explicit rule.
+- Correlation with knee *velocity* was a poor descriptor (activation also holds the shank against gravity);
+  correlation with the seated gravitational demand cos(knee): r = 0.73 at zero lag, max 0.83 with demand
+  lagging activation by 290 ms. Descriptive plausibility only.
+- Sensitivity: τ_act/τ_deact (10/40, 20/60 ms) change activation by ≤0.03 (max abs); τ_deact = 100 ms by
+  0.10; envelope cutoff 10 Hz by 0.29 → the envelope cutoff dominates activation uncertainty.
+
+## E11 — 2026-12-03 · P7 geometric model · RQ3.1, RQ3.3 (Slurm 1532463 → 1532487)
+- **Problem:** first version attached the distal VL region rigidly to the patella frame → 168 mm vertex
+  displacement and line-of-action stretch 1.51 at 120° (vs. +18 % OpenSim MTU length at 90°).
+  *Root cause:* the quadriceps tendon does not rotate with the patella. *Fix:* line-of-action-driven
+  distal boundary (`src/mimdt/boundary.py`), shared by Model A and B.
+- **Result:** volume error 0 (exact constraint) vs up to +14 % for skinning alone; attachment residuals 0;
+  no flipped triangles; ≤0.7 % vertices inside the femur; 6 ms/frame (Python); stretch 1.18 at 90–100°.
+
+## E12 — 2026-12-03 · P8 FEM · RQ3 (Slurm 1532369/1532415/1532432 beam; 1532488 VL; 1532567 retry)
+- **Beam verification:** isometric reaction within 0.4 % of σ·a·A (a = 0.1…1.0); proximal/distal
+  reactions balance; mesh refinement converges (59.51 → 59.88 N). Volume error ∝ 1/κ (8.6 % at
+  κ = 5·10⁵ Pa). Unloaded (traction-free) activation inverts elements; per-node springs also inverted at
+  a ≥ 0.25 → a rigid aponeurosis plate with springs works for all a (force = k·Δx exactly; bulge
+  0.07 → 0.67 mm with activation).
+- **VL:** c10 = 500 Pa needs dt = 2 ms (diverges at 10 ms); c10 = 5 kPa is time-step independent.
+  Fixed pose: tendon force 36 → 435 N for a = 0.05 → 0.75, |ΔV/V| ≤ 0.44 %, quasi-static
+  (node speed ≤ 6·10⁻¹⁰ m/s). Max displacement 23–51 mm even at low activation.
+- **Failures:** a = 1.0 diverged (element #3447 inverts); one bounded retry (dt 1 ms, 2 s ramp) failed at
+  the same element. *Hypothesis 1* (ill-conditioned Laplacian fibre direction) **refuted**: fibre is
+  tangential (77° to the face normal) and coherent with neighbours (|cos| ≥ 0.97). *Supported
+  hypothesis:* the element lies in a region with very low |∇u| (2nd percentile), i.e. far from both
+  attachment patches, where active fibres are anchored only through the very soft matrix — the isolated
+  muscle is under-constrained (no aponeurosis sheet, fascia lata/ITB or neighbour contact). This also
+  explains the large displacements. Not pursued further in V1.0 (requires a modelling change).
+- Mesh sensitivity: interior hmax 10 mm diverged at a = 0.2 (149 inverted); 4 mm converged.
+- Knee sweeps (0 → 90° in 6 s): passive tendon force 13 → 44 N (30 → 90°); a = 0.2: 155 → 177 N; femur
+  contact engages only at ≥ 80°. Geometric vs FEM passive difference RMS 2.8 mm (10°) → 12.3 mm (90°).
+- Evidence category B (numerical) only; no in-vivo deformation data exist for this subject.
+
+## E13 — 2026-12-03 · P9 website and infrastructure
+- `$WORK` (`/home/woody`) is not mounted on h100 nodes (job 1532275) → GPU jobs stage code+weights from a
+  workspace tar into `$TMPDIR`; on CPU nodes autofs needs a host-side access before `apptainer exec`.
+- VTK 9.3 wheels lack runtime OSMesa → `mimdt-imaging-v2` adds xvfb (identical Python pins).
+- Web assets: 2.9 MB to the first interactive view, 15.8 MB total; 161 k triangles initial scene; max
+  web-vs-scientific mesh deviation 0.09 mm.

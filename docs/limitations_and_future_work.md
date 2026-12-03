@@ -1,0 +1,36 @@
+# Limitations and future work
+
+## Limitations (V1.0, evidence-based)
+1. **Cross-subject data:** MRI (S01), motion (OpenCap subject), EMG (UCI N1) are three different people.
+2. **Segmentation scope:** no tendon/ligament/cartilage model; merged labels (EDL+EHL, gemelli+QF); ilium-only pelvis.
+3. **Reference uncertainty:** published label versions differ (median Dice 0.956; ligaments 0.50–0.70).
+4. **Attachments:** contact proxies and TPS-warped atlas points, not image-confirmed insertions.
+5. **Joint models:** 1-DOF knee and pin ankle/subtalar cannot reproduce S01's MRI configuration (tibia 8 mm/12°; foot > 30 mm).
+6. **Fibres and materials:** Laplacian prior, no DTI; c10 and tendon stiffness are priors (sensitivity reported).
+7. **FEM:** single isolated muscle, no fascia/neighbour contact/sliding; large displacements; a = 1.0 diverged; 10 mm interior mesh diverged.
+8. **No dynamic ground truth:** deformation is Category B/C only.
+9. **Generalization:** not demonstrated (one case).
+10. **Browser:** precomputed states only; integrated-GPU performance not measured.
+
+## Practical next solutions
+| Problem | Next step |
+|---|---|
+| Fine-grained & tendon segmentation | label a small multi-subject set (tendons/aponeuroses), train region-specific 3-D models; topology checks |
+| Ambiguous boundaries / low resolution | multi-contrast input (Dixon W + T2 FS), boundary/SDF losses, validated super-resolution against high-res scans |
+| Attachments | aponeurosis/tendon segmentation + ultrasound-guided insertion areas; replace contact proxies |
+| Fibre architecture | DTI tractography (or ultrasound pennation) to constrain the Laplacian field |
+| Material parameters | inverse FEM fitted to ultrasound thickness + dynamometer force at several contraction levels |
+| Video/EMG sync | hardware trigger or shared clock; estimate electromechanical delay separately |
+| Excitation → force | CEINMS-style calibration with MVC-normalized EMG and joint moments |
+| Multi-muscle interaction / sliding | quadriceps + ITB FEM with sliding contact; fascia as membrane |
+| FEM efficiency | FEM-supervised neural surrogate f(pose, activation, shape) → vertex offsets; reduced-order bases |
+| Generalization | cohort study with leave-subject-out evaluation (docs/04) |
+
+## Minimum acquisition protocol (priority order)
+1. Static 3D MRI (Dixon, ≤1 mm) + T2 FS of the thigh/knee — anatomy, interfaces.
+2. Same-session calibrated multi-view video **and** marker mocap — validate video kinematics on the MRI subject.
+3. sEMG incl. VL, VM, RF, hamstrings, with MVC — subject-specific excitation.
+4. Isokinetic/isometric dynamometry at 3 knee angles × 4 contraction levels — force calibration.
+5. B-mode ultrasound of VL (thickness, pennation, fascicle length) synchronised with 3–4 — local deformation validation without dynamic MRI.
+6. DTI (optional) — fibre directions. 7. MRI at 2–3 knee angles (optional) — whole-muscle 3-D deformation validation.
+Item 5 validates **local** deformation; only item 7 tests the full 3-D field.

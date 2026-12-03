@@ -1,0 +1,26 @@
+{
+ "sequences": [
+  {
+   "id": "opencap_squats",
+   "label": "Squats \u2014 OpenCap public session (video-derived IK), transferred to the MRI subject",
+   "file": "motion/opencap_squats.json",
+   "provenance": [
+    "measured_motion",
+    "cross_subject_transfer"
+   ],
+   "n_frames": 198,
+   "duration_s": 3.2833333
+  },
+  {
+   "id": "uci_seated_extension",
+   "label": "Seated knee extension \u2014 UCI sEMG dataset subject N1 (goniometer)",
+   "file": "motion/uci_seated_extension.json",
+   "provenance": [
+    "measured_motion",
+    "cross_subject_transfer"
+   ],
+   "n_frames": 765,
+   "duration_s": 15.28
+  }
+ ]
+}

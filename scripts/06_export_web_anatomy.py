@@ -190,7 +190,8 @@ def main():
         if A[1, kP] < 0: sl = sl[:, ::-1]
         return sl, (sp[kS], sp[kP])
     I8 = norm8(I)
-    mri = {"views": {}, "structures": [{"index": eval_idx[s.canonical_id], "id": s.canonical_id, "name": s.name} for s in evals],
+    mri = {"views": {}, "structures": [{"index": eval_idx[s.canonical_id], "id": s.canonical_id, "name": s.name,
+                                        "rgb": pal[3 * eval_idx[s.canonical_id]: 3 * eval_idx[s.canonical_id] + 3]} for s in evals],
            "error_legend": {"1": "agree", "2": "prediction only (FP)", "3": "reference only (FN)", "4": "label confusion"},
            "source": "T1 VIBE Dixon water (UM dataset, CC0); reference = published segmentation; prediction = MuscleMap v1.4"}
     fg = np.argwhere(REF > 0)

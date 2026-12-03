@@ -1,7 +1,7 @@
 #!/bin/bash
 # P8 minimal ArtiSynth verification matrix (run inside a Slurm CPU job).
 set -euo pipefail
-source "$(dirname "$0")/../env.sh"
+source "${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}/env.sh"
 O=$MIMDT_WORK/fem/beam; mkdir -p $O
 run() { bash $MIMDT_ROOT/scripts/artisynth.sh run MuscleBeamVerification 2.0 "$@" > /dev/null 2>&1 || echo "FAILED $*"; }
 # 1) bulk-modulus / incompressibility sensitivity at a=0.5 isometric
