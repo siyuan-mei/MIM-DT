@@ -1,0 +1,688 @@
+{
+ "measured": {
+  "musclemap_gpu_s_per_volume": 46.0,
+  "ingest_cpu_min": 5.0,
+  "mesh_cpu_s_67_structures": 20.0,
+  "registration_cpu_s": 81.0,
+  "opensim_job_s": 19.0,
+  "ik_s_per_trial_198_frames": 3.9,
+  "geometric_ms_per_frame": 5.9598740603306775,
+  "fem_s_per_activation_state_8cores": 19.92145224457143,
+  "fem_s_per_knee_sweep_8cores": 99.46327752766666,
+  "web_initial_MB": 2.9153671264648438,
+  "source": "Slurm jobs 1532353 (MuscleMap, H100), 1532249 (ingest), 1532371 (meshes), 1532428 (registration), 1532446 (OpenSim), 1532488 (FEM), 1532487 (geometric)"
+ },
+ "assumptions": {
+  "levels": {
+   "L1": {
+    "name": "Current proof of concept",
+    "subjects": 1,
+    "status": "implemented (one MRI case; motion/EMG cross-subject)"
+   },
+   "L2": {
+    "name": "Same-subject multimodal pilot",
+    "subjects": 5,
+    "status": "planned"
+   },
+   "L3": {
+    "name": "Multi-subject validated system",
+    "subjects": 30,
+    "status": "planned"
+   }
+  },
+  "per_subject": {
+   "mri_exams": 1,
+   "mri_series": 4,
+   "mri_series_MB": 60,
+   "multi_pose_mri_exams": 1,
+   "multi_pose_poses": 3,
+   "sessions": 2,
+   "trials": 24,
+   "trial_duration_s": 20,
+   "cameras": 4,
+   "fps": 60,
+   "video_Mbps": 20,
+   "emg_channels": 16,
+   "emg_fs": 2000,
+   "emg_bytes": 4,
+   "mocap_markers": 40,
+   "mocap_fs": 200,
+   "ultrasound_clips": 24,
+   "ultrasound_clip_MB": 150,
+   "dynamometer_trials": 12
+  },
+  "processed_factor": 1.5,
+  "fem_states_per_subject": 400,
+  "fem_state_MB": 0.2,
+  "checkpoint_GB_per_subject": 5,
+  "backup_copies": 2,
+  "archive_overhead": 0.2,
+  "annotation_hours": {
+   "bone segmentation review": [
+    6,
+    1.5
+   ],
+   "individual muscle segmentation correction": [
+    40,
+    10
+   ],
+   "tendon / aponeurosis segmentation": [
+    10,
+    6
+   ],
+   "anatomical landmarks": [
+    2,
+    1
+   ],
+   "muscle attachment areas (MRI + ultrasound)": [
+    6,
+    4
+   ],
+   "functional correspondence check (OpenSim ↔ MRI)": [
+    3,
+    2
+   ],
+   "EMG channel ↔ muscle mapping and QC": [
+    2,
+    1.5
+   ],
+   "video / mocap QC": [
+    3,
+    2
+   ],
+   "synchronization verification": [
+    2,
+    1
+   ]
+  },
+  "expert_review_hours_per_subject": 4,
+  "not_from_imaging_alone": [
+   "muscle fibre directions (needs DTI or ultrasound)",
+   "active/passive material parameters (needs mechanical tests)",
+   "excitation–force relation (needs EMG + dynamometry)",
+   "tendon slack length / stiffness (needs force + ultrasound)",
+   "precise insertion footprints of thin aponeuroses at 1 mm MRI"
+  ],
+  "rates_EUR": {
+   "mri_exam": [
+    400,
+    600,
+    900
+   ],
+   "lab_session": [
+    300,
+    500,
+    800
+   ],
+   "ultrasound_session": [
+    150,
+    250,
+    400
+   ],
+   "participant_compensation": [
+    50,
+    80,
+    120
+   ],
+   "annotator_hour": [
+    20,
+    30,
+    45
+   ],
+   "expert_hour": [
+    80,
+    120,
+    180
+   ],
+   "researcher_FTE_month": [
+    5000,
+    6500,
+    8000
+   ],
+   "cpu_core_hour": [
+    0.01,
+    0.02,
+    0.04
+   ],
+   "gpu_hour": [
+    1.0,
+    2.0,
+    3.5
+   ],
+   "storage_TB_year": [
+    20,
+    40,
+    80
+   ]
+  },
+  "work_packages": [
+   [
+    "WP1",
+    "Data acquisition & QA",
+    [],
+    8,
+    "same-session MRI + video + mocap + sEMG + dynamometer + ultrasound for L2 subjects",
+    "all streams synchronised (trigger), clock offset < 2 ms verified"
+   ],
+   [
+    "WP2",
+    "Personalized anatomical reconstruction",
+    [
+     "WP1"
+    ],
+    6,
+    "corrected bone/muscle/tendon segmentations, meshes, landmarks",
+    "Dice ≥ 0.85 large muscles vs expert; watertight meshes"
+   ],
+   [
+    "WP3",
+    "Multimodal calibration & synchronization",
+    [
+     "WP1"
+    ],
+    5,
+    "camera calibration, IK vs mocap, EMG timing",
+    "video-IK knee RMSE vs mocap reported; EMD estimated separately from clock offset"
+   ],
+   [
+    "WP4",
+    "Musculoskeletal & neuromuscular modelling",
+    [
+     "WP2",
+     "WP3"
+    ],
+    6,
+    "subject models, EMG-driven force estimation",
+    "knee moment from EMG within 20 % RMS of dynamometer"
+   ],
+   [
+    "WP5",
+    "3-D biomechanical simulation",
+    [
+     "WP2",
+     "WP4"
+    ],
+    8,
+    "multi-muscle FEM with aponeuroses, contact, calibrated materials",
+    "a = 1.0 converges; ultrasound thickness error ≤ inter-session variability"
+   ],
+   [
+    "WP6",
+    "Acceleration & interactive deployment",
+    [
+     "WP5"
+    ],
+    5,
+    "FEM-supervised surrogate, browser demo",
+    "held-out surface error < 2 mm; ≥ 30 fps measured on an integrated-GPU laptop"
+   ],
+   [
+    "WP7",
+    "Validation & generalization",
+    [
+     "WP4",
+     "WP5",
+     "WP6"
+    ],
+    6,
+    "leave-subject-out evaluation, report",
+    "per-layer metrics for all subjects; generalization gaps quantified"
+   ]
+  ],
+  "roles": [
+   [
+    "Medical imaging & ML researcher",
+    6,
+    18,
+    "core",
+    "scientific software engineer"
+   ],
+   [
+    "Biomechanics / musculoskeletal modelling specialist",
+    6,
+    18,
+    "core",
+    "FEM work in WP5"
+   ],
+   [
+    "Scientific software engineer",
+    4,
+    12,
+    "core",
+    "imaging researcher"
+   ],
+   [
+    "Frontend & visualization engineer",
+    1.5,
+    4,
+    "part-time",
+    "software engineer"
+   ],
+   [
+    "Clinical / anatomical expert",
+    0.5,
+    2,
+    "part-time expert",
+    "—"
+   ],
+   [
+    "Data acquisition & annotation staff",
+    3,
+    12,
+    "part-time",
+    "—"
+   ],
+   [
+    "Validation & QA support",
+    1,
+    4,
+    "part-time",
+    "biomechanics specialist"
+   ]
+  ]
+ },
+ "levels": {
+  "L1": {
+   "subjects": 1,
+   "note": "actual prototype data volume",
+   "raw_GB": 0.6,
+   "processed_GB": 4,
+   "compute": {
+    "gpu_h": 0.038,
+    "cpu_core_h": 2.8
+   }
+  },
+  "L2": {
+   "subjects": 5,
+   "storage_GB": {
+    "video": 24.0,
+    "emg": 0.3072,
+    "mocap": 0.2304,
+    "mri": 2.1,
+    "ultrasound": 18.0,
+    "raw_total": 44.637600000000006,
+    "processed": 66.9564,
+    "simulation_checkpoints": 25.4,
+    "primary_total": 136.994,
+    "backup_archive": 328.7856
+   },
+   "compute": {
+    "gpu_h_segmentation": 0.7666666666666667,
+    "cpu_core_h_model_construction": 8.666666666666666,
+    "cpu_core_h_ik": 0.787878787878788,
+    "cpu_core_h_fem": 885.3978775365082,
+    "gpu_h_future_surrogate": 50
+   },
+   "annotation_h": {
+    "manual": 370,
+    "model_assisted": 145.0,
+    "expert_review": 20,
+    "items": {
+     "bone segmentation review": [
+      30,
+      7.5
+     ],
+     "individual muscle segmentation correction": [
+      200,
+      50
+     ],
+     "tendon / aponeurosis segmentation": [
+      50,
+      30
+     ],
+     "anatomical landmarks": [
+      10,
+      5
+     ],
+     "muscle attachment areas (MRI + ultrasound)": [
+      30,
+      20
+     ],
+     "functional correspondence check (OpenSim ↔ MRI)": [
+      15,
+      10
+     ],
+     "EMG channel ↔ muscle mapping and QC": [
+      10,
+      7.5
+     ],
+     "video / mocap QC": [
+      15,
+      10
+     ],
+     "synchronization verification": [
+      10,
+      5
+     ]
+    }
+   },
+   "fte_months": 22.0,
+   "budget_EUR": {
+    "low": {
+     "data_acquisition": 8250,
+     "annotation_expert_review": 4500.0,
+     "compute": 59.715190896577205,
+     "storage": 9.315591999999999,
+     "deployment_maintenance": 500,
+     "direct_expenses_subtotal": 13319.030782896578,
+     "internal_personnel_effort": 110000.0,
+     "contingency_15pct": 18497.854617434485,
+     "total": 141816.88540033106,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    },
+    "expected": {
+     "data_acquisition": 13050,
+     "annotation_expert_review": 6750.0,
+     "compute": 119.43038179315441,
+     "storage": 18.631183999999998,
+     "deployment_maintenance": 500,
+     "direct_expenses_subtotal": 20438.061565793156,
+     "internal_personnel_effort": 143000.0,
+     "contingency_15pct": 24515.709234868973,
+     "total": 187953.7708006621,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    },
+    "high": {
+     "data_acquisition": 20200,
+     "annotation_expert_review": 10125.0,
+     "compute": 213.4774302529755,
+     "storage": 37.262367999999995,
+     "deployment_maintenance": 500,
+     "direct_expenses_subtotal": 31075.739798252976,
+     "internal_personnel_effort": 176000.0,
+     "contingency_15pct": 31061.360969737943,
+     "total": 238137.1007679909,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    }
+   }
+  },
+  "L3": {
+   "subjects": 30,
+   "storage_GB": {
+    "video": 144.0,
+    "emg": 1.8432,
+    "mocap": 1.3824,
+    "mri": 12.6,
+    "ultrasound": 108.0,
+    "raw_total": 267.8256,
+    "processed": 401.7384,
+    "simulation_checkpoints": 152.4,
+    "primary_total": 821.964,
+    "backup_archive": 1972.7136
+   },
+   "compute": {
+    "gpu_h_segmentation": 4.6,
+    "cpu_core_h_model_construction": 52.0,
+    "cpu_core_h_ik": 4.7272727272727275,
+    "cpu_core_h_fem": 5312.387265219048,
+    "gpu_h_future_surrogate": 200
+   },
+   "annotation_h": {
+    "manual": 2220,
+    "model_assisted": 870.0,
+    "expert_review": 120,
+    "items": {
+     "bone segmentation review": [
+      180,
+      45.0
+     ],
+     "individual muscle segmentation correction": [
+      1200,
+      300
+     ],
+     "tendon / aponeurosis segmentation": [
+      300,
+      180
+     ],
+     "anatomical landmarks": [
+      60,
+      30
+     ],
+     "muscle attachment areas (MRI + ultrasound)": [
+      180,
+      120
+     ],
+     "functional correspondence check (OpenSim ↔ MRI)": [
+      90,
+      60
+     ],
+     "EMG channel ↔ muscle mapping and QC": [
+      60,
+      45.0
+     ],
+     "video / mocap QC": [
+      90,
+      60
+     ],
+     "synchronization verification": [
+      60,
+      30
+     ]
+    }
+   },
+   "fte_months": 70,
+   "budget_EUR": {
+    "low": {
+     "data_acquisition": 49500,
+     "annotation_expert_review": 27000.0,
+     "compute": 258.2911453794632,
+     "storage": 111.787104,
+     "deployment_maintenance": 1000,
+     "direct_expenses_subtotal": 77870.07824937947,
+     "internal_personnel_effort": 350000,
+     "contingency_15pct": 64180.511737406916,
+     "total": 492050.58998678636,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    },
+    "expected": {
+     "data_acquisition": 78300,
+     "annotation_expert_review": 40500.0,
+     "compute": 516.5822907589264,
+     "storage": 223.574208,
+     "deployment_maintenance": 1000,
+     "direct_expenses_subtotal": 120540.15649875894,
+     "internal_personnel_effort": 455000,
+     "contingency_15pct": 86331.02347481383,
+     "total": 661871.1799735727,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    },
+    "high": {
+     "data_acquisition": 121200,
+     "annotation_expert_review": 60750.0,
+     "compute": 930.8645815178529,
+     "storage": 447.148416,
+     "deployment_maintenance": 1000,
+     "direct_expenses_subtotal": 184328.01299751786,
+     "internal_personnel_effort": 560000,
+     "contingency_15pct": 111649.20194962768,
+     "total": 855977.2149471454,
+     "in_kind": "dynamometer, mocap lab, ultrasound device, HPC (NHR@FAU) — existing institutional infrastructure, not costed"
+    }
+   }
+  }
+ },
+ "schedule": {
+  "WP1": {
+   "start_w": 0,
+   "end_w": 8
+  },
+  "WP2": {
+   "start_w": 8,
+   "end_w": 14
+  },
+  "WP3": {
+   "start_w": 8,
+   "end_w": 13
+  },
+  "WP4": {
+   "start_w": 14,
+   "end_w": 20
+  },
+  "WP5": {
+   "start_w": 20,
+   "end_w": 28
+  },
+  "WP6": {
+   "start_w": 28,
+   "end_w": 33
+  },
+  "WP7": {
+   "start_w": 33,
+   "end_w": 39
+  }
+ },
+ "critical_path": [
+  "WP1",
+  "WP2",
+  "WP4",
+  "WP5",
+  "WP6",
+  "WP7"
+ ],
+ "total_weeks": 39,
+ "poc": {
+  "weeks": 12,
+  "wps": [
+   [
+    "P0",
+    "Protocol, ethics submission, lab booking",
+    [],
+    1,
+    2,
+    "acquisition protocol + ethics application",
+    "submitted; approval timeline known",
+    "ethics board (may exceed 12 weeks)"
+   ],
+   [
+    "P1",
+    "Tendon / aponeurosis labels + QA on the UM case",
+    [],
+    1,
+    3,
+    "semi-automatic quadriceps tendon + VL aponeurosis meshes",
+    "quadriceps tendon Dice ≥ 0.75 vs expert on held-out slices",
+    "expert 8 h"
+   ],
+   [
+    "P2",
+    "Multi-muscle FEM (VL+VI+RF) with aponeuroses and sliding contact",
+    [
+     "P1"
+    ],
+    3,
+    6,
+    "converged FEM states incl. a = 1.0",
+    "a = 1.0 converges; |ΔV/V| < 1 %; 0 inverted elements; penetration < 0.5 mm",
+    "—"
+   ],
+   [
+    "P3",
+    "Knee model with axial rotation + EMG-driven force pipeline on a public dataset with EMG and joint moments",
+    [],
+    3,
+    7,
+    "calibrated EMG→force on public data",
+    "knee moment RMS error < 20 % of peak on held-out trials",
+    "public dataset access"
+   ],
+   [
+    "P4",
+    "Pilot acquisition (1–2 subjects), only if approved",
+    [
+     "P0"
+    ],
+    6,
+    8,
+    "same-session MRI, video+mocap, sEMG+MVC, ultrasound, dynamometer",
+    "all streams on one trigger; clock offset < 2 ms",
+    "ethics approval, MRI + lab slots"
+   ],
+   [
+    "P5",
+    "Same-subject integration and validation",
+    [
+     "P2",
+     "P3",
+     "P4"
+    ],
+    8,
+    11,
+    "subject-specific twin + validation report",
+    "video-IK knee RMSE vs mocap reported; FEM VL thickness vs ultrasound within inter-session variability",
+    "P4 data (else public multimodal data, labelled)"
+   ],
+   [
+    "P6",
+    "FEM state generation + reduced-order baseline",
+    [
+     "P2"
+    ],
+    7,
+    10,
+    "≈2,000 states (Slurm arrays), PCA reduced-order model",
+    "held-out state surface error < 2 mm",
+    "—"
+   ],
+   [
+    "P7",
+    "Web demo v2, laptop performance measurement, report",
+    [
+     "P5",
+     "P6"
+    ],
+    11,
+    12,
+    "deployed demo + final report",
+    "≥ 30 fps measured on an integrated-GPU laptop; all claims traceable",
+    "laptop for testing"
+   ]
+  ],
+  "critical_path": [
+   "P0",
+   "P4",
+   "P5",
+   "P7"
+  ],
+  "person_weeks": {
+   "Medical imaging & ML researcher": 12.0,
+   "Biomechanics / FEM specialist": 12.0,
+   "Scientific software engineer": 6.0,
+   "Frontend / visualization": 2.4000000000000004,
+   "Anatomical / clinical expert": 1.2000000000000002,
+   "Acquisition & annotation staff": 3.5999999999999996
+  },
+  "person_weeks_total": 37.2,
+  "compute": {
+   "cpu_core_h_fem_states": 885.3978775365082,
+   "gpu_h_segmentation_and_optional_tests": 20,
+   "storage_TB": 0.5
+  },
+  "budget_EUR": {
+   "low": {
+    "personnel_internal": 42956.120092378755,
+    "pilot_acquisition_direct": 3300,
+    "annotation_expert_direct": 2080,
+    "compute_direct": 28.853978775365082,
+    "contingency_15pct": 7254.746110673117,
+    "total": 55619.72018182723
+   },
+   "expected": {
+    "personnel_internal": 55842.956120092385,
+    "pilot_acquisition_direct": 5220,
+    "annotation_expert_direct": 3120,
+    "compute_direct": 57.707957550730164,
+    "contingency_15pct": 9636.099611646467,
+    "total": 73876.76368928958
+   },
+   "high": {
+    "personnel_internal": 68729.79214780602,
+    "pilot_acquisition_direct": 8080,
+    "annotation_expert_direct": 4680,
+    "compute_direct": 105.41591510146033,
+    "contingency_15pct": 12239.281209436122,
+    "total": 93834.48927234359
+   }
+  },
+  "note": "Ethics approval and MRI/lab access may not be obtainable within 12 weeks; P4/P5 then fall back to public multimodal data (explicitly cross-subject)."
+ }
+}

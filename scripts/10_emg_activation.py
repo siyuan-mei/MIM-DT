@@ -134,6 +134,13 @@ def main():
            "excitation": {k: v["e"][::step].round(4).tolist() for k, v in sig.items()},
            "activation_VM": sig["VM"]["a"][::step].round(4).tolist(), "activation_RF": sig["RF"]["a"][::step].round(4).tolist(),
            "emg_vm_bandpass_250hz": {"time0": 0.0, "dt": 0.004, "mV": sig["VM"]["bp"][::4].round(4).tolist()},
+           "channels": {k: {"raw_mV_250hz": (v["raw"] - v["raw"].mean())[::4].round(4).tolist(),
+                            "bandpass_mV_250hz": v["bp"][::4].round(4).tolist(),
+                            "envelope_mV_50hz": v["env"][::step].round(5).tolist(),
+                            "excitation_50hz": v["e"][::step].round(4).tolist(),
+                            "activation_50hz": v["a"][::step].round(4).tolist(),
+                            "noise_level": bool(res["channels"][k]["raw_rms_mV"] < 0.005)} for k, v in sig.items()},
+           "display_note": "raw and band-passed traces are decimated to 250 Hz for display only; processing used 1 kHz",
            "normalization": "relative to trial peak envelope (no MVC recorded)", "quadriceps_proxy_for_VL": "VM",
            "tau_act_s": 0.015, "tau_deact_s": 0.050}
     json.dump(web, open(WEB / "emg_uci_n1_seated.json", "w"))

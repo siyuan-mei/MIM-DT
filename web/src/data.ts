@@ -1,5 +1,8 @@
 // Data access: every path is relative to demo-data/ so the build works under /MIM-DT/ and from file servers.
-export const DATA = './demo-data/';
+// Pages in sub-folders (proposal/, docs/) declare <meta name="mimdt-root" content="../"> so that all data paths stay
+// relative (GitHub Pages project subpath /MIM-DT/ and any local static server).
+export const ROOT_PATH = (document.querySelector('meta[name="mimdt-root"]') as HTMLMetaElement | null)?.content ?? './';
+export const DATA = ROOT_PATH + 'demo-data/';
 
 export async function getJSON<T = any>(path: string): Promise<T> {
   const r = await fetch(DATA + path);

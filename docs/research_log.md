@@ -220,3 +220,34 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
 - Offline package published as release `v1.0.0-poc` (11.6 MB tar.gz).
 - Later the same day the token received the `workflow` scope (device flow); workflows merged into `main` (606a224), Pages source
   switched back to GitHub Actions; `tests` (28 s) and `deploy-pages` (7 min 45 s, incl. Playwright e2e) succeeded. The `gh-pages` branch is now unused.
+
+## E15 — 2026-12-03 · V2 website: product demo, research proposal, technical documentation (Slurm 1533097, 1533109)
+- **Audit and classification.** Every displayed claim was assigned one evidence class: *Implemented and evaluated*,
+  *Implemented but not independently validated*, *Blocked by missing conditions*, or *Planned*. These labels are
+  shown in the metric tables of sections 1–4. All numbers come from `facts.json` (`scripts/12_export_manifest.py`),
+  which is computed from `results/`; no value is typed into the page by hand.
+- **Restructure.** The single page was replaced by three Vite entry points: `/` (sections 0–5), `/proposal/`
+  (r0–r8) and `/docs/` (document list, traceability table, quantitative tables). `report.html` redirects to
+  `docs/`, and legacy anchors (`#validation` and similar) redirect to the new sections.
+- **New computed signals.** These are needed for the RQ2 charts:
+  - Script 07 exports per-muscle MTU length and knee/hip moment arms (OpenSim `computeMomentArm`) for every
+    mapped muscle.
+  - Script 10 exports the full EMG chain (raw → band-pass → envelope → excitation → activation).
+  - Muscle force is shown as *not computed*: no MVC and no joint-moment reference are available.
+- **Bilingual.** English and Simplified Chinese dictionaries are kept at key parity, which a unit test checks.
+  Switching language re-renders text only: camera, sequence, time, selection, tab and lab state stay unchanged,
+  and the e2e test asserts snapshot equality. The choice persists across pages through `localStorage`.
+- **Project planning.** `scripts/15_project_planning.py` produces the data and annotation budget, the 12-week PoC
+  plan (P0–P7, critical path, external dependency), the resource table and a low/expected/high budget. All of
+  these are planning assumptions with explicit formulas (`docs/project_management.md`). Compute figures are
+  extrapolated from the measured runtimes.
+- **Fixes found by screenshot inspection:**
+  - The per-structure Dice figure had a clipped title and a legend covering a row. `03 --figures-only` now
+    replots it from the existing CSV, with unchanged data.
+  - The twin camera now reframes on sequence change, because the seated pose left the view. A language switch
+    does not move the camera.
+  - The e2e init script now clears the stored language once per tab. Before, it reset the language on every
+    navigation, which hid cross-page persistence.
+  - A 43 px horizontal overflow on mobile came from grid children without `min-width: 0`.
+- **Performance** (headless Chromium + SwiftShader on a Helma CPU node, so *not* an integrated-GPU measurement):
+  see `results/metrics/web_perf.json` and `docs/web_demo.md`.

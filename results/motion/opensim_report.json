@@ -64,7 +64,7 @@
   "setup": "Setup_IK_shoulder.xml",
   "model": "neutral__opensim_model__LaiUhlrich2022_scaled.osim",
   "success": true,
-  "runtime_s": 4.02,
+  "runtime_s": 3.9,
   "disabled_tasks_missing_in_trc": [
    "sh_tx_l",
    "sh_ty_l",

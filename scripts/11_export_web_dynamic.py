@@ -61,6 +61,12 @@ def export_motion(anat, geo):
                "vl": {"bin": gs["bin"], "scale": gs["quantization_scale_m"], "n_frames": gs["n_frames"], "frame_step": step},
                "mtu_length_mm": (np.array(d["mtu_length_m"]["vaslat_r"]) * 1000).round(3).tolist(),
                "vl_moment_arm_mm": (np.array(d["vl_knee_moment_arm_m"]) * 1000).round(3).tolist(), "emg": emg,
+               "muscles": {m: {"mtu_length_mm": (np.array(d["mtu_length_m"][m]) * 1000).round(2).tolist(),
+                               "knee_moment_arm_mm": (np.array(d["knee_moment_arm_m"][m]) * 1000).round(2).tolist(),
+                               "hip_flexion_moment_arm_mm": (np.array(d["hip_flexion_moment_arm_m"][m]) * 1000).round(2).tolist()}
+                           for m in d.get("knee_moment_arm_m", {})},
+               "muscle_note": "OpenSim path geometry of the MRI-personalized Rajagopal model (TPS-warped attachment priors). "
+                              "Knee moment arm sign: negative = knee extensor (knee_angle_r is flexion-positive). Muscle force was NOT computed.",
                "source_note": ("Motion of a DIFFERENT person (OpenCap public example, video-derived IK; 1.96 m, 80 kg) re-targeted to the MRI "
                                "subject's personalized skeleton by joint angles. Raw videos are not redistributed. No EMG exists for this trial."
                                if key == "opencap_squats" else

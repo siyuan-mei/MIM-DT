@@ -11,8 +11,8 @@ B=$MIMDT_WORK/webbuild; mkdir -p $B
 rsync -a --delete --exclude node_modules --exclude dist web/ $B/
 export MIMDT_DIST=$TMPDIR/dist   # node-local: vite output on NFS ($WORK) hangs
 apptainer exec --env MIMDT_DIST=$MIMDT_DIST,npm_config_cache=$MIMDT_WORK/cache/npm,PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 $SIF_NODE bash -c "cd $B && (test -d node_modules || npm ci --no-audit --no-fund) && npx vitest run && npm run build"
-SHOTS=$MIMDT_ROOT/results/figures/web_screenshots; mkdir -p $SHOTS
-apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS $SIF_PW bash -c "cd $B && node --version && npx playwright --version && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_log.txt
+SHOTS=$MIMDT_ROOT/results/figures/web_screenshots_v2; mkdir -p $SHOTS
+apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS,PERF_OUT=$MIMDT_ROOT/results/metrics/web_perf.json $SIF_PW bash -c "cd $B && node --version && npx playwright --version && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_log.txt
 du -sh $MIMDT_DIST; (cd $MIMDT_DIST && find . -type f | wc -l)
 # offline package (compiled site + permitted demo data)
 mkdir -p $MIMDT_WORK/offline && rsync -a --delete $MIMDT_DIST/ $MIMDT_WORK/offline/MIM-DT-demo/

@@ -6,7 +6,8 @@ nearest-neighbour interpolation in physical space (labels are never interpolated
 predictions are scored Dice 0 and flagged 'missed'. Left-side labels in a right-limb image are
 counted as laterality errors. Nothing is excluded silently: unevaluable rows are listed with reasons.
 """
-import json, os
+import json
+import sys, os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -98,7 +99,12 @@ def main():
     json.dump(out, open(MET / "segmentation_summary.json", "w"), indent=1)
     print(json.dumps(summ, indent=1))
 
-    # ---- figures ----
+    plot_figures(df)
+
+
+def plot_figures(df):
+    """Figures from the per-structure benchmark table (re-runnable with --figures-only, no recomputation)."""
+    FIG.mkdir(parents=True, exist_ok=True)
     if "w" in df.variant.values:
         d0 = df[df.variant == "w"].sort_values("dice")
         fig, ax = plt.subplots(figsize=(8, 11))
@@ -108,8 +114,10 @@ def main():
             if dv.dice.notna().any():
                 ax.scatter(dv.dice, y, marker=mk, label=VARIANTS[var], s=28, alpha=0.85)
         ax.set_yticks(y); ax.set_yticklabels(d0.name, fontsize=8); ax.set_xlabel("Dice vs published reference")
-        ax.set_xlim(0, 1); ax.grid(axis="x", alpha=0.3); ax.legend(loc="lower right", fontsize=8)
-        ax.set_title("MuscleMap v1.4 (pretrained, no training) — per-structure Dice, UM-5T6TZ7-S01")
+        ax.set_xlim(0, 1); ax.set_ylim(-1, len(d0)); ax.grid(axis="x", alpha=0.3)
+        # legend above the axes so it never covers a structure row; two-line title fits the figure width
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, fontsize=8, frameon=False)
+        fig.suptitle("MuscleMap v1.4 (pretrained, no training)\nper-structure Dice, UM-5T6TZ7-S01", fontsize=11)
         fig.tight_layout(); fig.savefig(FIG / "seg_dice_per_structure.png", dpi=130); plt.close(fig)
         # robustness: Dice drop vs reference volume
         if "w_lowres" in df.variant.values:
@@ -124,5 +132,9 @@ def main():
             fig.tight_layout(); fig.savefig(FIG / "seg_resolution_robustness.png", dpi=130); plt.close(fig)
 
 
+
 if __name__ == "__main__":
-    main()
+    if "--figures-only" in sys.argv:
+        plot_figures(pd.read_csv(MET / "segmentation_benchmark.csv"))
+    else:
+        main()

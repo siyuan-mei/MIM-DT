@@ -20,10 +20,14 @@ export class Viewer {
   private ray = new THREE.Raycaster();
   frameTimes: number[] = [];
   onPick?: (obj: THREE.Mesh | null) => void;
+  onRender?: () => void;
+  maxDpr = 1.5;
+  frames = 0;
 
   constructor(readonly el: HTMLElement, opts: { maxDpr?: number; background?: number } = {}) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr ?? 1.5));
+    this.maxDpr = opts.maxDpr ?? 1.5;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.maxDpr));
     this.renderer.setClearColor(opts.background ?? 0xf4f2ee, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(this.renderer.domElement);
@@ -47,6 +51,8 @@ export class Viewer {
       if (!this.needsRender) return;
       const t0 = performance.now();
       this.renderer.render(this.scene, this.camera);
+      this.frames++;
+      this.onRender?.();
       this.frameTimes.push(performance.now() - t0);
       if (this.frameTimes.length > 240) this.frameTimes.shift();
       this.needsRender = false;
@@ -54,7 +60,7 @@ export class Viewer {
     loop();
   }
 
-  setMaxDpr(dpr: number) { this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr)); this.resize(); }
+  setMaxDpr(dpr: number) { this.maxDpr = dpr; this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr)); this.resize(); }
   invalidate() { this.needsRender = true; }
 
   resize() {
@@ -69,7 +75,12 @@ export class Viewer {
   }
 
   frame(obj: THREE.Object3D, dir = new THREE.Vector3(0.15, 0.1, 1)) {
-    const box = new THREE.Box3().setFromObject(obj);
+    this.frameBox(new THREE.Box3().setFromObject(obj), dir);
+  }
+
+  /** Frame an explicit world-space box (e.g. the union of posed meshes over a motion sequence). */
+  frameBox(box: THREE.Box3, dir = new THREE.Vector3(0.15, 0.1, 1)) {
+    if (box.isEmpty()) return;
     const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
     const r = Math.max(s.x, s.y, s.z) * 0.5;
     const dist = r / Math.tan((this.camera.fov * Math.PI) / 360) * 1.15;
@@ -104,7 +115,7 @@ export class Viewer {
   }
 }
 
-function isVisibleChain(o: THREE.Object3D | null): boolean {
+export function isVisibleChain(o: THREE.Object3D | null): boolean {
   for (; o; o = o.parent) if (!o.visible) return false;
   return true;
 }

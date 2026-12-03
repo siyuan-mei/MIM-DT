@@ -5,7 +5,7 @@ source "${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}/env.sh"; cd "$MIM
 E="--env PYTHONPATH=$MIMDT_ROOT/src,MIMDT_ROOT=$MIMDT_ROOT,MIMDT_DATA=$MIMDT_DATA,MIMDT_WORK=$MIMDT_WORK,MIMDT_EXTERNAL=$MIMDT_EXTERNAL,MPLCONFIGDIR=${TMPDIR:-/tmp}/mpl,PYTHONUNBUFFERED=1"
 for s in ${STAGES:-06 11 13 12}; do
   f=$(ls scripts/${s}_*.py); echo "=== $f $(date -Is)"
-  if [ "$s" = 13 ]; then apptainer exec $E "$SIF_IMG" xvfb-run -a -s "-screen 0 2200x1600x24" python "$f"
+  if [ "$s" = 13 ] || [ "$s" = 14 ]; then apptainer exec $E "$SIF_IMG" xvfb-run -a -s "-screen 0 2200x1600x24" python "$f"
   else apptainer exec $E "$SIF_IMG" python "$f"; fi
 done
 echo "=== done $(date -Is)"

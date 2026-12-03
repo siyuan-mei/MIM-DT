@@ -980,7 +980,7 @@
    {
     "title": "Runtime and web assets",
     "evidence": "B — measured",
-    "text": "MuscleMap inference on one H100: 46 s (native), 11 s (degraded). Geometric model: 6.0 ms/frame (Python, CPU). FEM: ~20 s per activation state, ~100 s for a 0–90° passive sweep (8 CPU cores). Web demo: 2.9 MB to the first interactive anatomy view, 15.1 MB in total; 161,233 triangles in the initial scene. Browser frame rates on an integrated-GPU laptop were NOT measured in this environment."
+    "text": "MuscleMap inference on one H100: 46 s (native), 11 s (degraded). Geometric model: 6.0 ms/frame (Python, CPU). FEM: ~20 s per activation state, ~100 s for a 0–90° passive sweep (8 CPU cores). Web demo: 2.9 MB to the first interactive anatomy view, 20.0 MB in total; 161,233 triangles in the initial scene. Browser frame rates on an integrated-GPU laptop were NOT measured in this environment."
    }
   ]
  },
@@ -1190,8 +1190,8 @@
  "repro": {
   "repository": "https://github.com/siyuan-mei/MIM-DT",
   "version": "V1.0",
-  "commit": "7b5e7ad2ba94926d1e63111df53b1452475edc98",
-  "build_time": "2026-12-03 05:01 UTC (data export)",
+  "commit": "3722dc0f6b8a9a1c09f069b3e46502056e5fe549",
+  "build_time": "2026-12-03 06:52 UTC (data export)",
   "containers": [
    "mimdt-imaging (PyTorch 2.4.1, MONAI 1.3.2, VTK 9.3.1, gmsh 4.13.1)",
    "mimdt-opensim (OpenSim 4.5.2)",
@@ -1219,7 +1219,7 @@
   ]
  },
  "web_assets": {
-  "initial_bytes": 3017132,
-  "total_bytes": 15820259
+  "initial_bytes": 3056984,
+  "total_bytes": 20947065
  }
 }

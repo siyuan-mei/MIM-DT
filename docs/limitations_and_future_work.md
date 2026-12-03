@@ -10,7 +10,8 @@
 7. **FEM:** single isolated muscle, no fascia/neighbour contact/sliding; large displacements; a = 1.0 diverged; 10 mm interior mesh diverged.
 8. **No dynamic ground truth:** deformation is Category B/C only.
 9. **Generalization:** not demonstrated (one case).
-10. **Browser:** precomputed states only; integrated-GPU performance not measured.
+10. **Browser:** precomputed states only; integrated-GPU performance not measured (only headless Chromium with SwiftShader software rendering).
+11. **Project plan:** effort, cost and sample-size figures on the website and in `project_management.md` are planning assumptions, not quotations or power analyses; ethics approval and lab access may not fit the 12-week PoC.
 
 ## Practical next solutions
 | Problem | Next step |

@@ -225,19 +225,39 @@ def load_uci(path, fs=1000.0):
     return np.arange(len(d)) / fs, d
 
 
+def mapped_muscles(model):
+    """Right-side OpenSim muscles referenced by configs/anatomy_mapping.csv and present in the model."""
+    import csv
+    names = set()
+    for r in csv.DictReader(open(ROOT / "configs/anatomy_mapping.csv")):
+        for n in r["opensim"].split("|"):
+            n = n.strip()
+            if n.endswith("_r") and " " not in n:
+                names.add(n)
+    have = {model.getMuscles().get(i).getName() for i in range(model.getMuscles().getSize())}
+    return sorted(names & have)
+
+
 def sample_motion(model, state, seq_q, times, gmodel=None, gstate=None):
     bodies = {b: model.getBodySet().get(b) for b in EXPORT_BODIES}
-    musc = {m: model.getMuscles().get(m) for m in QUAD}
-    knee = model.getCoordinateSet().get("knee_angle_r")
+    allm = mapped_muscles(model)
+    musc = {m: model.getMuscles().get(m) for m in allm}
+    knee = model.getCoordinateSet().get("knee_angle_r"); hipf = model.getCoordinateSet().get("hip_flexion_r")
     out = {"time": [], "q": {k: [] for k in seq_q[0]}, "bodies": {b: [] for b in EXPORT_BODIES},
-           "mtu_length_m": {m: [] for m in QUAD}, "vl_knee_moment_arm_m": [], "generic_vl_mtu_length_m": []}
+           "mtu_length_m": {m: [] for m in allm}, "knee_moment_arm_m": {m: [] for m in allm}, "hip_flexion_moment_arm_m": {m: [] for m in allm},
+           "vl_knee_moment_arm_m": [], "generic_vl_mtu_length_m": [],
+           "moment_arm_convention": "OpenSim computeMomentArm about knee_angle_r (flexion positive) and hip_flexion_r; negative knee value = extensor"}
     for t, q in zip(times, seq_q):
         set_q(model, state, q)
         out["time"].append(float(t))
         for k, v in q.items(): out["q"][k].append(float(v))
         for b, bd in bodies.items():
             T = T_of(bd, state); out["bodies"][b].append(T[:3, :].ravel().round(7).tolist())
-        for m, mm in musc.items(): out["mtu_length_m"][m].append(float(mm.getLength(state)))
+        for m, mm in musc.items():
+            out["mtu_length_m"][m].append(float(mm.getLength(state)))
+            gp = mm.getGeometryPath()
+            out["knee_moment_arm_m"][m].append(float(gp.computeMomentArm(state, knee)))
+            out["hip_flexion_moment_arm_m"][m].append(float(gp.computeMomentArm(state, hipf)))
         out["vl_knee_moment_arm_m"].append(float(musc["vaslat_r"].getGeometryPath().computeMomentArm(state, knee)))
         if gmodel is not None:
             set_q(gmodel, gstate, q)

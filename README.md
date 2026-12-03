@@ -6,9 +6,14 @@
 **V1.0 — training-free proof of concept** · website: browser-tested (Playwright e2e against the live site) ·
 offline demo: [release v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)
 
-### ▶ Interactive demo: <https://siyuan-mei.github.io/MIM-DT/>
+### ▶ Website (English / 简体中文)
+| Layer | URL | Content |
+|---|---|---|
+| Product demo | <https://siyuan-mei.github.io/MIM-DT/> | final system demonstration (interactive twin) and sections 1–5: anatomy (RQ1), fusion & motion (RQ2), deformation (RQ3), validation, project management |
+| Research proposal | <https://siyuan-mei.github.io/MIM-DT/proposal/> | architecture, multimodal processing, equations, model selection, datasets & experiments, metrics/risks, 12-week PoC plan, verifiable engineering |
+| Technical documentation | <https://siyuan-mei.github.io/MIM-DT/docs/> | traceability (result → code → data → output → doc), status, quantitative tables, reproducibility |
 
-![Anatomy explorer](results/figures/web_screenshots/02_anatomy_explorer.png)
+![Product demo, first screen](results/figures/web_screenshots_v2/v2_en_first_screen.png)
 
 ## Motivation and scope
 Muscle digital twins need subject-specific anatomy, motion, activation and tissue mechanics in one consistent
@@ -28,7 +33,7 @@ component explicitly.
 | EMG | UCI sEMG (other subject) → 60 Hz notch → envelope → activation dynamics | r = 0.73 with seated gravity demand (descriptive) | C |
 | Deformation A | attachment-aware skinning + exact volume constraint | ΔV = 0 (skinning alone +14 %), 6 ms/frame | B |
 | Deformation B | ArtiSynth FEM (Mooney–Rivlin + Blemker), Gmsh tets, Laplacian fibres | beam vs analytic ≤ 0.4 %; VL 36→435 N (a 0.05→0.75), ΔV ≤ 0.44 %; a = 1.0 diverged | B |
-| Website | Vite + TS + Three.js, GitHub Pages, offline package | e2e browser test passes; 2.9 MB to first view | B |
+| Website | Vite + TS + Three.js, three bilingual pages, GitHub Pages, offline package | Playwright e2e (state-preserving language switch, layouts 390–1400 px) passes | B |
 
 A = independent validation, B = numerical verification/reproducibility, C = illustrative. **No result is claimed
 as in-vivo validated deformation; no cross-subject generalization is claimed.**
@@ -44,13 +49,14 @@ as in-vivo validated deformation; no cross-subject generalization is claimed.**
 [Data availability](docs/data_availability.md) · [Environment & reproduction](docs/environment_setup.md) ·
 [Limitations & future work](docs/limitations_and_future_work.md) · [Roadmap](docs/roadmap.md) ·
 [Literature](docs/literature_review.md) · [Web demo](docs/web_demo.md) · [Status](docs/implementation_status.md) ·
-[Interview summary](docs/interview_summary.md)
+[Interview summary](docs/interview_summary.md) · [Project management](docs/project_management.md) ·
+[Data provenance](docs/data_provenance.md)
 
 ## Repository structure
 ```
 configs/        case + anatomical mapping table      src/mimdt/      Python library (geometry, IO, metrics, meshing, boundary)
 environments/   Apptainer definitions + build script  src/artisynth/  ArtiSynth Java models (beam verification, VL FEM)
-scripts/        01–13 pipeline stages, job scripts    slurm/          generic CPU/GPU Slurm wrappers
+scripts/        01–15 pipeline stages, job scripts    slurm/          generic CPU/GPU Slurm wrappers
 results/        metrics, figures, motion, deformation web/            static site (Vite/TS/Three.js) + demo-data
 tests/          Python unit tests                     docs/           technical documents
 data/manifest.json  machine-readable provenance

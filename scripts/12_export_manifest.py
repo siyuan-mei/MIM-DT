@@ -277,6 +277,31 @@ def main():
                                   "bash scripts/web_local.sh build   # static site → web/dist"]},
            "web_assets": {"initial_bytes": initial, "total_bytes": total}}
     json.dump(man, open(WEB / "manifest.json", "w"), indent=1, ensure_ascii=False)
+    # ---- facts.json: every number shown on the V2 landing page (single source of truth) ----
+    tps = [v["surface_dist_tps_mm"]["mean_mm"] for v in reg["bodies"].values() if v["surface_dist_tps_mm"]]
+    c = osr["vl_mtu_curves"]; k90 = c["knee_deg"].index(90.0)
+    mo = json.load(open(WEB / "motion/opencap_squats.json"))
+    passive_d = {int(s_["knee_deg"]): s_ for s_ in passive}
+    facts = {"dice_mean": w["dice_mean"], "dice_median": w["dice_median"], "dice_lowres": lo["dice_mean"], "dice_inphase": ip["dice_mean"],
+             "hd95_median": w["hd95_median_mm"], "n_scored": w["n_scored"], "dice_vl": float(vl.dice), "hd95_vl": float(vl.hd95_mm),
+             "rho": float(rho), "rho_p": float(pval), "ref_self_dice": float(np.median(list(ing["reference"]["labelmap_vs_segnrrd_dice"].values()))),
+             "tps_min": min(tps), "tps_max": max(tps), "hjc": ic["hip_joint_centre"]["err_femur_registration_mm"], "knee_err": ic["knee_joint_centre"]["err_mm"],
+             "ankle_err": ic["ankle_joint_centre"]["err_mm"], "tib_resid_mm": res_["tibia_r"]["translation_err_mm"], "tib_resid_deg": res_["tibia_r"]["rotation_err_deg"],
+             "ik_max": ikmax, "ik_frames": ik["n_frames"], "mains_vm": emg["mains_60hz_peak_to_neighbour_ratio"]["VM"],
+             "emg_r": emg["vm_activation_vs_gravity_demand"]["corr_at_zero_lag"], "emg_rmax": emg["vm_activation_vs_gravity_demand"]["max_corr"],
+             "l0": c["personalized"][0] * 1000, "l90": c["personalized"][k90] * 1000, "m0": -c["personalized_moment_arm_m"][0] * 1000, "m90": -c["personalized_moment_arm_m"][k90] * 1000,
+             "n_muscles": len(mo.get("muscles", {})), "beam_err_pct": beam_err * 100, "f0": act_states[1]["metrics"]["tendon_force_N"], "f1": act_states[-1]["metrics"]["tendon_force_N"],
+             "a0": act_states[1]["activation"], "a1": act_states[-1]["activation"], "dv_max_pct": max(s_["metrics"]["volume_change_rel"] for s_ in act_states) * 100,
+             "passive_30": passive_d[30]["metrics"]["tendon_force_N"], "passive_90": passive_d[90]["metrics"]["tendon_force_N"],
+             "ab_rms_10": comp[0]["rms_mm"], "ab_rms_90": comp[-1]["rms_mm"], "fem_states": len(st), "failed_runs": [f_.split()[0] for f_ in failed],
+             "mb_initial": initial / 2**20, "mb_total": total / 2**20, "mesh_err_max": max(r["web_vs_full_mean_mm"] for r in anat["web_mesh_stats"]["reference"]),
+             "tri_initial": anat["triangles"]["reference"], "stl_median": mesh["summary"]["reference"]["median_to_stl_mean_mm"],
+             "n_ref_meshes": mesh["summary"]["reference"]["n_meshes"], "n_pred_meshes": mesh["summary"]["predicted"]["n_meshes"],
+             "musclemap_s": inf["runs"][0]["wall_s"], "seg0_dice": seg0["summary"]["w"]["dice_mean"],
+             "registration": {b: {"scale": v["scale_mm_per_m"] / 1000, "tps_mm": (v["surface_dist_tps_mm"] or {}).get("mean_mm"), "holdout_mm": v["tps"]["holdout_dist_after_tps_mm"]["mean"],
+                                  "resid_mm": res_[b]["translation_err_mm"], "resid_deg": res_[b]["rotation_err_deg"]} for b, v in reg["bodies"].items()},
+             "ik_rmse": ik["per_coordinate_rmse_deg"]}
+    json.dump(facts, open(WEB / "facts.json", "w"), indent=1)
     json.dump({"segmentation_spearman_volume_vs_drop": {"rho": rho, "p": pval}, "initial_bytes": initial, "total_bytes": total, "files": len(sizes)},
               open(R / "metrics/web_and_summary_stats.json", "w"), indent=1)
     print("manifest written; initial MB", round(initial / 2**20, 2), "total MB", round(total / 2**20, 2), "rho", round(rho, 3), pval)
