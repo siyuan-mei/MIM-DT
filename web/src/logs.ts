@@ -169,7 +169,11 @@ function renderAll() { renderLogs(); renderHandover(); }
 
 /** Re-render on language change while keeping the reading position: anchor on the first element in view. */
 function rerenderKeepingScroll() {
-  const probe = [...document.querySelectorAll<HTMLElement>('.lg-exp, .lg-sec, .lg-sec section')].find((e) => e.getBoundingClientRect().bottom > 70);
+  // prefer the experiment the reader is looking at (first visible entry starting inside the viewport); content above it may
+  // change height between languages (font metrics), so anchoring on an element above would move the entry being read
+  const vis = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return r.height > 0 ? r : null; };
+  const inView = [...document.querySelectorAll<HTMLElement>('.lg-exp')].find((e) => { const r = vis(e); return !!r && r.top >= 60 && r.top < window.innerHeight; });
+  const probe = inView ?? [...document.querySelectorAll<HTMLElement>('.lg-exp, .lg-sec, .lg-sec section')].find((e) => { const r = vis(e); return !!r && r.bottom > 70; });
   const id = probe?.id; const off = probe ? probe.getBoundingClientRect().top : 0; const y = window.scrollY;
   renderAll();
   const again = id ? document.getElementById(id) : null;
