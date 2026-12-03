@@ -251,3 +251,6 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
   - A 43 px horizontal overflow on mobile came from grid children without `min-width: 0`.
 - **Performance** (headless Chromium + SwiftShader on a Helma CPU node, so *not* an integrated-GPU measurement):
   see `results/metrics/web_perf.json` and `docs/web_demo.md`.
+- **Deployment:** commit `dfb8115`. GitHub Actions `deploy-pages` (run 47054641156) and `tests` (run 47054641238) both
+  succeeded. `/`, `/proposal/`, `/docs/`, `/report.html` and the data files return HTTP 200, and
+  `demo-data/build-info.json` reports `dfb8115`. The live Playwright e2e passed 3/3 (job 1533123, log `results/metrics/web_e2e_deployed_log.txt`).

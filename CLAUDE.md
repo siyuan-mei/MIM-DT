@@ -34,6 +34,8 @@ diff review → secrets/size check (`scripts/publication_check.py`) → tests �
 No force-push. Identity is repo-local (GitHub noreply address).
 
 ## Current state (2026-12-03) — see docs/implementation_status.md
+- V2 website: three bilingual layers `/` (sections 0–5), `/proposal/`, `/docs/`; numbers only from `facts.json`/`planning.json`
+  (scripts 12, 15). EN/ZH dictionaries must keep key parity (unit test). Language switch must never change view state.
 - Pages deployed by GitHub Actions (`deploy-pages.yml`) on every push to `main`; `tests.yml` runs unit + web tests.
   Local Helma build/test: `sbatch scripts/web_test_job.sh` (also produces the offline package).
 - Known Helma quirks: `$WORK` absent on h100 nodes (stage tars into $TMPDIR); autofs needs host-side `ls` before

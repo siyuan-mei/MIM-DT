@@ -23,7 +23,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | P8 | MRI-derived VL FEM | 🟡 | a ≤ 0.75 and knee 0–90° converged; a = 1.0 ❌ (1 retry); 10 mm mesh ❌ |
 | P9 | Website, Pages workflow, offline package, screenshots | ✅ | see README / web_demo.md |
 | P10 | Docs 01–04, research log, roadmap | ✅ | |
-| V2 | Three-layer bilingual website (demo / proposal / docs), evidence classes, traceability | ✅ | E15; Playwright e2e job 1533109 |
+| V2 | Three-layer bilingual website (demo / proposal / docs), evidence classes, traceability | ✅ | E15; e2e 1533116 (local) + 1533123 (live); Actions deploy-pages 47054641156, tests 47054641238 |
 | V2 | Project management (data/annotation budget, PoC Gantt, resources, budget) | ✅ | `scripts/15_project_planning.py`, planning assumptions |
 | — | Integrated-GPU browser benchmark | ⬜ | no such hardware available |
 | — | Cross-subject generalization | ⬜ | designed only (docs/04) |
@@ -48,7 +48,8 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1532568, 1532583/95 | export + renders | ✅ |
 | 1532638, 1532641 | web build + Playwright e2e | ✅ (after flattening fix) |
 | 1532657 | e2e against deployed site | ✅ |
-| 1533097, 1533109 | V2 web build + vitest + Playwright e2e | ✅ / see E15 |
+| 1533097, 1533109, 1533116 | V2 web build + vitest + Playwright e2e | 1533109 ❌ (test race, fixed) → 1533116 ✅ |
+| 1533123 | V2 e2e against deployed site (commit dfb8115) | ✅ 3/3 |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed
