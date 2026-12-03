@@ -61,6 +61,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1534322 | OpenCap retry dt 1 ms | ✅ |
 | 1534339 | convergence (dt 1 ms, mesh h4) | ✅ |
 | 1534460, 1534497 | video capture; web build + vitest 25/25 + Playwright 8/8 under /MIM-DT/ | ✅ |
+| 1534679 | V3 live e2e against the deployed site (488ae1b) | ✅ 8/8 |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed
