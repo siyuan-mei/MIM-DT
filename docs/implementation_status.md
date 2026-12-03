@@ -54,7 +54,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 - [x] Performance protocol: V3 `98d5896` vs V4, cold cache, 5 runs per profile, 10 Mbps / 100 ms / 4× CPU; first figure 408 ms ≤ 2.5 s
 - [x] Bilingual technical report with Q1–Q4 / D1–D7 cross-reference
 - [x] Tests: unit, e2e under `/MIM-DT/`, offline e2e, Python suite, publication check (final run recorded in `research_log.md`)
-- [ ] Deployed Pages SHA, key assets and resource links verified (recorded after push)
+- [x] Deployed: `deploy-pages` run 47174987220 + `tests` 47174987087 succeeded; build-info `e7a6ee4`; Figure 1 assets, evidence, Exp Logs (29), `/demo/`, `/proposal/`, `/logs/`, legacy `/docs/` and `/report.html` return 200 with local byte sizes; live Playwright 10/10 (Slurm 1539199). The first V4 push `33cdc0b` failed the e2e gate (run 47170188636, Figure 1 header wrap at 390 px) and was not deployed.
 
 ## Slurm job record (main jobs)
 | Job | Stage | Result |
@@ -91,6 +91,9 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1538087, 1538088, 1538295, 1538411, 1538420 | V4 M3 re-analysis, cycle pair, h3 trajectories, h4 full pair | ✅ completed (h3 passive arm ❌ documented) |
 | 1538189 | V4 web build + unit + e2e + offline package/e2e | ✅ 33/33, 10/10, 10/10 |
 | 1538273 | V4 cold-cache performance benchmark | ✅ |
+| 1538928, 1538929 | V4 final web build/e2e/offline; full pytest (49) | ✅ |
+| 1539178, 1539182 | Figure 1 wrap regression check without / with fix | ❌ (22 px, expected) / ✅ |
+| 1539199 | V4 live e2e against the deployed site (e7a6ee4) | ✅ 10/10 |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed

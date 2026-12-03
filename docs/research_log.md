@@ -387,6 +387,7 @@ Slurm 1537599, 1537950, 1538112 (Figure 1), 1538189 (web build + e2e + offline p
 - `scripts/22_paired_anchor.py`: peak rigid-aligned RMS 16.487 mm at frame 42 (t 0.84 s, knee 26.6°, a 0.924); cycle median 8.509 mm.
 - `scripts/23_figure1.py`: matched femur-fixed orthographic views (posterolateral 15°, 0.378 mm/px), difference map (viridis 0–50 mm, native median 17.8 mm), mid-belly section (CSA 31.0 vs 27.4 cm², thickness 51.5 vs 45.9 mm), paired video (H.264 + VP9).
 - Homepage rewritten (Figure 1 → contributions + Figure 2 → Q1–Q4 → project management); 3D viewer moved to `/demo/`; legacy anchors mapped. Unit 33/33, e2e 10/10 under `/MIM-DT/` and on the offline archive.
+- **Deployment (V4):** the first push (`33cdc0b`) failed the `deploy-pages` e2e gate (run 47170188636): at 390 px, one Figure 1 header wrapped to three lines with the runner's fonts, so panels b and c were 6 px apart. The fix in `e7a6ee4` stretches both panels to their shared row; a new e2e step forces a wrapping header (fails without the fix: 22 px, Slurm 1539178; passes with it: 1539182). `tests` 47174987087 and `deploy-pages` 47174987220 then succeeded. build-info reports `e7a6ee4`; key assets return 200 with local byte sizes. The live Playwright suite passed 10/10 (Slurm 1539199). Final Python suite: 49 passed (Slurm 1538929).
 
 ## E28 — 2026-12-03 · V4: input-path integrity (TPS single fit, EMG display, trajectory gate)
 Slurm 1537625 (TPS), 1537628 (EMG). Test: `tests/test_v4_inputs.py`.

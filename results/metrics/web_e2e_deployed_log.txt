@@ -1,13 +1,17 @@
 
-Running 8 tests using 3 workers
+Running 10 tests using 4 workers
 
-  ✓  2 logs.spec.ts:18:1 › exp logs: index, filters, details, language switch keeps filter and position (2.2s)
-  ✓  4 logs.spec.ts:57:1 › exp logs: direct experiment URL and legacy docs/report redirects (694ms)
-  ✓  1 proposal.spec.ts:17:1 › proposal: anchors, header, architecture, plan, both languages, reading position kept (3.0s)
-  ✓  5 logs.spec.ts:66:1 › exp logs: mobile layout has no horizontal overflow (618ms)
-  ✓  6 proposal.spec.ts:45:1 › proposal: legacy anchors redirect; phone layout has no horizontal overflow (719ms)
-  ✓  3 demo.spec.ts:49:1 › home: one hero result, controls, readback of drawn FEM frames, language keeps state (8.4s)
-  ✓  7 demo.spec.ts:130:1 › home: fallbacks (no WebGL, failed assets, reduced motion) and legacy routes (3.2s)
-  ✓  8 demo.spec.ts:153:1 › home: phone and laptop layouts, no horizontal overflow (880ms)
+  ✓  3 logs.spec.ts:18:1 › exp logs: index, filters, details, language switch keeps filter and position (2.4s)
+  ✓  5 logs.spec.ts:57:1 › exp logs: direct experiment URL and legacy docs/report redirects (839ms)
+  ✓  6 logs.spec.ts:66:1 › exp logs: mobile layout has no horizontal overflow (532ms)
+  ✓  2 proposal.spec.ts:17:1 › proposal: anchors, header, architecture, plan, both languages, reading position kept (4.6s)
+  ✓  7 proposal.spec.ts:51:1 › proposal: legacy anchors redirect; phone layout has no horizontal overflow (687ms)
+  ✓  1 home.spec.ts:18:1 › home: title, resources, Figure 1 first, fixed section order, clean landing requests (5.4s)
+  ✓  8 home.spec.ts:57:1 › home: paired video, Q1 pick, Q2 scrub, language switch keeps state, then 3D hand-over (3.8s)
+  ✓  4 demo.spec.ts:49:1 › demo: exact FEM frames in 3D, controls, readback of drawn frames, language keeps state (9.7s)
+  ✓  9 home.spec.ts:93:1 › home: 390 px without WebGL, reduced motion, legacy routes (1.7s)
+  ✓  10 demo.spec.ts:127:1 › demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame, rapid clip switching (6.3s)
 
-  8 passed (13.8s)
+  Slow test file: demo.spec.ts (16.0s)
+  Consider splitting slow test files to speed up parallel execution
+  10 passed (17.3s)
