@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "reference": {
+   "n_meshes": 67,
+   "watertight_frac": 1.0,
+   "median_to_stl_mean_mm": 0.08849370662385284,
+   "median_to_stl_hd95_mm": 0.23317080743625485,
+   "total_faces": 2555296
+  },
+  "predicted": {
+   "n_meshes": 40,
+   "watertight_frac": 1.0,
+   "median_to_stl_mean_mm": 1.748685734911209,
+   "median_to_stl_hd95_mm": 6.079281795225513,
+   "total_faces": 2339236
+  }
+ },
+ "penetration": [
+  {
+   "a": "vastus_lateralis",
+   "b": "femur",
+   "reference_frac_a_vertices_inside_b": 0.00125,
+   "predicted_frac_a_vertices_inside_b": 0.0,
+   "published_stl_frac_a_vertices_inside_b": 0.00195
+  },
+  {
+   "a": "vastus_lateralis",
+   "b": "vastus_intermedius",
+   "reference_frac_a_vertices_inside_b": 0.0244,
+   "predicted_frac_a_vertices_inside_b": 0.0253,
+   "published_stl_frac_a_vertices_inside_b": 0.09555
+  },
+  {
+   "a": "vastus_intermedius",
+   "b": "femur",
+   "reference_frac_a_vertices_inside_b": 0.0225,
+   "predicted_frac_a_vertices_inside_b": 0.0469,
+   "published_stl_frac_a_vertices_inside_b": 0.0128
+  },
+  {
+   "a": "rectus_femoris",
+   "b": "vastus_intermedius",
+   "reference_frac_a_vertices_inside_b": 0.01455,
+   "predicted_frac_a_vertices_inside_b": 0.01895,
+   "published_stl_frac_a_vertices_inside_b": 0.06375
+  },
+  {
+   "a": "vastus_medialis",
+   "b": "vastus_intermedius",
+   "reference_frac_a_vertices_inside_b": 0.0221,
+   "predicted_frac_a_vertices_inside_b": 0.02705,
+   "published_stl_frac_a_vertices_inside_b": 0.0877
+  },
+  {
+   "a": "gastrocnemius_medial",
+   "b": "soleus",
+   "reference_frac_a_vertices_inside_b": 0.00625,
+   "predicted_frac_a_vertices_inside_b": 0.01635,
+   "published_stl_frac_a_vertices_inside_b": 0.05695
+  },
+  {
+   "a": "patella",
+   "b": "femur",
+   "reference_frac_a_vertices_inside_b": 0.0,
+   "predicted_frac_a_vertices_inside_b": 0.0,
+   "published_stl_frac_a_vertices_inside_b": 0.0
+  },
+  {
+   "a": "quadriceps_tendon",
+   "b": "patella",
+   "reference_frac_a_vertices_inside_b": 0.013936617029400534,
+   "published_stl_frac_a_vertices_inside_b": 0.03913707521954945
+  }
+ ]
+}
