@@ -68,3 +68,46 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
   and reference-missing (plantaris) structures are excluded from Dice and reported as such.
 - **Model architecture (from JSON):** 2-D residual UNet, 114 output channels, slice-wise inference after
   RAS reorientation and 1 mm in-plane resampling (`pix_dim [1,1,-1]`).
+
+## E04 — 2026-12-03 · P1 ingestion & geometric verification · RQ1.1, RQ1.4 (Slurm 1532249, 5 min, 18.2 GiB)
+- **Method:** `scripts/01_ingest_um.py` — dcm2niix (v1.0.20250505) per DICOM series; voxel-exact comparison
+  with the dataset's stitched NRRDs through the affine relation (must be a signed permutation + integer
+  shift); lossless decoding of the 3-layer `.seg.nrrd`; anatomical laterality checks in LPS.
+- **Observed:**
+  - All 7 series convert; each NIfTI equals its stitched NRRD voxel-for-voxel (identical fraction 1.000,
+    index relation = flip of the S–I axis + shift). No resampling anywhere in ingestion.
+  - `DIXON_W` and `DIXON FS` NIfTIs are **byte-identical** (same MD5) → 6 distinct contrasts, not 7.
+  - DICOM headers are re-exports, not scanner originals: `Modality=CT`, `ImageType=…AXIAL`, manufacturer
+    empty, no TR/TE/field strength → acquisition parameters cannot be verified from the files.
+  - Reference: 67 segments, 3 overlapping layers, mapped exactly onto the Dixon-W grid; 480 voxels lie in
+    more than one segment (largest pair femur|vastus medialis, 63 voxels); 100 pelvis voxels fall outside
+    the primary grid (1 extra superior slice in the `.seg.nrrd`).
+  - The two published reference versions disagree: flat `Segmentation-label.nrrd` vs `.seg.nrrd` median
+    Dice 0.956; thin structures far lower (ACL 0.50, PCL 0.62, MCL 0.67, LCL 0.70, menisci 0.72).
+    *Interpretation:* this is an empirical floor for "reference uncertainty"; automatic-vs-reference Dice
+    for thin structures cannot be interpreted at better than this level. `.seg.nrrd` is used as reference
+    because it matches the published STL (femur 397.3 vs 397.8 mL).
+  - Laterality: fibula lateral (more negative L) to tibia, patella anterior to femur, femur at L < 0,
+    DICOM `PatientPosition=HFS` → right limb confirmed from physical coordinates and anatomy.
+  - STL header `SPACE=LPS`; femur STL bounding box within 0.8 mm of the labelmap.
+
+## E05 — 2026-12-03 · P2 MuscleMap failure analysis and fix · RQ1.1, RQ1.3 (Slurm 1532295 → 1532347)
+- **Initial run (v0):** MuscleMap v1.4 on the native Dixon-W NIfTI: mean Dice 0.53, median HD95 39.7 mm;
+  vastus lateralis predicted volume 104 mL vs 717 mL reference. Surprisingly, the *degraded* copy scored
+  better (mean Dice 0.81).
+- **Hypothesis 1 (laterality confusion in a single-leg FOV):** refuted — left-side labels total < 2 mL.
+- **Diagnosis:** label confusion for reference VL voxels: 90.5 % predicted background (native) vs 9.5 %
+  (degraded). Overlays show a straight cut through the axial cross-section.
+- **Confirmed root cause (code inspection):** `mm_util.run_inference()` splits the volume into chunks along
+  the *last stored voxel axis* (`_write_temp_chunk: dataobj[..., start:end]`) **before** reorienting to RAS,
+  i.e. it assumes axially stored input. Our NIfTI is stored sagittally (axis codes P,S,R; 176 slices
+  along R). With the auto chunk size (59) each chunk was a 71-mm sagittal slab, so every axial slice the 2-D
+  network saw was a truncated cross-section. The degraded image had only 70 R–L slices → one chunk → it
+  worked by accident.
+- **Fix:** lossless reorientation of every input to canonical RAS storage (`nib.as_closest_canonical`,
+  permutation/flip only) before inference. v0 outputs and metrics are preserved
+  (`processed_v1/pred/v0_sagittal_storage_order/`, `results/metrics/*_v0_sagittal_storage_FAILED.*`).
+- **Lesson for RQ1:** pretrained-model "failure" on a new site can be an *interface* failure (data
+  layout assumptions), not a model-capacity failure. Upstream issue worth reporting to MuscleMap.
+- Runtime (H100): 48 s native inference, 6 s degraded; reported peak GPU memory ~90 GiB is caused by the
+  `-c auto` heuristic that sizes chunks to fill free memory, not by a model requirement.

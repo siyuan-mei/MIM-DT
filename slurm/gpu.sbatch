@@ -14,6 +14,12 @@ unset SLURM_EXPORT_ENV
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
 source env.sh
+# $WORK (/home/woody) is NOT mounted on Helma h100 nodes (verified 2026-12-03, job 1532275):
+# stage pinned external code + weights from the workspace archive into job-local $TMPDIR.
+export MIMDT_WORK=$TMPDIR/mimdt_work MIMDT_EXTERNAL=$TMPDIR/external
+mkdir -p "$MIMDT_WORK" "$MIMDT_EXTERNAL"
+export MPLCONFIGDIR=$TMPDIR/mpl XDG_CACHE_HOME=$TMPDIR/cache PIP_CACHE_DIR=$TMPDIR/pip TORCH_HOME=$TMPDIR/torch
+tar -xf "$MIMDT_MODELS/musclemap_35a2138_weights_v1.4.tar" -C "$MIMDT_EXTERNAL"
 echo "job=$SLURM_JOB_ID node=$(hostname) partition=$SLURM_JOB_PARTITION start=$(date -Is)"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 echo "container=$SIF_IMG sha256=$(cut -d' ' -f1 ${SIF_IMG}.sha256)"

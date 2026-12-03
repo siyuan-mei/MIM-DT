@@ -1,0 +1,1165 @@
+{
+ "dataset": "10.22452/RD/5T6TZ7 v1.2",
+ "series": {
+  "t1_dixon_w": {
+   "dicom_folder": "RT T1 SAG VIBE DIXON_W L-LIMB",
+   "n_dicom_files": 176,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t1_dixon_w.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    420,
+    923,
+    176
+   ],
+   "spacing_mm": [
+    1.1538,
+    1.1538,
+    1.2
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.2,
+     71.1622
+    ],
+    [
+     1.15385,
+     0.0,
+     0.0,
+     -210.498
+    ],
+    [
+     0.0,
+     1.15385,
+     0.0,
+     -874.51416
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T1 SAG VIBE DIXON_W L-LIMB",
+    "ProtocolName": "RT T1 SAG VIBE DIXON_W L-LIMB",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.2,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "108 T1 SAG VIBE DIXON_W L-LIMB.nrrd",
+    "shape": [
+     420,
+     923,
+     176
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.2,
+      71.16222
+     ],
+     [
+      1.15385,
+      0.0,
+      0.0,
+      -210.4978
+     ],
+     [
+      0.0,
+      -1.15385,
+      0.0,
+      189.33185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     922,
+     0
+    ],
+    "rot_residual": 3.851027843948529e-06,
+    "shift_residual_vox": 0.00017191568713315064,
+    "voxels_outside": 0,
+    "overlap_voxels": 68228160,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t1_dixon_fs": {
+   "dicom_folder": "RT T1 VIBE SAG DIXON FS L-LIMB",
+   "n_dicom_files": 176,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t1_dixon_fs.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    420,
+    923,
+    176
+   ],
+   "spacing_mm": [
+    1.1538,
+    1.1538,
+    1.2
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.2,
+     71.1622
+    ],
+    [
+     1.15385,
+     0.0,
+     0.0,
+     -210.498
+    ],
+    [
+     0.0,
+     1.15385,
+     0.0,
+     -874.51416
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T1 VIBE SAG DIXON FS L-LIMB",
+    "ProtocolName": "RT T1 VIBE SAG DIXON FS L-LIMB",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.2,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "106 RT T1 VIBE SAG DIXON FS L-LIMB.nrrd",
+    "shape": [
+     420,
+     923,
+     176
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.2,
+      71.16222
+     ],
+     [
+      1.15385,
+      0.0,
+      0.0,
+      -210.4978
+     ],
+     [
+      0.0,
+      -1.15385,
+      0.0,
+      189.33185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     922,
+     0
+    ],
+    "rot_residual": 3.851027843948529e-06,
+    "shift_residual_vox": 0.00017191568713315064,
+    "voxels_outside": 0,
+    "overlap_voxels": 68228160,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t1_dixon_in": {
+   "dicom_folder": "RT T1 VIBE SAG DIXON_IN",
+   "n_dicom_files": 175,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t1_dixon_in.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    419,
+    925,
+    175
+   ],
+   "spacing_mm": [
+    1.1538,
+    1.1538,
+    1.2
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.2,
+     69.9622
+    ],
+    [
+     1.15385,
+     0.0,
+     0.0,
+     -209.34399
+    ],
+    [
+     0.0,
+     1.15385,
+     0.0,
+     -876.82178
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": " RT T1 VIBE SAG DIXON_IN",
+    "ProtocolName": " RT T1 VIBE SAG DIXON_IN",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.2,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "100 RT T1 VIBE SAG DIXON_IN.nrrd",
+    "shape": [
+     419,
+     925,
+     175
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.2,
+      69.96222
+     ],
+     [
+      1.15385,
+      0.0,
+      0.0,
+      -209.34396
+     ],
+     [
+      0.0,
+      -1.15385,
+      0.0,
+      189.33185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     924,
+     0
+    ],
+    "rot_residual": 2.484668872870799e-06,
+    "shift_residual_vox": 0.000183900193064801,
+    "voxels_outside": 0,
+    "overlap_voxels": 67825625,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t1_dixon_opp": {
+   "dicom_folder": "RT T1 VIBE SAG DIXON_OPP L-LIMB",
+   "n_dicom_files": 176,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t1_dixon_opp.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    420,
+    925,
+    176
+   ],
+   "spacing_mm": [
+    1.1538,
+    1.1538,
+    1.2
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.2,
+     71.1622
+    ],
+    [
+     1.15385,
+     0.0,
+     0.0,
+     -210.498
+    ],
+    [
+     0.0,
+     1.15385,
+     0.0,
+     -876.82178
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T1 VIBE SAG DIXON_OPP L-LIMB",
+    "ProtocolName": "RT T1 VIBE SAG DIXON_OPP L-LIMB",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.2,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "107 T1 VIBE SAG DIXON_OPP L-LIMB.nrrd",
+    "shape": [
+     420,
+     925,
+     176
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.2,
+      71.16222
+     ],
+     [
+      1.15385,
+      0.0,
+      0.0,
+      -210.4978
+     ],
+     [
+      0.0,
+      -1.15385,
+      0.0,
+      189.33185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     924,
+     0
+    ],
+    "rot_residual": 3.851027843948529e-06,
+    "shift_residual_vox": 0.00018390019272374047,
+    "voxels_outside": 0,
+    "overlap_voxels": 68376000,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t1_dixon_f": {
+   "dicom_folder": "RT T1 VIBE SAG DIXON_F",
+   "n_dicom_files": 175,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t1_dixon_f.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    418,
+    926,
+    175
+   ],
+   "spacing_mm": [
+    1.1538,
+    1.1538,
+    1.2
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.2,
+     69.9622
+    ],
+    [
+     1.15385,
+     0.0,
+     0.0,
+     -208.19
+    ],
+    [
+     0.0,
+     1.15385,
+     0.0,
+     -877.97571
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T1 VIBE SAG DIXON_F",
+    "ProtocolName": "RT T1 VIBE SAG DIXON_F",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.2,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "103 RT T1 VIBE SAG DIXON_F.nrrd",
+    "shape": [
+     418,
+     926,
+     175
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.2,
+      69.96222
+     ],
+     [
+      1.15385,
+      0.0,
+      0.0,
+      -208.19011
+     ],
+     [
+      0.0,
+      -1.15385,
+      0.0,
+      189.33185
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     925,
+     0
+    ],
+    "rot_residual": 2.484668872870799e-06,
+    "shift_residual_vox": 0.00011065005764976377,
+    "voxels_outside": 0,
+    "overlap_voxels": 67736900,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t2_spc": {
+   "dicom_folder": "RT T2 SPC SAG L-LIMB",
+   "n_dicom_files": 175,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t2_spc.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    309,
+    997,
+    175
+   ],
+   "spacing_mm": [
+    1.0714,
+    1.0714,
+    1.1
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.1,
+     61.3122
+    ],
+    [
+     1.07143,
+     0.0,
+     0.0,
+     -133.02499
+    ],
+    [
+     0.0,
+     1.07143,
+     0.0,
+     -877.81079
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T2 SPC SAG L-LIMB",
+    "ProtocolName": "RT T2 SPC SAG L-LIMB",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.1,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "104 RT T2 SPC SAG L-LIMB.nrrd",
+    "shape": [
+     309,
+     997,
+     175
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.1,
+      61.31223
+     ],
+     [
+      1.07143,
+      0.0,
+      0.0,
+      -133.02527
+     ],
+     [
+      0.0,
+      -1.07143,
+      0.0,
+      189.33183
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     996,
+     0
+    ],
+    "rot_residual": 1.434995786531168e-06,
+    "shift_residual_vox": 0.0002563476667063469,
+    "voxels_outside": 0,
+    "overlap_voxels": 53912775,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  },
+  "t2_fs_spc": {
+   "dicom_folder": "RT T2 FS SPC SAG L-LIMB",
+   "n_dicom_files": 174,
+   "dcm2niix_returncode": 0,
+   "dcm2niix_outputs": [
+    "t2_fs_spc.nii.gz"
+   ],
+   "dcm2niix_warnings": [
+    "Warning: Unable to determine manufacturer (0008,0070), so conversion is not tuned for vendor."
+   ],
+   "shape": [
+    309,
+    996,
+    174
+   ],
+   "spacing_mm": [
+    1.0714,
+    1.0714,
+    1.1
+   ],
+   "affine_lps": [
+    [
+     0.0,
+     0.0,
+     -1.1,
+     60.2122
+    ],
+    [
+     1.07143,
+     0.0,
+     0.0,
+     -133.02499
+    ],
+    [
+     0.0,
+     1.07143,
+     0.0,
+     -876.73938
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sidecar": {
+    "SeriesDescription": "RT T2 FS SPC SAG L-LIMB",
+    "ProtocolName": "RT T2 FS SPC SAG L-LIMB",
+    "MagneticFieldStrength": null,
+    "Manufacturer": null,
+    "ManufacturersModelName": null,
+    "SliceThickness": 1.1,
+    "RepetitionTime": null,
+    "EchoTime": null,
+    "FlipAngle": null,
+    "ImageType": [
+     "ORIGINAL",
+     "PRIMARY",
+     "AXIAL"
+    ],
+    "BodyPartExamined": null,
+    "PatientPosition": "HFS"
+   },
+   "nrrd": {
+    "file": "105 RT T2 FS SPC SAG L-LIMB.nrrd",
+    "shape": [
+     309,
+     996,
+     174
+    ],
+    "affine_lps": [
+     [
+      0.0,
+      0.0,
+      -1.1,
+      60.21223
+     ],
+     [
+      1.07143,
+      0.0,
+      0.0,
+      -133.02527
+     ],
+     [
+      0.0,
+      -1.07143,
+      0.0,
+      189.33183
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "exact_index_relation": true,
+    "perm": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "shift": [
+     0,
+     995,
+     0
+    ],
+    "rot_residual": 1.4432905484085268e-06,
+    "shift_residual_vox": 0.0002563476666779252,
+    "voxels_outside": 0,
+    "overlap_voxels": 53550936,
+    "identical_fraction": 1.0,
+    "max_abs_diff": 0
+   },
+   "status": "ok"
+  }
+ },
+ "reference": {
+  "seg_nrrd_segments": 67,
+  "seg_nrrd_layers": 3,
+  "seg_to_primary_exact": true,
+  "seg_shift": [
+   0,
+   923,
+   0
+  ],
+  "label_to_primary_exact": true,
+  "label_shift": [
+   0,
+   922,
+   0
+  ],
+  "segments_not_in_mapping": [],
+  "voxels_lost_outside_primary_grid": {
+   "Bone_Pelvis": 100
+  },
+  "overlap_voxels_total": 480,
+  "overlapping_pairs": {
+   "femur|vastus_medialis": 63,
+   "gluteus_medius|gluteus_minimus": 45,
+   "tibia|popliteus": 35,
+   "vastus_medialis|adductor_longus": 28,
+   "femur|vastus_intermedius": 26,
+   "vastus_medialis|sartorius": 24,
+   "vastus_lateralis|biceps_femoris_sh": 23,
+   "vastus_intermedius|biceps_femoris_sh": 23,
+   "rectus_femoris|sartorius": 21,
+   "gluteus_maximus|vastus_lateralis": 18,
+   "tensor_fasciae_latae|vastus_lateralis": 18,
+   "vastus_medialis|adductor_brevis": 16,
+   "iliacus|rectus_femoris": 14,
+   "tensor_fasciae_latae|rectus_femoris": 12,
+   "gastrocnemius_medial|gastrocnemius_lateral": 12,
+   "femur|quadratus_femoris": 10,
+   "tibia|tibialis_anterior": 10,
+   "calcaneus|quadratus_plantae": 10,
+   "patella|patellar_ligament": 8,
+   "gluteus_minimus|rectus_femoris": 8,
+   "cart_femur_distal|meniscus": 7,
+   "femur|cart_femur_distal": 6,
+   "femur|iliacus": 6,
+   "gluteus_minimus|vastus_lateralis": 6,
+   "soleus|gastrocnemius_medial": 6,
+   "femur|vastus_lateralis": 5,
+   "tibia|extensor_hallucis_longus": 4,
+   "gluteus_maximus|gluteus_medius": 4,
+   "iliacus|vastus_intermedius": 4,
+   "pectineus|vastus_medialis": 4
+  },
+  "labelmap_vs_segnrrd_dice": {
+   "pelvis": 0.97668,
+   "femur": 0.97332,
+   "patella": 0.95927,
+   "tibia": 0.96476,
+   "fibula": 0.88747,
+   "talus": 0.95666,
+   "calcaneus": 0.97475,
+   "navicular": 0.9111,
+   "cuboid": 0.93286,
+   "lateral_cuneiform": 0.88449,
+   "intermediate_cuneiform": 0.89125,
+   "medial_cuneiform": 0.92192,
+   "phalanges": 0.8678,
+   "cart_femur_head": 0.85903,
+   "cart_patella": 0.85011,
+   "cart_femur_distal": 0.85478,
+   "cart_tibia": 0.79515,
+   "acl": 0.5002,
+   "pcl": 0.62297,
+   "lcl": 0.69893,
+   "mcl": 0.67322,
+   "meniscus": 0.71644,
+   "achilles_tendon": 0.85652,
+   "gluteus_maximus": 0.98978,
+   "gluteus_medius": 0.97998,
+   "gluteus_minimus": 0.97113,
+   "tensor_fasciae_latae": 0.96085,
+   "iliacus": 0.97664,
+   "psoas_major": 0.97684,
+   "piriformis": 0.956,
+   "pectineus": 0.96762,
+   "obturator_internus": 0.95553,
+   "obturator_externus": 0.95211,
+   "quadratus_femoris": 0.95758,
+   "inferior_gemellus": 0.91293,
+   "superior_gemellus": 0.85392,
+   "vastus_lateralis": 0.98822,
+   "vastus_intermedius": 0.98129,
+   "vastus_medialis": 0.98625,
+   "rectus_femoris": 0.98219,
+   "sartorius": 0.95891,
+   "gracilis": 0.96111,
+   "semimembranosus": 0.9806,
+   "semitendinosus": 0.97353,
+   "biceps_femoris_lh": 0.9798,
+   "biceps_femoris_sh": 0.92583,
+   "adductor_magnus": 0.94571,
+   "adductor_longus": 0.97528,
+   "adductor_brevis": 0.93454,
+   "tibialis_anterior": 0.97148,
+   "tibialis_posterior": 0.96667,
+   "peroneus_longus": 0.97703,
+   "soleus": 0.9864,
+   "gastrocnemius_medial": 0.98606,
+   "gastrocnemius_lateral": 0.98666,
+   "flexor_hallucis_longus": 0.97342,
+   "extensor_digitorum_longus": 0.93577,
+   "flexor_digitorum_longus": 0.93157,
+   "popliteus": 0.94938,
+   "extensor_hallucis_longus": 0.89746,
+   "abductor_hallucis": 0.94352,
+   "quadratus_plantae": 0.86566,
+   "flexor_digitorum_brevis": 0.94333,
+   "abductor_digiti_minimi": 0.91438,
+   "extensor_digitorum_brevis": 0.83594
+  },
+  "labelmap_colortable": {
+   "1": "Hip",
+   "2": "Femur_Head_Cartilage",
+   "3": "Femur",
+   "4": "Rectus_Femoris",
+   "5": "Vastus_Medialis",
+   "6": "Vastus_Intermedialis",
+   "7": "Vasuts_Lateralis",
+   "8": "Patella",
+   "9": "Patella_Cartilage",
+   "10": "ACL",
+   "11": "PCL",
+   "12": "LCL",
+   "13": "MCL",
+   "14": "Femur_Distal_Cartilage",
+   "15": "Meniscus",
+   "16": "Tibia_Cartilage",
+   "17": "Tibia",
+   "18": "Fibula",
+   "19": "Soleus",
+   "20": "Gastrocnemius_Medial",
+   "21": "Gastrocnemius_Lateral",
+   "22": "Archilles_Tendon",
+   "23": "Calcaneus",
+   "24": "Talus",
+   "25": "Navicular",
+   "26": "Cuboid",
+   "27": "Lateral_Cuneiform",
+   "28": "Intermediate_Cuneiform",
+   "29": "Medial_Cuneiform",
+   "30": "Phalanges",
+   "31": "Tibialis_Anterior",
+   "32": "Tibialis_Posterior",
+   "33": "Peroneus_Longus",
+   "34": "Popliteus",
+   "35": "Flexor_Digitorum_Longus",
+   "36": "Flexor_Hallucis_Longus",
+   "37": "Extensor_Hallucis_Longus",
+   "38": "Extensor_Digitorum_Longus",
+   "39": "Bicep_Femoris_Shorthead",
+   "40": "Bicep_Femoris_Longhead",
+   "41": "Gluteus_Maximus",
+   "42": "Sartorius",
+   "43": "Gracilis",
+   "44": "Semimembranosus",
+   "45": "Semitendinosus",
+   "46": "Adductor_Magnus",
+   "47": "Adductor_Longus",
+   "48": "Adductor_Brevis",
+   "49": "Abductor_Hallucis",
+   "50": "Quadratus_Plantae_",
+   "51": "Flexor_Digitorum_Brevis",
+   "52": "Abductor_Digiti_Minimi",
+   "53": "Extensor_Digitorum_Brevis",
+   "54": "Piriformis",
+   "55": "Gluteus_Medius",
+   "56": "Glueteus_Minimus",
+   "57": "Tensor_Fasciae_Latae",
+   "58": "Illiacus",
+   "59": "Psoas_Major",
+   "60": "Pectineus",
+   "61": "Obturator_Externus",
+   "62": "Obturator_Internus",
+   "63": "Quadratis_Femoris",
+   "64": "Inferior_Gemellus",
+   "65": "Superior_Gemellus"
+  }
+ },
+ "laterality": {
+  "femur": [
+   -47.19,
+   13.56,
+   -143.13
+  ],
+  "tibia": [
+   -60.59,
+   31.09,
+   -471.3
+  ],
+  "fibula": [
+   -79.74,
+   63.75,
+   -526.55
+  ],
+  "patella": [
+   -65.7,
+   -24.86,
+   -303.79
+  ],
+  "pelvis": [
+   -3.58,
+   19.4,
+   115.06
+  ],
+  "calcaneus": [
+   -51.25,
+   73.19,
+   -731.22
+  ],
+  "checks": {
+   "fibula_lateral_to_tibia_(right => more negative L)": true,
+   "patella_anterior_to_femur_(smaller P)": true,
+   "pelvis_superior_to_femur": true,
+   "calcaneus_inferior_to_tibia": true,
+   "femur_on_patient_right_(L<0 relative to pelvis midline unknown)": true,
+   "dicom_patient_position": "HFS"
+  }
+ },
+ "stl_check": {
+  "stl_header_space": "3D Slicer output. SPACE=LPS\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+  "stl_bbox_lps": [
+   [
+    -87.61,
+    -14.9,
+    -339.73
+   ],
+   [
+    2.32,
+    53.24,
+    101.25
+   ]
+  ],
+  "mask_bbox_lps": [
+   [
+    -87.24,
+    -14.34,
+    -339.13
+   ],
+   [
+    1.56,
+    52.58,
+    100.49
+   ]
+  ],
+  "stl_volume_ml": 397.32122051268277,
+  "mask_volume_ml": 397.82973612297906
+ },
+ "runtime_s": 297.3
+}

@@ -44,3 +44,20 @@ def save_nifti_from_lps(arr, affine_lps, path, dtype=None):
 def load_nifti_lps(path):
     img = nib.load(str(path))
     return np.asanyarray(img.dataobj), LPS_TO_RAS @ img.affine, img
+
+
+def labels_on_reference_grid(label_path, ref_path):
+    """Load a label image on the voxel grid of `ref_path` (nearest neighbour in physical space).
+
+    Exact (lossless) when both grids are related by an axis permutation/flip, as for canonical-RAS
+    copies of the same acquisition. Returns (array in nibabel (i,j,k) order of the reference, same_grid).
+    """
+    import SimpleITK as sitk
+    ref = sitk.ReadImage(str(ref_path))
+    lab = sitk.ReadImage(str(label_path))
+    same = (lab.GetSize() == ref.GetSize() and np.allclose(lab.GetOrigin(), ref.GetOrigin(), atol=1e-3)
+            and np.allclose(lab.GetSpacing(), ref.GetSpacing(), atol=1e-4)
+            and np.allclose(lab.GetDirection(), ref.GetDirection(), atol=1e-5))
+    if not same:
+        lab = sitk.Resample(lab, ref, sitk.Transform(), sitk.sitkNearestNeighbor, 0, lab.GetPixelID())
+    return sitk.GetArrayFromImage(lab).transpose(2, 1, 0), same

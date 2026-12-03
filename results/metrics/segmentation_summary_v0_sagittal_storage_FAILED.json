@@ -1,0 +1,273 @@
+{
+ "summary": {
+  "w": {
+   "description": "T1 Dixon water (native)",
+   "n_scored": 38,
+   "n_missed": 0,
+   "dice_mean": 0.5291819686478637,
+   "dice_median": 0.5973999860216789,
+   "dice_mean_muscle": 0.5221856438702192,
+   "dice_mean_bone": 0.5886507292578422,
+   "hd95_median_mm": 39.7466509417236,
+   "assd_median_mm": 7.307360575878432,
+   "abs_rve_median": 0.4383223168219632
+  },
+  "w_lowres": {
+   "description": "T1 Dixon water, degraded 2.3x2.3x3.0 mm",
+   "n_scored": 38,
+   "n_missed": 0,
+   "dice_mean": 0.8072336330120109,
+   "dice_median": 0.8190237052358527,
+   "dice_mean_muscle": 0.8029409136128872,
+   "dice_mean_bone": 0.8437217479045612,
+   "hd95_median_mm": 5.8684241561699775,
+   "assd_median_mm": 1.9569953618237919,
+   "abs_rve_median": 0.13083738440415488
+  },
+  "in_phase": {
+   "description": "T1 Dixon in-phase",
+   "n_scored": 38,
+   "n_missed": 1,
+   "dice_mean": 0.5246454652441696,
+   "dice_median": 0.6056854277430288,
+   "dice_mean_muscle": 0.5139255335884474,
+   "dice_mean_bone": 0.6157648843178097,
+   "hd95_median_mm": 31.759985758096313,
+   "assd_median_mm": 6.731506967292733,
+   "abs_rve_median": 0.44066066623364575
+  }
+ },
+ "label_audit": {
+  "w": {
+   "resampled_to_reference_grid": false,
+   "left_label_volume_ml": {
+    "left deltoid": 0.47,
+    "left thoracolumbar multifidus": 1.97,
+    "left ilium": 0.08,
+    "left tibialis posterior": 0.05,
+    "left soleus": 0.1,
+    "left tibia": 0.72,
+    "left flexor hallucis longus": 0.26,
+    "left flexor digitorum longus": 0.07
+   },
+   "unevaluated_right_label_volume_ml": {
+    "right splenius capitis": 0.19,
+    "right trapezius": 0.25,
+    "right supraspinatus": 0.04,
+    "right subscapularis": 0.0,
+    "right infraspinatus": 0.08,
+    "right deltoid": 0.12,
+    "right thoracolumbar multifidus": 8.9,
+    "right erector spinae": 0.18,
+    "right ilium": 88.67,
+    "no side sacrum": 19.69,
+    "right plantaris": 0.51
+   },
+   "n_labels_predicted": 57
+  },
+  "w_lowres": {
+   "resampled_to_reference_grid": true,
+   "left_label_volume_ml": {
+    "left thoracolumbar multifidus": 4.49,
+    "left ilium": 0.29,
+    "left vastus lateralis": 0.45,
+    "left vastus intermedius": 0.82,
+    "left sartorius": 0.06
+   },
+   "unevaluated_right_label_volume_ml": {
+    "right thoracolumbar multifidus": 14.1,
+    "right erector spinae": 0.49,
+    "right ilium": 181.49,
+    "no side sacrum": 72.63,
+    "right plantaris": 8.07
+   },
+   "n_labels_predicted": 48
+  },
+  "in_phase": {
+   "resampled_to_reference_grid": true,
+   "left_label_volume_ml": {
+    "left deltoid": 0.21,
+    "left thoracolumbar multifidus": 2.29,
+    "left ilium": 0.17,
+    "left rectus femoris": 0.03,
+    "left semimembranosus": 0.16,
+    "left medial gastrocnemius": 0.04,
+    "left tibia": 0.19,
+    "left flexor hallucis longus": 0.01
+   },
+   "unevaluated_right_label_volume_ml": {
+    "right trapezius": 0.03,
+    "right subscapularis": 0.02,
+    "right thoracolumbar multifidus": 9.3,
+    "right erector spinae": 0.09,
+    "right ilium": 129.46,
+    "no side sacrum": 30.5,
+    "right plantaris": 0.52
+   },
+   "n_labels_predicted": 52
+  }
+ },
+ "not_scored": [
+  {
+   "structure": "pelvis",
+   "reason": "partial_overlap",
+   "notes": "MuscleMap 6152 = ilium only; reference 'Hip' covers the hemipelvis -> excluded from Dice; also 6160 sacrum not in reference"
+  },
+  {
+   "structure": "talus",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "calcaneus",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "navicular",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "cuboid",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "lateral_cuneiform",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "intermediate_cuneiform",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "medial_cuneiform",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "phalanges",
+   "reason": "unavailable",
+   "notes": "reference groups all phalanges (and metatarsals?) into one segment"
+  },
+  {
+   "structure": "cart_femur_head",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "cart_patella",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "cart_femur_distal",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "cart_tibia",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "acl",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "pcl",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "lcl",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "mcl",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "patellar_ligament",
+   "reason": "unavailable",
+   "notes": "only in Segmentation.seg.nrrd/STL (not in Segmentation-label.nrrd); STL named Ligament_Patella"
+  },
+  {
+   "structure": "meniscus",
+   "reason": "unavailable",
+   "notes": "medial+lateral menisci in one segment"
+  },
+  {
+   "structure": "quadriceps_tendon",
+   "reason": "unavailable",
+   "notes": "only in Segmentation.seg.nrrd/STL"
+  },
+  {
+   "structure": "achilles_tendon",
+   "reason": "unavailable",
+   "notes": ""
+  },
+  {
+   "structure": "quadratus_femoris",
+   "reason": "grouped_in_6222",
+   "notes": "evaluated only via grp_gemelli_quadratus_femoris"
+  },
+  {
+   "structure": "inferior_gemellus",
+   "reason": "grouped_in_6222",
+   "notes": "evaluated only via grp_gemelli_quadratus_femoris"
+  },
+  {
+   "structure": "superior_gemellus",
+   "reason": "grouped_in_6222",
+   "notes": "evaluated only via grp_gemelli_quadratus_femoris"
+  },
+  {
+   "structure": "extensor_digitorum_longus",
+   "reason": "grouped_in_8192",
+   "notes": "MuscleMap v1.4 label 8192 = \"extensor digitorum / hallucis longus\" (README says EDL only); evaluated via grp_edl_ehl"
+  },
+  {
+   "structure": "plantaris",
+   "reason": "reference_unavailable",
+   "notes": "predicted by MuscleMap but not annotated in reference -> cannot be evaluated"
+  },
+  {
+   "structure": "extensor_hallucis_longus",
+   "reason": "grouped_in_8192",
+   "notes": "evaluated via grp_edl_ehl"
+  },
+  {
+   "structure": "abductor_hallucis",
+   "reason": "unavailable",
+   "notes": "foot intrinsic"
+  },
+  {
+   "structure": "quadratus_plantae",
+   "reason": "unavailable",
+   "notes": "foot intrinsic"
+  },
+  {
+   "structure": "flexor_digitorum_brevis",
+   "reason": "unavailable",
+   "notes": "foot intrinsic"
+  },
+  {
+   "structure": "abductor_digiti_minimi",
+   "reason": "unavailable",
+   "notes": "foot intrinsic"
+  },
+  {
+   "structure": "extensor_digitorum_brevis",
+   "reason": "unavailable",
+   "notes": "foot intrinsic"
+  }
+ ],
+ "rules": "Dice/IoU/HD95/ASSD on reference grid (LPS, 1.154x1.154x1.2 mm); NN mapping for other grids"
+}

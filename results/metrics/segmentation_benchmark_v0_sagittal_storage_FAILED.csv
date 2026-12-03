@@ -1,0 +1,115 @@
+variant,structure,name,tissue,mm_label,mapping,vol_pred_ml,vol_ref_ml,dice,iou,rve,fp_ml,fn_ml,n_components_pred,largest_cc_frac_pred,n_components_ref,status,hd95_mm,assd_mm,hd_max_mm
+w,femur,Femur,bone,6172,one_to_one,304.0371,397.8297,0.8378,0.7209,-0.2358,10.0108,103.8034,1,1.0000,1,ok,10.6405,2.3789,19.7168
+w,patella,Patella,bone,7232,one_to_one,6.6654,17.2178,0.5516,0.3808,-0.6129,0.0783,10.6307,1,1.0000,1,ok,13.9837,3.9521,16.8791
+w,tibia,Tibia,bone,8162,one_to_one,111.7708,246.1259,0.6083,0.4371,-0.5459,2.9189,137.2740,1,1.0000,1,ok,109.2070,15.0073,124.5812
+w,fibula,Fibula,bone,8172,one_to_one,15.4156,34.9579,0.3569,0.2172,-0.5590,6.4273,25.9696,1,1.0000,1,ok,197.3957,44.9759,210.0320
+w,gluteus_maximus,Gluteus maximus,muscle,6122,one_to_one,551.1520,968.0495,0.6923,0.5294,-0.4307,25.3114,442.2090,1,1.0000,1,ok,28.8001,6.7517,52.4701
+w,gluteus_medius,Gluteus medius,muscle,6112,one_to_one,191.1336,272.9886,0.7165,0.5582,-0.2998,24.8641,106.7191,1,1.0000,1,ok,15.0326,4.7202,31.1111
+w,gluteus_minimus,Gluteus minimus,muscle,6102,one_to_one,78.5288,119.5338,0.7205,0.5631,-0.3430,7.1814,48.1864,1,1.0000,1,ok,12.8455,3.1783,25.8174
+w,tensor_fasciae_latae,Tensor fasciae latae,muscle,6132,one_to_one,17.9575,47.7055,0.2211,0.1243,-0.6236,10.6994,40.4474,1,1.0000,1,ok,63.1626,17.8486,74.0251
+w,iliacus,Iliacus,muscle,6142,one_to_one,113.7823,145.1631,0.7374,0.5841,-0.2162,18.3058,49.6866,1,1.0000,1,ok,9.8129,2.9313,19.7507
+w,psoas_major,Psoas major,muscle,5122,one_to_one,9.9373,73.2006,0.0000,0.0000,-0.8642,9.9373,73.2006,1,1.0000,1,ok,98.6139,60.2350,102.4636
+w,piriformis,Piriformis,muscle,6182,one_to_one,0.0639,20.5041,0.0042,0.0021,-0.9969,0.0208,20.4610,1,1.0000,1,ok,56.0475,29.7873,61.7278
+w,pectineus,Pectineus,muscle,6192,one_to_one,55.9781,74.8031,0.6132,0.4422,-0.2517,15.8789,34.7039,1,1.0000,1,ok,10.2701,4.0051,16.2494
+w,obturator_internus,Obturator internus,muscle,6202,one_to_one,8.3381,71.9976,0.1964,0.1089,-0.8842,0.4489,64.1085,1,1.0000,1,ok,51.2785,16.2113,64.1812
+w,obturator_externus,Obturator externus,muscle,6212,one_to_one,28.7895,67.8326,0.5379,0.3679,-0.5756,2.8023,41.8454,1,1.0000,1,ok,12.9004,4.7448,17.6127
+w,grp_gemelli_quadratus_femoris,Gemelli + quadratus femoris (grouped),muscle,6222,many_to_one,44.8250,43.8951,0.6935,0.5308,0.0212,14.0608,13.1310,1,1.0000,1,ok,7.6821,2.7067,17.6803
+w,vastus_lateralis,Vastus lateralis,muscle,7102,one_to_one,105.0512,717.1978,0.1538,0.0833,-0.8535,41.8326,653.9792,1,1.0000,1,ok,81.9050,22.8135,122.6153
+w,vastus_intermedius,Vastus intermedius,muscle,7112,one_to_one,315.1311,504.3555,0.6839,0.5196,-0.3752,34.9260,224.1504,1,1.0000,1,ok,16.2745,4.4712,50.3214
+w,vastus_medialis,Vastus medialis,muscle,7122,one_to_one,408.5467,435.3167,0.8962,0.8119,-0.0615,30.4222,57.1923,1,1.0000,1,ok,5.3259,1.7527,17.4607
+w,rectus_femoris,Rectus femoris,muscle,7132,one_to_one,229.0152,261.1309,0.8442,0.7305,-0.1230,22.1145,54.2303,1,1.0000,1,ok,8.4000,2.4098,27.0394
+w,sartorius,Sartorius,muscle,7142,one_to_one,18.8234,121.2768,0.2552,0.1463,-0.8448,0.9474,103.4008,1,1.0000,1,ok,238.5366,71.6910,267.7190
+w,gracilis,Gracilis,muscle,7152,one_to_one,2.7447,105.2637,0.0492,0.0252,-0.9739,0.0895,102.6084,1,1.0000,1,ok,229.5596,116.1001,255.2791
+w,semimembranosus,Semimembranosus,muscle,7162,one_to_one,183.5895,284.2632,0.7439,0.5923,-0.3542,9.5651,110.2387,1,1.0000,1,ok,28.8001,4.9896,52.6108
+w,semitendinosus,Semitendinosus,muscle,7172,one_to_one,119.5913,153.0203,0.7798,0.6390,-0.2185,13.3051,46.7341,1,1.0000,1,ok,6.8003,2.4508,15.9175
+w,biceps_femoris_lh,Biceps femoris long head,muscle,7182,one_to_one,210.8021,220.8896,0.8115,0.6829,-0.0457,35.6337,45.7212,1,1.0000,1,ok,19.6154,3.4857,57.6647
+w,biceps_femoris_sh,Biceps femoris short head,muscle,7192,one_to_one,51.9408,84.9129,0.4606,0.2992,-0.3883,20.4242,53.3963,1,1.0000,1,ok,41.0932,7.8960,66.0470
+w,adductor_magnus,Adductor magnus,muscle,7202,one_to_one,320.2675,564.8485,0.6194,0.4487,-0.4330,46.1318,290.7128,1,1.0000,1,ok,33.6001,7.7926,43.8968
+w,adductor_longus,Adductor longus,muscle,7212,one_to_one,49.6866,227.6732,0.3511,0.2129,-0.7818,1.0001,178.9867,1,1.0000,1,ok,38.4001,11.4216,55.8276
+w,adductor_brevis,Adductor brevis,muscle,7222,one_to_one,38.3753,163.7149,0.3559,0.2165,-0.7656,2.4092,127.7488,1,1.0000,1,ok,44.6196,11.1766,57.9539
+w,tibialis_anterior,Tibialis anterior,muscle,8102,one_to_one,64.0829,138.2693,0.5745,0.4030,-0.5365,5.9560,80.1424,1,1.0000,10,ok,105.0935,16.2026,236.2476
+w,tibialis_posterior,Tibialis posterior,muscle,8112,one_to_one,55.3742,99.5297,0.6319,0.4619,-0.4436,6.4305,50.5861,1,1.0000,6,ok,68.1964,7.8224,183.5823
+w,peroneus_longus,Peroneus longus,muscle,8122,one_to_one,71.3777,149.0789,0.6060,0.4347,-0.5212,4.5772,82.2784,1,1.0000,1,ok,140.3972,22.8140,173.2154
+w,soleus,Soleus,muscle,8132,one_to_one,470.9058,406.1582,0.7542,0.6054,0.1594,140.1721,75.4245,1,1.0000,1,ok,17.4725,4.4887,45.2072
+w,gastrocnemius_medial,Gastrocnemius medial head,muscle,8142,one_to_one,156.9968,209.0862,0.7718,0.6284,-0.2491,15.7320,67.8214,1,1.0000,1,ok,51.2915,5.3101,73.7379
+w,gastrocnemius_lateral,Gastrocnemius lateral head,muscle,8152,one_to_one,56.0516,182.7236,0.4549,0.2945,-0.6932,1.7366,128.4087,1,1.0000,1,ok,45.5416,10.0696,60.2756
+w,flexor_hallucis_longus,Flexor hallucis longus,muscle,8182,one_to_one,10.1913,98.4561,0.1847,0.1017,-0.8965,0.1582,88.4229,1,1.0000,1,ok,146.8952,52.8940,173.3361
+w,grp_edl_ehl,Extensor digitorum longus + extensor hallucis longus (grouped),muscle,8192,many_to_one,35.5778,79.6599,0.4617,0.3002,-0.5534,8.9739,53.0560,1,1.0000,2,ok,156.4905,32.0682,192.9663
+w,flexor_digitorum_longus,Flexor digitorum longus,muscle,8202,one_to_one,26.1901,34.3141,0.5882,0.4166,-0.2368,8.3972,16.5212,1,1.0000,3,ok,50.9927,6.8221,108.7554
+w,popliteus,Popliteus,muscle,8212,one_to_one,8.6624,15.1185,0.5888,0.4172,-0.4270,1.6615,8.1176,1,1.0000,1,ok,15.8729,3.2592,21.9231
+w_lowres,femur,Femur,bone,6172,one_to_one,375.6625,397.8297,0.9109,0.8364,-0.0557,23.3703,45.5375,1,1.0000,1,ok,3.3295,1.2236,8.5046
+w_lowres,patella,Patella,bone,7232,one_to_one,12.7044,17.2178,0.8178,0.6917,-0.2621,0.4697,4.9830,1,1.0000,1,ok,3.7804,1.5125,5.8534
+w_lowres,tibia,Tibia,bone,8162,one_to_one,225.1713,246.1259,0.8891,0.8003,-0.0851,15.6649,36.6195,1,1.0000,1,ok,3.7804,1.3871,13.8981
+w_lowres,fibula,Fibula,bone,8172,one_to_one,45.1876,34.9579,0.7571,0.6092,0.2926,14.8469,4.6172,1,1.0000,1,ok,3.3295,1.2772,6.7280
+w_lowres,gluteus_maximus,Gluteus maximus,muscle,6122,one_to_one,871.0712,968.0495,0.9293,0.8679,-0.1002,16.5643,113.5426,1,1.0000,1,ok,4.9942,1.5657,19.1102
+w_lowres,gluteus_medius,Gluteus medius,muscle,6112,one_to_one,280.7372,272.9886,0.8697,0.7694,0.0284,39.9633,32.2148,1,1.0000,1,ok,7.8517,2.1354,13.3678
+w_lowres,gluteus_minimus,Gluteus minimus,muscle,6102,one_to_one,95.2960,119.5338,0.7709,0.6273,-0.2028,12.4856,36.7233,1,1.0000,1,ok,10.1904,2.5226,19.2347
+w_lowres,tensor_fasciae_latae,Tensor fasciae latae,muscle,6132,one_to_one,45.9928,47.7055,0.7768,0.6351,-0.0359,9.6002,11.3129,1,1.0000,1,ok,5.3285,1.8730,11.8795
+w_lowres,iliacus,Iliacus,muscle,6142,one_to_one,137.9338,145.1631,0.7733,0.6304,-0.0498,28.4699,35.6992,1,1.0000,1,ok,13.1559,2.7652,27.4528
+w_lowres,psoas_major,Psoas major,muscle,5122,one_to_one,58.4353,73.2006,0.8203,0.6953,-0.2017,4.4462,19.2116,1,1.0000,1,ok,5.4495,1.8598,10.2516
+w_lowres,piriformis,Piriformis,muscle,6182,one_to_one,15.4715,20.5041,0.7205,0.5631,-0.2454,2.5115,7.5441,1,1.0000,1,ok,6.9231,2.2582,17.5322
+w_lowres,pectineus,Pectineus,muscle,6192,one_to_one,61.7647,74.8031,0.7653,0.6199,-0.1743,9.5044,22.5427,1,1.0000,1,ok,6.9231,2.5855,15.1594
+w_lowres,obturator_internus,Obturator internus,muscle,6202,one_to_one,41.0785,71.9976,0.6608,0.4934,-0.4294,3.7193,34.6384,1,1.0000,1,ok,31.4844,4.5485,46.5251
+w_lowres,obturator_externus,Obturator externus,muscle,6212,one_to_one,40.1774,67.8326,0.7044,0.5437,-0.4077,2.1344,29.7896,1,1.0000,1,ok,10.6445,3.3382,15.2639
+w_lowres,grp_gemelli_quadratus_femoris,Gemelli + quadratus femoris (grouped),muscle,6222,many_to_one,41.1168,43.8951,0.6982,0.5363,-0.0633,11.4407,14.2190,1,1.0000,1,ok,7.8297,2.5723,18.4526
+w_lowres,vastus_lateralis,Vastus lateralis,muscle,7102,one_to_one,652.5973,717.1978,0.8962,0.8119,-0.0901,38.8051,103.4056,1,1.0000,1,ok,5.0698,1.8754,18.0882
+w_lowres,vastus_intermedius,Vastus intermedius,muscle,7112,one_to_one,507.0907,504.3555,0.8800,0.7857,0.0054,62.0619,59.3267,1,1.0000,1,ok,5.8835,1.7629,30.5781
+w_lowres,vastus_medialis,Vastus medialis,muscle,7122,one_to_one,396.3807,435.3167,0.8980,0.8149,-0.0894,22.9357,61.8718,1,1.0000,1,ok,3.6000,1.6153,20.0625
+w_lowres,rectus_femoris,Rectus femoris,muscle,7132,one_to_one,232.9422,261.1309,0.8607,0.7554,-0.1079,20.3300,48.5187,1,1.0000,1,ok,4.2122,1.9519,27.5866
+w_lowres,sartorius,Sartorius,muscle,7142,one_to_one,98.6574,121.2768,0.7829,0.6432,-0.1865,12.5654,35.1848,1,1.0000,1,ok,3.6000,1.6197,10.2701
+w_lowres,gracilis,Gracilis,muscle,7152,one_to_one,81.7800,105.2637,0.7830,0.6434,-0.2231,8.5506,32.0343,1,1.0000,1,ok,4.2762,1.6073,17.4733
+w_lowres,semimembranosus,Semimembranosus,muscle,7162,one_to_one,219.5284,284.2632,0.8540,0.7452,-0.2277,4.4095,69.1442,1,1.0000,1,ok,6.1100,2.1325,18.4615
+w_lowres,semitendinosus,Semitendinosus,muscle,7172,one_to_one,169.7268,153.0203,0.8568,0.7495,0.1092,31.4575,14.7510,1,1.0000,1,ok,4.9942,1.6894,12.9004
+w_lowres,biceps_femoris_lh,Biceps femoris long head,muscle,7182,one_to_one,188.8026,220.8896,0.8486,0.7370,-0.1453,14.9763,47.0633,1,1.0000,1,ok,9.9749,2.3293,45.2763
+w_lowres,biceps_femoris_sh,Biceps femoris short head,muscle,7192,one_to_one,73.8237,84.9129,0.7467,0.5958,-0.1306,14.5561,25.6453,1,1.0000,1,ok,10.5632,2.7512,33.7783
+w_lowres,adductor_magnus,Adductor magnus,muscle,7202,one_to_one,600.3864,564.8485,0.8783,0.7830,0.0629,88.6706,53.1327,1,1.0000,1,ok,9.5902,2.6072,27.0598
+w_lowres,adductor_longus,Adductor longus,muscle,7212,one_to_one,192.8159,227.6732,0.8542,0.7456,-0.1531,13.2157,48.0730,1,1.0000,1,ok,5.8044,2.2719,16.6327
+w_lowres,adductor_brevis,Adductor brevis,muscle,7222,one_to_one,100.3062,163.7149,0.7211,0.5639,-0.3873,5.1108,68.5196,1,1.0000,1,ok,19.6133,3.7801,27.9505
+w_lowres,tibialis_anterior,Tibialis anterior,muscle,8102,one_to_one,128.8464,138.2693,0.8576,0.7506,-0.0681,14.3117,23.7345,1,1.0000,10,ok,5.2021,1.5494,85.8975
+w_lowres,tibialis_posterior,Tibialis posterior,muscle,8112,one_to_one,112.5760,99.5297,0.7787,0.6376,0.1311,29.9957,16.9494,1,1.0000,6,ok,7.9138,2.2018,90.0594
+w_lowres,peroneus_longus,Peroneus longus,muscle,8122,one_to_one,140.2919,149.0789,0.8330,0.7138,-0.0589,19.7644,28.5514,1,1.0000,1,ok,4.9942,1.8250,24.9892
+w_lowres,soleus,Soleus,muscle,8132,one_to_one,436.9415,406.1582,0.8780,0.7825,0.0758,66.8181,36.0348,1,1.0000,1,ok,5.8534,1.7851,13.9088
+w_lowres,gastrocnemius_medial,Gastrocnemius medial head,muscle,8142,one_to_one,211.0290,209.0862,0.8467,0.7342,0.0093,33.1702,31.2275,1,1.0000,1,ok,7.2000,1.9483,17.5322
+w_lowres,gastrocnemius_lateral,Gastrocnemius lateral head,muscle,8152,one_to_one,145.4938,182.7236,0.8262,0.7038,-0.2037,9.9102,47.1399,1,1.0000,1,ok,5.8044,1.9355,12.8285
+w_lowres,flexor_hallucis_longus,Flexor hallucis longus,muscle,8182,one_to_one,87.0905,98.4561,0.7913,0.6547,-0.1154,13.6774,25.0430,1,1.0000,1,ok,6.7582,2.0602,16.3585
+w_lowres,grp_edl_ehl,Extensor digitorum longus + extensor hallucis longus (grouped),muscle,8192,many_to_one,97.2707,79.6599,0.7619,0.6154,0.2211,29.8679,12.2571,1,1.0000,2,ok,12.0870,2.2780,50.6108
+w_lowres,flexor_digitorum_longus,Flexor digitorum longus,muscle,8202,one_to_one,44.5614,34.3141,0.6554,0.4875,0.2986,18.7131,8.4659,1,1.0000,3,ok,6.6590,2.3178,15.8765
+w_lowres,popliteus,Popliteus,muscle,8212,one_to_one,20.2133,15.1185,0.7211,0.5639,0.3370,7.4738,2.3789,1,1.0000,1,ok,5.7692,1.9621,18.4615
+in_phase,femur,Femur,bone,6172,one_to_one,318.8105,397.8297,0.8498,0.7388,-0.1986,14.3132,93.3325,1,1.0000,1,ok,8.4243,2.1881,17.1435
+in_phase,patella,Patella,bone,7232,one_to_one,9.6306,17.2178,0.5907,0.4191,-0.4407,1.7015,9.2887,1,1.0000,1,ok,12.8570,3.7687,15.6001
+in_phase,tibia,Tibia,bone,8162,one_to_one,155.7299,246.1259,0.7190,0.5612,-0.3673,11.2713,101.6674,1,1.0000,1,ok,19.2001,3.5917,35.0688
+in_phase,fibula,Fibula,bone,8172,one_to_one,14.5833,34.9579,0.3037,0.1790,-0.5828,7.0616,27.4363,1,1.0000,1,ok,172.1001,36.6731,184.6337
+in_phase,gluteus_maximus,Gluteus maximus,muscle,6122,one_to_one,520.9390,968.0495,0.6738,0.5081,-0.4619,19.2947,466.4052,1,1.0000,1,ok,27.6001,6.9453,53.1508
+in_phase,gluteus_medius,Gluteus medius,muscle,6112,one_to_one,169.3194,272.9886,0.6829,0.5185,-0.3798,18.2994,121.9686,1,1.0000,1,ok,13.8462,4.5551,17.7631
+in_phase,gluteus_minimus,Gluteus minimus,muscle,6102,one_to_one,76.4327,119.5338,0.7162,0.5578,-0.3606,6.2611,49.3623,1,1.0000,1,ok,12.9602,3.0961,23.0614
+in_phase,tensor_fasciae_latae,Tensor fasciae latae,muscle,6132,one_to_one,18.0805,47.7055,0.2609,0.1500,-0.6210,9.4980,39.1230,1,1.0000,1,ok,67.5961,19.1206,76.7496
+in_phase,iliacus,Iliacus,muscle,6142,one_to_one,112.3492,145.1631,0.7193,0.5616,-0.2260,19.7404,52.5543,1,1.0000,1,ok,9.0118,2.9880,18.6052
+in_phase,psoas_major,Psoas major,muscle,5122,one_to_one,1.3228,73.2006,0.0336,0.0171,-0.9819,0.0719,71.9497,1,1.0000,1,ok,88.7838,30.9111,104.3704
+in_phase,piriformis,Piriformis,muscle,6182,one_to_one,0.0000,20.5041,0.0000,0.0000,-1.0000,0.0000,20.5041,0,0.0000,1,missed,,,
+in_phase,pectineus,Pectineus,muscle,6192,one_to_one,35.2168,74.8031,0.3972,0.2478,-0.5292,13.3658,52.9522,1,1.0000,1,ok,31.7600,7.5354,39.2795
+in_phase,obturator_internus,Obturator internus,muscle,6202,one_to_one,8.7487,71.9976,0.2024,0.1126,-0.8785,0.5752,63.8241,1,1.0000,1,ok,53.9347,17.1944,67.6967
+in_phase,obturator_externus,Obturator externus,muscle,6212,one_to_one,17.7450,67.8326,0.3763,0.2317,-0.7384,1.6456,51.7332,1,1.0000,1,ok,25.6394,7.4106,32.7206
+in_phase,grp_gemelli_quadratus_femoris,Gemelli + quadratus femoris (grouped),muscle,6222,many_to_one,36.7265,43.8951,0.6818,0.5172,-0.1633,9.2423,16.4109,1,1.0000,1,ok,9.6691,2.7301,19.8849
+in_phase,vastus_lateralis,Vastus lateralis,muscle,7102,one_to_one,122.5948,717.1978,0.1677,0.0915,-0.8291,52.1757,646.7787,1,1.0000,1,ok,73.9573,19.4029,118.8375
+in_phase,vastus_intermedius,Vastus intermedius,muscle,7112,one_to_one,320.1381,504.3555,0.6937,0.5311,-0.3653,34.1575,218.3749,1,1.0000,1,ok,14.4001,4.2513,42.6110
+in_phase,vastus_medialis,Vastus medialis,muscle,7122,one_to_one,428.1338,435.3167,0.8750,0.7778,-0.0165,50.3688,57.5518,1,1.0000,1,ok,7.9889,2.1123,17.0672
+in_phase,rectus_femoris,Rectus femoris,muscle,7132,one_to_one,221.7939,261.1309,0.8112,0.6824,-0.1506,25.9185,65.2556,1,1.0000,1,ok,9.4662,2.7530,24.9941
+in_phase,sartorius,Sartorius,muscle,7142,one_to_one,14.2430,121.2768,0.1601,0.0870,-0.8826,3.3918,110.4256,1,1.0000,1,ok,336.2051,126.8649,365.6090
+in_phase,gracilis,Gracilis,muscle,7152,one_to_one,1.4762,105.2637,0.0258,0.0131,-0.9860,0.0975,103.8849,1,1.0000,1,ok,243.2111,130.6166,269.0853
+in_phase,semimembranosus,Semimembranosus,muscle,7162,one_to_one,182.9680,284.2632,0.7123,0.5531,-0.3563,16.5675,117.8626,1,1.0000,1,ok,40.4530,6.7315,68.9052
+in_phase,semitendinosus,Semitendinosus,muscle,7172,one_to_one,112.9147,153.0203,0.7339,0.5797,-0.2621,15.3246,55.4301,1,1.0000,1,ok,8.4000,2.8868,24.4584
+in_phase,biceps_femoris_lh,Biceps femoris long head,muscle,7182,one_to_one,226.1522,220.8896,0.8006,0.6675,0.0238,47.2054,41.9428,1,1.0000,1,ok,11.4272,3.3643,45.4569
+in_phase,biceps_femoris_sh,Biceps femoris short head,muscle,7192,one_to_one,52.3738,84.9129,0.4654,0.3032,-0.3832,20.4306,52.9697,1,1.0000,1,ok,33.7663,7.2918,56.7334
+in_phase,adductor_magnus,Adductor magnus,muscle,7202,one_to_one,301.3771,564.8485,0.6038,0.4324,-0.4664,39.8771,303.3485,1,1.0000,1,ok,34.8001,7.8911,45.0143
+in_phase,adductor_longus,Adductor longus,muscle,7212,one_to_one,41.7703,227.6732,0.3011,0.1772,-0.8165,1.2046,187.1075,1,1.0000,1,ok,39.6002,12.3351,55.8653
+in_phase,adductor_brevis,Adductor brevis,muscle,7222,one_to_one,31.4096,163.7149,0.3061,0.1807,-0.8081,1.5497,133.8550,1,1.0000,1,ok,45.4961,11.9410,58.5495
+in_phase,tibialis_anterior,Tibialis anterior,muscle,8102,one_to_one,60.0792,138.2693,0.5560,0.3851,-0.5655,4.9351,83.1252,1,1.0000,10,ok,59.8869,8.7857,193.7147
+in_phase,tibialis_posterior,Tibialis posterior,muscle,8112,one_to_one,75.2424,99.5297,0.6958,0.5335,-0.2440,14.4363,38.7236,1,1.0000,6,ok,7.3273,2.7081,87.8918
+in_phase,peroneus_longus,Peroneus longus,muscle,8122,one_to_one,71.9657,149.0789,0.6076,0.4364,-0.5173,4.8121,81.9253,1,1.0000,1,ok,97.6391,12.9071,130.3113
+in_phase,soleus,Soleus,muscle,8132,one_to_one,481.7681,406.1582,0.7878,0.6499,0.1862,132.0145,56.4047,1,1.0000,1,ok,14.6999,3.6172,24.8261
+in_phase,gastrocnemius_medial,Gastrocnemius medial head,muscle,8142,one_to_one,163.1190,209.0862,0.7802,0.6397,-0.2198,17.9127,63.8800,1,1.0000,1,ok,56.5385,5.7320,77.7292
+in_phase,gastrocnemius_lateral,Gastrocnemius lateral head,muscle,8152,one_to_one,86.4962,182.7236,0.6164,0.4455,-0.5266,3.5196,99.7470,1,1.0000,1,ok,32.8337,5.1832,56.4008
+in_phase,flexor_hallucis_longus,Flexor hallucis longus,muscle,8182,one_to_one,16.9414,98.4561,0.2700,0.1560,-0.8279,1.3644,82.8791,1,1.0000,1,ok,106.9439,29.2760,133.3451
+in_phase,grp_edl_ehl,Extensor digitorum longus + extensor hallucis longus (grouped),muscle,8192,many_to_one,42.2735,79.6599,0.5238,0.3548,-0.4693,10.3399,47.7263,1,1.0000,2,ok,107.3521,16.3179,145.6663
+in_phase,flexor_digitorum_longus,Flexor digitorum longus,muscle,8202,one_to_one,30.8552,34.3141,0.5374,0.3674,-0.1008,13.3451,16.8040,1,1.0000,3,ok,6.1100,2.8566,22.7078
+in_phase,popliteus,Popliteus,muscle,8212,one_to_one,14.3564,15.1185,0.6974,0.5354,-0.0504,4.0788,4.8408,1,1.0000,1,ok,12.6497,2.3530,19.0625

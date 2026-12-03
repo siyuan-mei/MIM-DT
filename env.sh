@@ -2,6 +2,7 @@
 # Keeps every MIM-DT path relative to MIMDT_ROOT and keeps inode-heavy caches off /hnvme.
 export MIMDT_ROOT=${MIMDT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 export MIMDT_DATA=${MIMDT_DATA:-$MIMDT_ROOT/../../dataset}          # versioned raw datasets (read-only)
+export MIMDT_MODELS=${MIMDT_MODELS:-$MIMDT_ROOT/../../models/mimdt}  # pinned code+weights archives (few inodes)
 export MIMDT_ENV_DIR=${MIMDT_ENV_DIR:-$MIMDT_ROOT/../../envs/mimdt} # SIF images
 export MIMDT_WORK=${MIMDT_WORK:-${WORK:-$MIMDT_ROOT/work}/mimdt}    # extracted data, externals, heavy intermediates
 export MIMDT_EXTERNAL=${MIMDT_EXTERNAL:-$MIMDT_WORK/external}
