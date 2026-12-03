@@ -208,3 +208,13 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
 - VTK 9.3 wheels lack runtime OSMesa → `mimdt-imaging-v2` adds xvfb (identical Python pins).
 - Web assets: 2.9 MB to the first interactive view, 15.8 MB total; 161 k triangles initial scene; max
   web-vs-scientific mesh deviation 0.09 mm.
+
+## E14 — 2026-12-03 · P9 deployment
+- Pushing `.github/workflows/*` was rejected: the available GitHub OAuth token has scopes `repo, gist, read:org`
+  but not `workflow`. No new token was created (not authorized). Workflows are kept on local branch
+  `ci-workflows` (commit f62ecae).
+- Fallback (documented): the Helma-built, tested `dist/` was pushed to branch `gh-pages` and Pages switched from
+  `workflow` to branch source (`legacy`, gh-pages:/). Pages build: `built` (28.7 s).
+- Live verification: all assets HTTP 200 under `/MIM-DT/`; Playwright e2e test against the public URL passed
+  (job 1532657; 8.25 MB transferred, no console errors, no failed requests).
+- Offline package published as release `v1.0.0-poc` (11.6 MB tar.gz).

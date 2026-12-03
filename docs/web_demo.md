@@ -1,11 +1,13 @@
 # Web demo
 
-Public: https://siyuan-mei.github.io/MIM-DT/ (GitHub Pages, deployed by `.github/workflows/deploy-pages.yml`).
+Public: https://siyuan-mei.github.io/MIM-DT/ — currently served from branch `gh-pages` (production build made and tested on Helma,
+`scripts/web_test_job.sh`). The GitHub Actions workflow (`deploy-pages.yml`, branch `ci-workflows`) is ready but could not be
+pushed: the token lacks the `workflow` scope. After `gh auth refresh -s workflow`, push it and set Pages source to *GitHub Actions*.
 Static site (Vite + TypeScript + Three.js 0.170, no backend). Works on any modern browser with WebGL; without
 WebGL it shows rendered figures.
 
 ## Offline package
-Download `MIM-DT-demo-offline.tar.gz` from the GitHub release, then
+Download `MIM-DT-demo-offline.tar.gz` from release [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc), then
 ```bash
 tar -xzf MIM-DT-demo-offline.tar.gz && cd MIM-DT-demo
 python3 -m http.server 8000      # or: npx serve .

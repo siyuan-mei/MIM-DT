@@ -5,7 +5,8 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | Stage | Item | Status | Evidence / notes |
 |---|---|---|---|
 | P0 | Helma audit, inode constraint, 5 SIF environments | ✅ | research_log E01, `environments/` |
-| P0 | Git repo + GitHub remote (`main`), Pages (Actions source) | ✅ | Pages enabled via API 2026-12-03 |
+| P0 | Git repo + GitHub remote (`main`) | ✅ | |
+| P9 | GitHub Pages | 🟡 | live from branch `gh-pages` (Helma build); Actions workflows on local branch `ci-workflows` await a token with `workflow` scope |
 | P1 | UM dataset download + MD5, DICOM→NIfTI voxel-exact, reference decode, laterality | ✅ | E02, E04 |
 | P1 | OpenCap squat trial + UCI EMG | ✅ | cross-subject, `data/manifest.json` |
 | P2 | MuscleMap v1.4 inference (3 inputs) | ✅ | v0 failure documented (E05) |
@@ -44,6 +45,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1532487, 1532509 | geometric model, EMG | ✅ |
 | 1532568, 1532583/95 | export + renders | ✅ |
 | 1532638, 1532641 | web build + Playwright e2e | ✅ (after flattening fix) |
+| 1532657 | e2e against deployed site | ✅ |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed

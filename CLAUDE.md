@@ -32,3 +32,10 @@ data ingest (img) → MuscleMap seg (img, GPU job) → benchmark → meshes (img
 diff review → secrets/size check (`scripts/publication_check.py`) → tests → update
 `docs/implementation_status.md` + `docs/research_log.md` → commit → push → verify remote.
 No force-push. Identity is repo-local (GitHub noreply address).
+
+## Current state (2026-12-03) — see docs/implementation_status.md
+- Pages served from branch `gh-pages` (build: `sbatch scripts/web_test_job.sh` → `$MIMDT_WORK/offline/MIM-DT-demo/`,
+  then publish via the clone in `$MIMDT_WORK/ghpages`). CI workflows wait on branch `ci-workflows` (needs token `workflow` scope).
+- Known Helma quirks: `$WORK` absent on h100 nodes (stage tars into $TMPDIR); autofs needs host-side `ls` before
+  apptainer; Vite must write output to node-local $TMPDIR (NFS hang); VTK 9.3 renders need `xvfb-run` (imaging-v2).
+- Bounded-retry policy applied to FEM a=1.0 (failed twice, root cause analysed in research_log E12).

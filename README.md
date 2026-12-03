@@ -3,9 +3,8 @@
 **Design of an Individualized Muscle Digital Twin System Based on Multimodal Data Fusion**
 · 基于多模态数据融合的个体化肌肉数字孪生系统设计
 
-**V1.0 — training-free proof of concept** ·
-[![deploy-pages](https://github.com/siyuan-mei/MIM-DT/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/siyuan-mei/MIM-DT/actions/workflows/deploy-pages.yml)
-[![tests](https://github.com/siyuan-mei/MIM-DT/actions/workflows/tests.yml/badge.svg)](https://github.com/siyuan-mei/MIM-DT/actions/workflows/tests.yml)
+**V1.0 — training-free proof of concept** · website: browser-tested (Playwright e2e against the live site) ·
+offline demo: [release v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)
 
 ### ▶ Interactive demo: <https://siyuan-mei.github.io/MIM-DT/>
 

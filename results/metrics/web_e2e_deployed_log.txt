@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+TRANSFERRED_BYTES 8253176
+  ✓  1 demo.spec.ts:4:1 › MIM-DT demo: loads, anatomy renders, controls and playback work, no console errors (10.3s)
+
+  1 passed (11.4s)
