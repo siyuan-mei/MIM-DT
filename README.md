@@ -4,7 +4,7 @@
 · 基于多模态数据融合的个体化肌肉数字孪生系统设计
 
 **V1.0 — training-free proof of concept** · website: browser-tested (Playwright e2e against the live site) ·
-offline demo: [release v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)
+offline demo: [release v3.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v3.0.0-poc) (V1 archive: [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc))
 
 ### ▶ Website (English / 简体中文)
 | Page | URL | Content |

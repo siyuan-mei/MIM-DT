@@ -21,5 +21,10 @@ apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS,PERF_OU
 du -sh $MIMDT_DIST; (cd $MIMDT_DIST && find . -type f | wc -l)
 # offline package (compiled site + permitted demo data)
 mkdir -p $MIMDT_WORK/offline && rsync -a --delete $MIMDT_DIST/ $MIMDT_WORK/offline/MIM-DT-demo/
-cp $MIMDT_ROOT/docs/web_demo.md $MIMDT_WORK/offline/MIM-DT-demo/README_OFFLINE.md 2>/dev/null || true
-(cd $MIMDT_WORK/offline && tar -czf MIM-DT-demo-offline.tar.gz MIM-DT-demo && ls -la MIM-DT-demo-offline.tar.gz)
+cp $MIMDT_ROOT/docs/web_demo.md $MIMDT_WORK/offline/MIM-DT-demo/README_OFFLINE.md
+cp $MIMDT_ROOT/LICENSE $MIMDT_ROOT/THIRD_PARTY_NOTICES.md $MIMDT_WORK/offline/MIM-DT-demo/   # licence + data attributions travel with the package
+(cd $MIMDT_WORK/offline && tar -czf MIM-DT-demo-offline.tar.gz MIM-DT-demo && ls -la MIM-DT-demo-offline.tar.gz && sha256sum MIM-DT-demo-offline.tar.gz | tee MIM-DT-demo-offline.tar.gz.sha256)
+# offline check: extract the archive and run the same e2e suite against it served at the server ROOT (not /MIM-DT/)
+OFF=$TMPDIR/offline_check; rm -rf $OFF && mkdir -p $OFF && tar -xzf $MIMDT_WORK/offline/MIM-DT-demo-offline.tar.gz -C $OFF
+apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OFF/shots,BASE_URL=http://127.0.0.1:4175/ $SIF_PW bash -c \
+  "cd $B && (python3 -m http.server 4175 --bind 127.0.0.1 --directory $OFF/MIM-DT-demo > $TMPDIR/http_off.log 2>&1 &) && sleep 1 && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_offline_log.txt

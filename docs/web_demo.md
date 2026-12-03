@@ -19,7 +19,8 @@ on every push to `main` (screenshots uploaded as the `e2e-screenshots` artifact)
 - **i18n:** `src/i18n.ts` + page dictionaries registered with `registerDict` (key parity tested). Language switch re-renders text only.
 
 ## Offline package
-Download `MIM-DT-demo-offline.tar.gz` from release [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc), then
+Download `MIM-DT-demo-offline.tar.gz` from release [v3.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v3.0.0-poc)
+(the V1 site remains in [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)), check it against the `.sha256` asset, then
 ```bash
 tar -xzf MIM-DT-demo-offline.tar.gz && cd MIM-DT-demo
 python3 -m http.server 8000      # or: npx serve .
