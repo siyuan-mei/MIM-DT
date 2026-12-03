@@ -218,3 +218,5 @@ Paths are relative to the repository root; `$MIMDT_DATA` = dataset root (see `en
 - Live verification: all assets HTTP 200 under `/MIM-DT/`; Playwright e2e test against the public URL passed
   (job 1532657; 8.25 MB transferred, no console errors, no failed requests).
 - Offline package published as release `v1.0.0-poc` (11.6 MB tar.gz).
+- Later the same day the token received the `workflow` scope (device flow); workflows merged into `main` (606a224), Pages source
+  switched back to GitHub Actions; `tests` (28 s) and `deploy-pages` (7 min 45 s, incl. Playwright e2e) succeeded. The `gh-pages` branch is now unused.

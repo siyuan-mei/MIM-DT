@@ -6,7 +6,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 |---|---|---|---|
 | P0 | Helma audit, inode constraint, 5 SIF environments | ✅ | research_log E01, `environments/` |
 | P0 | Git repo + GitHub remote (`main`) | ✅ | |
-| P9 | GitHub Pages | 🟡 | live from branch `gh-pages` (Helma build); Actions workflows on local branch `ci-workflows` await a token with `workflow` scope |
+| P9 | GitHub Pages via GitHub Actions | ✅ | `deploy-pages` run 47045337475: vitest + build + Playwright e2e passed, deployed `606a224` |
 | P1 | UM dataset download + MD5, DICOM→NIfTI voxel-exact, reference decode, laterality | ✅ | E02, E04 |
 | P1 | OpenCap squat trial + UCI EMG | ✅ | cross-subject, `data/manifest.json` |
 | P2 | MuscleMap v1.4 inference (3 inputs) | ✅ | v0 failure documented (E05) |
