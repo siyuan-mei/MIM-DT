@@ -1,0 +1,438 @@
+{
+ "protocol": {
+  "runs": 5,
+  "cache": "cold (new browser context per run)",
+  "browser": "131.0.6778.33",
+  "profiles": [
+   {
+    "id": "desktop_1440_unthrottled",
+    "w": 1440,
+    "h": 900,
+    "net": null,
+    "cpu": 1
+   },
+   {
+    "id": "mobile_390_10Mbps_100ms_4xCPU",
+    "w": 390,
+    "h": 844,
+    "net": {
+     "down": 1250000,
+     "up": 625000,
+     "rtt": 100
+    },
+    "cpu": 4
+   }
+  ],
+  "gl": "ANGLE SwiftShader (software WebGL, headless)"
+ },
+ "builds": {
+  "v3_98d5896": {
+   "base": "http://127.0.0.1:4177/v3/MIM-DT/",
+   "commit": "98d5896",
+   "profiles": {
+    "desktop_1440_unthrottled": {
+     "runs": [
+      {
+       "fig_ms": 414.1000000014901,
+       "lcp_ms": 286.5,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 414.1000000014901,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5291276,
+       "interactive_bytes": 5291276,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.29999999999973,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 5478
+      },
+      {
+       "fig_ms": 183.80000000447035,
+       "lcp_ms": 87,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 183.80000000447035,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5291276,
+       "interactive_bytes": 5291276,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 25.874999999999652,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 5240
+      },
+      {
+       "fig_ms": 195.40000000596046,
+       "lcp_ms": 88.5,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 195.40000000596046,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5291276,
+       "interactive_bytes": 5291276,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.30000000000018,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 5268
+      },
+      {
+       "fig_ms": 195.5,
+       "lcp_ms": 95.89999999850988,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 195.5,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5291276,
+       "interactive_bytes": 5291276,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.30000000000018,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 5259
+      },
+      {
+       "fig_ms": 183.70000000298023,
+       "lcp_ms": 82.30000000447035,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 183.70000000298023,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5291276,
+       "interactive_bytes": 5291276,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.30000000000018,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 5256
+      }
+     ],
+     "median": {
+      "fig_ms": 195.40000000596046,
+      "lcp_ms": 88.5,
+      "load_to_first3d_ms": 195.40000000596046,
+      "click_to_first3d_ms": null,
+      "first_view_bytes": 5291276,
+      "interactive_bytes": 5291276,
+      "frame_ms_median": 16.699999999999818,
+      "frame_ms_p95": 33.30000000000018
+     }
+    },
+    "mobile_390_10Mbps_100ms_4xCPU": {
+     "runs": [
+      {
+       "fig_ms": 5463.5,
+       "lcp_ms": 1122.5,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 5463.5,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5239258,
+       "interactive_bytes": 5239258,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.399999999999636,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 10552
+      },
+      {
+       "fig_ms": 5455.10000000149,
+       "lcp_ms": 1113.6000000014901,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 5455.10000000149,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5239258,
+       "interactive_bytes": 5239258,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.700000000000728,
+       "frame_ms_p95": 49.899999999999636,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 10577
+      },
+      {
+       "fig_ms": 5467.89999999851,
+       "lcp_ms": 1112.5,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 5467.89999999851,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5239258,
+       "interactive_bytes": 5239258,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.700000000000728,
+       "frame_ms_p95": 33.40000000000132,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 10549
+      },
+      {
+       "fig_ms": 5450.89999999851,
+       "lcp_ms": 1107.8999999985099,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 5450.89999999851,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5239258,
+       "interactive_bytes": 5239258,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.700000000000728,
+       "frame_ms_p95": 39.17500000000072,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 10549
+      },
+      {
+       "fig_ms": 5449.60000000149,
+       "lcp_ms": 1104,
+       "lcp_el": "DIV hero_poster.jpg",
+       "load_to_first3d_ms": 5449.60000000149,
+       "click_to_first3d_ms": null,
+       "first_view_bytes": 5239258,
+       "interactive_bytes": 5239258,
+       "landing_requests": {
+        "glb": 2,
+        "fem_bin": 1
+       },
+       "frame_ms_median": 16.75,
+       "frame_ms_p95": 33.40000000000132,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 10536
+      }
+     ],
+     "median": {
+      "fig_ms": 5455.10000000149,
+      "lcp_ms": 1112.5,
+      "load_to_first3d_ms": 5455.10000000149,
+      "click_to_first3d_ms": null,
+      "first_view_bytes": 5239258,
+      "interactive_bytes": 5239258,
+      "frame_ms_median": 16.700000000000728,
+      "frame_ms_p95": 33.40000000000132
+     }
+    }
+   }
+  },
+  "v4_working": {
+   "base": "http://127.0.0.1:4177/v4/MIM-DT/",
+   "commit": "98d5896+wt",
+   "profiles": {
+    "desktop_1440_unthrottled": {
+     "runs": [
+      {
+       "fig_ms": 11.799999997019768,
+       "lcp_ms": 43.600000001490116,
+       "lcp_el": "IMG passive.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 188,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2691535,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.800000000000182,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 6847
+      },
+      {
+       "fig_ms": 12.399999998509884,
+       "lcp_ms": 34.399999998509884,
+       "lcp_el": "IMG passive.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 252,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2691535,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.800000000000182,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 6913
+      },
+      {
+       "fig_ms": 11.200000002980232,
+       "lcp_ms": 36.100000001490116,
+       "lcp_el": "IMG passive.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 218,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2691535,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 25,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 6885
+      },
+      {
+       "fig_ms": 10.600000001490116,
+       "lcp_ms": 28.700000002980232,
+       "lcp_el": "IMG passive.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 197,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2691535,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 33.30000000000018,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 6859
+      },
+      {
+       "fig_ms": 11.699999995529652,
+       "lcp_ms": 48.899999998509884,
+       "lcp_el": "IMG passive.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 186,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2691535,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.800000000000182,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 6829
+      }
+     ],
+     "median": {
+      "fig_ms": 11.699999995529652,
+      "lcp_ms": 36.100000001490116,
+      "load_to_first3d_ms": null,
+      "click_to_first3d_ms": 197,
+      "first_view_bytes": 320794,
+      "interactive_bytes": 2691535,
+      "frame_ms_median": 16.699999999999818,
+      "frame_ms_p95": 16.800000000000182
+     }
+    },
+    "mobile_390_10Mbps_100ms_4xCPU": {
+     "runs": [
+      {
+       "fig_ms": 406.3999999985099,
+       "lcp_ms": 366.3999999985099,
+       "lcp_el": "IMG active.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 2893,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2448947,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.799999999999272,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 9962
+      },
+      {
+       "fig_ms": 404.8999999985099,
+       "lcp_ms": 359.8999999985099,
+       "lcp_el": "IMG active.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 2876,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2448947,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.705000000000652,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 9934
+      },
+      {
+       "fig_ms": 408.19999999552965,
+       "lcp_ms": 301.29999999701977,
+       "lcp_el": "IMG active.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 2879,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2448947,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.799999999999272,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 9901
+      },
+      {
+       "fig_ms": 410.79999999701977,
+       "lcp_ms": 309.59999999403954,
+       "lcp_el": "IMG active.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 2841,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2448947,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.800000000000182,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 9865
+      },
+      {
+       "fig_ms": 410.5,
+       "lcp_ms": 359.80000000447035,
+       "lcp_el": "IMG active.webp",
+       "load_to_first3d_ms": null,
+       "click_to_first3d_ms": 2858,
+       "first_view_bytes": 320794,
+       "interactive_bytes": 2448947,
+       "landing_requests": {
+        "glb": 0,
+        "fem_bin": 0
+       },
+       "frame_ms_median": 16.699999999999818,
+       "frame_ms_p95": 16.705000000000698,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "wall_ms": 9905
+      }
+     ],
+     "median": {
+      "fig_ms": 408.19999999552965,
+      "lcp_ms": 359.80000000447035,
+      "load_to_first3d_ms": null,
+      "click_to_first3d_ms": 2876,
+      "first_view_bytes": 320794,
+      "interactive_bytes": 2448947,
+      "frame_ms_median": 16.699999999999818,
+      "frame_ms_p95": 16.799999999999272
+     }
+    }
+   }
+  }
+ }
+}

@@ -13,6 +13,7 @@ const enAll = { ...en, ...en2 };
 const DICTS: Record<Lang, Record<string, string>> = { en: enAll, zh };
 const KEY = 'mimdt.lang';
 const listeners = new Set<() => void>();
+const before = new Set<() => void>();
 export const missingKeys = new Set<string>();
 (window as any).__mimdtMissingI18n = missingKeys;
 
@@ -50,6 +51,7 @@ export function applyDom(root: ParentNode = document) {
 }
 
 export function setLang(l: Lang) {
+  before.forEach((f) => f());           // e.g. remember the reading position before text lengths change
   lang = l;
   try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
@@ -59,6 +61,7 @@ export function setLang(l: Lang) {
 }
 
 export function onLang(f: () => void) { listeners.add(f); return () => listeners.delete(f); }
+export function onBeforeLang(f: () => void) { before.add(f); return () => before.delete(f); }
 
 export function mountSwitch(el: HTMLElement) {
   const mk = (l: Lang, label: string) => {

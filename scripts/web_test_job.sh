@@ -13,7 +13,7 @@ rsync -a --delete --exclude node_modules --exclude dist web/ $B/
 printf '{"commit":"%s","build_time":"%s","run_id":"local-slurm-%s"}\n' "$(git rev-parse HEAD)" "$(date -u +'%Y-%m-%d %H:%M UTC')" "${SLURM_JOB_ID:-none}" > $B/public/demo-data/build-info.json
 export MIMDT_DIST=$TMPDIR/dist   # node-local: vite output on NFS ($WORK) hangs
 apptainer exec --env MIMDT_DIST=$MIMDT_DIST,npm_config_cache=$MIMDT_WORK/cache/npm,PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 $SIF_NODE bash -c "cd $B && (test -d node_modules || npm ci --no-audit --no-fund) && npx vitest run && npm run build"
-SHOTS=$MIMDT_ROOT/results/figures/web_screenshots_v3; mkdir -p $SHOTS
+SHOTS=$MIMDT_ROOT/results/figures/web_screenshots_v4/e2e; mkdir -p $SHOTS
 # serve the build under the GitHub Pages project subpath /MIM-DT/ (static server, no SPA rewrites — like Pages)
 SITE=$TMPDIR/site; mkdir -p $SITE && rm -rf $SITE/MIM-DT && cp -r $MIMDT_DIST $SITE/MIM-DT
 apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS,PERF_OUT=$MIMDT_ROOT/results/metrics/web_perf.json,BASE_URL=http://127.0.0.1:4174/MIM-DT/ $SIF_PW bash -c \

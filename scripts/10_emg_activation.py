@@ -13,7 +13,7 @@ Activation is mechanical activation, not force. VM is used as the quadriceps pro
 import json, os
 from pathlib import Path
 import numpy as np
-from scipy.signal import butter, filtfilt, welch, iirnotch
+from scipy.signal import butter, filtfilt, welch, iirnotch, resample_poly
 import matplotlib.pyplot as plt
 
 from mimdt import ROOT
@@ -129,18 +129,20 @@ def main():
     fig.tight_layout(); fig.savefig(FIG / "emg_processing.png", dpi=110); plt.close(fig)
     # ---- exports: 50 Hz common timeline (matches motion_uci_seated_extension.json) + 250 Hz band-passed VM ----
     step = 20
+    # V4: display copies must not alias the 20-450 Hz band into 0-125 Hz ([::4] did); never fed to the solver
+    disp = lambda x: resample_poly(np.asarray(x, float), 1, 4)[: (len(x) + 3) // 4]
     web = {"source": res["source"], "license": "CC BY 4.0 (Sanchez & Sotelo 2014)", "provenance": res["provenance"],
            "time": t[::step].round(4).tolist(), "knee_deg": knee[::step].round(3).tolist(),
            "excitation": {k: v["e"][::step].round(4).tolist() for k, v in sig.items()},
            "activation_VM": sig["VM"]["a"][::step].round(4).tolist(), "activation_RF": sig["RF"]["a"][::step].round(4).tolist(),
-           "emg_vm_bandpass_250hz": {"time0": 0.0, "dt": 0.004, "mV": sig["VM"]["bp"][::4].round(4).tolist()},
-           "channels": {k: {"raw_mV_250hz": (v["raw"] - v["raw"].mean())[::4].round(4).tolist(),
-                            "bandpass_mV_250hz": v["bp"][::4].round(4).tolist(),
+           "emg_vm_bandpass_250hz": {"time0": 0.0, "dt": 0.004, "mV": disp(sig["VM"]["bp"]).round(4).tolist()},
+           "channels": {k: {"raw_mV_250hz": disp(v["raw"] - v["raw"].mean()).round(4).tolist(),
+                            "bandpass_mV_250hz": disp(v["bp"]).round(4).tolist(),
                             "envelope_mV_50hz": v["env"][::step].round(5).tolist(),
                             "excitation_50hz": v["e"][::step].round(4).tolist(),
                             "activation_50hz": v["a"][::step].round(4).tolist(),
                             "noise_level": bool(res["channels"][k]["raw_rms_mV"] < 0.005)} for k, v in sig.items()},
-           "display_note": "raw and band-passed traces are decimated to 250 Hz for display only; processing used 1 kHz",
+           "display_note": "raw and band-passed traces are anti-alias resampled 1 kHz -> 250 Hz (polyphase FIR, scipy resample_poly) for display only; all processing and every solver input used the 1 kHz signal",
            "normalization": "relative to trial peak envelope (no MVC recorded)", "quadriceps_proxy_for_VL": "VM",
            "tau_act_s": 0.015, "tau_deact_s": 0.050}
     json.dump(web, open(WEB / "emg_uci_n1_seated.json", "w"))

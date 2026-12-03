@@ -10,7 +10,7 @@ Independent checks (never used in fitting): femoral-head sphere fit (hip-joint c
 and malleolar midpoints vs. the model's knee/ankle joint locations.
 Outputs: results/personalization/*.json (small, published) and $MIMDT_WORK/personalization/*.npz.
 """
-import json, os, xml.etree.ElementTree as ET
+import json, sys, os, xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
@@ -24,8 +24,13 @@ EXT = Path(os.environ["MIMDT_EXTERNAL"]) / "thin-plate-spline_personalised_musco
 OSIM = EXT / "templates/RajagopalModified_generic_copy.osim"
 GEOM = EXT / "model_update/Geometry"
 SUBJ = Path(os.environ["MIMDT_WORK"]) / "meshes" / "reference"
-OUT = ROOT / "results" / "personalization"
-WOUT = Path(os.environ["MIMDT_WORK"]) / "personalization"
+# V4: --out-tag writes a new versioned output set (default keeps the historical location for exact reproduction of V1-V3)
+_TAG = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--out-tag=")), "")
+OUT = ROOT / "results" / ("personalization" + (f"_{_TAG}" if _TAG else ""))
+WOUT = Path(os.environ["MIMDT_WORK"]) / ("personalization" + (f"_{_TAG}" if _TAG else ""))
+# V4 fix: path points / wrap centres / joint checks are warped with the SAME fitted interpolator that was validated
+# (historical behaviour, kept selectable for comparison: refit a second smoothed RBF to the fitted outputs).
+LEGACY_REFIT = "--legacy-refit" in sys.argv
 # OpenSim body axes (x anterior, y superior, z right) expressed in LPS for the anatomical (supine, extended) pose
 R0 = np.array([[0, 0, -1], [-1, 0, 0], [0, 1, 0]], float)
 BODIES = {
@@ -114,7 +119,7 @@ def fit_tps(Gs_mm, subj_poly, n_ctrl=500, holdout=0.2, lambdas=(30.0, 10.0, 3.0,
                  "smoothing_schedule": list(lambdas),
                  "holdout_dist_after_similarity_mm": {"mean": float(d_sim.mean()), "p95": float(np.percentile(d_sim, 95))},
                  "holdout_dist_after_tps_mm": {"mean": float(d_test.mean()), "p95": float(np.percentile(d_test, 95))},
-                 "tps_displacement_mm": {"mean": float(disp.mean()), "max": float(disp.max())}}, (train, tps(train))
+                 "tps_displacement_mm": {"mean": float(disp.mean()), "max": float(disp.max())}}, (train.copy(), tgt.copy(), float(lambdas[-1]), tps(train))
 
 
 def sphere_fit(P):
@@ -155,7 +160,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True); WOUT.mkdir(parents=True, exist_ok=True)
     pts, wraps, joints = parse_osim(OSIM)
     res, tps_models = {"R0_opensim_to_LPS": R0.tolist(), "bodies": {}}, {}
-    subj_polys = {}
+    subj_polys = {}; fitted_by_body = {}; controls_by_body = {}
     for body, cfg in BODIES.items():
         Vg, Fg = load_cat([GEOM / g for g in cfg["generic"]], M.read_vtp)
         Vs, Fs = load_cat([SUBJ / f"{s}.vtp" for s in cfg["subject"]], M.read_vtp)
@@ -182,8 +187,8 @@ def main():
         Gs_mm = apply(T, M.sample_surface(Vg, Fg, 8000, RNG))
         if cfg["partial"]:  # only generic points that have subject support within 15 mm take part in the TPS
             d, _ = cKDTree(S).query(Gs_mm); Gs_mm = Gs_mm[d < 15]
-        tps, tps_val, (ctrl_src, ctrl_dst) = fit_tps(Gs_mm, polyS)
-        tps_models[body] = (ctrl_src, ctrl_dst)
+        tps, tps_val, (ctrl_src, ctrl_dst_raw, ctrl_lam, ctrl_fitted) = fit_tps(Gs_mm, polyS)
+        tps_models[body] = (ctrl_src, ctrl_fitted); fitted_by_body[body] = tps; controls_by_body[body] = (ctrl_src, ctrl_dst_raw, ctrl_lam)
         warped = M.arrays_poly(tps(apply(T, Vg)), Fg)
         dtps = M.surface_distance(polyS, warped, n=15000) if not cfg["partial"] else None
         res["bodies"][body] = {"generic_meshes": cfg["generic"], "subject_structures": cfg["subject"], "partial_subject": cfg["partial"],
@@ -192,14 +197,20 @@ def main():
                                "surface_dist_similarity_mm": dsim, "surface_dist_tps_mm": dtps, "tps": tps_val}
         M.write_vtp(warped, WOUT / f"generic_{body}_tps_warped.vtp")
         print(body, "scale", round(s, 1), "rms", round(hist[-1], 2), "tps holdout", tps_val["holdout_dist_after_tps_mm"])
+    # historical file (fitted outputs as 'dst', tagged) + V4 schema with the raw final targets and hyper-parameters
     np.savez_compressed(WOUT / "tps_controls.npz", **{f"{b}_src": v[0] for b, v in tps_models.items()}, **{f"{b}_dst": v[1] for b, v in tps_models.items()})
+    np.savez_compressed(WOUT / "tps_controls_v2.npz", schema=np.array("mimdt.tps_controls/2"), units=np.array("LPS mm"), kernel=np.array("linear"), degree=np.array(1),
+                        **{f"{b}_src": v[0] for b, v in controls_by_body.items()}, **{f"{b}_dst_raw": v[1] for b, v in controls_by_body.items()},
+                        **{f"{b}_smoothing": np.array(v[2]) for b, v in controls_by_body.items()})
+    res["tps_mode"] = "legacy_refit (historical)" if LEGACY_REFIT else "single_fit (V4: the validated interpolator is used for every warped point)"
 
     def warp(body, loc_m):
         T = np.array(res["bodies"][body]["T_body_m_to_LPS_mm"])
-        src, dst = tps_models[body]
-        tps = RBFInterpolator(src, dst, kernel="linear", smoothing=1.0, degree=1)
         x = apply(T, np.atleast_2d(loc_m))
-        return x, tps(x)
+        if LEGACY_REFIT:
+            src, dst = tps_models[body]
+            return x, RBFInterpolator(src, dst, kernel="linear", smoothing=1.0, degree=1)(x)
+        return x, fitted_by_body[body](x)
 
     # ---- warp muscle path points & wrap centres ----
     wp = []

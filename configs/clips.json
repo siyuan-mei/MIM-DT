@@ -14,8 +14,8 @@
     "zh": "坐姿伸膝，记录的激活"
    },
    "provenance": {
-    "en": "MRI anatomy · transferred knee angle and VM signal (UCI N1, one device clock) · simulated VL (FEM, femur + VI contact)",
-    "zh": "MRI 解剖 · 迁移的膝角与股内侧肌信号（UCI N1，同一设备时钟）· 仿真股外侧肌（有限元，与股骨及股中间肌接触）"
+    "en": "MRI anatomy · transferred knee angle and VM signal (UCI N1, one device clock) · simulated VL (FEM, femur + VI contact) · caveat: τ 11.6–13.7 s is not reproducible on re-run (up to 4.7 mm RMS); worst element J 0.035 at the rigid distal-plate edge (Exp Log E25)",
+    "zh": "MRI 解剖 · 迁移的膝角与股内侧肌信号（UCI N1，同一设备时钟）· 仿真股外侧肌（有限元，与股骨及股中间肌接触） · 注意：τ 11.6–13.7 s 段重跑不可复现（最大 4.7 mm RMS）；最差单元 J 0.035 位于刚性远端板边缘（实验日志 E25）"
    },
    "variant": {
     "model": "M3",
@@ -42,8 +42,8 @@
     "zh": "坐姿伸膝，关闭激活（对照）"
    },
    "provenance": {
-    "en": "MRI anatomy · transferred knee angle (UCI N1) · activation set to 0 · simulated VL (FEM, same model)",
-    "zh": "MRI 解剖 · 迁移的膝角（UCI N1）· 激活设为 0 · 仿真股外侧肌（有限元，同一模型）"
+    "en": "MRI anatomy · transferred knee angle (UCI N1) · activation set to 0 · simulated VL (FEM, same model) · caveat: passive tendon force is mostly rigid-VI contact force; τ 11.6–13.7 s of the paired active run is not reproducible (Exp Log E25)",
+    "zh": "MRI 解剖 · 迁移的膝角（UCI N1）· 激活设为 0 · 仿真股外侧肌（有限元，同一模型） · 注意：被动肌腱力主要来自刚性股中间肌接触力；配对激活运行的 τ 11.6–13.7 s 段不可复现（实验日志 E25）"
    },
    "variant": {
     "model": "M3",
@@ -130,8 +130,8 @@
     "zh": "深蹲，被动（该试次无肌电）"
    },
    "provenance": {
-    "en": "MRI anatomy · transferred squat knee angle (OpenCap example, video-derived IK of another person) · no activation · simulated VL (FEM)",
-    "zh": "MRI 解剖 · 迁移的深蹲膝角（OpenCap 示例，另一人视频推导的逆运动学）· 无激活 · 仿真股外侧肌（有限元）"
+    "en": "MRI anatomy · transferred squat knee angle (OpenCap example, video-derived IK of another person) · no activation · simulated VL (FEM) · caveat: the squat ends wedged against the rigid VI (penetration up to 4.9 mm, 82 of 197 frames > 2 mm); the end state is a contact artefact, not an admissible result (Exp Log E25)",
+    "zh": "MRI 解剖 · 迁移的深蹲膝角（OpenCap 示例，另一人视频推导的逆运动学）· 无激活 · 仿真股外侧肌（有限元） · 注意：深蹲末段股外侧肌卡在刚性股中间肌上（穿透最大 4.9 mm，197 帧中 82 帧 > 2 mm）；末段状态为接触伪影，不是可采纳结果（实验日志 E25）"
    },
    "variant": {
     "model": "M3",

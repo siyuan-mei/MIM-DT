@@ -1,0 +1,63 @@
+{
+ "full_surface": {
+  "n_vertices": 76718,
+  "n_faces": 153432,
+  "volume_ml": 713.5936939502079,
+  "area_mm2": 74120.54053003297,
+  "watertight": true
+ },
+ "sim_surface": {
+  "n_vertices": 1502,
+  "n_faces": 3000,
+  "volume_ml": 712.2909599837824,
+  "area_mm2": 74308.51516440908,
+  "watertight": true,
+  "connected_components": 1,
+  "tri_quality_min": 0.04254882803824658
+ },
+ "sim_vs_full_surface_mm": {
+  "mean_mm": 0.07462774549604721,
+  "median_mm": 0.054354939219591475,
+  "hd95_mm": 0.21158096187789646,
+  "max_mm": 0.7141523150650136
+ },
+ "sim_vs_full_volume_rel": -0.001825596242609783,
+ "tet_mesh": {
+  "n_nodes": 14079,
+  "n_tets": 78124,
+  "volume_ml": 712.2909599837822,
+  "volume_vs_surface_rel": -3.192146022018993e-16,
+  "inverted": 0,
+  "quality_radius_ratio": {
+   "min": 0.11016641919721583,
+   "p01": 0.4918398375174495,
+   "median": 0.8892641019190006
+  },
+  "gmsh_minSICN": {
+   "min": 0.05538352061819922,
+   "p01": 0.4781311883225123,
+   "median": 0.8871966911069411
+  },
+  "hmax_mm": 3.0,
+  "surface_preserved_exactly": true
+ },
+ "attachments": {
+  "d_att_mm": 2.5,
+  "proximal_surface_vertices": 43,
+  "distal_surface_vertices": 23,
+  "proximal_area_cm2": 9.978681866733961,
+  "distal_area_cm2": 3.647272979870328,
+  "definition": "contact proxy: VL surface within 2.5 mm of femur (proximal 85%) / quadriceps tendon or patella",
+  "provenance": "image_derived contact + anatomical prior (not confirmed insertions)"
+ },
+ "fibres": {
+  "method": "Laplace-Dirichlet field u (0 proximal, 1 distal), direction = grad(u)/|grad(u)|",
+  "provenance": "atlas_prior / rule-based (no DTI)",
+  "grad_norm_p05_p95": [
+   0.0019733907704958227,
+   0.004663388814430328
+  ]
+ },
+ "frame": "ground (x anterior, y superior, z right), m; origin = registered pelvis origin",
+ "runtime_s": 7.2
+}

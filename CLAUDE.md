@@ -34,6 +34,10 @@ diff review → secrets/size check (`scripts/publication_check.py`) → tests �
 No force-push. Identity is repo-local (GitHub noreply address).
 
 ## Current state (2026-12-03) — see docs/implementation_status.md
+- V4 (branch v4-report-page): Home = research page (Figure 1 paired active vs activation-off at frame 42 → contributions + Figure 2 → Q1–Q4
+  → PM; numbers only from `figure1/figure1.json`, `evidence.json`, facts/planning); 3D viewer moved to `/demo/` (`src/demo.ts`, `hero.ts`);
+  `/proposal/` = technical report + Appendix A. Rebuild with `scripts/publish_v4.sh`. FEM runs are read only via `src/mimdt/fem_runs.py`
+  (strict reader); promotion gate in `results/fem_diag/promotion_gate.json` (E25). Static homepage text must equal runtime text (script 26).
 - V3 (branch v3-mechanics-home): Home = one hero clip (exact FEM frames, `src/hero.ts`), `/proposal/` (Q1–Q4, D1–D7), `/logs/`
   (Exp Logs from `docs/exp_logs.json` via script 17; `/docs/` redirects). FEM main model M3 = `VLFemTrajectory` with femur + VI
   compliant contact; clips only from COMPLETED runs (`scripts/18 … --clips configs/clips.json`); browser readback test must pass.

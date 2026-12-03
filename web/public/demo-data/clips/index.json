@@ -12,8 +12,8 @@
     "zh": "\u5750\u59ff\u4f38\u819d\uff0c\u8bb0\u5f55\u7684\u6fc0\u6d3b"
    },
    "provenance": {
-    "en": "MRI anatomy \u00b7 transferred knee angle and VM signal (UCI N1, one device clock) \u00b7 simulated VL (FEM, femur + VI contact)",
-    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\u4e0e\u80a1\u5185\u4fa7\u808c\u4fe1\u53f7\uff08UCI N1\uff0c\u540c\u4e00\u8bbe\u5907\u65f6\u949f\uff09\u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u4e0e\u80a1\u9aa8\u53ca\u80a1\u4e2d\u95f4\u808c\u63a5\u89e6\uff09"
+    "en": "MRI anatomy \u00b7 transferred knee angle and VM signal (UCI N1, one device clock) \u00b7 simulated VL (FEM, femur + VI contact) \u00b7 caveat: \u03c4 11.6\u201313.7 s is not reproducible on re-run (up to 4.7 mm RMS); worst element J 0.035 at the rigid distal-plate edge (Exp Log E25)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\u4e0e\u80a1\u5185\u4fa7\u808c\u4fe1\u53f7\uff08UCI N1\uff0c\u540c\u4e00\u8bbe\u5907\u65f6\u949f\uff09\u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u4e0e\u80a1\u9aa8\u53ca\u80a1\u4e2d\u95f4\u808c\u63a5\u89e6\uff09 \u00b7 \u6ce8\u610f\uff1a\u03c4 11.6\u201313.7 s \u6bb5\u91cd\u8dd1\u4e0d\u53ef\u590d\u73b0\uff08\u6700\u5927 4.7 mm RMS\uff09\uff1b\u6700\u5dee\u5355\u5143 J 0.035 \u4f4d\u4e8e\u521a\u6027\u8fdc\u7aef\u677f\u8fb9\u7f18\uff08\u5b9e\u9a8c\u65e5\u5fd7 E25\uff09"
    },
    "n_frames": 110,
    "bytes": 991320,
@@ -33,8 +33,8 @@
     "zh": "\u5750\u59ff\u4f38\u819d\uff0c\u5173\u95ed\u6fc0\u6d3b\uff08\u5bf9\u7167\uff09"
    },
    "provenance": {
-    "en": "MRI anatomy \u00b7 transferred knee angle (UCI N1) \u00b7 activation set to 0 \u00b7 simulated VL (FEM, same model)",
-    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\uff08UCI N1\uff09\u00b7 \u6fc0\u6d3b\u8bbe\u4e3a 0 \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u540c\u4e00\u6a21\u578b\uff09"
+    "en": "MRI anatomy \u00b7 transferred knee angle (UCI N1) \u00b7 activation set to 0 \u00b7 simulated VL (FEM, same model) \u00b7 caveat: passive tendon force is mostly rigid-VI contact force; \u03c4 11.6\u201313.7 s of the paired active run is not reproducible (Exp Log E25)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u819d\u89d2\uff08UCI N1\uff09\u00b7 \u6fc0\u6d3b\u8bbe\u4e3a 0 \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff0c\u540c\u4e00\u6a21\u578b\uff09 \u00b7 \u6ce8\u610f\uff1a\u88ab\u52a8\u808c\u8171\u529b\u4e3b\u8981\u6765\u81ea\u521a\u6027\u80a1\u4e2d\u95f4\u808c\u63a5\u89e6\u529b\uff1b\u914d\u5bf9\u6fc0\u6d3b\u8fd0\u884c\u7684 \u03c4 11.6\u201313.7 s \u6bb5\u4e0d\u53ef\u590d\u73b0\uff08\u5b9e\u9a8c\u65e5\u5fd7 E25\uff09"
    },
    "n_frames": 110,
    "bytes": 991320,
@@ -96,8 +96,8 @@
     "zh": "\u6df1\u8e72\uff0c\u88ab\u52a8\uff08\u8be5\u8bd5\u6b21\u65e0\u808c\u7535\uff09"
    },
    "provenance": {
-    "en": "MRI anatomy \u00b7 transferred squat knee angle (OpenCap example, video-derived IK of another person) \u00b7 no activation \u00b7 simulated VL (FEM)",
-    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u6df1\u8e72\u819d\u89d2\uff08OpenCap \u793a\u4f8b\uff0c\u53e6\u4e00\u4eba\u89c6\u9891\u63a8\u5bfc\u7684\u9006\u8fd0\u52a8\u5b66\uff09\u00b7 \u65e0\u6fc0\u6d3b \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff09"
+    "en": "MRI anatomy \u00b7 transferred squat knee angle (OpenCap example, video-derived IK of another person) \u00b7 no activation \u00b7 simulated VL (FEM) \u00b7 caveat: the squat ends wedged against the rigid VI (penetration up to 4.9 mm, 82 of 197 frames > 2 mm); the end state is a contact artefact, not an admissible result (Exp Log E25)",
+    "zh": "MRI \u89e3\u5256 \u00b7 \u8fc1\u79fb\u7684\u6df1\u8e72\u819d\u89d2\uff08OpenCap \u793a\u4f8b\uff0c\u53e6\u4e00\u4eba\u89c6\u9891\u63a8\u5bfc\u7684\u9006\u8fd0\u52a8\u5b66\uff09\u00b7 \u65e0\u6fc0\u6d3b \u00b7 \u4eff\u771f\u80a1\u5916\u4fa7\u808c\uff08\u6709\u9650\u5143\uff09 \u00b7 \u6ce8\u610f\uff1a\u6df1\u8e72\u672b\u6bb5\u80a1\u5916\u4fa7\u808c\u5361\u5728\u521a\u6027\u80a1\u4e2d\u95f4\u808c\u4e0a\uff08\u7a7f\u900f\u6700\u5927 4.9 mm\uff0c197 \u5e27\u4e2d 82 \u5e27 > 2 mm\uff09\uff1b\u672b\u6bb5\u72b6\u6001\u4e3a\u63a5\u89e6\u4f2a\u5f71\uff0c\u4e0d\u662f\u53ef\u91c7\u7eb3\u7ed3\u679c\uff08\u5b9e\u9a8c\u65e5\u5fd7 E25\uff09"
    },
    "n_frames": 197,
    "bytes": 1775364,

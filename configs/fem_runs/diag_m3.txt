@@ -1,0 +1,17 @@
+# E25: deployed M3 trajectory model — one change at a time, full trajectories from the original initial conditions (VLFemTrajDiag =
+# VLFemTrajectory + optional -incomp). Parents: traj_m3/M3_uci_full, traj_m3_retry/M3_opencap_passive_dt1ms, traj_m3/M3_st_k25_a0.0.
+# T_full_ref reproduces the parent (same args) to confirm reproducibility of the worst-J event before variants are compared.
+T_full_ref        M3_uci_full VLFemTrajDiag 17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+T_full_dt1ms      M3_uci_full VLFemTrajDiag 17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+T_full_h4         M3_uci_full VLFemTrajDiag 17.3 -dir $W/fem/vl_h4 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+T_full_distwide   M3_uci_full VLFemTrajDiag 17.3 -dir $DI/distwide -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+T_full_mesh8740   M3_uci_full VLFemTrajDiag 17.3 -dir $DI/mesh_s8740 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+T_full_comp2.5e-6 M3_uci_full VLFemTrajDiag 17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 2.5e-6 -cdamping 10
+T_full_incompNODAL M3_uci_full VLFemTrajDiag 17.3 -traj $TR/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10 -incomp NODAL
+O_comp2.5e-6      M3_opencap_passive_dt1ms VLFemTrajDiag 5.3 -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 2.5e-6 -cdamping 10
+O_noVI            M3_opencap_passive_dt1ms VLFemTrajDiag 5.3 -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -compliance 1e-5 -cdamping 10
+O_nocontact       M3_opencap_passive_dt1ms VLFemTrajDiag 5.3 -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001
+P_rest_k0         M3_st_k25_a0.0 VLFemTrajDiag 2.0 -traj $DI/traj/rest_k0_a0.txt -preroll 0.5 -settle 0.5 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+P_rest_k0_nocontact M3_st_k25_a0.0 VLFemTrajDiag 2.0 -traj $DI/traj/rest_k0_a0.txt -preroll 0.5 -settle 0.5 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002
+P_k25_noVI        M3_st_k25_a0.0 VLFemTrajDiag 3.5 -traj $TR/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -compliance 1e-5 -cdamping 10
+P_k25_nocontact   M3_st_k25_a0.0 VLFemTrajDiag 3.5 -traj $TR/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002

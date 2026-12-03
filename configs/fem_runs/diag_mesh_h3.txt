@@ -1,0 +1,5 @@
+# E24 mesh reference (interior hmax 3 mm, identical surface vertices): V1 load (a = 0.2, equilibrium hold state) and the strongest M3 static
+# load (knee 25 deg, a = 0.9) for h6 / h4 / h3 comparisons on the common surface.
+C_h3_a0.2          R_mesh_h4_a0.2  VLFemDiag 1.5 -dir $W/fem/vl_h3 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0
+C_h3_a1.0_dt0.5ms  C_h4_a1.0_dt0.5ms VLFemDiag 1.5 -dir $W/fem/vl_h3 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0
+M3h3_st_k25_a0.9   M3_st_k25_a0.9  VLFemTrajDiag 3.5 -dir $W/fem/vl_h3 -traj $TR/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10

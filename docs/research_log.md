@@ -324,7 +324,7 @@ Starting point `f40f0d0`. Followed the bytes from the solver to the renderer, re
 - **Volume:**
   - global |ΔV| ≤ 0.67 % (cycle) and ≤ 0.7 % (full trace);
   - nodal J 0.90–1.29 (cycle); 3.1 % of the volume has element |J − 1| > 5 % at the peak;
-  - element det F 0.18–2.0. Element-level extremes alongside near-constant nodal volumes are the signature of nodal soft incompressibility.
+  - element det F 0.18–2.0. Element-level extremes alongside near-constant nodal volumes are the signature of nodal soft incompressibility. *V4 correction (E25): `getSoftIncompMethod()` reports ELEMENT soft incompressibility for these models; the low-J elements sit at the rigid distal-plate edge (strain concentration), see E25.*
 - **Fibres:** fibre stretch λ_f = |F f₀| median 0.84–1.09 over the active cycle and 0.83 for static a = 0.9. The median current fibre angle to the line of action is 8.8–12.8° (rest 12.2°). The Laplace field f₀ is a rule-based prior.
 - **Mid-belly cross-section** (femur-frame height 50 %):
   - knee 25°, a 0 → 0.9: CSA 27.6 → 31.0 cm², thickness 46.0 → 51.8 mm, shape 16.1 mm RMS;
@@ -353,3 +353,48 @@ Starting point `f40f0d0`. Followed the bytes from the solver to the renderer, re
   - The anatomy explorer and FEM-state lab are retained on demand.
 - **Poster and video:** rendered frame by frame by the real viewer (same assets, same camera; 55 frames at 25 fps, H.264, 51 kB; poster = peak-activation frame). Used without WebGL, when an asset fails (tested by aborting the clip binary), and under reduced motion (no autoplay).
 - **Deployment (V3):** the first push (`37f3669`) failed the e2e gate of `deploy-pages` (run 47093762931), so nothing was deployed. On the runner, the Exp Logs language switch moved the entry being read by 87 px because Chinese font metrics differ. The fix in `488ae1b` anchors on the visible entry. With it, `tests` (run 47095783465) and `deploy-pages` (run 47095783568) both succeeded. `demo-data/build-info.json` reports `488ae1b`. `/`, `/proposal/`, `/logs/`, `/docs/`, `/report.html`, the clips, the video and the poster all return HTTP 200. The live Playwright suite passed 8/8 against https://siyuan-mei.github.io/MIM-DT/ (Slurm 1534679).
+
+## E23 — 2026-12-03 · V4: historical V1 failure act_a1.0 / act_a1.0_retry (element 3447)
+Detail: `docs/fem_failure_investigation.md`, `results/fem_diag/diag_summary.json`. Slurm 1537557, 1537600, 1537602, 1537604.
+- **Reproduction:** exact at 4 and 16 threads. Element 3447 inverts at t = 0.042 s, excitation 0.042 (retry: excitation 0.026), long before a = 1. J(3447) jumps 1.0049 → −8.50 within one 2 ms step; 10 perturbed Pardiso pivots. 3447 is a regular element (radius ratio 0.39, 44.5 mm from the distal patch).
+- **One change at a time:** local mesh improvement → fails at 8779; wider distal patch → 8148; NODAL incompressibility → 8682; c10 = 5 kPa (sensitivity only) completes but changes shape by 6.2 mm RMS; **dt 0.5 ms completes** (worst J 0.360, 0 inverted, bad volume 0) and dt 0.25 ms gives the identical hold state (0.00 mm, 553.7 N).
+- **Disposition:** time-step-limited overshoot of a local snap, not a defect of element 3447. Accepted run `diag_v1_variants/V_a1.0_dt0.5ms` can fill the missing V1 a = 1.0 state (V1 itself is superseded by M3).
+
+## E24 — 2026-12-03 · V4: coarse-mesh failure mesh_h10_a0.2 and mesh convergence (h10/h6/h4/h3)
+Slurm 1537612, 1537613 (+ the matrices of E23).
+- No invalid rest element and no mapping error (surface 0.0 mm; identical attachment sets). First inversion: 1–6 elements around interior node 1697; the logged count 149 is the unstable count at abort. dt 0.5 ms still fails; local improvement moves the failure to node 1690 (250 mm away).
+- Hold states vs h3: V1 a = 0.2 h6 3.35 mm, h4 1.49 mm RMS; M3 static (25°, a = 0.9) h6 1.93 mm / 3.5 %, h4 1.03 mm / 0.4 %.
+- **Disposition:** h10 is not a supported discretization. Forces converge at h6; surface shape needs h4 for ≈ 1 mm agreement with h3.
+
+## E25 — 2026-12-03 · V4: deployed M3 trajectories — low-J window, contact artefacts, homepage promotion gate
+Slurm 1537601, 1537814, 1538087, 1538088, 1538295, 1538411, 1538420. Gate: `results/fem_diag/promotion_gate.json` (`scripts/21_fem_promotion_gate.py`).
+- **uci_full worst J 0.035 (element 8740):** reproduced (0.032); dt 1 ms 0.034; local mesh improvement 0.07–0.11; NODAL and stiffer contact fail; h4 0.331; h3 0.305 (element 74000, also at the plate); wider distal patch (model change) 0.558. A strain concentration at the edge of the rigid distal plate; not convergent under refinement (h3 passive cycle fails at element 18429 next to the plate, also at dt 1 ms).
+- **Reproducibility:** a re-run of `M3_uci_full` with identical arguments differs from the deployed run by up to 4.72 mm RMS at τ 11.6–13.7 s (re-run vs dt 1 ms ≤ 1.1 mm). Affects the full-trace clips (now labelled), not the homepage pair.
+- **Opencap squat:** VI penetration max 4.87 mm, 82/197 frames > 2 mm; ends wedged against the rigid VI (965 N at 0.1°). Stiffer contact fails. Clip labelled as a contact artefact.
+- **Passive tendon load:** static 25°: 167.9 N with the VI vs 13.6 N without; unloaded control 2.6 vs 0.0 N; opencap up to 970 N vs ≤ 76 N. Passive forces are rigid-VI contact forces.
+- **Incompressibility:** `getSoftIncompMethod()` = ELEMENT in both models (corrects E16/E20).
+- **Promotion gate (declared before evaluation):** both arms J_min ≥ 0.2, 0 inverted, bad volume 0, penetration ≤ 2 mm, no integrator J < 0.15 within ±1 frame. Frame 42: active J_min 0.230 (element 5920), VI penetration 1.90 mm, VI contact 482 N, tendon 602 N; passive J_min 0.868, 1.36 mm, 186 N. 105/110 frames admissible (excluded 20–22: J < 0.2 at element 8740; 103–104: penetration 2.1–2.2 mm). The pre-declared representative frame (largest paired RMS among admissible frames) is frame 42: no re-selection. dt 1 ms changes each arm at frame 42 by ≤ 0.06 mm; on h4 the paired effect is 16.618 vs 16.487 mm (per-arm shapes move up to 4.6 mm; h4 pair 109/110 admissible, not exported).
+
+## E26 — 2026-12-03 · V4: run integrity and sampling audit
+Slurm 1538087 + srun analysis steps 1538757, 1538792. Tests: `tests/test_fem_runs.py`, `tests/test_fem_diag.py`.
+- **Strict reader** `src/mimdt/fem_runs.py` (terminal COMPLETED marker, row/frame/payload/node counts, finite values, increasing time, no inverted rows, solver exceptions reject); separate labelled partial-prefix reader for failed runs. Accepts every COMPLETED run in the existing indices and rejects every FAILED one.
+- **08g runner:** fresh attempt directory per launch, launcher exit code checked, COMPLETED decided by the strict reader. **VLFemTrajectory.java:** write loop over `hasRemaining`, CSV errors propagate, single marker after closing outputs (numerics unchanged).
+- **Script 18:** strict reader, no trimming, extrema over every row, geometry at a labelled stride, cache keyed by matrix + tag, slip split into near-surface path vs force-bearing slip (VI median 20.8 vs 10.5 mm; corrects E19 wording), CSA only for simple loops (published values unchanged), force residual for both contact signs (R + T − C closes, R + T + C never). **18b** rejects incompatible pairs; E20 numbers reproduce (0.278 / 1.303 mm).
+- **Sampling:** E17's 135–641 N was every 5th recorded frame; all 110 frames give 101.4–640.7 N (passive 83.5–223.6 N; opencap 70.1–970.4 N). Tendon force is not logged per integrator step.
+
+## E27 — 2026-12-03 · V4: paired anchor, Figure 1/2 and the result-first research page
+Slurm 1537599, 1537950, 1538112 (Figure 1), 1538189 (web build + e2e + offline package).
+- `scripts/22_paired_anchor.py`: peak rigid-aligned RMS 16.487 mm at frame 42 (t 0.84 s, knee 26.6°, a 0.924); cycle median 8.509 mm.
+- `scripts/23_figure1.py`: matched femur-fixed orthographic views (posterolateral 15°, 0.378 mm/px), difference map (viridis 0–50 mm, native median 17.8 mm), mid-belly section (CSA 31.0 vs 27.4 cm², thickness 51.5 vs 45.9 mm), paired video (H.264 + VP9).
+- Homepage rewritten (Figure 1 → contributions + Figure 2 → Q1–Q4 → project management); 3D viewer moved to `/demo/`; legacy anchors mapped. Unit 33/33, e2e 10/10 under `/MIM-DT/` and on the offline archive.
+
+## E28 — 2026-12-03 · V4: input-path integrity (TPS single fit, EMG display, trajectory gate)
+Slurm 1537625 (TPS), 1537628 (EMG). Test: `tests/test_v4_inputs.py`.
+- Stage 05 TPS: legacy re-run reproduces history exactly (0.0 mm); single fit moves path points by median 0.10 mm, p95 0.63, max 0.83 mm (VL ≤ 0.17 mm). Not propagated to FEM (below the 1 mm tolerance).
+- Stage 10 EMG display: anti-aliased 250 Hz display series; the 17 solver activation arrays are bit-identical.
+- Stage 08f: trajectory validation (shapes, finite, increasing time, a ∈ [0, 1], clock/angle equality).
+
+## E29 — 2026-12-03 · V4: cold-cache performance, V3 (98d5896) vs V4
+Slurm 1538273. `results/metrics/web_perf_v4.json` (5 runs per profile, headless Chromium + SwiftShader).
+- Phone profile (10 Mbps / 100 ms / 4× CPU), medians: first figure 5455 → 408 ms (V3 = first 3D frame; V4 = Figure 1 image); LCP 1112 → 360 ms; first-view bytes 5.24 → 0.32 MB; GLB/FEM requests on landing 2/1 → 0/0; click to first 3D in V4 2876 ms.
+- Desktop: first figure 195 → 12 ms; click to 3D 197 ms; frame p95 33.3 → 16.8 ms.

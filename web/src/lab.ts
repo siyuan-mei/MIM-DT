@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Viewer } from './viewer';
 import { DATA, el, fmt, getBin, getJSON } from './data';
-import { t, onLang } from './i18n';
+import { getLang, t, onLang } from './i18n';
 
 type Mode = 'reference' | 'geometric' | 'fem' | 'diff';
 type Scalar = 'disp' | 'stretch';
@@ -18,7 +18,7 @@ function diverging(x: number): [number, number, number] {   // x in [-1, 1]: blu
 }
 
 export class Lab {
-  lab: any; surf: any; viewer!: Viewer; mesh!: THREE.Mesh; patella: THREE.Object3D | null = null; attach: THREE.Points | null = null;
+  lab: any; surf: any; disp: any = null; viewer!: Viewer; mesh!: THREE.Mesh; patella: THREE.Object3D | null = null; attach: THREE.Points | null = null;
   geo: Float32Array[] = []; fem: Float32Array[] = []; A0!: Float32Array;
   mode: Mode = 'geometric'; scalar: Scalar = 'disp'; kneeIdx = 4; actIdx = 0; showAttach = true;
   private side = el('aside', { class: 'tw-side lab-side' }); private legend = el('div', { class: 'cbar' }); private info = el('div', { class: 'tw-panel' });
@@ -27,6 +27,7 @@ export class Lab {
 
   async load() {
     this.lab = await getJSON('deformation/deform_lab.json');
+    this.disp = await getJSON<any>('deformation/failure_dispositions.json').catch(() => null);   // V4 investigation outcomes
     this.surf = await getJSON('deformation/vl_surface.json');
     const box = el('div', { class: 'tw-canvas lab-canvas', id: 'lab-canvas' });
     this.root.append(el('div', { class: 'tw-grid' }, el('div', { class: 'tw-viewport lab-vp' }, box, this.legend), this.side));
@@ -99,9 +100,15 @@ export class Lab {
       el('option', { value: 'disp', selected: this.scalar === 'disp' }, t('lab.sc.disp')), el('option', { value: 'stretch', selected: this.scalar === 'stretch' }, t('lab.sc.stretch')));
     const att = el('label', { class: 'chk small' }, el('input', { type: 'checkbox', checked: this.showAttach, onchange: (e: Event) => { this.showAttach = (e.target as HTMLInputElement).checked; if (this.attach) this.attach.visible = this.showAttach; this.viewer.invalidate(); } }), ' ' + t('lab.attach'));
     this.ui = { kl: el('span', { class: 'small' }), al: el('span', { class: 'small' }) };
-    const failed = (this.lab.fem.failed_runs ?? []).map((f: string) => f.split(' ')[0]).join(', ');
+    // V4: each historical failed run links to its investigation (scope, outcome, follow-up); original IDs stay visible
+    const ids: string[] = (this.lab.fem.failed_runs ?? []).map((f: string) => f.split(' ')[0]);
+    const L = getLang() === 'zh' ? 'zh' : 'en';
+    const failed = ids.length ? el('div', { class: 'small lab-fail' }, el('p', { class: 'muted' }, t('lab.failed.h')), el('ul', {}, ...ids.map((id) => {
+      const d = this.disp?.runs?.[id];
+      return el('li', {}, el('code', {}, id), d ? ` — ${d.scope[L]}. ${t('lab.failed.out')} ${d.outcome[L]} ${t('lab.failed.next')} ${d.next[L]} ` : ' ', el('a', { href: `../logs/#${d?.log ?? 'E12'}` }, d?.log ?? 'E12'));
+    }))) : '';
     this.side.replaceChildren(tabs, el('label', {}, t('lab.knee'), knee, this.ui.kl), el('label', {}, t('lab.act'), act, this.ui.al), el('label', {}, t('lab.scalar'), sc), att, this.info,
-      failed ? el('p', { class: 'small muted' }, t('lab.failed', { f: failed })) : '',
+      failed,
       this.mode !== 'geometric' ? el('p', { class: 'small warn' }, t('hm.lab.v1')) : '');
     this.renderSideLabels();
   }

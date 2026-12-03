@@ -1,0 +1,4 @@
+# E25 promotion-gate references for the homepage pair (both arms under identical geometry/BCs; only dt or mesh changes).
+G_cycle_passive_dt1ms M3_uci_cycle_passive VLFemTrajDiag 4.2 -traj $TR/uci_cycle_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+G_cycle_active_h4     M3_uci_cycle VLFemTrajDiag 4.2 -dir $W/fem/vl_h4 -traj $TR/uci_cycle.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10
+G_cycle_passive_h4    M3_uci_cycle_passive VLFemTrajDiag 4.2 -dir $W/fem/vl_h4 -traj $TR/uci_cycle_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10

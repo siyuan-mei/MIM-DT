@@ -1,0 +1,2311 @@
+{
+ "v1_runs": {
+  "R_act_a1.0": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_act_a1.0",
+   "status": "FAILED",
+   "parent": "act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "4",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-2.7472075953346676E-7, element VLFemDiag/models/mech/models/vl/elements/3447",
+   "mesh": "vl",
+   "n_steps": 21,
+   "t_last": 0.042,
+   "worst_J": -8.49884,
+   "worst_J_elem": 3447,
+   "worst_J_t": 0.042,
+   "worst_J_excitation": 0.042,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.000302926,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.042,
+    "excitation": 0.042,
+    "J_step_before": 0.9180424
+   },
+   "largest_step_dJ": 9.416882399999999,
+   "inverted_at_first": [
+    3447
+   ]
+  },
+  "R_act_a1.0_noabort": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_act_a1.0_noabort",
+   "status": "FAILED",
+   "parent": "act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "4",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029 -noAbort 1",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-2.7472082851592083E-7, element VLFemDiag/models/mech/models/vl/elements/3447",
+   "mesh": "vl",
+   "n_steps": 21,
+   "t_last": 0.042,
+   "worst_J": -8.498842,
+   "worst_J_elem": 3447,
+   "worst_J_t": 0.042,
+   "worst_J_excitation": 0.042,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.000302926,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.042,
+    "excitation": 0.042,
+    "J_step_before": 0.9180424
+   },
+   "largest_step_dJ": 9.4168844,
+   "inverted_at_first": [
+    3447
+   ]
+  },
+  "R_act_a1.0_retry": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_act_a1.0_retry",
+   "status": "FAILED",
+   "parent": "act_a1.0_retry",
+   "class": "VLFemDiag",
+   "wall_s": "5",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.001 -tramp 2.0 -watch 3447,3453,9457,8029",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-4.615568481407977E-8, element VLFemDiag/models/mech/models/vl/elements/3447",
+   "mesh": "vl",
+   "n_steps": 52,
+   "t_last": 0.052,
+   "worst_J": -1.427885,
+   "worst_J_elem": 3447,
+   "worst_J_t": 0.052,
+   "worst_J_excitation": 0.026,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.0001518592,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.052,
+    "excitation": 0.026,
+    "J_step_before": 0.9351997
+   },
+   "largest_step_dJ": 2.3630847,
+   "inverted_at_first": [
+    3447
+   ]
+  },
+  "R_mesh_h10_a0.2": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_mesh_h10_a0.2",
+   "status": "FAILED",
+   "parent": "mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "9",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068",
+   "solver_message": "Warning: 6 inverted elements; min detJ=-8.183875664838084E-8, element VLFemDiag/models/mech/models/vl/elements/5655",
+   "mesh": "vl_h10",
+   "n_steps": 385,
+   "t_last": 0.77,
+   "worst_J": -3.648394,
+   "worst_J_elem": 5654,
+   "worst_J_t": 0.77,
+   "worst_J_excitation": 0.154,
+   "max_inverted": 6,
+   "volume_rel_absmax": 0.001130287,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.77,
+    "excitation": 0.154,
+    "J_step_before": 0.7632926
+   },
+   "largest_step_dJ": 4.4116866,
+   "inverted_at_first": [
+    901,
+    3603,
+    5652,
+    5654,
+    5655,
+    5656
+   ]
+  },
+  "R_mesh_h10_a0.2_noabort": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_mesh_h10_a0.2_noabort",
+   "status": "FAILED",
+   "parent": "mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "10",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068 -noAbort 1",
+   "solver_message": "Warning: 5 inverted elements; min detJ=-7.448113131615362E-8, element VLFemDiag/models/mech/models/vl/elements/5959",
+   "mesh": "vl_h10",
+   "n_steps": 458,
+   "t_last": 0.916,
+   "worst_J": -2.169086,
+   "worst_J_elem": 3603,
+   "worst_J_t": 0.916,
+   "worst_J_excitation": 0.1832,
+   "max_inverted": 5,
+   "volume_rel_absmax": 0.00158486,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.916,
+    "excitation": 0.1832,
+    "J_step_before": 0.7484221
+   },
+   "largest_step_dJ": 2.9175081,
+   "inverted_at_first": [
+    3603,
+    4487,
+    5655,
+    5739,
+    5959
+   ]
+  },
+  "R_act_a0.75": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_act_a0.75",
+   "status": "COMPLETED",
+   "parent": "act_a0.75",
+   "class": "VLFemDiag",
+   "wall_s": "19",
+   "args": "-a 0.75 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.4100451,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.222,
+   "worst_J_excitation": 0.75,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.00442177,
+   "all_finite": true,
+   "largest_step_dJ": 0.004849500000000062,
+   "hold": {
+    "tendon_F_N": 439.84300569120194,
+    "prox_R_N": 439.84300569120194,
+    "volume_change_rel": 0.00442177,
+    "min_detF": 0.410045,
+    "inverted": 0,
+    "max_node_disp_mm": 51.16514
+   }
+  },
+  "R_mesh_h6_a0.2": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_mesh_h6_a0.2",
+   "status": "COMPLETED",
+   "parent": "act_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "18",
+   "args": "-a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.6420013,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.232,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.00137594,
+   "all_finite": true,
+   "largest_step_dJ": 0.0017597000000000307,
+   "hold": {
+    "tendon_F_N": 136.0096140749416,
+    "prox_R_N": 136.0096140749416,
+    "volume_change_rel": 0.00137594,
+    "min_detF": 0.642001,
+    "inverted": 0,
+    "max_node_disp_mm": 38.20291
+   }
+  },
+  "R_mesh_h4_a0.2": {
+   "matrix": "diag_v1_repro",
+   "tag": "R_mesh_h4_a0.2",
+   "status": "COMPLETED",
+   "parent": "mesh_h4_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "48",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.4572764,
+   "worst_J_elem": 24945,
+   "worst_J_t": 1.266,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.001369299,
+   "all_finite": true,
+   "largest_step_dJ": 0.0020020000000000593,
+   "hold": {
+    "tendon_F_N": 135.3864017636102,
+    "prox_R_N": 135.3864017636102,
+    "volume_change_rel": 0.001369299,
+    "min_detF": 0.457276,
+    "inverted": 0,
+    "max_node_disp_mm": 42.279329999999995
+   }
+  },
+  "V_a1.0_distwide": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_a1.0_distwide",
+   "status": "FAILED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "4",
+   "args": "-dir $MIMDT_WORK/fem/diag_v4/inputs/distwide -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": "Warning: 2 inverted elements; min detJ=-2.7800102067506426E-7, element VLFemDiag/models/mech/models/vl/elements/8148",
+   "mesh": "distwide",
+   "n_steps": 32,
+   "t_last": 0.064,
+   "worst_J": -0.7036693,
+   "worst_J_elem": 8148,
+   "worst_J_t": 0.064,
+   "worst_J_excitation": 0.064,
+   "max_inverted": 2,
+   "volume_rel_absmax": 0.000564363,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.064,
+    "excitation": 0.064,
+    "J_step_before": 0.9136298
+   },
+   "largest_step_dJ": 1.6172991,
+   "inverted_at_first": [
+    8148,
+    10484
+   ]
+  },
+  "V_a1.0_mesh_s2539": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_a1.0_mesh_s2539",
+   "status": "FAILED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "5",
+   "args": "-dir $MIMDT_WORK/fem/diag_v4/inputs/mesh_s2539 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": "Warning: 83 inverted elements; min detJ=-1.681815299930108E-6, element VLFemDiag/models/mech/models/vl/elements/110",
+   "mesh": "mesh_s2539",
+   "n_steps": 47,
+   "t_last": 0.094,
+   "worst_J": -28.54568,
+   "worst_J_elem": 8779,
+   "worst_J_t": 0.094,
+   "worst_J_excitation": 0.094,
+   "max_inverted": 83,
+   "volume_rel_absmax": 0.004647716,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.094,
+    "excitation": 0.094,
+    "J_step_before": 0.5016049
+   },
+   "largest_step_dJ": 29.0472849,
+   "inverted_at_first": [
+    110,
+    251,
+    384,
+    385,
+    393,
+    427,
+    605,
+    607,
+    696,
+    715,
+    719,
+    865,
+    933,
+    960,
+    1212,
+    1237,
+    1238,
+    1938,
+    2005,
+    2020,
+    2028,
+    2030,
+    2059,
+    2316,
+    2378,
+    2465,
+    3336,
+    3351,
+    3414,
+    3415,
+    3433,
+    3437,
+    3456,
+    3505,
+    4158,
+    4238,
+    4319,
+    4330,
+    4383,
+    4873,
+    5068,
+    5733,
+    5738,
+    6069,
+    6679,
+    7454,
+    7481,
+    7711,
+    8119,
+    8122,
+    8129,
+    8237,
+    8338,
+    8376,
+    8434,
+    8439,
+    8490,
+    8549,
+    8551,
+    8566,
+    8600,
+    8720,
+    8779,
+    8848,
+    8937,
+    8951,
+    9071,
+    9111,
+    9122,
+    9241,
+    9259,
+    9297,
+    9325,
+    9772,
+    9922,
+    10399,
+    10433,
+    10439,
+    10512,
+    10554,
+    10649,
+    10668,
+    10669
+   ]
+  },
+  "V_a1.0_incompNODAL": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_a1.0_incompNODAL",
+   "status": "FAILED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "5",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -incomp NODAL -watch 3447,3453,9457,8029",
+   "solver_message": "Warning: 2 inverted elements; min detJ=-1.5112598830398685E-8, element VLFemDiag/models/mech/models/vl/elements/8682",
+   "mesh": "vl",
+   "n_steps": 7,
+   "t_last": 0.014,
+   "worst_J": -0.1598937,
+   "worst_J_elem": 8682,
+   "worst_J_t": 0.014,
+   "worst_J_excitation": 0.014,
+   "max_inverted": 2,
+   "volume_rel_absmax": 9.278313e-05,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.014,
+    "excitation": 0.014,
+    "J_step_before": 0.6426566
+   },
+   "largest_step_dJ": 0.8025503,
+   "inverted_at_first": [
+    5716,
+    8682
+   ]
+  },
+  "V_h10_a0.2_mesh": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_h10_a0.2_mesh",
+   "status": "FAILED",
+   "parent": "R_mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "11",
+   "args": "-dir $MIMDT_WORK/fem/diag_v4/inputs/mesh_h10_s1697_1779 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068,5654,3603",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-1.5736677801059675E-8, element VLFemDiag/models/mech/models/vl/elements/5605",
+   "mesh": "mesh_h10_s1697_1779",
+   "n_steps": 464,
+   "t_last": 0.928,
+   "worst_J": -0.2584208,
+   "worst_J_elem": 5605,
+   "worst_J_t": 0.928,
+   "worst_J_excitation": 0.1856,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.001277686,
+   "all_finite": true,
+   "first_inversion": {
+    "t": 0.928,
+    "excitation": 0.1856,
+    "J_step_before": 0.746918
+   },
+   "largest_step_dJ": 1.0053388,
+   "inverted_at_first": [
+    5605
+   ]
+  },
+  "V_h10_a0.2_c5k": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_h10_a0.2_c5k",
+   "status": "COMPLETED",
+   "parent": "R_mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "14",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068,5654,3603",
+   "solver_message": null,
+   "mesh": "vl_h10",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.7564801,
+   "worst_J_elem": 2348,
+   "worst_J_t": 1.222,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.001335954,
+   "all_finite": true,
+   "largest_step_dJ": 0.0015618000000000576,
+   "hold": {
+    "tendon_F_N": 129.14819033207164,
+    "prox_R_N": 129.14819033207164,
+    "volume_change_rel": 0.001335954,
+    "min_detF": 0.75648,
+    "inverted": 0,
+    "max_node_disp_mm": 33.737410000000004
+   }
+  },
+  "V_a1.0_c5k": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_a1.0_c5k",
+   "status": "COMPLETED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "21",
+   "args": "-a 1.0 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.3846714,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.256,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005533237,
+   "all_finite": true,
+   "largest_step_dJ": 0.00468500000000005,
+   "hold": {
+    "tendon_F_N": 544.7507199910772,
+    "prox_R_N": 544.7507199910772,
+    "volume_change_rel": 0.005533237,
+    "min_detF": 0.384671,
+    "inverted": 0,
+    "max_node_disp_mm": 50.67212
+   }
+  },
+  "V_h10_a0.2_incompNODAL": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_h10_a0.2_incompNODAL",
+   "status": "COMPLETED",
+   "parent": "R_mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "46",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -incomp NODAL -watch 3068,5654,3603",
+   "solver_message": null,
+   "mesh": "vl_h10",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.11082,
+   "worst_J_elem": 3786,
+   "worst_J_t": 0.532,
+   "worst_J_excitation": 0.1064,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.001934667,
+   "all_finite": true,
+   "largest_step_dJ": 0.02484020000000009,
+   "hold": {
+    "tendon_F_N": 134.90916417699174,
+    "prox_R_N": 134.90916417699174,
+    "volume_change_rel": 0.001934667,
+    "min_detF": 0.115954,
+    "inverted": 0,
+    "max_node_disp_mm": 45.867779999999996
+   }
+  },
+  "V_h4_a1.0": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_h4_a1.0",
+   "status": "COMPLETED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "47",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.1832406,
+   "worst_J_elem": 24945,
+   "worst_J_t": 1.18,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005573655,
+   "all_finite": true,
+   "largest_step_dJ": 0.007964900000000052,
+   "hold": {
+    "tendon_F_N": 550.3800118512219,
+    "prox_R_N": 550.3800118512219,
+    "volume_change_rel": 0.005573655,
+    "min_detF": 0.183241,
+    "inverted": 0,
+    "max_node_disp_mm": 55.71802
+   }
+  },
+  "V_a1.0_dt0.5ms": {
+   "matrix": "diag_v1_variants",
+   "tag": "V_a1.0_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "R_act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "57",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0 -watch 3447,3453,9457,8029",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.3598361,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.273,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005532296,
+   "all_finite": true,
+   "largest_step_dJ": 0.0015737000000000112,
+   "hold": {
+    "tendon_F_N": 553.6504797027958,
+    "prox_R_N": 553.6504797027958,
+    "volume_change_rel": 0.005532296,
+    "min_detF": 0.359836,
+    "inverted": 0,
+    "max_node_disp_mm": 54.36825
+   }
+  },
+  "C_h10_a0.2_dt0.5ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_h10_a0.2_dt0.5ms",
+   "status": "FAILED",
+   "parent": "R_mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "32",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0 -watch 3068,5654,3603",
+   "solver_message": "Warning: 3 inverted elements; min detJ=-3.8139051262744374E-8, element VLFemDiag/models/mech/models/vl/elements/5655",
+   "mesh": "vl_h10",
+   "n_steps": 1680,
+   "t_last": 0.84,
+   "worst_J": -0.7551998,
+   "worst_J_elem": 901,
+   "worst_J_t": 0.84,
+   "worst_J_excitation": 0.168,
+   "max_inverted": 3,
+   "volume_rel_absmax": 0.001186445,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 3.93008e-05,
+   "first_inversion": {
+    "t": 0.84,
+    "excitation": 0.168,
+    "J_step_before": 0.7557666
+   },
+   "largest_step_dJ": 1.5109664,
+   "inverted_at_first": [
+    901,
+    5655,
+    5656
+   ]
+  },
+  "C_h6_a0.2_dt0.5ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_h6_a0.2_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "R_mesh_h6_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "75",
+   "args": "-a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.6420013,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.223,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.00137594,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "largest_step_dJ": 0.00045000000000006146,
+   "hold": {
+    "tendon_F_N": 136.0096140749416,
+    "prox_R_N": 136.0096140749416,
+    "volume_change_rel": 0.00137594,
+    "min_detF": 0.642001,
+    "inverted": 0,
+    "max_node_disp_mm": 38.20291
+   }
+  },
+  "C_a0.75_dt0.5ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_a0.75_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "act_a0.75",
+   "class": "VLFemDiag",
+   "wall_s": "75",
+   "args": "-a 0.75 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0 -watch 3447,10486",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.4100451,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.214,
+   "worst_J_excitation": 0.75,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.00442177,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "largest_step_dJ": 0.0012750000000000261,
+   "hold": {
+    "tendon_F_N": 439.84300569120194,
+    "prox_R_N": 439.84300569120194,
+    "volume_change_rel": 0.00442177,
+    "min_detF": 0.410045,
+    "inverted": 0,
+    "max_node_disp_mm": 51.16514
+   }
+  },
+  "C_a1.0_dt0.25ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_a1.0_dt0.25ms",
+   "status": "COMPLETED",
+   "parent": "V_a1.0_dt0.5ms",
+   "class": "VLFemDiag",
+   "wall_s": "125",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.00025 -tramp 1.0 -watch 3447,10486",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_steps": 6000,
+   "t_last": 1.5,
+   "worst_J": 0.3598361,
+   "worst_J_elem": 10486,
+   "worst_J_t": 1.27125,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005532296,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "largest_step_dJ": 0.0007975999999999539,
+   "hold": {
+    "tendon_F_N": 553.6504797027958,
+    "prox_R_N": 553.6504797027958,
+    "volume_change_rel": 0.005532296,
+    "min_detF": 0.359836,
+    "inverted": 0,
+    "max_node_disp_mm": 54.36825
+   }
+  },
+  "C_h4_a0.2_dt0.5ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_h4_a0.2_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "R_mesh_h4_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "173",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.4572764,
+   "worst_J_elem": 24945,
+   "worst_J_t": 1.2555,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.001369299,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "largest_step_dJ": 0.0005111000000000976,
+   "hold": {
+    "tendon_F_N": 135.3864017636102,
+    "prox_R_N": 135.3864017636102,
+    "volume_change_rel": 0.001369299,
+    "min_detF": 0.457276,
+    "inverted": 0,
+    "max_node_disp_mm": 42.279329999999995
+   }
+  },
+  "C_h4_a1.0_dt0.5ms": {
+   "matrix": "diag_v1_conv",
+   "tag": "C_h4_a1.0_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "V_h4_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "176",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.1832406,
+   "worst_J_elem": 24945,
+   "worst_J_t": 1.171,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005573655,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 3.46138e-06,
+   "largest_step_dJ": 0.001998400000000067,
+   "hold": {
+    "tendon_F_N": 550.3800118512219,
+    "prox_R_N": 550.3800118512219,
+    "volume_change_rel": 0.005573655,
+    "min_detF": 0.183241,
+    "inverted": 0,
+    "max_node_disp_mm": 55.71802
+   }
+  },
+  "R16_act_a1.0": {
+   "matrix": "diag_v1_thr16",
+   "tag": "R16_act_a1.0",
+   "status": "FAILED",
+   "parent": "act_a1.0",
+   "class": "VLFemDiag",
+   "wall_s": "3",
+   "args": "-a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-2.747208284160604E-7, element VLFemDiag/models/mech/models/vl/elements/3447",
+   "mesh": "vl",
+   "n_steps": 21,
+   "t_last": 0.042,
+   "worst_J": -8.498842,
+   "worst_J_elem": 3447,
+   "worst_J_t": 0.042,
+   "worst_J_excitation": 0.042,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.000302926,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 7.563506e-06,
+   "first_inversion": {
+    "t": 0.042,
+    "excitation": 0.042,
+    "J_step_before": 0.9180424
+   },
+   "largest_step_dJ": 9.4168844,
+   "inverted_at_first": [
+    3447
+   ]
+  },
+  "R16_mesh_h10_a0.2": {
+   "matrix": "diag_v1_thr16",
+   "tag": "R16_mesh_h10_a0.2",
+   "status": "FAILED",
+   "parent": "mesh_h10_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "8",
+   "args": "-dir $MIMDT_WORK/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-6.275813235537364E-10, element VLFemDiag/models/mech/models/vl/elements/3539",
+   "mesh": "vl_h10",
+   "n_steps": 387,
+   "t_last": 0.774,
+   "worst_J": -0.01920312,
+   "worst_J_elem": 3539,
+   "worst_J_t": 0.774,
+   "worst_J_excitation": 0.1548,
+   "max_inverted": 1,
+   "volume_rel_absmax": 0.001074957,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 7.646973e-06,
+   "first_inversion": {
+    "t": 0.774,
+    "excitation": 0.1548,
+    "J_step_before": 0.7627235
+   },
+   "largest_step_dJ": 0.78192662,
+   "inverted_at_first": [
+    3539
+   ]
+  },
+  "C_h3_a0.2": {
+   "matrix": "diag_mesh_h3",
+   "tag": "C_h3_a0.2",
+   "status": "COMPLETED",
+   "parent": "R_mesh_h4_a0.2",
+   "class": "VLFemDiag",
+   "wall_s": "153",
+   "args": "-dir $MIMDT_WORK/fem/vl_h3 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h3",
+   "n_steps": 750,
+   "t_last": 1.5,
+   "worst_J": 0.4333763,
+   "worst_J_elem": 74000,
+   "worst_J_t": 1.228,
+   "worst_J_excitation": 0.2,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.001378189,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "largest_step_dJ": 0.002943800000000052,
+   "hold": {
+    "tendon_F_N": 134.8977513580126,
+    "prox_R_N": 134.8977513580126,
+    "volume_change_rel": 0.001378189,
+    "min_detF": 0.433376,
+    "inverted": 0,
+    "max_node_disp_mm": 43.04893
+   }
+  },
+  "C_h3_a1.0_dt0.5ms": {
+   "matrix": "diag_mesh_h3",
+   "tag": "C_h3_a1.0_dt0.5ms",
+   "status": "COMPLETED",
+   "parent": "C_h4_a1.0_dt0.5ms",
+   "class": "VLFemDiag",
+   "wall_s": "457",
+   "args": "-dir $MIMDT_WORK/fem/vl_h3 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.0005 -tramp 1.0",
+   "solver_message": null,
+   "mesh": "vl_h3",
+   "n_steps": 3000,
+   "t_last": 1.5,
+   "worst_J": 0.1617392,
+   "worst_J_elem": 74000,
+   "worst_J_t": 1.189,
+   "worst_J_excitation": 1.0,
+   "max_inverted": 0,
+   "volume_rel_absmax": 0.005633349,
+   "all_finite": true,
+   "bad_volfrac_J_lt_0.2_max": 2.916977e-06,
+   "largest_step_dJ": 0.002613699999999941,
+   "hold": {
+    "tendon_F_N": 545.1619090691921,
+    "prox_R_N": 545.1619090691921,
+    "volume_change_rel": 0.005633349,
+    "min_detF": 0.161739,
+    "inverted": 0,
+    "max_node_disp_mm": 57.38076
+   }
+  },
+  "M3h3_st_k25_a0.9": {
+   "matrix": "diag_mesh_h3",
+   "tag": "M3h3_st_k25_a0.9",
+   "status": "COMPLETED",
+   "parent": "M3_st_k25_a0.9",
+   "class": "VLFemTrajDiag",
+   "wall_s": "769",
+   "args": "-dir $MIMDT_WORK/fem/vl_h3 -traj $MIMDT_WORK/fem/traj/st_k25_a0.9.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl_h3"
+  }
+ },
+ "v1_comparisons": [
+  {
+   "kind": "reproducibility",
+   "reference": "orig:act_a0.2",
+   "run": "R_mesh_h6_a0.2",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    136.0096140749416,
+    136.0096140749416
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    136.0096140749416,
+    136.0096140749416
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "reproducibility",
+   "reference": "orig:act_a0.75",
+   "run": "R_act_a0.75",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    439.84300569120194,
+    439.84300569120194
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    439.84300569120194,
+    439.84300569120194
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "reproducibility",
+   "reference": "orig:mesh_h4_a0.2",
+   "run": "R_mesh_h4_a0.2",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    135.3864017636102,
+    135.3864017636102
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    135.3864017636102,
+    135.3864017636102
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "time_step_a1.0",
+   "reference": "C_a1.0_dt0.25ms",
+   "run": "V_a1.0_dt0.5ms",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    553.6504797027958,
+    553.6504797027958
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    553.6504797027958,
+    553.6504797027958
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "time_step_a0.75",
+   "reference": "C_a0.75_dt0.5ms",
+   "run": "R_act_a0.75",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    439.84300569120194,
+    439.84300569120194
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    439.84300569120194,
+    439.84300569120194
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "mesh_a1.0_dt0.5ms_h6_vs_h4",
+   "reference": "C_h4_a1.0_dt0.5ms",
+   "run": "V_a1.0_dt0.5ms",
+   "rms_mm": 2.3586272471731924,
+   "max_mm": 9.399503842075907,
+   "tendon_F_N": [
+    553.6504797027958,
+    550.3800118512219
+   ],
+   "tendon_rel_diff": 0.005942199536959194,
+   "prox_R_N": [
+    553.6504797027958,
+    550.3800118512219
+   ],
+   "prox_rel_diff": 0.005942199536959194
+  },
+  {
+   "kind": "mesh_a0.2_dt2ms_h6_vs_h4",
+   "reference": "R_mesh_h4_a0.2",
+   "run": "R_mesh_h6_a0.2",
+   "rms_mm": 2.774900062605739,
+   "max_mm": 12.280509354627762,
+   "tendon_F_N": [
+    136.0096140749416,
+    135.3864017636102
+   ],
+   "tendon_rel_diff": 0.004603212015484042,
+   "prox_R_N": [
+    136.0096140749416,
+    135.3864017636102
+   ],
+   "prox_rel_diff": 0.004603212015484042
+  },
+  {
+   "kind": "mesh_a0.2_dt0.5ms_h6_vs_h4",
+   "reference": "C_h4_a0.2_dt0.5ms",
+   "run": "C_h6_a0.2_dt0.5ms",
+   "rms_mm": 2.774900062605739,
+   "max_mm": 12.280509354627762,
+   "tendon_F_N": [
+    136.0096140749416,
+    135.3864017636102
+   ],
+   "tendon_rel_diff": 0.004603212015484042,
+   "prox_R_N": [
+    136.0096140749416,
+    135.3864017636102
+   ],
+   "prox_rel_diff": 0.004603212015484042
+  },
+  {
+   "kind": "mesh_a0.2_dt0.5ms_h10_vs_h4",
+   "reference": "C_h4_a0.2_dt0.5ms",
+   "run": "C_h10_a0.2_dt0.5ms",
+   "skipped": "missing hold state"
+  },
+  {
+   "kind": "time_step_h6_a0.2",
+   "reference": "C_h6_a0.2_dt0.5ms",
+   "run": "R_mesh_h6_a0.2",
+   "rms_mm": 0.0,
+   "max_mm": 0.0,
+   "tendon_F_N": [
+    136.0096140749416,
+    136.0096140749416
+   ],
+   "tendon_rel_diff": 0.0,
+   "prox_R_N": [
+    136.0096140749416,
+    136.0096140749416
+   ],
+   "prox_rel_diff": 0.0
+  },
+  {
+   "kind": "mesh_a0.2_h4_vs_h3",
+   "reference": "C_h3_a0.2",
+   "run": "R_mesh_h4_a0.2",
+   "rms_mm": 1.4888727846458165,
+   "max_mm": 2.965343334860238,
+   "tendon_F_N": [
+    135.3864017636102,
+    134.8977513580126
+   ],
+   "tendon_rel_diff": 0.0036223762121929343,
+   "prox_R_N": [
+    135.3864017636102,
+    134.8977513580126
+   ],
+   "prox_rel_diff": 0.0036223762121929343
+  },
+  {
+   "kind": "mesh_a0.2_h6_vs_h3",
+   "reference": "C_h3_a0.2",
+   "run": "R_mesh_h6_a0.2",
+   "rms_mm": 3.3535899132314553,
+   "max_mm": 11.58708190754686,
+   "tendon_F_N": [
+    136.0096140749416,
+    134.8977513580126
+   ],
+   "tendon_rel_diff": 0.008242262793381546,
+   "prox_R_N": [
+    136.0096140749416,
+    134.8977513580126
+   ],
+   "prox_rel_diff": 0.008242262793381546
+  },
+  {
+   "kind": "mesh_a1.0_h4_vs_h3",
+   "reference": "C_h3_a1.0_dt0.5ms",
+   "run": "C_h4_a1.0_dt0.5ms",
+   "rms_mm": 1.595080532122185,
+   "max_mm": 4.009431319277106,
+   "tendon_F_N": [
+    550.3800118512219,
+    545.1619090691921
+   ],
+   "tendon_rel_diff": 0.009571656961395412,
+   "prox_R_N": [
+    550.3800118512219,
+    545.1619090691921
+   ],
+   "prox_rel_diff": 0.009571656961395412
+  },
+  {
+   "kind": "mesh_a1.0_h6_vs_h3",
+   "reference": "C_h3_a1.0_dt0.5ms",
+   "run": "V_a1.0_dt0.5ms",
+   "rms_mm": 3.2897295808750635,
+   "max_mm": 13.051332403816067,
+   "tendon_F_N": [
+    553.6504797027958,
+    545.1619090691921
+   ],
+   "tendon_rel_diff": 0.015570733193918542,
+   "prox_R_N": [
+    553.6504797027958,
+    545.1619090691921
+   ],
+   "prox_rel_diff": 0.015570733193918542
+  },
+  {
+   "kind": "sensitivity_c10_5k_vs_500_a1.0",
+   "reference": "V_a1.0_dt0.5ms",
+   "run": "V_a1.0_c5k",
+   "rms_mm": 6.239218691626195,
+   "max_mm": 14.013015365230977,
+   "tendon_F_N": [
+    544.7507199910772,
+    553.6504797027958
+   ],
+   "tendon_rel_diff": 0.01607468978713083,
+   "prox_R_N": [
+    544.7507199910772,
+    553.6504797027958
+   ],
+   "prox_rel_diff": 0.01607468978713083
+  },
+  {
+   "kind": "formulation_NODAL_vs_ELEMENT_h10_a0.2",
+   "reference": "C_h10_a0.2_dt0.5ms",
+   "run": "V_h10_a0.2_incompNODAL",
+   "skipped": "missing hold state"
+  }
+ ],
+ "m3_runs": {
+  "M3_uci_full": {
+   "tag": "M3_uci_full",
+   "status": "COMPLETED",
+   "parent": null,
+   "args": "",
+   "mesh": "vl",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.03337,
+    "elem": 8740,
+    "t_sim": 10.344
+   },
+   "n_steps_J_lt_0.15": 236,
+   "lowJ_first": [
+    "lowJ t=6.85000 knee=49.450 a=0.3923 minJ=0.14615 elem=8740"
+   ],
+   "lowJ_min_line": "lowJ t=10.34400 knee=45.800 a=0.4412 minJ=0.03337 elem=8740",
+   "frames_J_min": 0.034733404048233135,
+   "frames_J_min_elem": 8740,
+   "frames_J_min_t": 8.34,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 2.861380924741574e-05,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 33,
+   "volume_rel_absmax": 0.007331355,
+   "tendon_F_N_range_all_frames": [
+    85.78477,
+    650.34056
+   ],
+   "contact_femur_N_max": 10.31719046078437,
+   "contact_obst_N_max": 566.6854317034179,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.437401967296849
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 8.46
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 47.482107333586306,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 10.823433070015987,
+     "force_bearing_slip_mm_p95": 10.823433070015987,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 90.0778770833605,
+     "near_surface_path_n_vertices": 411,
+     "force_bearing_slip_mm_median": 46.886181731410765,
+     "force_bearing_slip_mm_p95": 214.68325239605957,
+     "force_bearing_n_vertices": 230
+    }
+   },
+   "pen_step": 1
+  },
+  "M3_uci_cycle": {
+   "tag": "M3_uci_cycle",
+   "status": "COMPLETED",
+   "parent": null,
+   "args": "",
+   "mesh": "vl",
+   "n_frames": 110,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.17524,
+    "elem": 8740,
+    "t_sim": 2.404
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.17567126112912626,
+   "frames_J_min_elem": 8740,
+   "frames_J_min_t": 0.4,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 2.861380924741574e-05,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 2,
+   "volume_rel_absmax": 0.006996868,
+   "tendon_F_N_range_all_frames": [
+    101.3614,
+    640.6604
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 509.62153398751997,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.2001732847458553
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 2.08
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 3.050733432580749,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 20.798810706827403,
+     "near_surface_path_n_vertices": 400,
+     "force_bearing_slip_mm_median": 10.529324148473242,
+     "force_bearing_slip_mm_p95": 46.40583753580374,
+     "force_bearing_n_vertices": 219
+    }
+   },
+   "pen_step": 1
+  },
+  "M3_opencap_passive_dt1ms": {
+   "tag": "M3_opencap_passive_dt1ms",
+   "status": "COMPLETED",
+   "parent": null,
+   "args": "",
+   "mesh": "vl",
+   "n_frames": 197,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.3148,
+    "elem": 8740,
+    "t_sim": 4.045
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.3542727283471105,
+   "frames_J_min_elem": 0,
+   "frames_J_min_t": 2.384,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0008906271,
+   "tendon_F_N_range_all_frames": [
+    70.05341,
+    970.41465
+   ],
+   "contact_femur_N_max": 99.21640858081186,
+   "contact_obst_N_max": 978.2520527164318,
+   "penetration_max_mm": {
+    "femur": 1.0435162141310175,
+    "VI": 4.8667260081235835
+   },
+   "penetration_t_of_max": {
+    "femur": 1.301,
+    "VI": 2.151
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 11.537243960023675,
+     "near_surface_path_n_vertices": 4,
+     "force_bearing_slip_mm_median": 13.849583072278216,
+     "force_bearing_slip_mm_p95": 13.849583072278216,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 11.80131502942912,
+     "near_surface_path_n_vertices": 369,
+     "force_bearing_slip_mm_median": 12.079568172420483,
+     "force_bearing_slip_mm_p95": 78.32044498574699,
+     "force_bearing_n_vertices": 105
+    }
+   },
+   "pen_step": 1
+  },
+  "M3_st_k25_a0.0": {
+   "tag": "M3_st_k25_a0.0",
+   "status": "COMPLETED",
+   "parent": null,
+   "args": "",
+   "mesh": "vl",
+   "n_frames": 11,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.70518,
+    "elem": 5920,
+    "t_sim": 1.634
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.705192971386791,
+   "frames_J_min_elem": 5920,
+   "frames_J_min_t": 0.0,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0002116306,
+   "tendon_F_N_range_all_frames": [
+    167.89947,
+    167.89947
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 170.70395915929163,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 1.31443479333331
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 0.0
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_comp2.5e-6": {
+   "tag": "T_full_comp2.5e-6",
+   "status": "FAILED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "134",
+   "args": "-traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 2.5e-6 -cdamping 10",
+   "solver_message": "Warning: 43 inverted elements; min detJ=-5.040832278067518E-6, element VLFemTrajDiag/models/mech/models/vl/elements/3546"
+  },
+  "T_full_distwide": {
+   "tag": "T_full_distwide",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "536",
+   "args": "-dir $MIMDT_WORK/fem/diag_v4/inputs/distwide -traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "distwide",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.55808,
+    "elem": 2820,
+    "t_sim": 7.18
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.5580770632708654,
+   "frames_J_min_elem": 2820,
+   "frames_J_min_t": 5.18,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.007822221,
+   "tendon_F_N_range_all_frames": [
+    172.68237,
+    769.14327
+   ],
+   "contact_femur_N_max": 28.4181251664655,
+   "contact_obst_N_max": 681.7008594695841,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.9882149327301843
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 8.1
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 30.10578428218956,
+     "near_surface_path_n_vertices": 2,
+     "force_bearing_slip_mm_median": 21.23803593466924,
+     "force_bearing_slip_mm_p95": 21.23803593466924,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 83.34037134507685,
+     "near_surface_path_n_vertices": 382,
+     "force_bearing_slip_mm_median": 37.24015094372008,
+     "force_bearing_slip_mm_p95": 174.61314778102712,
+     "force_bearing_n_vertices": 209
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_ref": {
+   "tag": "T_full_ref",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "553",
+   "args": "-traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.03248,
+    "elem": 8740,
+    "t_sim": 6.904
+   },
+   "n_steps_J_lt_0.15": 160,
+   "lowJ_first": [
+    "lowJ t=6.84800 knee=49.560 a=0.3873 minJ=0.14957 elem=8740"
+   ],
+   "lowJ_min_line": "lowJ t=6.90400 knee=46.260 a=0.5056 minJ=0.03248 elem=8740",
+   "frames_J_min": 0.0336722584481847,
+   "frames_J_min_elem": 8740,
+   "frames_J_min_t": 8.34,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 2.861380924741574e-05,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 22,
+   "volume_rel_absmax": 0.007330815,
+   "tendon_F_N_range_all_frames": [
+    85.78516,
+    657.90234
+   ],
+   "contact_femur_N_max": 10.31973519930623,
+   "contact_obst_N_max": 583.6957725567888,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.4380842991341036
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 8.46
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 47.44623332048042,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 10.78481582088881,
+     "force_bearing_slip_mm_p95": 10.78481582088881,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 89.81399479777312,
+     "near_surface_path_n_vertices": 413,
+     "force_bearing_slip_mm_median": 45.83937596098333,
+     "force_bearing_slip_mm_p95": 209.86686703833996,
+     "force_bearing_n_vertices": 232
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_mesh8740": {
+   "tag": "T_full_mesh8740",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "557",
+   "args": "-dir $MIMDT_WORK/fem/diag_v4/inputs/mesh_s8740 -traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "mesh_s8740",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.06849,
+    "elem": 8740,
+    "t_sim": 3.71
+   },
+   "n_steps_J_lt_0.15": 23,
+   "lowJ_first": [
+    "lowJ t=3.66400 knee=45.060 a=0.4549 minJ=0.14865 elem=8740"
+   ],
+   "lowJ_min_line": "lowJ t=3.71000 knee=42.350 a=0.5682 minJ=0.06849 elem=8740",
+   "frames_J_min": 0.10671924375589556,
+   "frames_J_min_elem": 8740,
+   "frames_J_min_t": 1.7,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 2.9072766760826336e-05,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 3,
+   "volume_rel_absmax": 0.007334255,
+   "tendon_F_N_range_all_frames": [
+    104.51101,
+    695.22623
+   ],
+   "contact_femur_N_max": 12.25168708837685,
+   "contact_obst_N_max": 597.5289457323182,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.5953238516977075
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 1.7
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 46.83864334548273,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 14.808129208024031,
+     "force_bearing_slip_mm_p95": 14.808129208024031,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 89.83150176693363,
+     "near_surface_path_n_vertices": 403,
+     "force_bearing_slip_mm_median": 43.173110606711624,
+     "force_bearing_slip_mm_p95": 210.282295244639,
+     "force_bearing_n_vertices": 224
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_incompNODAL": {
+   "tag": "T_full_incompNODAL",
+   "status": "FAILED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "455",
+   "args": "-traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10 -incomp NODAL",
+   "solver_message": "Warning: 53 inverted elements; min detJ=-1.0152314912179828E-5, element VLFemTrajDiag/models/mech/models/vl/elements/7320"
+  },
+  "P_rest_k0": {
+   "tag": "P_rest_k0",
+   "status": "COMPLETED",
+   "parent": "M3_st_k25_a0.0",
+   "class": "VLFemTrajDiag",
+   "wall_s": "44",
+   "args": "-traj $MIMDT_WORK/fem/diag_v4/inputs/traj/rest_k0_a0.txt -preroll 0.5 -settle 0.5 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 11,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.99607,
+    "elem": 9621,
+    "t_sim": 0.002
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.9978059324182263,
+   "frames_J_min_elem": 9621,
+   "frames_J_min_t": 0.0,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 2.348937e-07,
+   "tendon_F_N_range_all_frames": [
+    2.64652,
+    2.64652
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 2.6332384487167126,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 0.05285348173786012
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 0.0
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    }
+   },
+   "pen_step": 1
+  },
+  "P_rest_k0_nocontact": {
+   "tag": "P_rest_k0_nocontact",
+   "status": "COMPLETED",
+   "parent": "M3_st_k25_a0.0",
+   "class": "VLFemTrajDiag",
+   "wall_s": "30",
+   "args": "-traj $MIMDT_WORK/fem/diag_v4/inputs/traj/rest_k0_a0.txt -preroll 0.5 -settle 0.5 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 11,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 1.0,
+    "elem": 8256,
+    "t_sim": 1.918
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.9999807228416776,
+   "frames_J_min_elem": 10720,
+   "frames_J_min_t": 0.0,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0,
+   "tendon_F_N_range_all_frames": [
+    0.0,
+    0.0
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 0.0,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 0.16022050962645237
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 0.0
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    }
+   },
+   "pen_step": 1
+  },
+  "O_nocontact": {
+   "tag": "O_nocontact",
+   "status": "COMPLETED",
+   "parent": "M3_opencap_passive_dt1ms",
+   "class": "VLFemTrajDiag",
+   "wall_s": "135",
+   "args": "-traj $MIMDT_WORK/fem/traj/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 197,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.84449,
+    "elem": 10486,
+    "t_sim": 3.3
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.8445042470584572,
+   "frames_J_min_elem": 10486,
+   "frames_J_min_t": 1.301,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0006622444,
+   "tendon_F_N_range_all_frames": [
+    0.00027,
+    51.69246
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 0.0,
+   "penetration_max_mm": {
+    "femur": 2.4952285509443874,
+    "VI": 12.656799427750698
+   },
+   "penetration_t_of_max": {
+    "femur": 1.317,
+    "VI": 0.901
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 5.361966302421888,
+     "near_surface_path_n_vertices": 25,
+     "force_bearing_slip_mm_median": 5.12334262963998,
+     "force_bearing_slip_mm_p95": 12.480503765514658,
+     "force_bearing_n_vertices": 13
+    },
+    "VI": {
+     "near_surface_path_mm_median": 3.7088691551494586,
+     "near_surface_path_n_vertices": 580,
+     "force_bearing_slip_mm_median": 39.17076051961064,
+     "force_bearing_slip_mm_p95": 97.50149748901359,
+     "force_bearing_n_vertices": 475
+    }
+   },
+   "pen_step": 1
+  },
+  "P_k25_noVI": {
+   "tag": "P_k25_noVI",
+   "status": "COMPLETED",
+   "parent": "M3_st_k25_a0.0",
+   "class": "VLFemTrajDiag",
+   "wall_s": "59",
+   "args": "-traj $MIMDT_WORK/fem/traj/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 11,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.9382,
+    "elem": 10486,
+    "t_sim": 1.654
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.9382082839235927,
+   "frames_J_min_elem": 10486,
+   "frames_J_min_t": 0.0,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0001631243,
+   "tendon_F_N_range_all_frames": [
+    13.59446,
+    13.59446
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 0.0,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 7.5823626975936005
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 0.0
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    }
+   },
+   "pen_step": 1
+  },
+  "O_noVI": {
+   "tag": "O_noVI",
+   "status": "COMPLETED",
+   "parent": "M3_opencap_passive_dt1ms",
+   "class": "VLFemTrajDiag",
+   "wall_s": "174",
+   "args": "-traj $MIMDT_WORK/fem/traj/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 197,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.85271,
+    "elem": 10486,
+    "t_sim": 2.982
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.8527485852762624,
+   "frames_J_min_elem": 10486,
+   "frames_J_min_t": 0.967,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0006619017,
+   "tendon_F_N_range_all_frames": [
+    0.00027,
+    76.06761
+   ],
+   "contact_femur_N_max": 39.3667828069986,
+   "contact_obst_N_max": 0.0,
+   "penetration_max_mm": {
+    "femur": 0.40345770539661685,
+    "VI": 12.63111964819715
+   },
+   "penetration_t_of_max": {
+    "femur": 1.301,
+    "VI": 0.901
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 7.517769586423089,
+     "near_surface_path_n_vertices": 10,
+     "force_bearing_slip_mm_median": 5.93855288927274,
+     "force_bearing_slip_mm_p95": 14.373508963566579,
+     "force_bearing_n_vertices": 4
+    },
+    "VI": {
+     "near_surface_path_mm_median": 3.5805512074026056,
+     "near_surface_path_n_vertices": 576,
+     "force_bearing_slip_mm_median": 39.59029948341733,
+     "force_bearing_slip_mm_p95": 97.17906480816693,
+     "force_bearing_n_vertices": 465
+    }
+   },
+   "pen_step": 1
+  },
+  "P_k25_nocontact": {
+   "tag": "P_k25_nocontact",
+   "status": "COMPLETED",
+   "parent": "M3_st_k25_a0.0",
+   "class": "VLFemTrajDiag",
+   "wall_s": "42",
+   "args": "-traj $MIMDT_WORK/fem/traj/st_k25_a0.0.txt -preroll 1.5 -settle 1.0 -frameDt 0.1 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 11,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.9382,
+    "elem": 10486,
+    "t_sim": 1.654
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.9382082839235927,
+   "frames_J_min_elem": 10486,
+   "frames_J_min_t": 0.0,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0001631243,
+   "tendon_F_N_range_all_frames": [
+    13.59446,
+    13.59446
+   ],
+   "contact_femur_N_max": 0.0,
+   "contact_obst_N_max": 0.0,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 7.5823626975936005
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 0.0
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    },
+    "VI": {
+     "near_surface_path_mm_median": 0.0,
+     "near_surface_path_n_vertices": 0,
+     "force_bearing_slip_mm_median": 0.0,
+     "force_bearing_slip_mm_p95": 0.0,
+     "force_bearing_n_vertices": 0
+    }
+   },
+   "pen_step": 1
+  },
+  "O_comp2.5e-6": {
+   "tag": "O_comp2.5e-6",
+   "status": "FAILED",
+   "parent": "M3_opencap_passive_dt1ms",
+   "class": "VLFemTrajDiag",
+   "wall_s": "253",
+   "args": "-traj $MIMDT_WORK/fem/traj/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 2.5e-6 -cdamping 10",
+   "solver_message": "Warning: 1 inverted elements; min detJ=-6.779260552332065E-8, element VLFemTrajDiag/models/mech/models/vl/elements/10295"
+  },
+  "T_full_dt1ms": {
+   "tag": "T_full_dt1ms",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "1051",
+   "args": "-traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.03365,
+    "elem": 8740,
+    "t_sim": 10.342
+   },
+   "n_steps_J_lt_0.15": 317,
+   "lowJ_first": [
+    "lowJ t=6.84900 knee=49.505 a=0.3898 minJ=0.14819 elem=8740"
+   ],
+   "lowJ_min_line": "lowJ t=10.34200 knee=45.950 a=0.4413 minJ=0.03365 elem=8740",
+   "frames_J_min": 0.033791646030524106,
+   "frames_J_min_elem": 8740,
+   "frames_J_min_t": 8.34,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 2.861380924741574e-05,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 22,
+   "volume_rel_absmax": 0.00733253,
+   "tendon_F_N_range_all_frames": [
+    85.71517,
+    656.28256
+   ],
+   "contact_femur_N_max": 10.438343570720404,
+   "contact_obst_N_max": 583.0881830330286,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.4365358545555686
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 8.46
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 46.55986477667493,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 10.750123535358828,
+     "force_bearing_slip_mm_p95": 10.750123535358828,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 90.08279403190069,
+     "near_surface_path_n_vertices": 413,
+     "force_bearing_slip_mm_median": 46.32353507284288,
+     "force_bearing_slip_mm_p95": 209.51340405926732,
+     "force_bearing_n_vertices": 233
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_h4": {
+   "tag": "T_full_h4",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "1421",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.32921,
+    "elem": 24945,
+    "t_sim": 6.952
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.330696806424617,
+   "frames_J_min_elem": 24945,
+   "frames_J_min_t": 4.96,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.007331662,
+   "tendon_F_N_range_all_frames": [
+    97.89071,
+    655.10731
+   ],
+   "contact_femur_N_max": 23.7374013761195,
+   "contact_obst_N_max": 595.5237886487713,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.1659101357051376
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 4.9
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 45.97739464272534,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 28.088111226442077,
+     "force_bearing_slip_mm_p95": 28.088111226442077,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 92.31372981473379,
+     "near_surface_path_n_vertices": 407,
+     "force_bearing_slip_mm_median": 41.53406920241937,
+     "force_bearing_slip_mm_p95": 211.98451349017304,
+     "force_bearing_n_vertices": 257
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_passive_h4": {
+   "tag": "T_full_passive_h4",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full_passive",
+   "class": "VLFemTrajDiag",
+   "wall_s": "1102",
+   "args": "-dir $MIMDT_WORK/fem/vl_h4 -traj $MIMDT_WORK/fem/traj/uci_full_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl_h4",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.66386,
+    "elem": 24945,
+    "t_sim": 12.522
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.6720172158333915,
+   "frames_J_min_elem": 24945,
+   "frames_J_min_t": 6.92,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.0008142707,
+   "tendon_F_N_range_all_frames": [
+    78.98618,
+    236.70559
+   ],
+   "contact_femur_N_max": 26.86049062189483,
+   "contact_obst_N_max": 260.2902470368389,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 1.9626341760317547
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 8.4
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 55.721342516213916,
+     "near_surface_path_n_vertices": 1,
+     "force_bearing_slip_mm_median": 26.835193939314347,
+     "force_bearing_slip_mm_p95": 26.835193939314347,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 50.66725533731072,
+     "near_surface_path_n_vertices": 284,
+     "force_bearing_slip_mm_median": 38.76915406093794,
+     "force_bearing_slip_mm_p95": 101.13093559372528,
+     "force_bearing_n_vertices": 83
+    }
+   },
+   "pen_step": 1
+  },
+  "T_full_h3": {
+   "tag": "T_full_h3",
+   "status": "COMPLETED",
+   "parent": "M3_uci_full",
+   "class": "VLFemTrajDiag",
+   "wall_s": "3913",
+   "args": "-dir $MIMDT_WORK/fem/vl_h3 -traj $MIMDT_WORK/fem/traj/uci_full.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.002 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10",
+   "solver_message": null,
+   "mesh": "vl_h3",
+   "n_frames": 765,
+   "all_finite": true,
+   "integrator": {
+    "worst_J": 0.3045,
+    "elem": 74000,
+    "t_sim": 6.964
+   },
+   "n_steps_J_lt_0.15": 0,
+   "lowJ_first": [],
+   "lowJ_min_line": null,
+   "frames_J_min": 0.3047452597813787,
+   "frames_J_min_elem": 74000,
+   "frames_J_min_t": 4.96,
+   "frames_inverted_max": 0,
+   "bad_volfrac_J_lt_0.2_max": 0.0,
+   "bad_volfrac_J_lt_0.2_frames_gt0": 0,
+   "volume_rel_absmax": 0.007491658,
+   "tendon_F_N_range_all_frames": [
+    86.50086,
+    625.13067
+   ],
+   "contact_femur_N_max": 19.872886884247592,
+   "contact_obst_N_max": 554.7389748527527,
+   "penetration_max_mm": {
+    "femur": 0.3546343827643987,
+    "VI": 2.2071280659888957
+   },
+   "penetration_t_of_max": {
+    "femur": 0.0,
+    "VI": 6.38
+   },
+   "sliding": {
+    "femur": {
+     "near_surface_path_mm_median": 23.76322931295362,
+     "near_surface_path_n_vertices": 2,
+     "force_bearing_slip_mm_median": 24.777762097203514,
+     "force_bearing_slip_mm_p95": 24.777762097203514,
+     "force_bearing_n_vertices": 1
+    },
+    "VI": {
+     "near_surface_path_mm_median": 90.92587961411553,
+     "near_surface_path_n_vertices": 416,
+     "force_bearing_slip_mm_median": 41.504403680442266,
+     "force_bearing_slip_mm_p95": 219.91532054319495,
+     "force_bearing_n_vertices": 282
+    }
+   },
+   "pen_step": 1
+  }
+ },
+ "m3_comparisons": [
+  {
+   "run": "T_full_distwide",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 6.923648442213182,
+   "surface_rms_mm_median": 4.324948598226225,
+   "surface_rms_mm_t_of_max": 12.14,
+   "surface_max_mm": 17.967983194786157,
+   "tendon_rel_diff_max": 3.0546935649756217,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_ref",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 4.721979028345044,
+   "surface_rms_mm_median": 0.01924445905600136,
+   "surface_rms_mm_t_of_max": 11.66,
+   "surface_max_mm": 16.35906806056353,
+   "tendon_rel_diff_max": 0.6216084316382856,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_mesh8740",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 5.719979055229983,
+   "surface_rms_mm_median": 0.6690234492803729,
+   "surface_rms_mm_t_of_max": 4.88,
+   "surface_max_mm": 18.962517907795416,
+   "tendon_rel_diff_max": 0.74695507826234,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "P_rest_k0",
+   "parent": "M3_st_k25_a0.0",
+   "frames": 11,
+   "surface_rms_mm_max": 8.315371964146149,
+   "surface_rms_mm_median": 8.315371964146149,
+   "surface_rms_mm_t_of_max": 0.0,
+   "surface_max_mm": 19.915127086216863,
+   "tendon_rel_diff_max": 0.9842374725780849,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "P_rest_k0_nocontact",
+   "parent": "M3_st_k25_a0.0",
+   "frames": 11,
+   "surface_rms_mm_max": 8.312784859911162,
+   "surface_rms_mm_median": 8.312784859911162,
+   "surface_rms_mm_t_of_max": 0.0,
+   "surface_max_mm": 19.924954557420143,
+   "tendon_rel_diff_max": 1.0,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "O_nocontact",
+   "parent": "M3_opencap_passive_dt1ms",
+   "frames": 197,
+   "surface_rms_mm_max": 12.202993673587883,
+   "surface_rms_mm_median": 9.791770317165845,
+   "surface_rms_mm_t_of_max": 1.334,
+   "surface_max_mm": 27.987380655824165,
+   "tendon_rel_diff_max": 0.9999997167255972,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "P_k25_noVI",
+   "parent": "M3_st_k25_a0.0",
+   "frames": 11,
+   "surface_rms_mm_max": 6.053409490512841,
+   "surface_rms_mm_median": 6.053409490512841,
+   "surface_rms_mm_t_of_max": 0.0,
+   "surface_max_mm": 9.004508765037047,
+   "tendon_rel_diff_max": 0.9190321446517967,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "O_noVI",
+   "parent": "M3_opencap_passive_dt1ms",
+   "frames": 197,
+   "surface_rms_mm_max": 11.63273128137671,
+   "surface_rms_mm_median": 9.791770317165845,
+   "surface_rms_mm_t_of_max": 1.334,
+   "surface_max_mm": 27.987380655824165,
+   "tendon_rel_diff_max": 0.9999997167255972,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "P_k25_nocontact",
+   "parent": "M3_st_k25_a0.0",
+   "frames": 11,
+   "surface_rms_mm_max": 6.053409490512841,
+   "surface_rms_mm_median": 6.053409490512841,
+   "surface_rms_mm_t_of_max": 0.0,
+   "surface_max_mm": 9.004508765037047,
+   "tendon_rel_diff_max": 0.9190321446517967,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_dt1ms",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 4.751529687345425,
+   "surface_rms_mm_median": 0.025754111091272087,
+   "surface_rms_mm_t_of_max": 11.68,
+   "surface_max_mm": 16.35923329541109,
+   "tendon_rel_diff_max": 0.6211818598178441,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_h4",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 5.510755830163948,
+   "surface_rms_mm_median": 1.5367274852869088,
+   "surface_rms_mm_t_of_max": 4.86,
+   "surface_max_mm": 20.761272018287414,
+   "tendon_rel_diff_max": 0.8037562615271551,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_passive_h4",
+   "parent": "M3_uci_full_passive",
+   "frames": 765,
+   "surface_rms_mm_max": 1.8221882355072538,
+   "surface_rms_mm_median": 1.0425263669779161,
+   "surface_rms_mm_t_of_max": 10.16,
+   "surface_max_mm": 7.066501791699444,
+   "tendon_rel_diff_max": 0.40628302833060237,
+   "time_match_max_s": 0.0
+  },
+  {
+   "run": "T_full_h3",
+   "parent": "M3_uci_full",
+   "frames": 765,
+   "surface_rms_mm_max": 5.512393875258385,
+   "surface_rms_mm_median": 1.802658787640244,
+   "surface_rms_mm_t_of_max": 8.32,
+   "surface_max_mm": 18.185847358585878,
+   "tendon_rel_diff_max": 0.4520562643399734,
+   "time_match_max_s": 0.0
+  }
+ ]
+}

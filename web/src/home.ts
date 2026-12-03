@@ -1,67 +1,279 @@
-// Homepage: one title, one caption, one animated result (Hero). Advanced tools stay available on demand.
+// V4 homepage: research title, resources, Figure 1 (static solver-derived figure in the initial HTML, paired video on
+// request), abstract, contributions, Figure 2 (method), Table 1. No WebGL, no GLB and no FEM binary on this page:
+// the interactive 3D is a separate destination (demo/), loaded only when the reader opens it.
 import './site.css';
 import './home.css';
-import { initI18n, mountSwitch, onLang, t, setLang, getLang, registerDict } from './i18n';
+import { initI18n, mountSwitch, onLang, onBeforeLang, t, setLang, getLang, registerDict } from './i18n';
 import { en as hmEn, zh as hmZh } from './locales/home';
-import { el, getJSON } from './data';
-import { webglAvailable } from './viewer';
-import { Hero } from './hero';
+import { el, fmt, getJSON } from './data';
 import { LEGACY } from './home.legacy';
+import { mountMethodFigure } from './method_fig';
+import { en as ppEn, zh as ppZh } from './locales/proposal';
+import { gantt, budget } from './planning_view';
 
-registerDict(hmEn, hmZh);
+registerDict(ppEn, ppZh); registerDict(hmEn, hmZh);
 const $ = (id: string) => document.getElementById(id)!;
 const hooks: any = { setLang, getLang }; (window as any).__mimdt = hooks;
-let build: any = null; let hero: Hero | null = null;
+let F1: any = null; let EV: any = null; let FACTS: any = {}; let build: any = null; let PLAN: any = null; let MRI: any = null; let ANAT: any = null; let SIG: any = null;
 
 function legacy() {
   const g = LEGACY[location.hash]; if (!g) return;
-  if (g.startsWith('#')) { history.replaceState(null, '', g); const d = document.querySelector(g); if (d instanceof HTMLDetailsElement) d.open = true; }
-  else location.replace(g);
+  if (g.startsWith('#')) { history.replaceState(null, '', g); document.querySelector(g)?.scrollIntoView(); } else location.replace(g);
 }
 legacy(); window.addEventListener('hashchange', legacy);
 
-function note() {
-  $('hm-note').replaceChildren(t('hm.note'), ' ', el('a', { href: 'logs/#E17' }, t('hm.note.logs') + ' →'), ' · ',
-    el('a', { href: 'proposal/#q3' }, t('hm.note.prop') + ' →'));
+const svgNS = 'http://www.w3.org/2000/svg';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/** numbers in the figure text come from figure1.json (one derived result, scripts/22 + 23) */
+function f1Params() {
+  const s = F1; return {
+    t: fmt(s.time_s, 2), knee: fmt(s.knee_deg, 1), a: fmt(s.activation, 2), rms: fmt(s.rigid_aligned_rms_mm, 1),
+    med: fmt(median(s.trace.rms_mm), 1), dmed: fmt(s.native_diff_mm.median, 1), dmax: fmt(s.native_diff_mm.max, 1),
+    csa_on: fmt(s.section.csa_cm2.active, 1), csa_off: fmt(s.section.csa_cm2.passive, 1),
+    th_on: fmt(s.section.thickness_mm.active, 1), th_off: fmt(s.section.thickness_mm.passive, 1), dmaxr: s.diff_map.range_mm[1],
+  };
+}
+function median(a: number[]) { const b = [...a].sort((x, y) => x - y); const n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+
+function f1Text() {
+  if (!F1) return;
+  const p = f1Params();
+  document.querySelectorAll<HTMLElement>('[data-k]').forEach((e) => { e.innerHTML = t(e.dataset.k!, p); });
+  $('f1-cap-body').textContent = t('f1.cap', p);
+  document.querySelectorAll<HTMLImageElement>('img[data-i18n-alt]').forEach((e) => { e.alt = t(e.dataset.i18nAlt!, p); });
+  const stops = (F1.diff_map.stops as [number, string][]).map(([o, c]) => `${c} ${o * 100}%`).join(',');
+  (document.querySelector('.f1-cb') as HTMLElement).style.background = `linear-gradient(90deg,${stops})`;
+  const [w, h] = F1.camera.image_px; const pos = (sel: string, px: number[], W = w, H = h) => { const m = document.querySelector(sel) as HTMLElement; m.style.left = `${(px[0] / W) * 100}%`; m.style.top = `${(px[1] / H) * 100}%`; };
+  pos('.f1-sec-m', F1.landmarks_px.section);
+  pos('.f1-knee', F1.locator.knee_px, F1.locator.image_px[0], F1.locator.image_px[1]);
+  // scale bars: exact width from the orthographic mm/px of each render (true magnification at any display size)
+  document.querySelectorAll<HTMLElement>('.f1-sb').forEach((b) => {
+    const loc = b.classList.contains('f1-sb-l'); const mmpx = loc ? F1.locator.mm_per_px : F1.camera.mm_per_px; const W = loc ? F1.locator.image_px[0] : F1.camera.image_px[0];
+    b.style.width = `${((+b.dataset.mm! / mmpx) / W) * 100}%`;
+  });
+  sectionSvg(); traceSvg();
 }
 
-function footer() {
-  const b = build ? t('foot.build', { commit: String(build.commit).slice(0, 7), time: build.build_time }) : '';
-  $('foot-root').replaceChildren(el('p', { class: 'small' }, t('foot.licence')), el('p', { class: 'small muted' }, t('hm.foot.data')),
-    el('p', { class: 'small muted' }, el('a', { href: 'proposal/' }, t('nav.proposal')), ' · ', el('a', { href: 'logs/' }, t('nav.logs')), ' · ',
-      el('a', { href: 'https://github.com/siyuan-mei/MIM-DT' }, 'GitHub'), b ? ' · ' + b : ''));
+/** (e) both VL contours (and femur / VI for reference) at the declared plane, true scale with a 10 mm bar */
+function sectionSvg() {
+  const S = F1.section; const C = S.contours_mm as Record<string, number[][][]>;
+  const all = [...C.active, ...C.passive, ...C.femur, ...C.vi].flat();
+  const xs = all.map((p) => p[0]), zs = all.map((p) => p[1]);
+  const x0 = Math.min(...xs) - 4, x1 = Math.max(...xs) + 4, z0 = Math.min(...zs) - 4, z1 = Math.max(...zs) + 4;
+  // view from distal (looking proximally): lateral (+z) to the right, anterior (+x) up
+  const W = z1 - z0, H = x1 - x0; const path = (L: number[][]) => 'M' + L.map((p) => `${(p[1] - z0).toFixed(2)},${(x1 - p[0]).toFixed(2)}`).join('L') + 'Z';
+  const g = (k: string, cls: string) => C[k].map((L) => `<path class="${cls}" d="${path(L)}"/>`).join('');
+  const bar = `<path class="sec-bar" d="M${W - 14},${H - 3} h10"/><text class="sec-tx" style="font-size:${(Math.max(W, H) * 0.045).toFixed(2)}px" x="${W - 9}" y="${H - 5}" text-anchor="middle">10 mm</text>`;
+  const fs = (Math.max(W, H) * 0.05).toFixed(2);   // label size relative to the drawing (mm units), legible at panel width
+  const lab = `<text class="sec-tx" style="font-size:${fs}px" x="1.5" y="${+fs + 1}">${esc(t('f1.sec.ant'))}</text><text class="sec-tx" style="font-size:${fs}px" x="${W - 1.5}" y="${H / 2}" text-anchor="end">${esc(t('f1.sec.lat'))}</text>`;
+  $('f1-sec-svg').innerHTML = `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" role="img" aria-label="${esc(t('f1.sec.aria', f1Params()))}" xmlns="${svgNS}">` +
+    g('femur', 'sec-bone') + g('vi', 'sec-vi') + g('passive', 'sec-off') + g('active', 'sec-on') + bar + lab + '</svg>';
 }
 
-function fallback(reason: string) {
-  const f = $('hero-fallback'); f.hidden = false; $('hero-root').hidden = true;
-  $('hero-fallback-cap').textContent = t('hm.fallback', { reason });
-  const v = $('hero-video') as HTMLVideoElement;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => { /* autoplay blocked: poster + controls remain */ });
-  hooks.fallback = reason;
+/** (f) knee angle, activation proxy and rigid-aligned RMS over the cycle; marker at the shown frame */
+function traceSvg() {
+  const T = F1.trace; const n = T.time_s.length; const W = 300, H = 120, l = 30, r = 30, tp = 8, rows = 3, rh = (H - tp - 14) / rows;
+  const x = (i: number) => l + (i / (n - 1)) * (W - l - r);
+  const line = (v: number[], lo: number, hi: number, row: number, cls: string) => `<polyline class="${cls}" points="${v.map((y, i) => `${x(i).toFixed(1)},${(tp + row * rh + rh - 3 - ((y - lo) / (hi - lo)) * (rh - 8)).toFixed(1)}`).join(' ')}"/>`;
+  const kmin = Math.min(...T.knee_deg), kmax = Math.max(...T.knee_deg), rmax = Math.max(...T.rms_mm);
+  const lab = (row: number, s: string, hi: string, lo: string) => `<text class="tr-l" x="2" y="${tp + row * rh + 9}">${esc(s)}</text><text class="tr-v" x="${W - 2}" y="${tp + row * rh + 9}" text-anchor="end">${hi}</text><text class="tr-v" x="${W - 2}" y="${tp + row * rh + rh - 3}" text-anchor="end">${lo}</text>`;
+  const k = F1.frame;
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('f1.tr.aria', f1Params()))}" xmlns="${svgNS}">` +
+    line(T.knee_deg, kmin, kmax, 0, 'tr-q') + line(T.activation, 0, 1, 1, 'tr-a') + line(T.rms_mm, 0, rmax, 2, 'tr-r') +
+    lab(0, t('f1.tr.q'), `${fmt(kmax, 0)}°`, `${fmt(kmin, 0)}°`) + lab(1, t('f1.tr.a'), '1', '0') + lab(2, t('f1.tr.r'), `${fmt(rmax, 1)} mm`, '0') +
+    `<line class="tr-m" x1="${x(k)}" x2="${x(k)}" y1="${tp}" y2="${H - 14}"/>` +
+    `<text class="tr-v" x="${l}" y="${H - 2}">0 s</text><text class="tr-v" x="${W - r}" y="${H - 2}" text-anchor="end">${fmt(T.time_s[n - 1], 2)} s</text>` +
+    `<text class="tr-v tr-mk" x="${x(k)}" y="${H - 2}" text-anchor="middle">${fmt(T.time_s[k], 2)} s</text></svg>`;
+  $('f1-tr-svg').innerHTML = svg;
 }
 
-/** advanced tools are created only when their <details> is opened (kept intact, off the first screen) */
-function lazyDetails(id: string, init: () => Promise<void>) {
-  const d = $(id) as HTMLDetailsElement; let done = false;
-  const go = () => { if (!d.open || done) return; done = true; init().catch((e) => d.append(el('p', { class: 'warn' }, String(e)))); };
-  d.addEventListener('toggle', go); go();
+function videoCtl() {
+  const b = $('f1-play') as HTMLButtonElement; const box = document.querySelector('.f1-vid') as HTMLElement; const v = $('f1-video') as HTMLVideoElement;
+  const fig = $('fig1');
+  b.onclick = () => {
+    const on = box.hidden; box.hidden = !on; fig.classList.toggle('f1-playing', on);
+    if (on) { v.controls = true; v.play().catch(() => { /* autoplay refused: controls stay visible */ }); b.textContent = t('f1.still'); hooks.video = 'playing'; }
+    else { v.pause(); b.textContent = t('f1.play'); hooks.video = 'still'; }
+  };
+  // a <source> error also fires here (capture); fall back only when NO source is playable (e.g. H.264 missing but WebM fine)
+  v.addEventListener('error', () => { if (v.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) return; box.hidden = true; fig.classList.remove('f1-playing'); b.disabled = true; b.textContent = t('f1.novideo'); hooks.video = 'error'; }, true);
 }
+
+function method() {
+  const tr = F1?.trace;
+  mountMethodFigure($('f2-root'), getLang(), { time: tr?.time_s, knee: tr?.knee_deg, act: tr?.activation, mri: { img: 'mri/axial_08_img.png', ref: 'mri/axial_08_ref.png' },
+    diceVL: FACTS.dice_vl, nTets: 10855 });
+}
+
+function evidence() {
+  if (!EV) return; const L = getLang() === 'zh' ? 1 : 0;
+  const head = el('tr', {}, ...['ev.c.f', 'ev.c.m', 'ev.c.v', 'ev.c.s'].map((k) => el('th', {}, t(k))));
+  const rows = EV.rows.map((r: any) => el('tr', { class: `ev-${r.kind}`, 'data-row': r.id }, el('td', {}, el('span', { class: `ev-tag ev-tag-${r.kind}` }, t(`ev.k.${r.kind}`)), ' ', r.factor[L]),
+    el('td', {}, r.measure[L]), el('td', { class: 'num' }, r.value), el('td', {}, el('a', { href: `logs/#${r.exp}` }, r.exp))));
+  $('ev-t').replaceChildren(el('thead', {}, head), el('tbody', {}, ...rows));
+}
+
+
+// ---------------------------------------------------------------- shared helpers
+const row = (k: string, ...v: (Node | string)[]) => el('tr', {}, el('th', { scope: 'row' }, t(k)), el('td', {}, ...v));
+function onNear(id: string, fn: () => void) {
+  const e = $(id); let done = false; const go = () => { if (!done) { done = true; fn(); } };
+  if (typeof IntersectionObserver !== 'function') { go(); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '400px' }); io.observe(e);
+}
+
+// ---------------------------------------------------------------- Q1: MRI slice, expert vs automatic labels, click to identify
+let mriMode: 'ref' | 'pred' | 'err' = 'ref'; let mriIdx = 8; let mriSel = '';
+function q1() {
+  if (!MRI) return;
+  const sl = MRI.views.axial.slices; const s = sl[mriIdx];
+  const img = $('mri-img') as HTMLImageElement; const ov = $('mri-ov') as HTMLImageElement;
+  img.src = `./demo-data/${s.img}`; ov.src = `./demo-data/${s[mriMode]}`; img.alt = t('q1.alt', { pos: fmt(s.position_mm, 0) });
+  $('mri-pos').textContent = t('q1.pos', { pos: fmt(s.position_mm, 0) });
+  document.querySelectorAll<HTMLButtonElement>('#mri-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mriMode)));
+  const f = FACTS;
+  $('q1-t').replaceChildren(el('tbody', {},
+    row('q1.m.seg', t('q1.v.seg', { d: fmt(f.dice_mean ?? NaN, 2), n: f.n_scored ?? '—', med: fmt(f.dice_median ?? NaN, 2) })),
+    row('q1.m.vl', t('q1.v.vl', { d: fmt(f.dice_vl ?? NaN, 2), h: fmt(f.hd95_vl ?? NaN, 1) })),
+    row('q1.m.hd', t('q1.v.hd', { h: fmt(f.hd95_median ?? NaN, 1), n: f.n_scored ?? '—' })),
+    row('q1.m.hard', t('q1.v.hard')),
+    row('q1.m.mesh', t('q1.v.mesh')),
+    row('q1.m.prov', t('q1.v.prov'))));
+  if (mriSel) $('mri-info').textContent = mriSel;
+}
+function q1Init() {
+  const s = $('mri-s') as HTMLInputElement; s.oninput = () => { mriIdx = +s.value; mriSel = ''; $('mri-info').textContent = t('q1.pick'); q1(); };
+  document.querySelectorAll<HTMLButtonElement>('#mri-mode button').forEach((b) => (b.onclick = () => { mriMode = b.dataset.m as any; q1(); }));
+  const cv = $('mri-pick') as HTMLCanvasElement;
+  cv.addEventListener('click', (e) => {
+    if (!MRI) return; const s = MRI.views.axial.slices[mriIdx]; const im = new Image(); im.src = `./demo-data/${s.ref}`;
+    im.onload = () => {
+      const c = cv.getContext('2d', { willReadFrequently: true })!; c.clearRect(0, 0, cv.width, cv.height); c.drawImage(im, 0, 0);
+      const r = cv.getBoundingClientRect(); const x = Math.floor(((e.clientX - r.left) / r.width) * cv.width), y = Math.floor(((e.clientY - r.top) / r.height) * cv.height);
+      const [R, G, B, A] = c.getImageData(x, y, 1, 1).data;
+      const hits = A < 10 ? [] : MRI.structures.filter((st: any) => st.rgb[0] === R && st.rgb[1] === G && st.rgb[2] === B);
+      if (!hits.length) { mriSel = t('q1.none'); }
+      else {
+        const info = (id: string) => ANAT?.structures.find((a: any) => a.id === id);
+        mriSel = hits.map((h: any) => { const a = info(h.id); return a?.dice != null ? t('q1.hit', { n: h.name, d: fmt(a.dice, 2), h: fmt(a.hd95_mm, 1) }) : t('q1.hit0', { n: h.name }); }).join(' · ');
+        if (hits.length > 1) mriSel = t('q1.shared') + ' ' + mriSel;
+      }
+      $('mri-info').textContent = mriSel; hooks.mriPick = mriSel;
+    };
+  });
+}
+
+// ---------------------------------------------------------------- Q2: one clock — knee angle, VM sEMG, excitation, activation proxy
+let q2i = 306;
+function q2() {
+  const S = SIG; if (!S) return;
+  const n = S.time.length, W = 560, rh = 46, H = rh * 4 + 22, l = 96, r = 8; const x = (tt: number) => l + (tt / S.time[n - 1]) * (W - l - r);
+  const poly = (ts: number[], v: number[], lo: number, hi: number, row: number, cls: string, stride = 1) => {
+    let d = ''; for (let i = 0; i < v.length; i += stride) d += `${x(ts[i]).toFixed(1)},${(row * rh + rh - 4 - ((v[i] - lo) / (hi - lo)) * (rh - 10)).toFixed(1)} `;
+    return `<polyline class="sg-l ${cls}" points="${d}"/>`;
+  };
+  const vm = S.channels.VM; const bp = vm.bandpass_mV_250hz as number[]; const tb = bp.map((_, i) => S.emg_vm_bandpass_250hz.time0 + i * S.emg_vm_bandpass_250hz.dt);
+  const bmax = Math.max(...bp.map(Math.abs)); const kmin = Math.min(...S.knee_deg), kmax = Math.max(...S.knee_deg);
+  const lab = (row: number, k: string) => `<text class="sg-tx" x="2" y="${row * rh + 16}">${esc(t(k))}</text>`;
+  const cx = x(S.time[q2i]);
+  $('q2-sig').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('q2.aria'))}" xmlns="${svgNS}">` +
+    [0, 1, 2, 3].map((i) => `<line class="sg-ax" x1="${l}" x2="${W - r}" y1="${i * rh + rh - 4}" y2="${i * rh + rh - 4}"/>`).join('') +
+    poly(S.time, S.knee_deg, kmin, kmax, 0, 'sg-q') + poly(tb, bp, -bmax, bmax, 1, 'sg-emg') + poly(S.time, vm.excitation_50hz, 0, 1, 2, 'sg-e') + poly(S.time, vm.activation_50hz, 0, 1, 3, 'sg-a') +
+    lab(0, 'q2.r.q') + lab(1, 'q2.r.emg') + lab(2, 'q2.r.e') + lab(3, 'q2.r.a') +
+    `<line class="sg-c" x1="${cx}" x2="${cx}" y1="0" y2="${rh * 4}"/>` +
+    `<text class="sg-tx" x="${l}" y="${H - 4}">0 s</text><text class="sg-tx" x="${W - r}" y="${H - 4}" text-anchor="end">${fmt(S.time[n - 1], 1)} s</text></svg>`;
+  // knee stick figure: thigh fixed (seated), shank at the recorded flexion angle (goniometer)
+  const q = S.knee_deg[q2i]; const a = (q * Math.PI) / 180;
+  $('q2-read').innerHTML = `${esc(t('q2.read', { t: fmt(S.time[q2i], 2), q: fmt(q, 1), a: fmt(vm.activation_50hz[q2i], 2), e: fmt(vm.excitation_50hz[q2i], 2) }))} ` +
+    `<svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true" style="vertical-align:middle"><line x1="4" y1="10" x2="30" y2="10" stroke="#4a4d52" stroke-width="3"/><line x1="30" y1="10" x2="${(30 + 24 * Math.cos(a)).toFixed(1)}" y2="${(10 + 24 * Math.sin(a)).toFixed(1)}" stroke="#b3473e" stroke-width="3"/><circle cx="30" cy="10" r="2.5" fill="#222"/></svg>`;
+  const ch = Object.entries(S.channels).map(([k, v]: any) => `${k}${v.noise_level ? ' (' + t('q2.noise') + ')' : ''}`).join(', ');
+  $('q2-t-info').replaceChildren(el('tbody', {},
+    row('q2.m.clock', t('q2.v.clock', { n: n, dt: fmt((S.time[1] - S.time[0]) * 1000, 0) })),
+    row('q2.m.ch', ch, ' · ', t('q2.v.vl')),
+    row('q2.m.norm', t('q2.v.norm')), row('q2.m.dyn', t('q2.v.dyn', { ta: fmt(S.tau_act_s * 1000, 0), td: fmt(S.tau_deact_s * 1000, 0) })),
+    row('q2.m.disp', t('q2.v.disp')), row('q2.m.prov', t('q2.v.prov'))));
+  hooks.q2 = { i: q2i, t: S.time[q2i], q, a: vm.activation_50hz[q2i] };
+}
+function q2Init() {
+  const s = $('q2-t') as HTMLInputElement; s.oninput = () => { q2i = +s.value; q2(); };
+  onNear('q2', async () => { try { SIG = await getJSON('signals/emg_uci_n1_seated.json'); s.max = String(SIG.time.length - 1); q2(); } catch (e) { $('q2-sig').textContent = String(e); } });
+}
+
+// ---------------------------------------------------------------- Q3: settings of the deployed model variant
+function q3() {
+  const v = F1?.variant; if (!v) return;
+  $('q3-cfg').replaceChildren(el('tbody', {},
+    row('q3.c.mesh', t('q3.v.mesh')), row('q3.c.mat', t('q3.v.mat', { c10: fmt(v.c10_Pa / 1000, 0), k: v.kappa_Pa.toExponential(0) })),
+    row('q3.c.fib', t('q3.v.fib')), row('q3.c.bc', t('q3.v.bc', { kt: v.k_tendon_Npm.toExponential(0) })),
+    row('q3.c.contact', t('q3.v.contact', { c: '1e-5', d: v.contact_damping_Nspm })), row('q3.c.solver', t('q3.v.solver')),
+    row('q3.c.kin', t('q3.v.kin')), row('q3.c.runs', t('q3.v.runs', { a: F1.run_active, p: F1.run_passive }))));
+}
+
+// ---------------------------------------------------------------- Q4: evaluation matrix + local quality trace
+function q4() {
+  const f = FACTS; const g = EV?.gate; const pg = EV?.promotion;
+  const st = (k: 'done' | 'part' | 'open') => el('span', { class: `st-${k}` }, t(`q4.s.${k}`));
+  const rows: [string, string, string, string, 'done' | 'part' | 'open', string][] = [
+    ['q4.r.anat', 'q4.c.anat', 'q4.d.anat', t('q4.v.anat', { d: fmt(f.dice_mean ?? NaN, 2), n: f.n_scored ?? '—' }), 'done', 'E03'],
+    ['q4.r.kin', 'q4.c.kin', 'q4.d.kin', t('q4.v.kin', { e: fmt(f.ik_max ?? NaN, 2), n: f.ik_frames ?? '—', h: fmt(f.hjc ?? NaN, 1) }), 'done', 'E08'],
+    ['q4.r.emg', 'q4.c.emg', 'q4.d.emg', t('q4.v.emg'), 'part', 'E10'],
+    ['q4.r.num', 'q4.c.num', 'q4.d.num', t('q4.v.num', { b: fmt(f.beam_err_pct ?? NaN, 2) }), 'done', 'E21'],
+    ['q4.r.gate', 'q4.c.gate', 'q4.d.gate', g && pg ? t('q4.v.gate', { f: pg.frame, ja: fmt(pg.frame42.active.J_min, 2), jp: fmt(pg.frame42.passive.J_min, 2), pa: fmt(pg.frame42.active.penetration_VI_mm, 1),
+      pp: fmt(pg.frame42.passive.penetration_VI_mm, 1), v: fmt(g.active.volume_change_absmax * 100, 2), n: pg.n_admissible_frames, N: pg.n_frames, x: pg.inadmissible_frames.join(', ') }) : '—', pg?.admissible ? 'done' : 'part', 'E25'],
+    ['q4.r.vivo', 'q4.c.vivo', 'q4.d.vivo', t('q4.v.vivo'), 'open', 'plan'],
+    ['q4.r.gen', 'q4.c.gen', 'q4.d.gen', t('q4.v.gen'), 'open', 'plan'],
+  ];
+  const head = el('tr', {}, ...['q4.h.what', 'q4.h.comp', 'q4.h.den', 'q4.h.res', 'q4.h.st', 'q4.h.ev'].map((k) => el('th', {}, t(k))));
+  $('q4-t').replaceChildren(el('thead', {}, head), el('tbody', {}, ...rows.map(([w, c, d, r, s, e]) => el('tr', {}, el('td', {}, t(w)), el('td', {}, t(c)), el('td', {}, t(d)), el('td', {}, r), el('td', {}, st(s)),
+    el('td', {}, e === 'plan' ? el('a', { href: 'proposal/#validation' }, t('q4.plan')) : el('a', { href: `logs/#${e}` }, e))))));
+  // worst element J per recorded frame of the full active trial (clip scalars = every recorded output frame of the run)
+  const FULL = EV?.fullJ;
+  if (FULL) {
+    const J = FULL.min_detF as number[], T = FULL.time_s as number[]; const n = J.length, W = 600, H = 150, l = 34, r = 8, tp = 8, bt = 22;
+    const x = (i: number) => l + ((T[i] - T[0]) / (T[n - 1] - T[0])) * (W - l - r), y = (v: number) => tp + (1 - v) * (H - tp - bt);
+    const k = J.indexOf(Math.min(...J));
+    $('q4-plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('q4.aria', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}" xmlns="${svgNS}">` +
+      [0, 0.5, 1].map((v) => `<line class="sg-ax" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="qj-tx" x="${l - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join('') +
+      `<polyline class="qj-l" points="${J.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>` +
+      `<circle cx="${x(k)}" cy="${y(J[k])}" r="3.5" fill="#b3473e"/><text class="qj-tx" x="${x(k) + 6}" y="${y(J[k]) - 4}">${esc(t('q4.min', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}</text>` +
+      `<text class="qj-tx" x="${l}" y="${H - 6}">0 s</text><text class="qj-tx" x="${W - r}" y="${H - 6}" text-anchor="end">${fmt(T[n - 1] - T[0], 1)} s</text>` +
+      `<text class="qj-tx" x="${(l + W) / 2}" y="${H - 6}" text-anchor="middle">${esc(t('q4.ax'))}</text></svg>`;
+  }
+}
+
+// ---------------------------------------------------------------- 5: project management (compact; detail in the report)
+function pm() {
+  const root = $('pm-root'); if (!PLAN?.poc) { root.textContent = t('pp.b.na'); return; }
+  const L = PLAN.levels?.L2; const d = el('div', { class: 'pm' });
+  const data = el('table', { class: 'data q-t' }, el('tbody', {},
+    row('pm.d.now', t('pm.v.now')),
+    row('pm.d.pilot', t('pm.v.pilot')),
+    row('pm.d.store', L ? t('pm.v.store', { raw: fmt(L.storage_GB.raw_total, 0), prim: fmt(L.storage_GB.primary_total, 0), bak: fmt(L.storage_GB.backup_archive, 0), n: L.subjects }) : '—'),
+    row('pm.d.ann', L ? t('pm.v.ann', { a: fmt(L.annotation_h.model_assisted, 0), m: fmt(L.annotation_h.manual, 0), e: fmt(L.annotation_h.expert_review, 0), n: L.subjects }) : '—')));
+  d.append(el('h3', { class: 'tt' }, t('pm.t.data')), el('div', { class: 'table-wrap' }, data), el('h3', { class: 'tt' }, t('pm.t.time')), gantt(PLAN),
+    el('h3', { class: 'tt' }, t('pm.t.res')), budget(PLAN));
+  root.replaceChildren(d);
+}
+
+function footer() { $('foot-build').textContent = build ? t('foot.build', { commit: String(build.commit).slice(0, 7), time: build.build_time }) : ''; }
 
 async function main() {
   mountSwitch($('lang-switch')); initI18n();
-  note(); onLang(note);
-  try { build = await getJSON('build-info.json'); } catch { build = null; }
-  footer(); onLang(footer);
-  lazyDetails('x-anatomy', async () => {
-    const { Twin } = await import('./twin'); const tw = new Twin($('twin-root'), { signalsRoot: $('twin-signals') }); hooks.twin = tw; await tw.load(); hooks.twinReady = true;
-  });
-  lazyDetails('x-lab', async () => { const { Lab } = await import('./lab'); const lab = new Lab($('lab-root')); hooks.lab = lab; await lab.load(); hooks.labReady = true; });
-  if (!webglAvailable() || new URLSearchParams(location.search).has('nowebgl')) { fallback('WebGL'); return; }
-  hero = new Hero($('hero-root')); hooks.hero = hero;
-  try {
-    await hero.load(); hooks.heroReady = true;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('paused')) hero.play();
-  } catch (e) { console.warn('hero failed, using video fallback:', e); fallback(String((e as Error)?.message ?? e)); }
+  videoCtl(); q1Init(); q2Init();
+  const [f1, ev, facts, b] = await Promise.all([getJSON('figure1/figure1.json').catch(() => null), getJSON('evidence.json').catch(() => null),
+    getJSON('facts.json').catch(() => ({})), getJSON('build-info.json').catch(() => null)]);
+  F1 = f1; EV = ev; FACTS = facts; build = b; hooks.f1 = F1;
+  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); footer(); };
+  onNear('q1', async () => { [MRI, ANAT] = await Promise.all([getJSON('mri/mri.json'), getJSON('anatomy/anatomy.json')]); q1(); });
+  onNear('pm', async () => { PLAN = await getJSON('planning.json').catch(() => null); pm(); });
+  all(); onLang(all);
+  // language switch keeps the reading position: anchor = first block whose top is at/below the header
+  let keep: { el: Element; top: number } | null = null;
+  const blocks = () => [...document.querySelectorAll('main .tb, main figure, main h2, main h3, main .q-grid, main table, main .lim, main p.pr, main ol')];
+  onBeforeLang(() => { const hdr = (document.querySelector('.topbar') as HTMLElement | null)?.offsetHeight ?? 0;
+    const el = blocks().find((e) => e.getBoundingClientRect().bottom > hdr + 4); keep = el ? { el, top: el.getBoundingClientRect().top } : null; });
+  onLang(() => { if (keep && window.scrollY > 0) window.scrollBy(0, keep.el.getBoundingClientRect().top - keep.top); keep = null; });
+  hooks.ready = true;
 }
-
 main();

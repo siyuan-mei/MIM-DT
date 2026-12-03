@@ -1,0 +1,23 @@
+{
+ "_doc": "V4 dispositions of the historical failed V1 FEM runs (deform_lab.json fem.failed_runs). Source: docs/fem_failure_investigation.md, results/fem_diag/diag_summary.json, Exp Logs E23/E24. Original run IDs and logs are kept unchanged.",
+ "runs": {
+  "act_a1.0": {
+   "scope": {"en": "V1 static grid, knee 0°, a = 1.0, dt 2 ms; reproduced at 4 and 16 threads", "zh": "V1 静态网格，膝角 0°，a = 1.0，dt 2 ms；在 4 与 16 线程下复现"},
+   "outcome": {"en": "explained: element 3447 (a regular element) overshoots in one 2 ms step at excitation 0.042, long before a = 1; mesh, attachment and incompressibility variants fail elsewhere; dt 0.5 ms completes (worst J 0.36, none inverted) and dt 0.25 ms gives the same equilibrium.", "zh": "已解释：单元 3447（正常单元）在激励 0.042 时单个 2 ms 步内越过，远早于 a = 1；网格、附着与不可压缩变体在其他位置失败；dt 0.5 ms 完成（最差 J 0.36，无翻转），dt 0.25 ms 得到相同平衡。"},
+   "next": {"en": "use the dt 0.5 ms run (diag_v1_variants/V_a1.0_dt0.5ms) for the missing V1 a = 1.0 state; the V1 grid itself is superseded by M3.", "zh": "以 dt 0.5 ms 运行（diag_v1_variants/V_a1.0_dt0.5ms）补全缺失的 V1 a = 1.0 状态；V1 网格本身已被 M3 取代。"},
+   "log": "E23"
+  },
+  "act_a1.0_retry": {
+   "scope": {"en": "same state, dt 1 ms, 2 s ramp (the single allowed retry)", "zh": "同一状态，dt 1 ms，2 秒斜坡（唯一允许的重试）"},
+   "outcome": {"en": "same mechanism: element 3447 inverts at excitation 0.026; dt 1 ms is still too large for the local snap.", "zh": "相同机制：单元 3447 在激励 0.026 时翻转；dt 1 ms 对局部突跳仍过大。"},
+   "next": {"en": "closed by the dt 0.5 ms run (E23).", "zh": "由 dt 0.5 ms 运行解决（E23）。"},
+   "log": "E23"
+  },
+  "mesh_h10_a0.2": {
+   "scope": {"en": "V1 mesh-convergence run on the coarse h = 10 mm mesh, a = 0.2", "zh": "V1 网格收敛计算，粗网格 h = 10 mm，a = 0.2"},
+   "outcome": {"en": "explained: no invalid rest element or mapping error; 1–6 elements collapse around one interior node (the logged 149 is the unstable count at abort); dt 0.5 ms and local improvement still fail.", "zh": "已解释：无无效初始单元或映射错误；1–6 个单元围绕一个内部节点塌陷（记录的 149 是中止时不稳定的计数）；dt 0.5 ms 与局部改进仍失败。"},
+   "next": {"en": "h10 is not a supported discretization; convergence uses h6/h4/h3 (h4 vs h3: 1.0–1.6 mm, force within 1.6 %).", "zh": "h10 不是受支持的离散；收敛分析改用 h6/h4/h3（h4 对 h3：1.0–1.6 mm，力差 1.6 % 以内）。"},
+   "log": "E24"
+  }
+ }
+}

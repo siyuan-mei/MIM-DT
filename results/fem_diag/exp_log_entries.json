@@ -1,0 +1,235 @@
+{
+ "note": "Draft entries for docs/exp_logs.json (schema of E21), written by the FEM-investigation fork; numbers from results/fem_diag/*.json.",
+ "experiments": [
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E23",
+   "title": {
+    "en": "V1 a = 1.0 failure (element 3447): reproduction and one-change variants",
+    "zh": "V1 a = 1.0 失败（单元 3447）：复现与单因素变体"
+   },
+   "source": "Original V1 run logs act_a1.0 / act_a1.0_retry; isolated diagnostic reruns (VLFemDiag = VLFemModel + read-only per-step monitor)",
+   "code": [
+    "src/artisynth/mimdt/VLFemDiag.java",
+    "scripts/19_fem_diag_runs.sh",
+    "scripts/19_fem_element_diagnostics.py",
+    "scripts/20_fem_variant_inputs.py",
+    "scripts/21_fem_diag_analysis.py",
+    "configs/fem_runs/diag_v1_repro.txt",
+    "configs/fem_runs/diag_v1_variants.txt",
+    "configs/fem_runs/diag_v1_conv.txt",
+    "configs/fem_runs/diag_v1_thr16.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl",
+     "units": "V1 mesh (m), fibres, attachment node sets"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "J, s, N, mm"
+    },
+    {
+     "path": "results/fem_diag/mesh_quality.json",
+     "units": "mm^3, deg, ratio"
+    }
+   ],
+   "command": "sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_v1_{repro,variants,conv}.txt; python scripts/21_fem_diag_analysis.py",
+   "slurm": [
+    "1537557",
+    "1537600",
+    "1537602",
+    "1537604"
+   ],
+   "metric": "Per-step minimum element det F with element/time/excitation; first inversion; bad-volume fraction (J < 0.2); hold-state surface RMS and tendon force against dt/2 and finer-mesh references.",
+   "baseline": "Original logs (element 3447, min detJ -2.747e-7); a = 0.75 run (completed).",
+   "result": "Reproduced exactly at 4 and 16 threads: element 3447 inverts at t = 0.042 s, excitation 0.042 (retry: t = 0.052 s, excitation 0.026); J(3447) jumps 1.0049 -> -8.50 in one 2 ms step; with aborts disabled Pardiso reports 10 perturbed pivots. 3447 is a regular surface element (radius ratio 0.39, 44.5 mm from the distal patch). One change at a time: local mesh improvement -> fails at element 8779; wider distal patch -> 8148; NODAL incompressibility -> 8682 at t 0.014 s; dt 0.5 ms -> COMPLETED (worst J 0.360, 0 inverted, bad volume 0), identical hold state at dt 0.25 ms (0.00 mm, 553.7 N). c10 5 kPa (sensitivity) also completes.",
+   "interpretation": {
+    "en": "The historical failure is a time-step-limited overshoot of a local snap at low excitation, not a defect of element 3447 and not load transfer. Recovered numerically with dt 0.5 ms (accepted run diag_v1_variants/V_a1.0_dt0.5ms); the hold state is a static equilibrium independent of dt. Both models use element-wise soft incompressibility in this ArtiSynth build.",
+    "zh": "该历史失败源于低激活时局部突跳被时间步长放大而越过反转，并非单元 3447 的缺陷，也不是载荷传递问题。将时间步减至 0.5 ms 后在数值上得到恢复（采用 diag_v1_variants/V_a1.0_dt0.5ms）；保持态是与时间步无关的静力平衡。该 ArtiSynth 版本中两个模型均使用单元级软不可压缩。"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E24",
+   "title": {
+    "en": "Coarse-mesh failure (h10) and mesh convergence",
+    "zh": "粗网格失败（h10）与网格收敛"
+   },
+   "source": "V1 load (a = 0.2 and a = 1.0, hold state) on meshes with interior hmax 10 / 6 / 4 / 3 mm and identical surface vertices",
+   "code": [
+    "scripts/20_fem_refined_mesh.sh",
+    "scripts/19_fem_element_diagnostics.py",
+    "scripts/21_fem_diag_analysis.py",
+    "configs/fem_runs/diag_mesh_h3.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_h10, vl, vl_h4, vl_h3",
+     "units": "tet meshes (m)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "mm, N"
+    },
+    {
+     "path": "results/fem_diag/vl_volume_mesh_h3.json",
+     "units": "mesh report"
+    }
+   ],
+   "command": "sbatch scripts/20_fem_refined_mesh.sh 3; sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_mesh_h3.txt",
+   "slurm": [
+    "1537557",
+    "1537600",
+    "1537602",
+    "1537604",
+    "1537612",
+    "1537613"
+   ],
+   "metric": "Classification of inverted elements (rest validity, mapping, local quality, deformation-induced); surface RMS on the common surface; tendon force / proximal reaction.",
+   "baseline": "h3 mesh (interior hmax 3 mm).",
+   "result": "h10: no invalid rest elements, no mapping errors (surface 0.0 mm; identical attachment point sets). First inversion t = 0.77 s (excitation 0.154) with 1-6 elements sharing interior node 1697 (the logged 149 is not reproduced; the count at abort is unstable). dt 0.5 ms still fails; local improvement moves the failure to node 1690 (250 mm away). Hold-state comparison vs h3: a = 0.2 h6 3.35 mm RMS, h4 1.49 mm; a = 1.0 h6 3.29 mm, h4 1.60 mm; tendon force within 1.6 %. M3 static (25 deg, a = 0.9): h6 vs h3 1.93 mm / 3.5 %, h4 vs h3 1.03 mm / 0.4 %.",
+   "interpretation": {
+    "en": "h10 fails by deformation-induced collapse around single interior nodes and is not a supported discretization. Forces converge at h6; surface shape needs h4 for about 1 mm agreement with h3 (V1 soft matrix: 1.5-1.6 mm, still above the 1 mm tolerance).",
+    "zh": "h10 因单个内部节点周围的变形诱导塌陷而失败，不是可接受的离散化。力在 h6 已收敛；表面形状需 h4 才能与 h3 相差约 1 mm（V1 软基质为 1.5–1.6 mm，仍高于 1 mm 容差）。"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E25",
+   "title": {
+    "en": "Deployed M3 trajectories: low-J window, contact artefacts and the homepage promotion gate",
+    "zh": "已部署 M3 轨迹：低 J 窗口、接触伪影与首页发布门槛"
+   },
+   "source": "M3 full-trace, opencap, static and cycle-pair variants (one change each) and controls; strict reader",
+   "code": [
+    "src/artisynth/mimdt/VLFemTrajDiag.java",
+    "scripts/19_fem_diag_runs.sh",
+    "scripts/21_fem_diag_analysis.py",
+    "scripts/21_fem_promotion_gate.py",
+    "configs/fem_runs/diag_m3.txt",
+    "configs/fem_runs/diag_cycle_pair.txt",
+    "configs/fem_runs/diag_h3_traj.txt",
+    "configs/fem_runs/diag_cycle_ref.txt",
+    "configs/fem_runs/diag_h3_retry.txt",
+    "configs/fem_runs/diag_full_pair_h4.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/traj_m3, traj_m3_retry",
+     "units": "node positions (m) per frame"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/promotion_gate.json",
+     "units": "J, mm, N"
+    },
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "J, mm, N"
+    }
+   ],
+   "command": "sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_m3.txt (and diag_cycle_pair, diag_h3_traj); python scripts/21_fem_promotion_gate.py",
+   "slurm": [
+    "1537601",
+    "1537814",
+    "1537613",
+    "1538088",
+    "1538295",
+    "1538411",
+    "1538420",
+    "1538087"
+   ],
+   "metric": "Integrator worst J with element/time, per-frame J / inverted / bad-volume fraction, penetration, contact and tendon forces; surface RMS vs parent; frame admissibility rule (both arms: J >= 0.2, 0 inverted, bad volume 0, penetration <= 2 mm, no integrator J < 0.15 within one frame).",
+   "baseline": "Parents traj_m3/M3_uci_full, M3_uci_cycle(_passive), traj_m3_retry/M3_opencap_passive_dt1ms, M3_st_k25_a0.0; unloaded controls.",
+   "result": "uci_full worst J 0.033 at element 8740 (two of its nodes tied to the rigid distal plate) reproduced in location and magnitude (0.032), but the re-run differs from the deployed run by up to 4.7 mm RMS in tau 11.6-13.7 s (re-run vs dt 1 ms: <= 1.1 mm). dt 1 ms: 0.034 (same element); local mesh improvement 0.068-0.107; NODAL and stiffer contact (2.5e-6 m/N) fail; h4: 0.33 (no step < 0.15); wider distal patch (model): 0.558. On h3 the passive cycle arm fails at element 18429 near the plate (also at dt 1 ms). Passive tendon force at 25 deg: 167.9 N with the rigid VI vs 13.6 N without VI; unloaded control 2.6 N. Opencap squat: up to 970 N and 965 N at the end (knee 0.1 deg) with VI vs <= 76 N without; VI penetration up to 4.87 mm, 4.28 mm in the last frame, 82/197 frames > 2 mm. Homepage pair: re-run reproduces it (<= 0.21 mm; frame 42 paired RMS 16.484 vs 16.487 mm); frame 42 admissible in both arms (active J_min 0.230, VI penetration 1.90 mm, contact 482 N, tendon 602 N; passive J_min 0.868, 1.36 mm); inadmissible frames 20-22 (J < 0.2 at 8740) and 103-104 (penetration 2.1-2.2 mm). Paired RMS at frame 42: 16.487 mm (h6), 16.618 mm (h4, both arms rerun), max change over frames 0.95 mm; dt 1 ms change at frame 42 <= 0.06 mm per arm. Contact sliding (uci_cycle, VI): near-surface path median 20.8 mm vs force-bearing slip 10.5 mm.",
+   "interpretation": {
+    "en": "The 0.035 det F on the full trace is a strain concentration at the rigid distal-plate edge (a boundary-condition singularity): not a time-step effect, removed by h4 on this trajectory but not convergent under refinement (h3 passive fails near the plate); a distributed attachment is needed. Passive forces with the rigid VI are VI-contact forces, and the opencap squat ends wedged against the VI, so the opencap clip is not a passive-mechanics result. The homepage pair is reproducible, frame 42 passes the declared quality rule, and the paired activation effect changes by <= 1 mm under refinement; per-arm absolute shapes change up to 4.6 mm (h6 -> h4).",
+    "zh": "全程轨迹中 0.035 的 det F 是刚性远端板边缘的应变集中（边界条件奇异性）：与时间步无关；该轨迹在 h4 网格下消失，但加密后并不收敛（h3 被动臂在板附近失败），需要分布式附着。含刚性 VI 时的被动力实为 VI 接触力，OpenCap 深蹲结束时 VL 卡在 VI 上，因此该片段不能作为被动力学结果。首页配对结果可复现，第 42 帧满足预先声明的质量判据，配对激活效应在加密下变化 ≤ 1 mm；单臂绝对形状从 h6 到 h4 最多变化 4.6 mm。"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E26",
+   "title": {
+    "en": "Run integrity and sampling audit",
+    "zh": "运行完整性与采样审计"
+   },
+   "source": "All E17-E20 run outputs; published clip scalars; analysis scripts",
+   "code": [
+    "src/mimdt/fem_runs.py",
+    "tests/test_fem_runs.py",
+    "tests/test_fem_diag.py",
+    "scripts/18_fem_trajectory_analysis.py",
+    "scripts/18b_fem_convergence.py",
+    "scripts/08g_fem_trajectory_runs.sh",
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "scripts/21_fem_extrema_audit.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/*",
+     "units": "run logs, CSV, float32 payloads"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/extrema_audit.json",
+     "units": "N, J, s"
+    },
+    {
+     "path": "results/fem_diag/reanalysis/",
+     "units": "corrected analysis summaries"
+    }
+   ],
+   "command": "python scripts/21_fem_extrema_audit.py; pytest tests/test_fem_runs.py tests/test_fem_diag.py; sbatch scripts/21_fem_reanalysis_job.sh",
+   "slurm": [
+    "1538087"
+   ],
+   "metric": "Strict acceptance of run outputs (terminal marker, row/frame counts, contiguity, finiteness, monotone time, no inversion, payload size and byte order); extrema at their actual sampling resolution.",
+   "baseline": "Previously published ranges (E17).",
+   "result": "E17 'tendon force 135-641 N' (active cycle) was the range over every 5th recorded frame (22 of 110); all 110 recorded frames (as in the clip) give 101.4-640.7 N (passive 83.5-223.6 vs 103.2-213.3 N; opencap 70.1-970.4 vs 83.1-954.9 N). Same runs, same windows. Tendon force is not logged per integrator step. Strict reader accepts every run marked COMPLETED in the existing indices and rejects every FAILED one; legacy logs carry repeated identical COMPLETED lines (flagged). Static contact runs close equilibrium with R + T - C (<= 0.3 N residual), never with R + T + C. E20 convergence numbers are unchanged under the strict reader. Contact sliding is now reported as near-surface tangential path vs force-bearing slip over consecutive frames; E19's 'slip median 17 mm' was a near-surface path on sampled frames.",
+   "interpretation": {
+    "en": "Reported numbers now state their sampling (integrator step, recorded frame, sampled geometry, clip). Analysis no longer trims CSV/payloads to a common length; failed runs are read only by a labelled forensic prefix reader.",
+    "zh": "报告数值现均注明采样分辨率（积分步、记录帧、抽样几何、网页片段）。分析不再将 CSV/二进制截断到共同长度；失败运行只通过带标注的取证前缀读取器读取。"
+   }
+  }
+ ]
+}

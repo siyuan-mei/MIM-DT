@@ -1,7 +1,7 @@
 // English dictionary (default). Keys are stable identifiers; values may contain {placeholders}.
 export const en: Record<string, string> = {
   // navigation / header
-  'nav.demo': 'Interactive Demo', 'nav.method': 'Method', 'nav.engineering': 'Engineering', 'nav.results': 'Results',
+  'nav.rep': 'Report', 'nav.demo3d': 'Interactive Demo', 'nav.code': 'Code', 'nav.demo': 'Interactive Demo', 'nav.method': 'Method', 'nav.engineering': 'Engineering', 'nav.results': 'Results',
   'nav.planning': 'Project Management', 'nav.report': 'Technical Report', 'nav.github': 'GitHub', 'nav.lang': 'Language',
   'hdr.title': 'Multimodal Individualized Muscle Digital Twin',
   'hdr.subtitle': 'Connecting MRI-derived individual anatomy, video-derived skeletal motion, surface-EMG muscle activation and finite-element muscle mechanics in one inspectable model.',
@@ -72,7 +72,7 @@ export const en: Record<string, string> = {
   'lab.inside': 'Vertices inside the femur', 'lab.runtime': 'Runtime', 'lab.force': 'Tendon (spring) force', 'lab.detf': 'min det F (element quality under deformation)',
   'lab.static': 'Quasi-static check (max node speed)', 'lab.run': 'Simulation run', 'lab.notcomputed': 'not computed — no extrapolation',
   'lab.diff.meaning': 'Model disagreement, not error against in-vivo truth (no dynamic ground truth exists).', 'lab.rms': 'RMS |A − B|', 'lab.p95': '95th percentile',
-  'lab.geometry': 'Geometry', 'lab.geometry.v': 'MRI-derived simulation surface, 1,502 vertices / 10,855 tetrahedra', 'lab.failed': 'Failed FEM runs (reported, not hidden): {f}',
+  'lab.geometry': 'Geometry', 'lab.geometry.v': 'MRI-derived simulation surface, 1,502 vertices / 10,855 tetrahedra', 'lab.failed.h': 'Historical failed FEM runs of the V1 grid (kept on record) and their V4 investigation:', 'lab.failed.out': 'Outcome:', 'lab.failed.next': 'Next:', 'lab.failed': 'Failed FEM runs (reported, not hidden): {f}',
   'lab.explain': 'Skeletal animation moves bones rigidly. Model A deforms the muscle from the skeleton alone and keeps its volume exactly. Model B solves a near-incompressible, activation-driven finite-element problem offline. A future neural surrogate would be trained on such FEM states to run in real time — none is used here.',
   // method
   'method.title': 'Method', 'method.lede': 'Every arrow is a file written by one stage and read by the next; colours show whether a quantity is observed, inferred or simulated.',

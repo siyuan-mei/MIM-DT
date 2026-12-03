@@ -128,7 +128,8 @@ def plan():
     while cur:
         cp2.append(cur); deps = next(w[2] for w in wps if w[0] == cur); cur = max(deps, key=lambda d: endw[d]) if deps else None
     fte = POC["team_fte"]; weeks = 12
-    core_h = POC["fem_states"] * m["fem_s_per_activation_state_8cores"] * POC["multi_muscle_cost_factor"] * 8 / 3600
+    # subjects(2) x arms(2) x trials(10) trajectories, measured single-VL cost x assumed multi-muscle factor (planning assumption)
+    core_h = POC["fem_trajectories"] * POC["fem_s_per_trajectory_4threads"] * POC["multi_muscle_cost_factor"] * 4 / 3600
     R_ = A["rates_EUR"]
     pw = {k: v * weeks for k, v in fte.items()}
     pers = [sum(pw.values()) / 4.33 * R_["researcher_FTE_month"][i] for i in range(3)]
@@ -136,7 +137,7 @@ def plan():
     ann = [40 * R_["annotator_hour"][i] + 16 * R_["expert_hour"][i] for i in range(3)]
     comp = [core_h * R_["cpu_core_hour"][i] + 20 * R_["gpu_hour"][i] for i in range(3)]
     out["poc"] = {"weeks": weeks, "wps": wps, "critical_path": list(reversed(cp2)), "person_weeks": pw, "person_weeks_total": sum(pw.values()),
-                  "compute": {"cpu_core_h_fem_states": core_h, "gpu_h_segmentation_and_optional_tests": 20, "storage_TB": 0.5},
+                  "compute": {"cpu_core_h_fem_states": core_h, "fem_basis": "2 subjects x 2 arms x 10 trials x 491 s (measured, 4 threads, single VL, E17) x 10 (assumed multi-muscle factor)", "gpu_h_segmentation_and_optional_tests": 20, "storage_TB": 0.5},
                   "budget_EUR": {b: {"personnel_internal": pers[i], "pilot_acquisition_direct": acq[i], "annotation_expert_direct": ann[i], "compute_direct": comp[i],
                                      "contingency_15pct": 0.15 * (pers[i] + acq[i] + ann[i] + comp[i]), "total": 1.15 * (pers[i] + acq[i] + ann[i] + comp[i])}
                                  for i, b in enumerate(["low", "expected", "high"])},
@@ -144,19 +145,21 @@ def plan():
     return out
 
 
-POC = {  # 12-week PoC anchored to the CURRENT implementation (V1 work is not rescheduled)
-    "team_fte": {"Medical imaging & ML researcher": 1.0, "Biomechanics / FEM specialist": 1.0, "Scientific software engineer": 0.5,
-                 "Frontend / visualization": 0.2, "Anatomical / clinical expert": 0.1, "Acquisition & annotation staff": 0.3},
-    "wps": [  # id, name, deps, start_w (1-based), end_w, deliverable, acceptance test, external dependency
-        ("P0", "Protocol, ethics submission, lab booking", [], 1, 2, "acquisition protocol + ethics application", "submitted; approval timeline known", "ethics board (may exceed 12 weeks)"),
-        ("P1", "Tendon / aponeurosis labels + QA on the UM case", [], 1, 3, "semi-automatic quadriceps tendon + VL aponeurosis meshes", "quadriceps tendon Dice ≥ 0.75 vs expert on held-out slices", "expert 8 h"),
-        ("P2", "Multi-muscle FEM (VL+VI+RF) with aponeuroses and sliding contact", ["P1"], 3, 6, "converged FEM states incl. a = 1.0", "a = 1.0 converges; |ΔV/V| < 1 %; 0 inverted elements; penetration < 0.5 mm", "—"),
-        ("P3", "Knee model with axial rotation + EMG-driven force pipeline on a public dataset with EMG and joint moments", [], 3, 7, "calibrated EMG→force on public data", "knee moment RMS error < 20 % of peak on held-out trials", "public dataset access"),
-        ("P4", "Pilot acquisition (1–2 subjects), only if approved", ["P0"], 6, 8, "same-session MRI, video+mocap, sEMG+MVC, ultrasound, dynamometer", "all streams on one trigger; clock offset < 2 ms", "ethics approval, MRI + lab slots"),
-        ("P5", "Same-subject integration and validation", ["P2", "P3", "P4"], 8, 11, "subject-specific twin + validation report", "video-IK knee RMSE vs mocap reported; FEM VL thickness vs ultrasound within inter-session variability", "P4 data (else public multimodal data, labelled)"),
-        ("P6", "FEM state generation + reduced-order baseline", ["P2"], 7, 10, "≈2,000 states (Slurm arrays), PCA reduced-order model", "held-out state surface error < 2 mm", "—"),
-        ("P7", "Web demo v2, laptop performance measurement, report", ["P5", "P6"], 11, 12, "deployed demo + final report", "≥ 30 fps measured on an integrated-GPU laptop; all claims traceable", "laptop for testing")],
-    "fem_states": 2000, "multi_muscle_cost_factor": 10,
+POC = {  # V4: 12-week PoC revised against the CURRENT implementation (single-VL contact FEM, trajectory runs, web release exist)
+    "team_fte": {"Medical imaging & ML researcher": 1.0, "Biomechanics / FEM specialist": 1.0, "Scientific software engineer": 0.4,
+                 "Frontend / visualization": 0.1, "Anatomical / clinical expert": 0.15, "Acquisition & annotation staff": 0.3},
+    "wps": [  # id, name, deps, start_w (1-based), end_w, deliverable, acceptance test, external dependency / go-no-go
+        ("P0", "Protocol, ethics submission, lab and MRI booking", [], 1, 2, "acquisition protocol + ethics application", "submitted; approval date known by week 2 (go/no-go for P4)", "ethics board (may exceed 12 weeks)"),
+        ("P1", "Insertions, tendon and aponeurosis labels on the existing MRI case", [], 1, 3, "expert-marked VL insertions; quadriceps tendon + VL aponeurosis meshes", "agreement with the expert ≥ measured inter-rater agreement on the same slices", "expert 8–12 h"),
+        ("P2", "Coupled VL–VI(–RF) FEM from the existing single-VL contact model (M3)", ["P1"], 3, 6, "full UCI trial solved for both arms (a(t) and a = 0)", "complete trace, no inverted element, worst-J and contact gates of the V4 investigation; dt/mesh refinement differences < 10 % of the paired effect", "—"),
+        ("P3", "EMG-to-activation calibration on public data with EMG, MVC and joint moments", [], 3, 7, "calibrated excitation–activation–force chain", "held-out-trial knee moment error reported against the dataset's own inverse-dynamics moments", "public dataset access"),
+        ("P4", "Pilot acquisition (1–2 subjects), only if approved", ["P0"], 6, 8, "same-session MRI, calibrated video, VL+VM sEMG with MVC, ultrasound, dynamometer", "all streams on one trigger; measured clock offset and its uncertainty reported", "ethics approval, MRI and lab slots"),
+        ("P5", "Same-subject integration and validation", ["P2", "P3", "P4"], 8, 11, "subject-specific twin + validation report", "rigid, activation-off and activated predictions vs blinded ultrasound VL thickness/CSA in a registered plane, against test–retest repeatability", "P4 data (else public multimodal data, labelled)"),
+        ("P6", "Trajectory state store + reduced baseline inside the covered (q, a) domain", ["P2"], 7, 10, "solved trajectories for all pilot trials; PCA/lookup baseline", "held-out-trajectory surface error below the mesh-refinement difference", "—"),
+        ("P7", "Release, QA and report update", ["P5", "P6"], 11, 12, "versioned release + technical report", "deployed SHA verified; every reported number linked to a run ID; performance re-measured with the V4 protocol", "—")],
+    # compute: per-trajectory FEM measured in V3 (E17: 491 s for the 15.3 s full UCI trial on 4 solver threads, single VL)
+    "fem_trajectories": 2 * 2 * 10, "fem_s_per_trajectory_4threads": 491.0, "multi_muscle_cost_factor": 10,
+    "fem_states": 0,
 }
 
 

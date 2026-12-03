@@ -1,0 +1,29 @@
+/* Figure 2 (method) — shared by homepage and report. Two layouts; CSS picks the one that fits. */
+.mfig-narrow { display: none; }
+@media (max-width: 700px) { .mfig-wide { display: none; } .mfig-narrow { display: block; } }
+.mfig { width: 100%; height: auto; display: block; font-family: inherit; }
+.mfig text { fill: #26282b; font-size: 12px; }
+.mfig .m-t { font-weight: 600; font-size: 12.5px; }
+.mfig .m-l { fill: #4a4d52; font-size: 11.5px; }
+.mfig .m-lane { fill: #f7f7f5; stroke: #e2e0db; }
+.mfig .m-lane-prop { fill: #fff; stroke: #b9b5ac; stroke-dasharray: 5 4; }
+.mfig .m-lane-t { fill: #6b6e73; font-size: 10.5px; letter-spacing: .06em; font-weight: 600; }
+.mfig .m-n rect { fill: #fff; stroke: #9c9a94; stroke-width: 1; }
+.mfig .m-obs rect { stroke: #2f6db5; }
+.mfig .m-inf rect { stroke: #7a4ea0; }
+.mfig .m-ref rect { stroke: #8a857c; stroke-dasharray: 4 3; }
+.mfig .m-val rect { stroke: #2e7d4f; stroke-dasharray: 4 3; }
+.mfig .m-sim rect { stroke: #b5483f; stroke-width: 1.6; }
+.mfig .m-sw rect { stroke: #b5483f; }
+.mfig .m-out rect { stroke: #26282b; }
+.mfig .m-ext rect { stroke: #8a857c; stroke-dasharray: 2 3; }
+.mfig .m-prop rect { stroke: #8a857c; stroke-dasharray: 5 4; fill: #fbfbfa; }
+.mfig .m-prop text { fill: #6b6e73; }
+.mfig .m-e { fill: none; stroke: #77746e; stroke-width: 1.3; }
+.mfig .m-e-eval { stroke-dasharray: 4 3; stroke: #2e7d4f; }
+.mfig .m-e-ext { stroke-dasharray: 2 3; }
+.mfig .m-ahp { fill: #77746e; }
+.mfig .m-el { fill: #6b6e73; font-size: 10.5px; font-style: italic; }
+.mfig .m-sp-q { fill: none; stroke: #4a4d52; stroke-width: 1.4; }
+.mfig .m-sp-a { fill: none; stroke: #b5483f; stroke-width: 1.6; }
+.mfig-n text { font-size: 12.5px; }

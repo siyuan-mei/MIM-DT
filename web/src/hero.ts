@@ -21,14 +21,17 @@ const BONE_BODY: Record<string, string> = { pelvis: 'pelvis', femur: 'femur_r', 
 const VL_RED = 0xc8473d;
 
 export class Hero {
-  main!: Viewer; inset!: Viewer; meta: any; index!: { default: string; clips: ClipMeta[] };
+  main!: Viewer; inset: Viewer | null = null; meta: any; index!: { default: string; clips: ClipMeta[] };
   clips: Record<string, Clip> = {}; frames: Record<string, Int16Array> = {}; cur!: Clip;
   V0!: Float32Array; F!: Uint32Array; femRef = new THREE.Matrix4(); femRefInv = new THREE.Matrix4();
   bones: { mesh: THREE.Mesh; base: THREE.Matrix4; body: string }[] = []; context: { mesh: THREE.Mesh; base: THREE.Matrix4; sid: string }[] = [];
-  vl!: THREE.Mesh; vlInset!: THREE.Mesh; ghost!: THREE.Mesh; patInset: THREE.Mesh | null = null; femInset: THREE.Mesh | null = null;
+  vl!: THREE.Mesh; vlInset: THREE.Mesh | null = null; ghost!: THREE.Mesh; patInset: THREE.Mesh | null = null; femInset: THREE.Mesh | null = null;
   frame = 0; playing = false; speed = 1; colorMode: 'anatomy' | 'disp' = 'anatomy'; ghostOn = false; contextOn = false; insetOn = typeof matchMedia === 'function' ? !matchMedia('(max-width: 640px)').matches : true;
   private last = 0; private acc = 0; private charts: LineChart[] = []; private ui: Record<string, HTMLElement> = {};
   ready: Promise<void>; private resolveReady!: () => void;
+  private clipReq = 0; private insetLoading: Promise<void> | null = null; private contextLoading: Promise<void> | null = null;
+  /** V4 perf: per-mesh local bounds (computed once) so reframe() does not re-pose the scene */
+  private vlBoundsCache: Record<string, THREE.Box3[]> = {};
 
   constructor(readonly root: HTMLElement) { this.ready = new Promise((r) => (this.resolveReady = r)); }
 
@@ -44,26 +47,50 @@ export class Hero {
     this.ui.vp = vp; this.ui.insetBox = inset; inset.hidden = !this.insetOn; this.ui.insetLbl.hidden = !this.insetOn;
     vp.addEventListener('keydown', (e) => this.key(e as KeyboardEvent));
     this.main = new Viewer(main, { maxDpr: 1.5, background: 0xf7f6f3 });
-    this.inset = new Viewer(inset, { maxDpr: 1.5, background: 0xeeece7 });
-    this.main.camera.fov = 30; this.inset.camera.fov = 28;
-    [this.meta, this.index] = await Promise.all([getJSON('anatomy/anatomy.json'), getJSON('clips/index.json')]);
-    const surf = await getJSON('deformation/vl_surface.json');
+    this.main.camera.fov = 30;
+    const qs = new URLSearchParams(location.search);
+    const [meta, index, surf, g] = await Promise.all([getJSON('anatomy/anatomy.json'), getJSON<any>('clips/index.json'), getJSON<any>('deformation/vl_surface.json'),
+      this.main.loadGLB(DATA + 'anatomy/bones_hero.glb')]);          // compact bones-only mesh (identical vertices); tissues load on demand
+    this.meta = meta; this.index = index;
     this.V0 = new Float32Array(surf.V0_femur_frame.flat()); this.F = new Uint32Array(surf.F.flat());
     const f = surf.femur_ref_pose; this.femRef = m4([...f[0], ...f[1], ...f[2]]); this.femRefInv = this.femRef.clone().invert();
-    const [g, lab] = await Promise.all([this.main.loadGLB(DATA + this.meta.glb.reference), this.inset.loadGLB(DATA + 'deformation/lab_bones.glb')]);
-    this.prepareLimb(g); this.prepareInset(lab); this.makeVL();
+    this.prepareLimb(g); this.makeVL();
     this.buildBar(); onLang(() => this.renderText());
-    await this.setClip(this.index.default, true);
+    const start = this.index.clips.some((c) => c.id === qs.get('clip')) ? qs.get('clip')! : this.index.default;
+    await this.setClip(start, true);
+    if (qs.has('frame')) this.setFrame(+qs.get('frame')!);
+    if (this.insetOn) await this.ensureInset();
     this.resolveReady();
   }
 
-  private prepareLimb(g: THREE.Object3D) {
+  /** femur-fixed close-up: its own small renderer, created only when shown (hidden by default on phones) */
+  ensureInset(): Promise<void> {
+    if (!this.insetLoading) this.insetLoading = (async () => {
+      this.inset = new Viewer(this.ui.insetBox, { maxDpr: 1.5, background: 0xeeece7 }); this.inset.camera.fov = 28;
+      const lab = await this.inset.loadGLB(DATA + 'deformation/lab_bones.glb'); this.prepareInset(lab);
+      this.vlInset = new THREE.Mesh(this.vl.geometry, this.vl.material); this.vlInset.matrixAutoUpdate = false; this.inset.root.add(this.vlInset);   // shares the drawn geometry
+      const gi = new THREE.Mesh(this.ghost.geometry, this.ghost.material); gi.matrixAutoUpdate = false; gi.visible = false; this.inset.root.add(gi); this.ghost.userData.inset = gi;
+      this.frameInset(); this.apply();
+    })();
+    return this.insetLoading;
+  }
+
+  /** other tissues (rigid, follow one body) come from the full reference GLB, fetched only when switched on */
+  ensureContext(): Promise<void> {
+    if (!this.contextLoading) this.contextLoading = (async () => {
+      const g = await this.main.loadGLB(DATA + this.meta.glb.reference); this.prepareLimb(g, true); this.apply();
+    })();
+    return this.contextLoading;
+  }
+
+  private prepareLimb(g: THREE.Object3D, contextOnly = false) {
     g.updateMatrixWorld(true);
     const info: Record<string, any> = {}; for (const s of this.meta.structures) info[s.id] = s;
     const meshes: THREE.Mesh[] = []; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh); });
     for (const m of meshes) {
       let id = ''; for (let o: THREE.Object3D | null = m; o && o !== g; o = o.parent) { const n = o.name.replace(/_\d+$/, ''); if (info[n]) { id = n; break; } }
       if (id === 'vastus_lateralis') { m.parent?.remove(m); continue; }       // the VL is drawn from solver frames instead
+      if (contextOnly && BONE_BODY[id]) { m.parent?.remove(m); continue; }  // bones already come from bones_hero.glb
       const M = m.matrixWorld.clone(); this.main.root.add(m); m.matrixAutoUpdate = false; m.matrix.copy(M);
       const tissue = info[id]?.tissue ?? 'other'; m.userData.sid = id;
       if (BONE_BODY[id]) {
@@ -72,7 +99,7 @@ export class Hero {
         m.material = new THREE.MeshStandardMaterial({ color: new THREE.Color(info[id]?.color ?? '#b88'), roughness: 0.65, transparent: true, opacity: 0.35, depthWrite: false });
         m.visible = false; m.userData.tissue = tissue; this.context.push({ mesh: m, base: M, sid: id });
       }
-      m.geometry.computeVertexNormals();
+      m.geometry.computeVertexNormals(); m.geometry.computeBoundingBox();
     }
     for (const c of [...g.children]) if (!(c as THREE.Mesh).isMesh) g.remove(c);
   }
@@ -84,7 +111,7 @@ export class Hero {
       if (/patella/.test(o.name) || /patella/.test(o.parent?.name ?? '')) this.patInset = m; else this.femInset = m;
     });
     lab.updateMatrixWorld(true);
-    for (const m of [this.femInset, this.patInset]) if (m) { const M = m.matrixWorld.clone(); this.inset.root.add(m); m.matrixAutoUpdate = false; m.matrix.copy(M); m.userData.base = M; }
+    for (const m of [this.femInset, this.patInset]) if (m) { const M = m.matrixWorld.clone(); this.inset!.root.add(m); m.matrixAutoUpdate = false; m.matrix.copy(M); m.userData.base = M; }
   }
 
   private makeVL() {
@@ -93,21 +120,21 @@ export class Hero {
     const geo = mk();
     const mat = new THREE.MeshStandardMaterial({ color: VL_RED, roughness: 0.5 });
     this.vl = new THREE.Mesh(geo, mat); this.vl.matrixAutoUpdate = false; this.vl.userData.sid = 'vastus_lateralis'; this.main.root.add(this.vl);
-    this.vlInset = new THREE.Mesh(geo, mat); this.vlInset.matrixAutoUpdate = false; this.inset.root.add(this.vlInset);   // shares the drawn geometry
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(this.V0.slice(), 3)); gg.setIndex(new THREE.BufferAttribute(this.F, 1));
     this.ghost = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: 0x2f6db5, wireframe: true, transparent: true, opacity: 0.25 }));
     this.ghost.matrixAutoUpdate = false; this.ghost.visible = false; this.main.root.add(this.ghost);
-    const gi = new THREE.Mesh(gg, this.ghost.material); gi.matrixAutoUpdate = false; gi.visible = false; this.inset.root.add(gi); this.ghost.userData.inset = gi;
   }
 
   // ------------------------------------------------------------------ clips
   async setClip(id: string, reframe = false) {
     const meta = this.index.clips.find((c) => c.id === id); if (!meta) throw new Error(`unknown clip ${id}`);
+    const req = ++this.clipReq;                     // rapid switching: only the latest request may change what is drawn
     if (!this.clips[id]) {
       const c = await getJSON<Clip>(meta.file); const buf = await getBin(c.vl.bin);
       const q = new Int16Array(buf); if (q.length !== c.vl.n_frames * this.V0.length) throw new Error(`clip ${id}: ${q.length} values, expected ${c.vl.n_frames * this.V0.length}`);
       this.clips[id] = c; this.frames[id] = q;
     }
+    if (req !== this.clipReq) return;
     const prevAction = this.cur?.action; const tm = this.cur ? this.cur.time[this.frame] : 0;
     this.cur = this.clips[id];
     // same action (active <-> passive control): keep time and camera; new action: reframe
@@ -141,9 +168,9 @@ export class Hero {
     const Df = this.delta('femur_r', i);
     this.vl.matrix.multiplyMatrices(Df, this.femRef); this.vl.matrixWorldNeedsUpdate = true;     // bone transform applied once
     this.ghost.matrix.copy(this.vl.matrix); this.ghost.matrixWorldNeedsUpdate = true; this.ghost.visible = this.ghostOn;
-    const gi = this.ghost.userData.inset as THREE.Mesh; gi.visible = this.ghostOn;
+    const gi = this.ghost.userData.inset as THREE.Mesh | undefined; if (gi) gi.visible = this.ghostOn;
     // inset (femur frame): VL identity, patella = femRef^-1 Δf^-1 Δp femRef
-    this.vlInset.matrix.identity(); this.vlInset.matrixWorldNeedsUpdate = true;
+    if (this.vlInset) { this.vlInset.matrix.identity(); this.vlInset.matrixWorldNeedsUpdate = true; }
     if (this.patInset) {
       const P = new THREE.Matrix4().multiplyMatrices(this.femRefInv, Df.clone().invert()).multiply(this.delta('patella_r', i)).multiply(this.femRef);
       this.patInset.matrix.multiplyMatrices(P, this.patInset.userData.base); this.patInset.matrixWorldNeedsUpdate = true;
@@ -152,7 +179,7 @@ export class Hero {
     (this.ui.scrub as HTMLInputElement).value = String(i);
     this.ui.readout.textContent = `${t('hm.t', { t: fmt(this.cur.time[i], 2) })} · ${t('hm.knee', { k: fmt(this.cur.knee_deg[i], 1) })}` +
       (this.cur.activation ? ` · a = ${fmt(this.cur.activation[i], 2)}` : ` · a = 0 (${t('hm.passive.short')})`);
-    this.main.invalidate(); this.inset.invalidate();
+    this.main.invalidate(); this.inset?.invalidate();
   }
 
   private colorize(P: Float32Array) {
@@ -169,15 +196,25 @@ export class Hero {
 
   /** fixed camera per action: union of drawn geometry over the clip (sampled); inset framed on the VL in the femur frame */
   private reframe() {
-    const box = new THREE.Box3(); const n = this.cur.time.length; const keep = this.frame;
+    // V4: bounds without re-posing the scene (was 8 full apply() passes): posed local bounding boxes of the bones and the
+    // decoded VL frame bounds, at 8 samples of the clip. Conservative (box of a transformed box), camera only.
+    const box = new THREE.Box3(); const n = this.cur.time.length; const tmp = new THREE.Box3(); const M = new THREE.Matrix4();
     for (let k = 0; k < 8; k++) {
-      this.frame = Math.round((k / 7) * (n - 1)); this.apply(); this.main.root.updateMatrixWorld(true);
-      for (const b of this.bones) if (!/pelvis/.test(b.mesh.userData.sid)) box.expandByObject(b.mesh);
-      box.expandByObject(this.vl);
+      const i = Math.round((k / 7) * (n - 1));
+      for (const b of this.bones) if (!/pelvis/.test(b.mesh.userData.sid)) { tmp.copy(b.mesh.geometry.boundingBox!).applyMatrix4(M.multiplyMatrices(this.delta(b.body, i), b.base)); box.union(tmp); }
+      box.union(tmp.copy(this.vlBounds(i)).applyMatrix4(M.multiplyMatrices(this.delta('femur_r', i), this.femRef)));
     }
-    this.frame = keep;
     // lateral views (ground z = right = lateral for the right limb; OpenSim femur frame z = lateral): the knee moves in the image plane
     this.main.frameBox(box, new THREE.Vector3(0.18, 0.1, 1), 1.06, this.insetOn ? 0.66 : 1);
+    this.frameInset();
+  }
+  private vlBounds(i: number) {
+    const id = this.cur.id; const c = (this.vlBoundsCache[id] ??= []);
+    if (!c[i]) { const P = this.vlFrame(i); const b = new THREE.Box3(); const v = new THREE.Vector3(); for (let k = 0; k < P.length; k += 3) b.expandByPoint(v.set(P[k], P[k + 1], P[k + 2])); c[i] = b; }
+    return c[i];
+  }
+  private frameInset() {
+    if (!this.inset || !this.vlInset) return;
     const ib = new THREE.Box3(); this.inset.root.updateMatrixWorld(true); ib.expandByObject(this.vlInset);
     if (this.patInset) ib.expandByObject(this.patInset);
     this.inset.frameBox(ib, new THREE.Vector3(0.3, 0.05, 1));
@@ -211,10 +248,10 @@ export class Hero {
     const sel = el('select', { 'data-opt': 'color', onchange: (e: Event) => { this.colorMode = (e.target as HTMLSelectElement).value as any; this.apply(); } },
       el('option', { value: 'anatomy', selected: this.colorMode === 'anatomy' }, t('hm.color.anatomy')), el('option', { value: 'disp', selected: this.colorMode === 'disp' }, t('hm.color.disp')));
     this.ui.more.replaceChildren(el('summary', {}, t('hm.more')), el('div', { class: 'hero-opts' },
-      chk('ghost', this.ghostOn, (x) => (this.ghostOn = x)), chk('context', this.contextOn, (x) => (this.contextOn = x)),
-      chk('inset', this.insetOn, (x) => { this.insetOn = x; this.ui.insetBox.hidden = !x; this.ui.insetLbl.hidden = !x; this.inset.resize(); this.reframe(); }),
+      chk('ghost', this.ghostOn, (x) => (this.ghostOn = x)), chk('context', this.contextOn, (x) => { this.contextOn = x; if (x) this.ensureContext(); }),
+      chk('inset', this.insetOn, (x) => { this.insetOn = x; this.ui.insetBox.hidden = !x; this.ui.insetLbl.hidden = !x; if (x) this.ensureInset().then(() => { this.inset!.resize(); this.reframe(); }); else this.reframe(); }),
       el('label', {}, t('hm.color'), ' ', sel),
-      el('button', { type: 'button', class: 'btn', onclick: () => { this.main.resetCamera(); this.inset.resetCamera(); } }, t('hm.reset'))));
+      el('button', { type: 'button', class: 'btn', onclick: () => { this.main.resetCamera(); this.inset?.resetCamera(); } }, t('hm.reset'))));
   }
 
   private buildStrip() {
@@ -275,6 +312,6 @@ export class Hero {
   }
   femurWorld() { return this.delta('femur_r', this.frame).multiply(this.femRef).toArray(); }
   /** synchronous render of the current frame (video capture with an identical camera) */
-  renderNow() { this.main.renderer.render(this.main.scene, this.main.camera); this.inset.renderer.render(this.inset.scene, this.inset.camera); }
+  renderNow() { this.main.renderer.render(this.main.scene, this.main.camera); this.inset?.renderer.render(this.inset.scene, this.inset.camera); }
 }
 const VL_RED_CSS = '#c8473d';

@@ -1,0 +1,118 @@
+{
+ "caps": {
+  "vl_h10": {
+   "n_caps_3_surface_nodes": 3040,
+   "cap_height_mm_min": 0.7796780103141038,
+   "cap_height_mm_p05": 2.3776797372491263,
+   "n_caps_h_lt_1mm": 2,
+   "n_caps_h_lt_0.5mm": 0
+  },
+  "vl": {
+   "n_caps_3_surface_nodes": 3072,
+   "cap_height_mm_min": 0.5881702336292137,
+   "cap_height_mm_p05": 2.57977520265092,
+   "n_caps_h_lt_1mm": 6,
+   "n_caps_h_lt_0.5mm": 0,
+   "elem_3447_cap_height_mm": 3.5962357242657843
+  },
+  "vl_h4": {
+   "n_caps_3_surface_nodes": 3022,
+   "cap_height_mm_min": 1.0129758882472844,
+   "cap_height_mm_p05": 3.210020370292152,
+   "n_caps_h_lt_1mm": 0,
+   "n_caps_h_lt_0.5mm": 0
+  }
+ },
+ "variants": {
+  "mesh_s2539": {
+   "change": "local mesh improvement (interior nodes only)",
+   "source_mesh": "vl",
+   "seed_nodes": [
+    2539
+   ],
+   "relocated_nodes": 5,
+   "max_node_move_mm": 1.3390939093537606,
+   "surface_nodes_moved_mm": 0.0,
+   "connectivity_changed": false,
+   "min_quality_region_before": 0.3749645628824635,
+   "min_quality_region_after": 0.4158597338180617,
+   "sweeps": [
+    0.41576572102195464,
+    0.4158310611516892,
+    0.41585226370198375,
+    0.4158597338180617,
+    0.4158597338180617,
+    0.4158597338180617
+   ],
+   "fibre_prior": "recomputed (Laplace, same construction)",
+   "fibre_change_deg_max": 7.440822401842567,
+   "elem_3447": {
+    "cap_height_mm_before": 3.5962357242657843,
+    "cap_height_mm_after": 3.8408675017474994,
+    "quality_before": 0.48904073073734894,
+    "quality_after": 0.4912765160208013
+   }
+  },
+  "mesh_h10_s1697_1779": {
+   "change": "local mesh improvement (interior nodes only)",
+   "source_mesh": "vl_h10",
+   "seed_nodes": [
+    1697,
+    1779
+   ],
+   "relocated_nodes": 10,
+   "max_node_move_mm": 4.184178515917442,
+   "surface_nodes_moved_mm": 0.0,
+   "connectivity_changed": false,
+   "min_quality_region_before": 0.3312297047940409,
+   "min_quality_region_after": 0.4030375847479212,
+   "sweeps": [
+    0.38898252138032186,
+    0.3949848163089342,
+    0.3989157866291738,
+    0.40120461230019644,
+    0.40235961502010187,
+    0.4030375847479212
+   ],
+   "fibre_prior": "recomputed (Laplace, same construction)",
+   "fibre_change_deg_max": 25.997255448482004
+  },
+  "mesh_s8740": {
+   "change": "local mesh improvement (interior nodes only)",
+   "source_mesh": "vl",
+   "seed_nodes": [
+    465,
+    2513,
+    464,
+    376
+   ],
+   "relocated_nodes": 23,
+   "max_node_move_mm": 4.27180738313421,
+   "surface_nodes_moved_mm": 0.0,
+   "connectivity_changed": false,
+   "min_quality_region_before": 0.16565333906252755,
+   "min_quality_region_after": 0.16709788048026372,
+   "sweeps": [
+    0.167097880457483,
+    0.1670978804686093,
+    0.16709788048026372,
+    0.16709788048026372,
+    0.16709788048026372,
+    0.16709788048026372
+   ],
+   "fibre_prior": "recomputed (Laplace, same construction)",
+   "fibre_change_deg_max": 25.437268334379578,
+   "elem_8740": {
+    "quality_before": 0.7438354717321407,
+    "quality_after": 0.7966531611808371
+   }
+  },
+  "distwide": {
+   "change": "distal attachment patch grown to surface nodes within 10 mm of the original patch (load transfer via a wider aponeurosis proxy)",
+   "source_mesh": "vl",
+   "dist_nodes_before": 23,
+   "dist_nodes_after": 51,
+   "fibre_prior": "unchanged (one change at a time)"
+  }
+ }
+}

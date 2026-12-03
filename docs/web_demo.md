@@ -1,62 +1,65 @@
-# Web demo (V2)
+# Web demo (V4)
 
-Public: https://siyuan-mei.github.io/MIM-DT/ — built, tested (vitest, Playwright e2e) and deployed by `.github/workflows/deploy-pages.yml`
-on every push to `main` (screenshots uploaded as the `e2e-screenshots` artifact).
+Public: https://siyuan-mei.github.io/MIM-DT/. On every push to `main`, `.github/workflows/deploy-pages.yml` builds, tests (vitest, Playwright e2e) and deploys it. Screenshots are uploaded as the `e2e-screenshots` artifact.
 
 ## Structure (English / 简体中文)
 | Page | Entry | Source | Content |
 |---|---|---|---|
-| Home | `/` | `web/index.html`, `src/home.ts`, `src/hero.ts`, `src/locales/home.ts` | one hero result: whole limb (bones rigid from the clip's per-frame body transforms) + VL from exact FEM frames, synchronized femur-fixed inset, q(t)/a(t) strip, play/scrub/rotate, active ↔ activation-off switch, squat clip; options on demand (rigid reference, rigid context muscles, displacement colour at 1×); poster + MP4 fallback; anatomy explorer (`twin.ts`) and FEM-state lab (`lab.ts`) lazily on demand |
-| Research Proposal | `/proposal/` | `src/proposal.ts`, `src/proposal_content.ts`, `src/locales/proposal.ts` | Q1–Q4, D1–D7, crosswalk, architecture, plan, budget |
-| Exp Logs | `/logs/` | `src/logs.ts`, `docs/exp_logs.json` → `scripts/17_export_exp_logs.py` | experiment archive E01–E22, traceability, reproducibility |
-| (legacy) | `/docs/`, `/report.html`, `/#s1`…`/#s5`, `/#validation` … | `src/home.legacy.ts` | redirects to Exp Logs / proposal anchors |
+| Home (research page) | `/` | `web/index.html`, `src/home.ts`, `src/home.css`, `src/method_fig.ts`, `src/locales/home.ts` | Title block and resources. **0** Figure 1 (paired active vs activation-off at frame 42: matched femur-fixed views, difference map 0–50 mm, locator, mid-belly section, q/a trace, paired video), three contributions, Figure 2 (method, implemented only). **Q1** MRI slice with pickable expert / MuscleMap overlay and per-structure Dice. **Q2** knee angle, EMG and activation on one clock with a scrubber. **Q3** Table 1 (effects vs numerical sensitivities) and the model configuration. **Q4** evaluation matrix, including the promotion gate (element quality + contact, E25), and the J trace of the full trial. **5** compact project management (Gantt, budget). No GLB or FEM binary is requested before 3D is opened. |
+| Interactive demo | `/demo/` | `web/demo/index.html`, `src/demo.ts`, `src/hero.ts`, `src/viewer.ts` | The V3 3D viewer (exact FEM frames, femur-fixed inset, clip switch, options); the anatomy explorer (`twin.ts`) and historical FEM-state lab (`lab.ts`) load on demand. `?clip=<id>&frame=<n>` opens a given frame (the Figure 1 button uses `clip=uci_cycle_active&frame=42`). |
+| Research Proposal / Technical Report | `/proposal/` | `src/proposal.ts`, `src/proposal_report.ts`, `src/proposal_content.ts`, `src/planning_view.ts` | Technical report sections 1–7 (summary, data, architecture with Figure 2 incl. proposed lane, experiments, results R1–R4, discussion, prospective validation, Q/D cross-reference), followed by Appendix A (original Q1–Q4 / D1–D7 decision cards, plan, budget). |
+| Exp Logs | `/logs/` | `src/logs.ts`, `docs/exp_logs.json` → `scripts/17_export_exp_logs.py` | Experiment archive E01–E29: traceability and reproducibility. |
+| (legacy) | `/#s1`…`/#s5`, `/#validation`, `/#lab`, `/#x-anatomy`, `/docs/`, `/report.html` | `src/home.legacy.ts` | Redirects to V4 sections (`#q1`…`#pm`), to `/demo/` or to Exp Logs. |
 
-- **Clips** (`demo-data/clips/`): exported by `scripts/18_fem_trajectory_analysis.py --clips configs/clips.json` from driven ArtiSynth runs
-  (`VLFemTrajectory`, `scripts/08g_fem_trajectory_runs.sh`). VL surface frames are int16 displacements from `V0_femur_frame` (decode
-  tolerance stored per clip); the bone transform is applied exactly once in the browser: `world = Δ_femur(t) · femRef · x_femurFrame(t)`.
-- **Video fallback**: `scripts/web_capture_video.sh` renders the hero frame by frame in headless Chromium (same assets, same camera) and
-  encodes H.264 (`clips/hero.mp4`, `clips/hero_poster.jpg`). Used without WebGL (`?nowebgl` forces it), when an asset fails, and as poster.
-- **i18n:** `src/i18n.ts` + page dictionaries registered with `registerDict` (key parity tested). Language switch re-renders text only.
+- **Numbers:** every number on the homepage is read from a file: `figure1/figure1.json` (script 23), `evidence.json` (script 25, incl. the E25 promotion gate), `facts.json`, `planning.json` or `anatomy.json`. The static HTML text equals the rendered text (`scripts/26_sync_static_home.py`, unit test).
+- **Figure 1 assets** (`demo-data/figure1/`) come from `scripts/23_figure1.py` (Slurm via `scripts/23_figure1_job.sh`) and the paired anchor `results/deformation/paired_anchor.json` (`scripts/22_paired_anchor.py`).
+- **Clips** (`demo-data/clips/`) are exported by `scripts/18_fem_trajectory_analysis.py --clips configs/clips.json`, only from COMPLETED runs (strict reader `src/mimdt/fem_runs.py`).
+  - The opencap squat and the full-trace clips carry the E25 caveats in their provenance line.
+  - VL frames are int16 displacements from `V0_femur_frame`. The browser applies the bone transform exactly once: `world = Δ_femur(t) · femRef · x_femurFrame(t)`.
+- **Publication entry point:** `scripts/publish_v4.sh` runs 22 → 23 → 25/26 → 15/17 → `web_test_job` → `publication_check`.
+- **i18n:** `src/i18n.ts` plus page dictionaries (`registerDict`; key parity is tested). A language switch re-renders text only. `onBeforeLang` keeps the block being read in place.
 
 ## Offline package
-Download `MIM-DT-demo-offline.tar.gz` from release [v3.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v3.0.0-poc)
-(the V1 site remains in [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc)), check it against the `.sha256` asset, then
+Download `MIM-DT-demo-offline.tar.gz` from the latest release on <https://github.com/siyuan-mei/MIM-DT/releases>. Earlier sites stay available in `v3.0.0-poc` and `v1.0.0-poc`. Check the download against the `.sha256` asset, then:
 ```bash
 tar -xzf MIM-DT-demo-offline.tar.gz && cd MIM-DT-demo
 python3 -m http.server 8000      # or: npx serve .
 # open http://localhost:8000/
 ```
-(Opening `index.html` via `file://` does not work because browsers block `fetch` of local files.)
+Opening `index.html` via `file://` does not work, because browsers block `fetch` of local files. `scripts/web_test_job.sh` builds the package and runs the e2e suite against the extracted archive.
 
 ## Development
 ```bash
-cd web && npm ci && npm run dev        # http://localhost:5173
+cd web && npm ci && npm run dev        # http://localhost:5173/MIM-DT/
 npm run build && npm run preview       # production build (+ asset check)
-npx vitest run                          # data-contract tests
+npx vitest run                          # data-contract + homepage unit tests
 npx playwright test                     # headless e2e (needs `npx playwright install chromium`)
 ```
-Assets in `web/public/demo-data/` are produced by `scripts/06, 11, 12, 13, 14, 15` from the scientific outputs.
+On Helma, run `sbatch scripts/web_test_job.sh` (build, unit, e2e under `/MIM-DT/`, offline package + offline e2e). Visual QA: `sbatch scripts/web_v4_shots.sh`. Performance: `sbatch scripts/web_perf_bench.sh`.
 
 ## What the browser computes
-Rendering, camera, visibility, rigid node transforms (bones), vertex updates from precomputed int16/float32 frames,
-SVG charts. No inference, no FEM. Knee/activation controls snap to computed states.
+The browser handles rendering, camera, visibility, rigid bone transforms, vertex updates from precomputed int16 frames and SVG charts. It runs no inference and no FEM.
 
-## Tests (Slurm job 1533116, `scripts/web_test_job.sh`)
-- `vitest` 8/8 data-contract tests: EN/ZH key parity and placeholders, proposal r0–r8, facts, planning dependencies,
-  per-muscle motion data, EMG bounds, binary sizes, teaser panels.
-- Playwright 3/3 e2e:
-  1. All six landing sections; twin selection/tabs/labels; UCI motion and scrubbing; switching EN→中文→EN leaves the
-     twin snapshot (camera, sequence, time, selection, tab, labels) unchanged; lab FEM mode; no missing i18n keys;
-     no console errors or failed requests.
-  2. Proposal and docs pages in both languages; language persists across pages; `report.html` and legacy-anchor
-     redirects.
-  3. Layouts at 1366 px and 390 px with no horizontal overflow.
-- Screenshots: `results/figures/web_screenshots_v2/` (inspected manually).
+## Tests
+- **vitest:** dictionaries, data contracts, homepage. The homepage checks cover the anchor, static = runtime text, gate/evidence, Figure 2 honesty and legacy targets.
+- **Playwright** (`tests/e2e/home.spec.ts`, `demo.spec.ts`, `proposal.spec.ts`, `logs.spec.ts`), checked:
+  - Figure 1 on the first screen; fixed section order; zero GLB/FEM requests on landing;
+  - paired video, Q1 pick, Q2 scrub, language switch keeps state, 3D hand-over;
+  - 390 px without WebGL and reduced motion;
+  - legacy routes; viewer readback with negative controls; rapid clip switching;
+  - report anchors and the Figure 2 lanes.
 
-## Measured (`results/metrics/web_perf.json`)
-- 9.9 MB transferred for the full landing page; DOMContentLoaded 134 ms (local preview server); twin interactive
-  after 476 ms; JS heap 18.4 MB; playback 17 fps.
-- Initial scene 161 k triangles; the predicted anatomy is loaded lazily.
-- Test environment: headless Chromium 131 (Playwright 1.49.1) with SwiftShader **software** WebGL on a Helma CPU
-  node. The 17 fps reflects CPU rasterization. **No integrated-GPU laptop was available, so frame rates on such
-  hardware were not measured.**
+## Measured (cold cache, `results/metrics/web_perf_v4.json`, E29)
+Five runs per profile; headless Chromium with SwiftShader software WebGL; V3 = release `98d5896`.
+
+| Profile | Metric | V3 | V4 |
+|---|---|---|---|
+| Phone (10 Mbps / 100 ms RTT / 4× CPU) | first figure | 5455 ms | 408 ms |
+| | LCP | 1112 ms | 360 ms |
+| | first-view bytes | 5.24 MB | 0.32 MB |
+| | click → first 3D frame | — | 2876 ms |
+| Desktop | first figure | 195 ms | 12 ms |
+| | click → 3D | — | 197 ms |
+| | frame p95 | 33.3 ms | 16.8 ms |
+
+No integrated-GPU laptop was available, so frame rates on such hardware were not measured.

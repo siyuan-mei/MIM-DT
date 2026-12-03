@@ -1,5 +1,10 @@
 # 03 · Realistic muscle deformation modelling (RQ3)
 
+> **Version note (V4, 2026-12-03).** This document describes the **V1** FEM model and grid (E11–E12): VL with femur
+> contact only, no vastus intermedius contact; its states penetrate the VI by up to 14.6 mm (E19). The deployed model is
+> **M3** (V3, E17–E20): trajectory-driven VL with compliant frictionless contact against femur and VI, used for Figure 1.
+> The V4 failure investigation of the V1 cases (a = 1.0, h = 10 mm) is in `docs/fem_failure_investigation.md` / Exp Logs E23+.
+
 Evidence: **B** numerical verification under the assumed model · **C** illustrative / model-to-model.
 No in-vivo deformation measurement of the subject exists → no Category A claim is made here.
 Scripts `08a–08e`, `09`, `11`; Java models `src/artisynth/mimdt/`; research log E11–E12.

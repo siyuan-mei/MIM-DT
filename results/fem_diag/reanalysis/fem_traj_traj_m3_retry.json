@@ -1,0 +1,180 @@
+{
+ "matrix": "traj_m3_retry",
+ "spec": "# E18 single bounded retry of M3_opencap_passive (inverted element 624 at tau 2.068 s, knee 35.7 deg, fast ascent ~225 deg/s): dt 2 ms -> 1 ms, everything else identical\nM3_opencap_passive_dt1ms  5.3  -traj $TR/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10\n",
+ "git_commit": "f40f0d0016fffba4bf571ae0d4c082af3e9655f5",
+ "runs_index": [
+  "M3_opencap_passive_dt1ms COMPLETED wall_s=264 args=[  -traj $MIMDT_WORK/fem/traj/opencap_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.0166667 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $MIMDT_WORK/fem/vl/vi_ground.obj -compliance 1e-5 -cdamping 10] "
+ ],
+ "runs": {
+  "M3_opencap_passive_dt1ms": {
+   "tag": "M3_opencap_passive_dt1ms",
+   "status": "COMPLETED",
+   "n_frames": 197,
+   "J_elem_min": 0.3747768687857535,
+   "J_elem_max": 1.7286427505547948,
+   "J_nodal_min": 0.8638548608630456,
+   "J_nodal_max": 1.2910356586083487,
+   "volfrac_J_dev_gt_0.05_max": 0.0067408813596051284,
+   "volume_rel_absmax": 0.0008858902,
+   "inverted_max": 0,
+   "tendon_F_N_range": [
+    70.05341,
+    970.41465
+   ],
+   "tendon_F_N_range_sampled": [
+    83.11154,
+    954.94496
+   ],
+   "min_detF_all_frames": 0.354259,
+   "volume_rel_absmax_all_frames": 0.0008906271,
+   "sampling": {
+    "recorded_frame_dt_s": 0.016999999999999904,
+    "analysis_step": 5,
+    "n_frames_analysed": 40,
+    "cheap_extrema": "all recorded output frames (<tag>_frames.csv)",
+    "geometry_metrics": "every 5-th recorded frame (J distributions, fibre stretch, sections, penetration, slip)",
+    "integrator_resolution": "only the per-step minimum det F (log: COMPLETED worstMinJ / lowJ lines)"
+   },
+   "fibre_stretch_median_range": [
+    1.0141433426477944,
+    1.1271256563400813
+   ],
+   "prox_residual_mm_max": 9.978074741411998e-06,
+   "dist_rigid_residual_mm_max": 1.8227036615297667e-05,
+   "slip_cumulative": {
+    "VI": {
+     "near_surface_tangential_path": {
+      "n_vertices": 369,
+      "median_mm": 11.80131502942912,
+      "p95_mm": 54.38726318457439
+     },
+     "force_bearing_slip": {
+      "n_vertices": 105,
+      "median_mm": 12.079568172420483,
+      "p95_mm": 78.32044498574699
+     },
+     "frames": "all consecutive recorded frames"
+    },
+    "femur": {
+     "near_surface_tangential_path": {
+      "n_vertices": 4,
+      "median_mm": 11.537243960023675,
+      "p95_mm": 18.194602070837963
+     },
+     "force_bearing_slip": {
+      "n_vertices": 1,
+      "median_mm": 13.849583072278216,
+      "p95_mm": 13.849583072278216
+     },
+     "frames": "all consecutive recorded frames"
+    }
+   },
+   "first_lowJ": [],
+   "reader": {
+    "reader": "strict",
+    "warnings": [
+     "legacy_repeated_marker:17"
+    ],
+    "key": [
+     "vl_traj",
+     "M3_opencap_passive_dt1ms",
+     "traj_m3_retry",
+     "c22c48967d2b"
+    ],
+    "partial": false
+   },
+   "penetration_max_mm": {
+    "femur": 1.0378850953350869,
+    "VI": 4.472839375513448
+   },
+   "penetration_n_inside_max": {
+    "femur": 3,
+    "VI": 50
+   },
+   "force_balance_rel_max_sign_plus": 3.21692273824021,
+   "force_balance_rel_max_sign_minus": 0.13545911687314993,
+   "force_balance_note": "diagnostic: both fixed contact-sign candidates; the sign convention is not verified by a one-contact fixture",
+   "sections_first_last": [
+    {
+     "h30": {
+      "csa_cm2": 20.43280004714042,
+      "thickness_mm": 39.63137848644513,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     },
+     "h50": {
+      "csa_cm2": 26.643526204434526,
+      "thickness_mm": 45.62771738128595,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     },
+     "h70": {
+      "csa_cm2": 28.08077527624733,
+      "thickness_mm": 50.90571560709592,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     }
+    },
+    {
+     "h30": {
+      "csa_cm2": 20.288103217893433,
+      "thickness_mm": 41.81491246939114,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     },
+     "h50": {
+      "csa_cm2": 28.005870718493735,
+      "thickness_mm": 46.06891010471271,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     },
+     "h70": {
+      "csa_cm2": 30.31979990888681,
+      "thickness_mm": 52.57569950999813,
+      "n_loops": 1,
+      "closed": true,
+      "nested": false
+     }
+    }
+   ],
+   "cache_key": [
+    "vl_traj",
+    "M3_opencap_passive_dt1ms",
+    "traj_m3_retry",
+    "c22c48967d2b"
+   ]
+  }
+ },
+ "y_levels_femur_frame_m": {
+  "h30": -0.2672614,
+  "h50": -0.1955886,
+  "h70": -0.12391580000000002
+ },
+ "comparisons": [
+  {
+   "pair": "M3_uci_cycle:M3_uci_cycle_passive",
+   "skipped": "missing run"
+  },
+  {
+   "pair": "M3_uci_full:M3_uci_full_passive",
+   "skipped": "missing run"
+  }
+ ],
+ "vs_rigid_rest": {
+  "M3_opencap_passive_dt1ms": {
+   "rms_mm": 5.828247324949298,
+   "p95_mm": 10.929910905675893,
+   "max_mm": 23.565399152196825,
+   "rot_deg": 7.870517928489762,
+   "trans_mm": 10.122241381358657,
+   "attach_rms_mm": 8.110432876484625,
+   "belly_rms_mm": 5.701439931963774
+  }
+ },
+ "loading_vs_unloading": {}
+}

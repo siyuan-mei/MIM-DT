@@ -1,4 +1,4 @@
-# Implementation status (resume point for future sessions) — 2026-12-03
+# Implementation status (resume point for future sessions) — 2026-12-03 (V4)
 
 Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ not started
 
@@ -20,7 +20,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | P6 | EMG → activation | ✅ | relative normalization; VM proxy |
 | P7 | Geometric deformation (Model A) | ✅ | E11 |
 | P8 | ArtiSynth minimal verification | ✅ | beam within 0.4 % |
-| P8 | MRI-derived VL FEM | 🟡 | a ≤ 0.75 and knee 0–90° converged; a = 1.0 ❌ (1 retry); 10 mm mesh ❌ |
+| P8 | MRI-derived VL FEM | ✅ | a ≤ 0.75 and knee 0–90° converged; a = 1.0 failures explained and recovered with dt 0.5 ms (E23); h10 mesh unsupported, h6/h4/h3 convergence (E24) |
 | P9 | Website, Pages workflow, offline package, screenshots | ✅ | see README / web_demo.md |
 | P10 | Docs 01–04, research log, roadmap | ✅ | |
 | V2 | Three-layer bilingual website (demo / proposal / docs), evidence classes, traceability | ✅ | E15; e2e 1533116 (local) + 1533123 (live); Actions deploy-pages 47054641156, tests 47054641238 |
@@ -30,8 +30,31 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | V3 | Local mechanics + convergence (dt, mesh) | ✅ | E20 |
 | V3 | Browser readback with negative controls; homepage + video fallback; Proposal Q1–Q4; Exp Logs archive | ✅ | E21/E22 |
 | V2 | Project management (data/annotation budget, PoC Gantt, resources, budget) | ✅ | `scripts/15_project_planning.py`, planning assumptions |
+| V4 | Paired anchor (16.487 mm, frame 42), Figure 1 (matched views, difference map, section, trace, video), Figure 2 | ✅ | E27, scripts 22/23/24 |
+| V4 | Result-first research homepage (Figure 1 → Q1–Q4 → PM), viewer at `/demo/`, legacy anchors | ✅ | E27; `web/index.html`, `src/home.ts`, `src/demo.ts` |
+| V4 | Technical report (sections 1–7 + Appendix A), shared Figure 2 with proposed lane | ✅ | `src/proposal_report.ts` |
+| V4 | FEM failure investigations: act_a1.0 (dt 0.5 ms), h10, element 8740 plate edge, opencap penetration, passive load, force range | ✅ | E23–E26, `docs/fem_failure_investigation.md` |
+| V4 | Promotion gate (quality + contact, frame 42 and full trajectories) | ✅ | E25, `results/fem_diag/promotion_gate.json`: frame 42 admissible, 105/110 frames |
+| V4 | Integrity fixes: strict run reader, 08g attempts/exit codes, Java write loop, script 18 sampling/extrema/cache/slip/CSA/force sign, 18b compatibility | ✅ | E26, `src/mimdt/fem_runs.py`, tests 26 passed |
+| V4 | Input fixes: stage-05 single TPS fit, 08f trajectory gate, stage-10 anti-aliased EMG display, publication entry point | ✅ | E28, `scripts/publish_v4.sh`, `tests/test_v4_inputs.py` |
+| V4 | Cold-cache performance V3 vs V4 | ✅ | E29, `results/metrics/web_perf_v4.json` |
+| V4 | Deformable VL–VI coupling, distributed distal attachment (would remove the plate-edge J minimum and contact-force artefacts) | ⬜ | needs a VI volume mesh, attachments and material parameters (E25) |
+| V4 | Mesh-aware clip export (h4 pair) | ⬜ | optional; script 18 assumes the h6 node map |
 | — | Integrated-GPU browser benchmark | ⬜ | no such hardware available |
 | — | Cross-subject generalization | ⬜ | designed only (docs/04) |
+
+## V4 release checklist
+- [x] One canonical homepage at `/MIM-DT/` with the brief's title, subtitle, verified author and the four resources in order
+- [x] Section order 0 (Figure 1, 3 contributions, Figure 2) → Q1 → Q2 → Q3 → Q4 → 5 PM; each Q has a result, metrics, settings, limitation → next test
+- [x] Figure 1: frame 42, matched femur-fixed views, locator, difference map (0–50 mm), section, trace, scope note
+- [x] Promotion gate checked at frame 42 and over both full trajectories (E25)
+- [x] Figure 2: original accessible SVG; implemented vs proposed separated; architecture ambiguity fixed at its source (`method_fig.ts`)
+- [x] Integrity fixes (Appendix A) and FEM investigations with predeclared hypotheses (E23–E28)
+- [x] Lab failed-runs notice links each run to its investigation (`deformation/failure_dispositions.json`)
+- [x] Performance protocol: V3 `98d5896` vs V4, cold cache, 5 runs per profile, 10 Mbps / 100 ms / 4× CPU; first figure 408 ms ≤ 2.5 s
+- [x] Bilingual technical report with Q1–Q4 / D1–D7 cross-reference
+- [x] Tests: unit, e2e under `/MIM-DT/`, offline e2e, Python suite, publication check (final run recorded in `research_log.md`)
+- [ ] Deployed Pages SHA, key assets and resource links verified (recorded after push)
 
 ## Slurm job record (main jobs)
 | Job | Stage | Result |
@@ -62,6 +85,12 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1534339 | convergence (dt 1 ms, mesh h4) | ✅ |
 | 1534460, 1534497 | video capture; web build + vitest 25/25 + Playwright 8/8 under /MIM-DT/ | ✅ |
 | 1534679 | V3 live e2e against the deployed site (488ae1b) | ✅ 8/8 |
+| 1537599, 1537950, 1538112 | V4 Figure 1 renders | ✅ |
+| 1537625, 1537628 | V4 TPS single fit; EMG display | ✅ (history reproduced 0.0 mm; solver arrays bit-identical) |
+| 1537557, 1537600–1537604, 1537612, 1537613, 1537814 | V4 FEM diagnostics (V1 repro/variants/conv, M3, h3 mesh) | ✅ completed (failing variants documented) |
+| 1538087, 1538088, 1538295, 1538411, 1538420 | V4 M3 re-analysis, cycle pair, h3 trajectories, h4 full pair | ✅ completed (h3 passive arm ❌ documented) |
+| 1538189 | V4 web build + unit + e2e + offline package/e2e | ✅ 33/33, 10/10, 10/10 |
+| 1538273 | V4 cold-cache performance benchmark | ✅ |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed

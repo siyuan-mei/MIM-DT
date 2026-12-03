@@ -1,0 +1,4 @@
+# E23/E24 reproducibility: the original V1 matrix ran before -numSolverThreads was set (Pardiso used 16 threads). Same runs with 16
+# solver threads (submit with MIMDT_SOLVER_THREADS=16, parallel=1) to test whether the reported failure counts depend on thread count.
+R16_act_a1.0       act_a1.0       VLFemDiag 1.5 -a 1.0 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447
+R16_mesh_h10_a0.2  mesh_h10_a0.2  VLFemDiag 1.5 -dir $W/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068

@@ -111,19 +111,19 @@ data and independent validation measurements.
 ## 5b. 12-week PoC plan (anchored to the current V1 implementation)
 | WP | Task | Depends on | Weeks | Deliverable | Acceptance test | External dependency |
 |---|---|---|---|---|---|---|
-| P0 | Protocol, ethics submission, lab booking | — | 1–2 | acquisition protocol + ethics application | submitted; approval timeline known | ethics board (may exceed 12 weeks) |
-| P1 | Tendon / aponeurosis labels + QA on the UM case | — | 1–3 | semi-automatic quadriceps tendon + VL aponeurosis meshes | quadriceps tendon Dice ≥ 0.75 vs expert on held-out slices | expert 8 h |
-| P2 | Multi-muscle FEM (VL+VI+RF) with aponeuroses and sliding contact | P1 | 3–6 | converged FEM states incl. a = 1.0 | a = 1.0 converges; |ΔV/V| < 1 %; 0 inverted elements; penetration < 0.5 mm | — |
-| P3 | Knee model with axial rotation + EMG-driven force pipeline on a public dataset with EMG and joint moments | — | 3–7 | calibrated EMG→force on public data | knee moment RMS error < 20 % of peak on held-out trials | public dataset access |
-| P4 | Pilot acquisition (1–2 subjects), only if approved | P0 | 6–8 | same-session MRI, video+mocap, sEMG+MVC, ultrasound, dynamometer | all streams on one trigger; clock offset < 2 ms | ethics approval, MRI + lab slots |
-| P5 | Same-subject integration and validation | P2, P3, P4 | 8–11 | subject-specific twin + validation report | video-IK knee RMSE vs mocap reported; FEM VL thickness vs ultrasound within inter-session variability | P4 data (else public multimodal data, labelled) |
-| P6 | FEM state generation + reduced-order baseline | P2 | 7–10 | ≈2,000 states (Slurm arrays), PCA reduced-order model | held-out state surface error < 2 mm | — |
-| P7 | Web demo v2, laptop performance measurement, report | P5, P6 | 11–12 | deployed demo + final report | ≥ 30 fps measured on an integrated-GPU laptop; all claims traceable | laptop for testing |
+| P0 | Protocol, ethics submission, lab and MRI booking | — | 1–2 | acquisition protocol + ethics application | submitted; approval date known by week 2 (go/no-go for P4) | ethics board (may exceed 12 weeks) |
+| P1 | Insertions, tendon and aponeurosis labels on the existing MRI case | — | 1–3 | expert-marked VL insertions; quadriceps tendon + VL aponeurosis meshes | agreement with the expert ≥ measured inter-rater agreement on the same slices | expert 8–12 h |
+| P2 | Coupled VL–VI(–RF) FEM from the existing single-VL contact model (M3) | P1 | 3–6 | full UCI trial solved for both arms (a(t) and a = 0) | complete trace, no inverted element, worst-J and contact gates of the V4 investigation; dt/mesh refinement differences < 10 % of the paired effect | — |
+| P3 | EMG-to-activation calibration on public data with EMG, MVC and joint moments | — | 3–7 | calibrated excitation–activation–force chain | held-out-trial knee moment error reported against the dataset's own inverse-dynamics moments | public dataset access |
+| P4 | Pilot acquisition (1–2 subjects), only if approved | P0 | 6–8 | same-session MRI, calibrated video, VL+VM sEMG with MVC, ultrasound, dynamometer | all streams on one trigger; measured clock offset and its uncertainty reported | ethics approval, MRI and lab slots |
+| P5 | Same-subject integration and validation | P2, P3, P4 | 8–11 | subject-specific twin + validation report | rigid, activation-off and activated predictions vs blinded ultrasound VL thickness/CSA in a registered plane, against test–retest repeatability | P4 data (else public multimodal data, labelled) |
+| P6 | Trajectory state store + reduced baseline inside the covered (q, a) domain | P2 | 7–10 | solved trajectories for all pilot trials; PCA/lookup baseline | held-out-trajectory surface error below the mesh-refinement difference | — |
+| P7 | Release, QA and report update | P5, P6 | 11–12 | versioned release + technical report | deployed SHA verified; every reported number linked to a run ID; performance re-measured with the V4 protocol | — |
 
 PoC critical path: **P0 → P4 → P5 → P7**. Ethics approval and MRI/lab access may not be obtainable within 12 weeks; P4/P5 then fall back to public multimodal data (explicitly cross-subject).
-Personnel: 37.2 person-weeks (Medical imaging & ML researcher 12.0, Biomechanics / FEM specialist 12.0, Scientific software engineer 6.0, Frontend / visualization 2.4, Anatomical / clinical expert 1.2, Acquisition & annotation staff 3.6).
-Compute: 885 CPU core-hours for 2,000 multi-muscle FEM states (10× the measured single-VL cost), ~20 GPU-hours, 0.5 TB storage.
-PoC budget (EUR, illustrative): low: total 56k (direct 5k); expected: total 74k (direct 8k); high: total 94k (direct 13k).
+Personnel: 35.4 person-weeks (Medical imaging & ML researcher 12.0, Biomechanics / FEM specialist 12.0, Scientific software engineer 4.8, Frontend / visualization 1.2, Anatomical / clinical expert 1.8, Acquisition & annotation staff 3.6).
+Compute: 218 CPU core-hours for 2,000 multi-muscle FEM states (10× the measured single-VL cost), ~20 GPU-hours, 0.5 TB storage.
+PoC budget (EUR, illustrative): low: total 53k (direct 5k); expected: total 71k (direct 8k); high: total 90k (direct 13k).
 
 ## 6. Human resources (FTE-months)
 | Role | L2 | L3 | Type | Can be combined with |

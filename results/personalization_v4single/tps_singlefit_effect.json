@@ -1,0 +1,53 @@
+{
+ "what": "distance between path points warped with the legacy refit and with the single validated TPS fit (LPS mm)",
+ "reproducibility_vs_historical_mm": {
+  "max": 0.0,
+  "median": 0.0
+ },
+ "n_path_points": 166,
+ "path_point_shift_mm": {
+  "median": 0.10247141308118582,
+  "p95": 0.6341354176062753,
+  "max": 0.8290440277813995
+ },
+ "quadriceps_points_mm": {
+  "recfem_r/recfem_r-P1": 0.086,
+  "recfem_r/recfem_r-P2": 0.04,
+  "recfem_r/recfem_r-P3": 0.026,
+  "recfem_r/recfem_r-P4": 0.029,
+  "recfem_r/recfem_r-P5": 0.152,
+  "vasint_r/vasint_r-P1": 0.06,
+  "vasint_r/vasint_r-P2": 0.095,
+  "vasint_r/vasint_r-P3": 0.064,
+  "vasint_r/vasint_r-P4": 0.027,
+  "vasint_r/vasint_r-P5": 0.146,
+  "vaslat_r/vaslat_r-P1": 0.171,
+  "vaslat_r/vaslat_r-P2": 0.028,
+  "vaslat_r/vaslat_r-P3": 0.008,
+  "vaslat_r/vaslat_r-P4": 0.022,
+  "vaslat_r/vaslat_r-P5": 0.107,
+  "vasmed_r/vasmed_r-P1": 0.033,
+  "vasmed_r/vasmed_r-P2": 0.011,
+  "vasmed_r/vasmed_r-P3": 0.013,
+  "vasmed_r/vasmed_r-P4": 0.06,
+  "vasmed_r/vasmed_r-P5": 0.175
+ },
+ "wrap_centre_shift_mm": {
+  "max": 0.5081446644411417
+ },
+ "joint_checks": {
+  "hip_joint_centre": {
+   "legacy_err_mm": 9.667329872365327,
+   "single_err_mm": 9.702834033324034
+  },
+  "knee_joint_centre": {
+   "legacy_err_mm": 5.371345931817346,
+   "single_err_mm": 5.372728934474575
+  },
+  "ankle_joint_centre": {
+   "legacy_err_mm": 4.231406322291725,
+   "single_err_mm": 4.100972891378942
+  }
+ },
+ "propagation": "not propagated to the FEM: the VL FEM attachments are image-derived contact proxies, not these atlas path points; OpenSim moment arms (stage 07) would change by this shift"
+}

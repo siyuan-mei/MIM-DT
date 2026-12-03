@@ -23,6 +23,8 @@ export class Viewer {
   onRender?: () => void;
   maxDpr = 1.5;
   frames = 0;
+  /** false while the canvas is scrolled out of view or the tab is hidden: rendering is suspended (needsRender is kept) */
+  onScreen = true;
 
   constructor(readonly el: HTMLElement, opts: { maxDpr?: number; background?: number } = {}) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
@@ -40,6 +42,7 @@ export class Viewer {
     const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(0.6, 1.0, 1.4);
     this.camera.add(d); this.scene.add(this.camera);
     new ResizeObserver(() => this.resize()).observe(el);
+    if (typeof IntersectionObserver === 'function') new IntersectionObserver((es) => { this.onScreen = es[es.length - 1].isIntersecting; }).observe(el);
     this.resize();
     let down = { x: 0, y: 0 };
     this.renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
@@ -48,7 +51,7 @@ export class Viewer {
     });
     const loop = () => {
       this.raf = requestAnimationFrame(loop);
-      if (!this.needsRender) return;
+      if (!this.needsRender || !this.onScreen || document.hidden) return;
       const t0 = performance.now();
       this.renderer.render(this.scene, this.camera);
       this.frames++;

@@ -1,6 +1,6 @@
 // 简体中文词典。术语与英文版一一对应；代码标识符、文献标题与数据集名称保持原文。
 export const zh: Record<string, string> = {
-  'nav.demo': '交互演示', 'nav.method': '方法', 'nav.engineering': '工程技术', 'nav.results': '实验结果',
+  'nav.rep': '报告', 'nav.demo3d': '交互演示', 'nav.code': '代码', 'nav.demo': '交互演示', 'nav.method': '方法', 'nav.engineering': '工程技术', 'nav.results': '实验结果',
   'nav.planning': '项目管理', 'nav.report': '技术报告', 'nav.github': 'GitHub', 'nav.lang': '语言',
   'hdr.title': '多模态个体化肌肉数字孪生',
   'hdr.subtitle': '将基于 MRI 的个体解剖、基于视频的骨骼运动、表面肌电驱动的肌肉激活与有限元肌肉力学整合到一个可检查的模型中。',
@@ -62,7 +62,7 @@ export const zh: Record<string, string> = {
   'lab.inside': '位于股骨内部的顶点', 'lab.runtime': '运行时间', 'lab.force': '肌腱（弹簧）力', 'lab.detf': '最小 det F（形变下的单元质量）',
   'lab.static': '准静态检查（最大节点速度）', 'lab.run': '仿真运行', 'lab.notcomputed': '未计算 — 不做外推',
   'lab.diff.meaning': '模型之间的差异，而非相对在体真值的误差（不存在动态真值）。', 'lab.rms': '|A − B| 均方根', 'lab.p95': '第 95 百分位',
-  'lab.geometry': '几何', 'lab.geometry.v': '基于 MRI 的仿真表面，1,502 个顶点 / 10,855 个四面体', 'lab.failed': '失败的有限元运行（如实报告，未隐藏）：{f}',
+  'lab.geometry': '几何', 'lab.geometry.v': '基于 MRI 的仿真表面，1,502 个顶点 / 10,855 个四面体', 'lab.failed.h': 'V1 网格中失败的有限元运行（保留记录）及其 V4 调查：', 'lab.failed.out': '结果：', 'lab.failed.next': '下一步：', 'lab.failed': '失败的有限元运行（如实报告，未隐藏）：{f}',
   'lab.explain': '骨骼动画刚性地移动骨骼。模型 A 仅根据骨骼使肌肉形变，并精确保持体积。模型 B 离线求解近不可压缩、激活驱动的有限元问题。未来的神经代理模型将在此类有限元状态上训练以实现实时运行——此处未使用任何神经网络。',
   'method.title': '方法', 'method.lede': '每个箭头都是一个阶段写出、下一阶段读取的文件；颜色表示该量是观测、推断还是仿真得到的。',
   'm.mri': 'MRI（Dixon 水像）', 'm.seg': '预训练分割', 'm.ref': '公开参考标注', 'm.mesh': '表面与四面体网格',

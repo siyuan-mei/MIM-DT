@@ -1006,10 +1006,10 @@
    "slurm": [],
    "metric": "Mesh identity (max vertex mismatch, triangle equality); semantics of each binary; coverage of the UCI trajectory by the exported (knee, a) grid; rigid-aligned residual (proper rotation, det +1, no scale); signed penetration of exported states into femur / VI.",
    "baseline": "Expected: identical surfaces, documented units, no penetration of neighbouring structures.",
-   "result": "Mesh identity OK (5e-5 mm, triangles identical); fem_states.bin absolute femur-frame m, Model A int16 displacements. Grid: 0 deg a in {0,.05,.1,.2,.3,.5,.75}, 10-90 deg a in {0,.2}; 284/765 UCI samples outside. a=0 vs a=.75 at 0 deg: rigid residual RMS 19.68 mm (rot 4.8 deg, trans 23.7 mm), dV +0.442 %, det F 0.410-1.627. Every activated/flexed V1 state penetrates VI by 4.6-14.6 mm and the femur by up to 8.7 mm. Exporter bug (partial frames of failed runs accepted) fixed.",
+   "result": "Mesh identity OK (5e-5 mm, triangles identical); fem_states.bin absolute femur-frame m, Model A int16 displacements. Grid: 0 deg a in {0,.05,.1,.2,.3,.5,.75}, 10-90 deg a in {0,.2}; 284/765 UCI samples outside. a=0 vs a=.75 at 0 deg: rigid residual RMS 19.68 mm (rot 4.8 deg, trans 23.7 mm), dV +0.442 %, det F 0.410-1.627. Every activated/flexed V1 state penetrates VI by 4.6-14.6 mm and the femur by up to 8.7 mm. Exporter bug (partial frames of failed runs accepted) fixed. V4 correction (E25): getSoftIncompMethod() reports ELEMENT soft incompressibility for these models, so the element det F extremes are not caused by nodal incompressibility; the low-J elements sit at the rigid distal-plate edge.",
    "interpretation": {
-    "en": "Root causes: (1) the homepage showed only geometric Model A while the FEM lived in a separate lab; (2) the V1 FEM had no neighbour interface, so much of its \"deformation\" was the VL sinking through VI; (3) element det F extremes reflect nodal soft incompressibility, so nodal J is reported. No rectangular state interpolation was built.",
-    "zh": "根因：(1) 首页只显示几何模型 A，有限元仅在独立实验室中；(2) V1 有限元无邻接界面，大部分“形变”是股外侧肌穿入股中间肌；(3) 单元 det F 极值源于节点软不可压缩，因此改报节点 J。未建立矩形状态插值。"
+    "en": "Root causes: (1) the homepage showed only geometric Model A while the FEM lived in a separate lab; (2) the V1 FEM had no neighbour interface, so much of its \"deformation\" was the VL sinking through VI; (3) element det F extremes reflect nodal soft incompressibility, so nodal J is reported. No rectangular state interpolation was built. V4 correction (E25): getSoftIncompMethod() reports ELEMENT soft incompressibility for these models, so the element det F extremes are not caused by nodal incompressibility; the low-J elements sit at the rigid distal-plate edge.",
+    "zh": "根因：(1) 首页只显示几何模型 A，有限元仅在独立实验室中；(2) V1 有限元无邻接界面，大部分“形变”是股外侧肌穿入股中间肌；(3) 单元 det F 极值源于节点软不可压缩，因此改报节点 J。未建立矩形状态插值。 V4 更正（E25）：getSoftIncompMethod() 显示这些模型使用单元级软不可压缩，因此单元 det F 极值并非由节点不可压缩造成；低 J 单元位于刚性远端板边缘。"
    },
    "log_anchor": "e16--2026-12-03--v3-audit-of-the-deformation-export-chain-scripts16_audit_deformation_exportpy"
   },
@@ -1070,10 +1070,10 @@
    ],
    "metric": "Run status; pose-matched active vs activation-off shape difference after rigid alignment (RMS, mm); tendon force (N); nodal/element J; loading vs unloading shape difference at matched (knee, a).",
    "baseline": "Activation-off control on the identical trajectory (same pose, same time); rigid MRI shape carried by the femur.",
-   "result": "Cycle (a peak 0.973) and full trace (15.3 s) completed active and passive with M3 (femur + VI compliant frictionless contact, c10 5 kPa). Active vs passive: up to 16.5 mm RMS (cycle; 3.0 mm at its end), 15.9 mm (full). Tendon force 135-641 N vs 103-213 N. Full trace: nodal J 0.82-1.30, element det F >= 0.035, |dV| <= 0.7 %. Loading vs unloading: median 0.39 mm, max 1.13 mm (19 pairs). Solver wall 127 s (cycle), 491 s (full).",
+   "result": "Cycle (a peak 0.973) and full trace (15.3 s) completed active and passive with M3 (femur + VI compliant frictionless contact, c10 5 kPa). Active vs passive: up to 16.5 mm RMS (cycle; 3.0 mm at its end), 15.9 mm (full). Tendon force 135-641 N vs 103-213 N. Full trace: nodal J 0.82-1.30, element det F >= 0.035, |dV| <= 0.7 %. Loading vs unloading: median 0.39 mm, max 1.13 mm (19 pairs). Solver wall 127 s (cycle), 491 s (full). V4 correction (E26): the active-cycle tendon force 135-641 N was the range over every 5th recorded frame; all 110 recorded frames give 101.4-640.7 N (passive 83.5-223.6 N). The passive force is mostly rigid-VI contact force (E25). A re-run of M3_uci_full differs by up to 4.7 mm RMS at tau 11.6-13.7 s (E25).",
    "interpretation": {
-    "en": "A genuinely trajectory-driven simulation of the recorded seated extension: the visible change of the VL is caused by activation (pose-matched control), on top of the passive response to knee motion. Numerical evidence only; MRI, motion and EMG are from different people.",
-    "zh": "真正由轨迹驱动的坐姿伸膝仿真：股外侧肌的可见变化由激活引起（姿态匹配对照），叠加在膝运动的被动响应之上。仅为数值证据；MRI、运动与肌电来自不同个体。"
+    "en": "A genuinely trajectory-driven simulation of the recorded seated extension: the visible change of the VL is caused by activation (pose-matched control), on top of the passive response to knee motion. Numerical evidence only; MRI, motion and EMG are from different people. V4 correction (E26): the active-cycle tendon force 135-641 N was the range over every 5th recorded frame; all 110 recorded frames give 101.4-640.7 N (passive 83.5-223.6 N). The passive force is mostly rigid-VI contact force (E25). A re-run of M3_uci_full differs by up to 4.7 mm RMS at tau 11.6-13.7 s (E25).",
+    "zh": "真正由轨迹驱动的坐姿伸膝仿真：股外侧肌的可见变化由激活引起（姿态匹配对照），叠加在膝运动的被动响应之上。仅为数值证据；MRI、运动与肌电来自不同个体。 V4 更正（E26）：激活周期肌腱力 135–641 N 是每 5 个记录帧取一帧的范围；全部 110 个记录帧为 101.4–640.7 N（被动 83.5–223.6 N）。被动力主要是刚性股中间肌的接触力（E25）。M3_uci_full 重跑在 τ 11.6–13.7 s 段最大相差 4.7 mm RMS（E25）。"
    },
    "failures": [
     {
@@ -1199,10 +1199,10 @@
    ],
    "metric": "Patch extent/location; signed penetration (mm); shape change from contact at constant load (rigid-aligned RMS, mm); tendon force (N); cumulative tangential slip of contacting vertices (mm).",
    "baseline": "V1 boundary conditions (proximal 2.5 mm patch, distal plate on springs, no contact) under identical loads.",
-   "result": "Proximal patch 43 vertices (2.9 %) at 79-97 % height, 92 mm from OpenSim P1; distal 23 (1.5 %). 33 % of the VL surface within 1.5 mm of VI. Contact cuts VI penetration from 11.6-12.9 mm to <= 0.99 mm (compliant) / 0.03 mm (hard), changes shape by 7.4-8.4 mm RMS, raises tendon force at a=0.4 from 286 to 353 N (compliant) / 458 N (hard). Sliding along VI in the UCI cycle: median cumulative tangential path 17 mm (p95 63 mm). Origin-strip prior adds only 76-97 % height (1.6 mm effect), not adopted. Passive tension with contact at 25 deg: 168 N (M3).",
+   "result": "Proximal patch 43 vertices (2.9 %) at 79-97 % height, 92 mm from OpenSim P1; distal 23 (1.5 %). 33 % of the VL surface within 1.5 mm of VI. Contact cuts VI penetration from 11.6-12.9 mm to <= 0.99 mm (compliant) / 0.03 mm (hard), changes shape by 7.4-8.4 mm RMS, raises tendon force at a=0.4 from 286 to 353 N (compliant) / 458 N (hard). Sliding along VI in the UCI cycle: median cumulative tangential path 17 mm (p95 63 mm). Origin-strip prior adds only 76-97 % height (1.6 mm effect), not adopted. Passive tension with contact at 25 deg: 168 N (M3). V4 correction (E26): the 17 mm median 'slip' is the cumulative tangential path of near-surface vertices, not force-bearing contact slip; split by contact state the VI values on the cycle are 20.8 mm (near-surface path) vs 10.5 mm (force-bearing slip), median.",
    "interpretation": {
-    "en": "Bone contact (femur) and a passive neighbour obstacle (VI) are represented; deformable VL-VI coupling and image-confirmed attachments are not. The contact-induced passive tension is a model property, not a validated quantity.",
-    "zh": "已表示骨接触（股骨）与被动邻接障碍（股中间肌）；未表示可变形的股外侧肌–股中间肌耦合及影像确认的附着。接触引起的被动张力是模型性质，非经验证的量。"
+    "en": "Bone contact (femur) and a passive neighbour obstacle (VI) are represented; deformable VL-VI coupling and image-confirmed attachments are not. The contact-induced passive tension is a model property, not a validated quantity. V4 correction (E26): the 17 mm median 'slip' is the cumulative tangential path of near-surface vertices, not force-bearing contact slip; split by contact state the VI values on the cycle are 20.8 mm (near-surface path) vs 10.5 mm (force-bearing slip), median.",
+    "zh": "已表示骨接触（股骨）与被动邻接障碍（股中间肌）；未表示可变形的股外侧肌–股中间肌耦合及影像确认的附着。接触引起的被动张力是模型性质，非经验证的量。 V4 更正（E26）：中位 17 mm 的“滑移”是近表面顶点的累计切向路径，不是承力接触滑移；按接触状态区分，周期中股中间肌处为 20.8 mm（近表面路径）对 10.5 mm（承力滑移），中位数。"
    },
    "failures": [
     {
@@ -1268,10 +1268,10 @@
    ],
    "metric": "Element and nodal J distributions; fibre stretch |F f0| and fibre angle to the current line of action; CSA and thickness at the 50 % femur-frame height; boundary residuals; force balance residual; dt and mesh convergence.",
    "baseline": "Rest state; activation-off control; 6 mm vs 4 mm interior mesh; 2 ms vs 1 ms time step.",
-   "result": "|dV| <= 0.7 %; nodal J 0.90-1.29 (cycle), element det F 0.18-2.0; fibre stretch median 0.84-1.09; mid-belly a 0 -> 0.9 at 25 deg: CSA 27.6 -> 31.0 cm^2, thickness 46.0 -> 51.8 mm; matched a=0.4, 25 vs 70 deg: 30.4 vs 29.0 cm^2. Residuals: proximal <= 1e-5 mm, distal plate rigid <= 2e-5 mm; force balance <= 0.7 % (static), <= 15 % (dynamic). Convergence: dt RMS <= 0.28 mm; mesh 1.3 mm RMS, force 3.5 %.",
+   "result": "|dV| <= 0.7 %; nodal J 0.90-1.29 (cycle), element det F 0.18-2.0; fibre stretch median 0.84-1.09; mid-belly a 0 -> 0.9 at 25 deg: CSA 27.6 -> 31.0 cm^2, thickness 46.0 -> 51.8 mm; matched a=0.4, 25 vs 70 deg: 30.4 vs 29.0 cm^2. Residuals: proximal <= 1e-5 mm, distal plate rigid <= 2e-5 mm; force balance <= 0.7 % (static), <= 15 % (dynamic). Convergence: dt RMS <= 0.28 mm; mesh 1.3 mm RMS, force 3.5 %. V4 correction (E25): both models use ELEMENT soft incompressibility (getSoftIncompMethod), not nodal; the local volume-change statement refers to element-wise incompressibility on linear tets. Convergence numbers reproduce unchanged with the strict reader (E26).",
    "interpretation": {
-    "en": "Mechanics are internally consistent and converged to about 1 mm, far below the 16 mm activation effect. Local nodal volume changes up to 18-30 % at a few nodes remain a numerical limitation of linear tets with nodal incompressibility. None of this is in-vivo validation.",
-    "zh": "力学内部自洽，收敛到约 1 mm，远小于 16 mm 的激活效应。少数节点 18–30% 的局部体积变化仍是线性四面体加节点不可压缩的数值局限。以上均非在体验证。"
+    "en": "Mechanics are internally consistent and converged to about 1 mm, far below the 16 mm activation effect. Local nodal volume changes up to 18-30 % at a few nodes remain a numerical limitation of linear tets with nodal incompressibility. None of this is in-vivo validation. V4 correction (E25): both models use ELEMENT soft incompressibility (getSoftIncompMethod), not nodal; the local volume-change statement refers to element-wise incompressibility on linear tets. Convergence numbers reproduce unchanged with the strict reader (E26).",
+    "zh": "力学内部自洽，收敛到约 1 mm，远小于 16 mm 的激活效应。少数节点 18–30% 的局部体积变化仍是线性四面体加节点不可压缩的数值局限。以上均非在体验证。 V4 更正（E25）：两个模型均使用单元级软不可压缩（getSoftIncompMethod），而非节点级；局部体积变化的表述指线性四面体上的单元级不可压缩。收敛数值经严格读取器复现不变（E26）。"
    },
    "log_anchor": "e20--2026-12-03--local-mechanics-of-m3-scripts18_fem_trajectory_analysispy-scripts18b_fem_convergencepy"
   },
@@ -1375,6 +1375,422 @@
     "zh": "首屏以视觉方式回答问题；详细内容移至研究方案与实验日志。"
    },
    "log_anchor": "e22--2026-12-03--homepage-poster-and-video-fallback-scriptsweb_capture_videosh"
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E23",
+   "title": {
+    "en": "V1 a = 1.0 failure (element 3447): reproduction and one-change variants",
+    "zh": "V1 a = 1.0 失败（单元 3447）：复现与单因素变体"
+   },
+   "source": "Original V1 run logs act_a1.0 / act_a1.0_retry; isolated diagnostic reruns (VLFemDiag = VLFemModel + read-only per-step monitor)",
+   "code": [
+    "src/artisynth/mimdt/VLFemDiag.java",
+    "scripts/19_fem_diag_runs.sh",
+    "scripts/19_fem_element_diagnostics.py",
+    "scripts/20_fem_variant_inputs.py",
+    "scripts/21_fem_diag_analysis.py",
+    "configs/fem_runs/diag_v1_repro.txt",
+    "configs/fem_runs/diag_v1_variants.txt",
+    "configs/fem_runs/diag_v1_conv.txt",
+    "configs/fem_runs/diag_v1_thr16.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl",
+     "units": "V1 mesh (m), fibres, attachment node sets"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "J, s, N, mm"
+    },
+    {
+     "path": "results/fem_diag/mesh_quality.json",
+     "units": "mm^3, deg, ratio"
+    }
+   ],
+   "command": "sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_v1_{repro,variants,conv}.txt; python scripts/21_fem_diag_analysis.py",
+   "slurm": [
+    "1537557",
+    "1537600",
+    "1537602",
+    "1537604"
+   ],
+   "metric": "Per-step minimum element det F with element/time/excitation; first inversion; bad-volume fraction (J < 0.2); hold-state surface RMS and tendon force against dt/2 and finer-mesh references.",
+   "baseline": "Original logs (element 3447, min detJ -2.747e-7); a = 0.75 run (completed).",
+   "result": "Reproduced exactly at 4 and 16 threads: element 3447 inverts at t = 0.042 s, excitation 0.042 (retry: t = 0.052 s, excitation 0.026); J(3447) jumps 1.0049 -> -8.50 in one 2 ms step; with aborts disabled Pardiso reports 10 perturbed pivots. 3447 is a regular surface element (radius ratio 0.39, 44.5 mm from the distal patch). One change at a time: local mesh improvement -> fails at element 8779; wider distal patch -> 8148; NODAL incompressibility -> 8682 at t 0.014 s; dt 0.5 ms -> COMPLETED (worst J 0.360, 0 inverted, bad volume 0), identical hold state at dt 0.25 ms (0.00 mm, 553.7 N). c10 5 kPa (sensitivity) also completes.",
+   "interpretation": {
+    "en": "The historical failure is a time-step-limited overshoot of a local snap at low excitation, not a defect of element 3447 and not load transfer. Recovered numerically with dt 0.5 ms (accepted run diag_v1_variants/V_a1.0_dt0.5ms); the hold state is a static equilibrium independent of dt. Both models use element-wise soft incompressibility in this ArtiSynth build.",
+    "zh": "该历史失败源于低激活时局部突跳被时间步长放大而越过反转，并非单元 3447 的缺陷，也不是载荷传递问题。将时间步减至 0.5 ms 后在数值上得到恢复（采用 diag_v1_variants/V_a1.0_dt0.5ms）；保持态是与时间步无关的静力平衡。该 ArtiSynth 版本中两个模型均使用单元级软不可压缩。"
+   },
+   "log_anchor": "e23--2026-12-03--v4-historical-v1-failure-act_a10--act_a10_retry-element-3447"
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E24",
+   "title": {
+    "en": "Coarse-mesh failure (h10) and mesh convergence",
+    "zh": "粗网格失败（h10）与网格收敛"
+   },
+   "source": "V1 load (a = 0.2 and a = 1.0, hold state) on meshes with interior hmax 10 / 6 / 4 / 3 mm and identical surface vertices",
+   "code": [
+    "scripts/20_fem_refined_mesh.sh",
+    "scripts/19_fem_element_diagnostics.py",
+    "scripts/21_fem_diag_analysis.py",
+    "configs/fem_runs/diag_mesh_h3.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_h10, vl, vl_h4, vl_h3",
+     "units": "tet meshes (m)"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "mm, N"
+    },
+    {
+     "path": "results/fem_diag/vl_volume_mesh_h3.json",
+     "units": "mesh report"
+    }
+   ],
+   "command": "sbatch scripts/20_fem_refined_mesh.sh 3; sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_mesh_h3.txt",
+   "slurm": [
+    "1537557",
+    "1537600",
+    "1537602",
+    "1537604",
+    "1537612",
+    "1537613"
+   ],
+   "metric": "Classification of inverted elements (rest validity, mapping, local quality, deformation-induced); surface RMS on the common surface; tendon force / proximal reaction.",
+   "baseline": "h3 mesh (interior hmax 3 mm).",
+   "result": "h10: no invalid rest elements, no mapping errors (surface 0.0 mm; identical attachment point sets). First inversion t = 0.77 s (excitation 0.154) with 1-6 elements sharing interior node 1697 (the logged 149 is not reproduced; the count at abort is unstable). dt 0.5 ms still fails; local improvement moves the failure to node 1690 (250 mm away). Hold-state comparison vs h3: a = 0.2 h6 3.35 mm RMS, h4 1.49 mm; a = 1.0 h6 3.29 mm, h4 1.60 mm; tendon force within 1.6 %. M3 static (25 deg, a = 0.9): h6 vs h3 1.93 mm / 3.5 %, h4 vs h3 1.03 mm / 0.4 %.",
+   "interpretation": {
+    "en": "h10 fails by deformation-induced collapse around single interior nodes and is not a supported discretization. Forces converge at h6; surface shape needs h4 for about 1 mm agreement with h3 (V1 soft matrix: 1.5-1.6 mm, still above the 1 mm tolerance).",
+    "zh": "h10 因单个内部节点周围的变形诱导塌陷而失败，不是可接受的离散化。力在 h6 已收敛；表面形状需 h4 才能与 h3 相差约 1 mm（V1 软基质为 1.5–1.6 mm，仍高于 1 mm 容差）。"
+   },
+   "log_anchor": "e24--2026-12-03--v4-coarse-mesh-failure-mesh_h10_a02-and-mesh-convergence-h10h6h4h3"
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E25",
+   "title": {
+    "en": "Deployed M3 trajectories: low-J window, contact artefacts and the homepage promotion gate",
+    "zh": "已部署 M3 轨迹：低 J 窗口、接触伪影与首页发布门槛"
+   },
+   "source": "M3 full-trace, opencap, static and cycle-pair variants (one change each) and controls; strict reader",
+   "code": [
+    "src/artisynth/mimdt/VLFemTrajDiag.java",
+    "scripts/19_fem_diag_runs.sh",
+    "scripts/21_fem_diag_analysis.py",
+    "scripts/21_fem_promotion_gate.py",
+    "configs/fem_runs/diag_m3.txt",
+    "configs/fem_runs/diag_cycle_pair.txt",
+    "configs/fem_runs/diag_h3_traj.txt",
+    "configs/fem_runs/diag_cycle_ref.txt",
+    "configs/fem_runs/diag_h3_retry.txt",
+    "configs/fem_runs/diag_full_pair_h4.txt"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/traj_m3, traj_m3_retry",
+     "units": "node positions (m) per frame"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/promotion_gate.json",
+     "units": "J, mm, N"
+    },
+    {
+     "path": "results/fem_diag/diag_summary.json",
+     "units": "J, mm, N"
+    }
+   ],
+   "command": "sbatch scripts/19_fem_diag_runs.sh configs/fem_runs/diag_m3.txt (and diag_cycle_pair, diag_h3_traj); python scripts/21_fem_promotion_gate.py",
+   "slurm": [
+    "1537601",
+    "1537814",
+    "1537613",
+    "1538088",
+    "1538295",
+    "1538411",
+    "1538420",
+    "1538087"
+   ],
+   "metric": "Integrator worst J with element/time, per-frame J / inverted / bad-volume fraction, penetration, contact and tendon forces; surface RMS vs parent; frame admissibility rule (both arms: J >= 0.2, 0 inverted, bad volume 0, penetration <= 2 mm, no integrator J < 0.15 within one frame).",
+   "baseline": "Parents traj_m3/M3_uci_full, M3_uci_cycle(_passive), traj_m3_retry/M3_opencap_passive_dt1ms, M3_st_k25_a0.0; unloaded controls.",
+   "result": "uci_full worst J 0.033 at element 8740 (two of its nodes tied to the rigid distal plate) reproduced in location and magnitude (0.032), but the re-run differs from the deployed run by up to 4.7 mm RMS in tau 11.6-13.7 s (re-run vs dt 1 ms: <= 1.1 mm). dt 1 ms: 0.034 (same element); local mesh improvement 0.068-0.107; NODAL and stiffer contact (2.5e-6 m/N) fail; h4: 0.33 (no step < 0.15); wider distal patch (model): 0.558. On h3 the passive cycle arm fails at element 18429 near the plate (also at dt 1 ms). Passive tendon force at 25 deg: 167.9 N with the rigid VI vs 13.6 N without VI; unloaded control 2.6 N. Opencap squat: up to 970 N and 965 N at the end (knee 0.1 deg) with VI vs <= 76 N without; VI penetration up to 4.87 mm, 4.28 mm in the last frame, 82/197 frames > 2 mm. Homepage pair: re-run reproduces it (<= 0.21 mm; frame 42 paired RMS 16.484 vs 16.487 mm); frame 42 admissible in both arms (active J_min 0.230, VI penetration 1.90 mm, contact 482 N, tendon 602 N; passive J_min 0.868, 1.36 mm); inadmissible frames 20-22 (J < 0.2 at 8740) and 103-104 (penetration 2.1-2.2 mm). Paired RMS at frame 42: 16.487 mm (h6), 16.618 mm (h4, both arms rerun), max change over frames 0.95 mm; dt 1 ms change at frame 42 <= 0.06 mm per arm. Contact sliding (uci_cycle, VI): near-surface path median 20.8 mm vs force-bearing slip 10.5 mm.",
+   "interpretation": {
+    "en": "The 0.035 det F on the full trace is a strain concentration at the rigid distal-plate edge (a boundary-condition singularity): not a time-step effect, removed by h4 on this trajectory but not convergent under refinement (h3 passive fails near the plate); a distributed attachment is needed. Passive forces with the rigid VI are VI-contact forces, and the opencap squat ends wedged against the VI, so the opencap clip is not a passive-mechanics result. The homepage pair is reproducible, frame 42 passes the declared quality rule, and the paired activation effect changes by <= 1 mm under refinement; per-arm absolute shapes change up to 4.6 mm (h6 -> h4).",
+    "zh": "全程轨迹中 0.035 的 det F 是刚性远端板边缘的应变集中（边界条件奇异性）：与时间步无关；该轨迹在 h4 网格下消失，但加密后并不收敛（h3 被动臂在板附近失败），需要分布式附着。含刚性 VI 时的被动力实为 VI 接触力，OpenCap 深蹲结束时 VL 卡在 VI 上，因此该片段不能作为被动力学结果。首页配对结果可复现，第 42 帧满足预先声明的质量判据，配对激活效应在加密下变化 ≤ 1 mm；单臂绝对形状从 h6 到 h4 最多变化 4.6 mm。"
+   },
+   "log_anchor": "e25--2026-12-03--v4-deployed-m3-trajectories--low-j-window-contact-artefacts-homepage-promotion-gate"
+  },
+  {
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3"
+   ],
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "id": "E26",
+   "title": {
+    "en": "Run integrity and sampling audit",
+    "zh": "运行完整性与采样审计"
+   },
+   "source": "All E17-E20 run outputs; published clip scalars; analysis scripts",
+   "code": [
+    "src/mimdt/fem_runs.py",
+    "tests/test_fem_runs.py",
+    "tests/test_fem_diag.py",
+    "scripts/18_fem_trajectory_analysis.py",
+    "scripts/18b_fem_convergence.py",
+    "scripts/08g_fem_trajectory_runs.sh",
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "scripts/21_fem_extrema_audit.py"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_WORK/fem/vl_traj/*",
+     "units": "run logs, CSV, float32 payloads"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_diag/extrema_audit.json",
+     "units": "N, J, s"
+    },
+    {
+     "path": "results/fem_diag/reanalysis/",
+     "units": "corrected analysis summaries"
+    }
+   ],
+   "command": "python scripts/21_fem_extrema_audit.py; pytest tests/test_fem_runs.py tests/test_fem_diag.py; sbatch scripts/21_fem_reanalysis_job.sh",
+   "slurm": [
+    "1538087"
+   ],
+   "metric": "Strict acceptance of run outputs (terminal marker, row/frame counts, contiguity, finiteness, monotone time, no inversion, payload size and byte order); extrema at their actual sampling resolution.",
+   "baseline": "Previously published ranges (E17).",
+   "result": "E17 'tendon force 135-641 N' (active cycle) was the range over every 5th recorded frame (22 of 110); all 110 recorded frames (as in the clip) give 101.4-640.7 N (passive 83.5-223.6 vs 103.2-213.3 N; opencap 70.1-970.4 vs 83.1-954.9 N). Same runs, same windows. Tendon force is not logged per integrator step. Strict reader accepts every run marked COMPLETED in the existing indices and rejects every FAILED one; legacy logs carry repeated identical COMPLETED lines (flagged). Static contact runs close equilibrium with R + T - C (<= 0.3 N residual), never with R + T + C. E20 convergence numbers are unchanged under the strict reader. Contact sliding is now reported as near-surface tangential path vs force-bearing slip over consecutive frames; E19's 'slip median 17 mm' was a near-surface path on sampled frames.",
+   "interpretation": {
+    "en": "Reported numbers now state their sampling (integrator step, recorded frame, sampled geometry, clip). Analysis no longer trims CSV/payloads to a common length; failed runs are read only by a labelled forensic prefix reader.",
+    "zh": "报告数值现均注明采样分辨率（积分步、记录帧、抽样几何、网页片段）。分析不再将 CSV/二进制截断到共同长度；失败运行只通过带标注的取证前缀读取器读取。"
+   },
+   "log_anchor": "e26--2026-12-03--v4-run-integrity-and-sampling-audit"
+  },
+  {
+   "id": "E27",
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ3",
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Paired anchor, Figure 1/2 and the result-first research page",
+    "zh": "配对锚点、图 1/图 2 与以结果为先的研究主页"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Published clip pair uci_cycle_active / uci_cycle_passive (M3, traj_m3) at 98d5896; reference.glb; MRI slices",
+   "code": [
+    "scripts/22_paired_anchor.py",
+    "scripts/23_figure1.py",
+    "scripts/23_figure1_job.sh",
+    "scripts/24_hero_bones_glb.py",
+    "scripts/25_export_evidence.py",
+    "scripts/26_sync_static_home.py",
+    "web/index.html",
+    "web/src/home.ts",
+    "web/src/method_fig.ts",
+    "web/src/hero.ts",
+    "web/demo/index.html",
+    "web/src/demo.ts",
+    "web/src/proposal_report.ts"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "int16 displacement, femur frame, m"
+    },
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_passive.json",
+     "units": "same mesh and pose arrays"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/deformation/paired_anchor.json",
+     "units": "mm (vertex RMS after proper rigid alignment, no scale)"
+    },
+    {
+     "path": "web/public/demo-data/figure1/figure1.json",
+     "units": "camera/light/frame spec, mm/px, section contours (mm), CSA (cm^2)"
+    },
+    {
+     "path": "web/public/demo-data/figure1/paired.mp4",
+     "units": "H.264 + VP9/WebM, 50 fps, every solver output frame"
+    },
+    {
+     "path": "web/public/demo-data/evidence.json",
+     "units": "Table 1, quality gate, full-trial J trace"
+    }
+   ],
+   "command": "python3 scripts/22_paired_anchor.py --check && sbatch scripts/23_figure1_job.sh && python3 scripts/25_export_evidence.py && python3 scripts/26_sync_static_home.py && sbatch scripts/web_test_job.sh",
+   "slurm": [
+    "1537599",
+    "1538112",
+    "1538189"
+   ],
+   "metric": "Exact pair identity (identical time, knee and bone arrays, same 1,502 vertex IDs); per-frame vertex RMS after Kabsch (det +1, no scale); static first-paint text equal to runtime text; browser tests of the page, viewer hand-over and offline package.",
+   "baseline": "V3 homepage (single WebGL hero with an inset, 98d5896).",
+   "result": "Peak vertex RMS 16.487 mm at frame 42 (t 0.84 s, knee 26.6 deg, a 0.9237), cycle median 8.51 mm; native femur-frame distance at that frame median 17.8 mm, max 47.2 mm; mid-belly section at that frame CSA 31.0 vs 27.4 cm^2. Figure 1: orthographic femur-fixed views (view chosen by maximum silhouette XOR among 27 lateral-hemisphere directions), fixed 0-50 mm map, section and cycle trace; Figure 2 shared with the report (proposed lane separate). Unit 33/33, e2e 10/10 under /MIM-DT/ and 10/10 on the extracted offline archive (job 1538189).",
+   "interpretation": {
+    "en": "The headline number is reproducible from the published bytes alone and is shown with its definition, its sampling and the numerical state of both arms; frame 42 passes the declared promotion gate (E25).",
+    "zh": "头条数值仅凭已发布的数据即可复现，并与其定义、采样方式及两种条件的数值状态一同展示；第 42 帧通过了预先声明的推广门槛（E25）。"
+   },
+   "log_anchor": "e27--2026-12-03--v4-paired-anchor-figure-12-and-the-result-first-research-page"
+  },
+  {
+   "id": "E28",
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "RQ1",
+    "RQ2"
+   ],
+   "title": {
+    "en": "Input-path integrity: single TPS fit, anti-aliased EMG display, trajectory input gate",
+    "zh": "输入链完整性：单次 TPS 拟合、抗混叠肌电显示、轨迹输入门槛"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Stage 05 (bone registration + TPS), stage 10 (sEMG processing), stage 08f (FEM trajectory inputs)",
+   "code": [
+    "scripts/05_register_bones_tps.py",
+    "scripts/05b_tps_singlefit_job.sh",
+    "scripts/05c_compare_tps.py",
+    "scripts/10_emg_activation.py",
+    "scripts/10b_emg_display_job.sh",
+    "scripts/08f_prepare_fem_trajectories.py",
+    "tests/test_v4_inputs.py"
+   ],
+   "inputs": [
+    {
+     "path": "results/personalization/warped_muscle_points.json",
+     "units": "LPS mm (historical, legacy refit)"
+    },
+    {
+     "path": "web/public/demo-data/signals/emg_uci_n1_seated.json",
+     "units": "mV, 50 Hz / 250 Hz display"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/personalization_v4single/tps_singlefit_effect.json",
+     "units": "mm"
+    },
+    {
+     "path": "web/public/demo-data/signals/emg_uci_n1_seated.json",
+     "units": "display traces resampled with an anti-alias FIR"
+    }
+   ],
+   "command": "sbatch scripts/05b_tps_singlefit_job.sh && sbatch scripts/10b_emg_display_job.sh",
+   "slurm": [
+    "1537625",
+    "1537628"
+   ],
+   "metric": "Stage 05: reproducibility of the historical outputs with the legacy option, then shift of every warped point with the single validated fit. Stage 10: bit-identity of every solver-relevant array. Stage 08f: rejection of truncated, non-finite, non-monotone or out-of-range inputs.",
+   "baseline": "Historical outputs (refit of a second smoothed RBF to fitted points; [::4] display decimation; zip() truncation possible).",
+   "result": "Legacy rerun reproduces the historical path points exactly (0.0 mm). Single fit: 166 path points shift by median 0.10 mm, p95 0.63 mm, max 0.83 mm (VL points <= 0.17 mm), wrap centres <= 0.51 mm; not propagated, because the FEM attachments are image-derived contact proxies, not these atlas points. EMG: 17 solver-relevant arrays bit-identical; only the 250 Hz display copies changed. 08f: input gate with explicit errors (regression tests).",
+   "interpretation": {
+    "en": "The registration defect was real but its effect (sub-millimetre) is below every other geometric uncertainty of the model; the display aliasing never reached the solver.",
+    "zh": "配准缺陷确实存在，但其影响（亚毫米）低于模型其他所有几何不确定性；显示混叠从未进入求解器。"
+   },
+   "log_anchor": "e28--2026-12-03--v4-input-path-integrity-tps-single-fit-emg-display-trajectory-gate"
+  },
+  {
+   "id": "E29",
+   "date": "2026-12-03",
+   "stage": "V4",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Cold-cache performance: V3 (98d5896) vs V4",
+    "zh": "冷缓存性能：V3（98d5896）与 V4 对比"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Both builds served under /MIM-DT/ by one static server on one compute node; headless Chromium 1.49 (Playwright) with ANGLE SwiftShader software WebGL",
+   "code": [
+    "scripts/web_perf_bench.sh",
+    "web/tests/capture/perf_bench.mjs",
+    "web/src/viewer.ts",
+    "web/src/hero.ts"
+   ],
+   "inputs": [
+    {
+     "path": "web/",
+     "units": "V3 tree (git archive 98d5896) and the V4 working tree"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/web_perf_v4.json",
+     "units": "ms, bytes; 5 cold runs per profile"
+    }
+   ],
+   "command": "sbatch scripts/web_perf_bench.sh",
+   "slurm": [
+    "1538273"
+   ],
+   "metric": "First meaningful scientific figure, LCP, load/click-to-first-3D frame, first-view and interactive bytes, GLB/FEM-binary requests on landing, median/p95 frame interval; profiles desktop 1440x900 unthrottled and phone 390x844 at 10 Mbps / 100 ms RTT / 4x CPU (CDP emulation).",
+   "baseline": "V3 at 98d5896, same machine, browser and protocol.",
+   "result": "Phone profile (medians): first scientific figure 5.46 s (V3: first 3D frame) -> 0.41 s (V4: Figure 1 panels); LCP 1.11 s (V3 decorative poster) -> 0.36 s; first-view bytes 5.24 MB -> 0.32 MB; landing GLB/FEM-binary requests 2/1 -> 0/0; click-to-first-3D 2.88 s (V4 viewer, 2.45 MB). Desktop: first figure 0.20 s -> 0.01 s; frame p95 33.3 -> 16.8 ms. Engineering target (median first-figure paint <= 2.5 s on the phone profile) met.",
+   "interpretation": {
+    "en": "The scientific result is now visible before any 3D code loads; the interactive viewer costs about half of the V3 first view. Numbers are localhost with emulated throttling and software WebGL, not field measurements on a real phone.",
+    "zh": "科学结果现在在任何三维代码加载之前即可见；交互查看器的开销约为 V3 首屏的一半。数据来自本机服务器、模拟限速与软件 WebGL，并非真实手机上的现场测量。"
+   },
+   "log_anchor": "e29--2026-12-03--v4-cold-cache-performance-v3-98d5896-vs-v4"
   }
  ]
 }

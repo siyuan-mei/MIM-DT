@@ -1,0 +1,4084 @@
+{
+ "path_points": [
+  {
+   "muscle": "addbrev_r",
+   "point": "addbrev_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0191,
+    -0.094,
+    0.0154
+   ],
+   "lps_similarity_mm": [
+    49.457,
+    -22.765,
+    59.122
+   ],
+   "lps_tps_mm": [
+    51.322,
+    -21.173,
+    60.221
+   ],
+   "tps_minus_similarity_mm": 2.687499595774097
+  },
+  {
+   "muscle": "addbrev_r",
+   "point": "addbrev_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.002,
+    -0.118,
+    0.0249
+   ],
+   "lps_similarity_mm": [
+    -41.833,
+    17.664,
+    -32.725
+   ],
+   "lps_tps_mm": [
+    -39.003,
+    20.095,
+    -33.293
+   ],
+   "tps_minus_similarity_mm": 3.773563419349974
+  },
+  {
+   "muscle": "addlong_r",
+   "point": "addlong_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.00758,
+    -0.0889,
+    0.01888
+   ],
+   "lps_similarity_mm": [
+    47.089,
+    -33.76,
+    64.624
+   ],
+   "lps_tps_mm": [
+    47.513,
+    -31.208,
+    62.694
+   ],
+   "tps_minus_similarity_mm": 3.227786508441213
+  },
+  {
+   "muscle": "addlong_r",
+   "point": "addlong_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.01126,
+    -0.23937,
+    0.01583
+   ],
+   "lps_similarity_mm": [
+    -45.888,
+    7.727,
+    -151.776
+   ],
+   "lps_tps_mm": [
+    -44.905,
+    9.811,
+    -151.975
+   ],
+   "tps_minus_similarity_mm": 2.312792800105247
+  },
+  {
+   "muscle": "addmagDist_r",
+   "point": "addmagDist_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.074,
+    -0.128,
+    0.04
+   ],
+   "lps_similarity_mm": [
+    21.351,
+    25.887,
+    24.121
+   ],
+   "lps_tps_mm": [
+    20.401,
+    25.589,
+    24.197
+   ],
+   "tps_minus_similarity_mm": 0.9980849928249281
+  },
+  {
+   "muscle": "addmagDist_r",
+   "point": "addmagDist_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.01125,
+    -0.2625,
+    0.0193
+   ],
+   "lps_similarity_mm": [
+    -51.796,
+    8.097,
+    -173.831
+   ],
+   "lps_tps_mm": [
+    -50.817,
+    11.662,
+    -173.843
+   ],
+   "tps_minus_similarity_mm": 3.6969368237522016
+  },
+  {
+   "muscle": "addmagIsch_r",
+   "point": "addmagIsch_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.08962,
+    -0.12976,
+    0.04171
+   ],
+   "lps_similarity_mm": [
+    18.465,
+    40.553,
+    21.669
+   ],
+   "lps_tps_mm": [
+    17.003,
+    39.625,
+    21.54
+   ],
+   "tps_minus_similarity_mm": 1.7358107809913057
+  },
+  {
+   "muscle": "addmagIsch_r",
+   "point": "addmagIsch_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.00481,
+    -0.38797,
+    -0.03273
+   ],
+   "lps_similarity_mm": [
+    -15.399,
+    19.197,
+    -301.029
+   ],
+   "lps_tps_mm": [
+    -13.901,
+    18.994,
+    -299.413
+   ],
+   "tps_minus_similarity_mm": 2.212611992015305
+  },
+  {
+   "muscle": "addmagMid_r",
+   "point": "addmagMid_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.05266,
+    -0.12075,
+    0.02854
+   ],
+   "lps_similarity_mm": [
+    34.041,
+    6.819,
+    31.997
+   ],
+   "lps_tps_mm": [
+    32.825,
+    5.875,
+    31.61
+   ],
+   "tps_minus_similarity_mm": 1.5871974524195303
+  },
+  {
+   "muscle": "addmagMid_r",
+   "point": "addmagMid_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.00242,
+    -0.1624,
+    0.02922
+   ],
+   "lps_similarity_mm": [
+    -50.737,
+    14.14,
+    -75.433
+   ],
+   "lps_tps_mm": [
+    -52.169,
+    19.089,
+    -76.185
+   ],
+   "tps_minus_similarity_mm": 5.206405800824205
+  },
+  {
+   "muscle": "addmagProx_r",
+   "point": "addmagProx_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.03098,
+    -0.10755,
+    0.01365
+   ],
+   "lps_similarity_mm": [
+    50.079,
+    -11.997,
+    45.54
+   ],
+   "lps_tps_mm": [
+    50.85,
+    -12.438,
+    45.439
+   ],
+   "tps_minus_similarity_mm": 0.8933261843768443
+  },
+  {
+   "muscle": "addmagProx_r",
+   "point": "addmagProx_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.01527,
+    -0.07886,
+    0.03202
+   ],
+   "lps_similarity_mm": [
+    -44.932,
+    29.471,
+    6.359
+   ],
+   "lps_tps_mm": [
+    -42.686,
+    33.808,
+    4.197
+   ],
+   "tps_minus_similarity_mm": 5.340651952219023
+  },
+  {
+   "muscle": "bflh_r",
+   "point": "bflh_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.104,
+    -0.1191,
+    0.0586
+   ],
+   "lps_similarity_mm": [
+    1.283,
+    53.477,
+    31.342
+   ],
+   "lps_tps_mm": [
+    -0.557,
+    54.232,
+    30.706
+   ],
+   "tps_minus_similarity_mm": 2.087925047917973
+  },
+  {
+   "muscle": "bflh_r",
+   "point": "bflh_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0337,
+    -0.035,
+    0.0253
+   ],
+   "lps_similarity_mm": [
+    -75.492,
+    62.714,
+    -348.36
+   ],
+   "lps_tps_mm": [
+    -76.052,
+    62.922,
+    -348.293
+   ],
+   "tps_minus_similarity_mm": 0.6012172146011238
+  },
+  {
+   "muscle": "bflh_r",
+   "point": "bflh_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0287,
+    -0.0455,
+    0.0303
+   ],
+   "lps_similarity_mm": [
+    -81.156,
+    59.23,
+    -358.913
+   ],
+   "lps_tps_mm": [
+    -79.439,
+    61.428,
+    -359.046
+   ],
+   "tps_minus_similarity_mm": 2.79197778649925
+  },
+  {
+   "muscle": "bfsh_r",
+   "point": "bfsh_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.005,
+    -0.2111,
+    0.0234
+   ],
+   "lps_similarity_mm": [
+    -50.354,
+    12.914,
+    -123.369
+   ],
+   "lps_tps_mm": [
+    -50.848,
+    18.197,
+    -123.665
+   ],
+   "tps_minus_similarity_mm": 5.314155164188754
+  },
+  {
+   "muscle": "bfsh_r",
+   "point": "bfsh_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0301,
+    -0.0419,
+    0.0318
+   ],
+   "lps_similarity_mm": [
+    -82.393,
+    60.555,
+    -355.255
+   ],
+   "lps_tps_mm": [
+    -81.001,
+    62.397,
+    -355.339
+   ],
+   "tps_minus_similarity_mm": 2.3108403287794976
+  },
+  {
+   "muscle": "edl_r",
+   "point": "edl_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.016,
+    -0.1157,
+    0.0205
+   ],
+   "lps_similarity_mm": [
+    -74.006,
+    50.256,
+    -428.936
+   ],
+   "lps_tps_mm": [
+    -77.755,
+    56.333,
+    -428.807
+   ],
+   "tps_minus_similarity_mm": 7.141410093618395
+  },
+  {
+   "muscle": "edl_r",
+   "point": "edl_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.016,
+    -0.376,
+    0.011
+   ],
+   "lps_similarity_mm": [
+    -71.622,
+    35.316,
+    -687.087
+   ],
+   "lps_tps_mm": [
+    -73.647,
+    34.318,
+    -688.912
+   ],
+   "tps_minus_similarity_mm": 2.9028208743691057
+  },
+  {
+   "muscle": "edl_r",
+   "point": "edl_r-P3",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0919,
+    0.036,
+    0.0008
+   ],
+   "lps_similarity_mm": [
+    -68.442,
+    35.124,
+    -734.8
+   ],
+   "lps_tps_mm": [
+    -67.795,
+    35.386,
+    -735.613
+   ],
+   "tps_minus_similarity_mm": 1.0712693058990457
+  },
+  {
+   "muscle": "edl_r",
+   "point": "edl_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1616,
+    0.0055,
+    0.013
+   ],
+   "lps_similarity_mm": [
+    -78.627,
+    -16.642,
+    -788.703
+   ],
+   "lps_tps_mm": [
+    -67.997,
+    -5.368,
+    -773.434
+   ],
+   "tps_minus_similarity_mm": 21.754055504722373
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.014,
+    -0.155,
+    0.0189
+   ],
+   "lps_similarity_mm": [
+    -73.097,
+    50.735,
+    -467.73
+   ],
+   "lps_tps_mm": [
+    -77.742,
+    58.718,
+    -468.002
+   ],
+   "tps_minus_similarity_mm": 9.240047937808347
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0071,
+    -0.2909,
+    0.0164
+   ],
+   "lps_similarity_mm": [
+    -74.853,
+    38.991,
+    -602.748
+   ],
+   "lps_tps_mm": [
+    -75.258,
+    41.143,
+    -602.781
+   ],
+   "tps_minus_similarity_mm": 2.190606268131959
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.02,
+    -0.3693,
+    -0.0028
+   ],
+   "lps_similarity_mm": [
+    -58.638,
+    29.098,
+    -681.022
+   ],
+   "lps_tps_mm": [
+    -58.537,
+    25.802,
+    -683.143
+   ],
+   "tps_minus_similarity_mm": 3.9203642480812713
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.097,
+    0.0389,
+    -0.0211
+   ],
+   "lps_similarity_mm": [
+    -54.432,
+    21.465,
+    -724.327
+   ],
+   "lps_tps_mm": [
+    -52.89,
+    18.532,
+    -731.767
+   ],
+   "tps_minus_similarity_mm": 8.14450202218372
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P5",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1293,
+    0.0309,
+    -0.0257
+   ],
+   "lps_similarity_mm": [
+    -54.612,
+    -7.562,
+    -739.777
+   ],
+   "lps_tps_mm": [
+    -55.652,
+    -2.834,
+    -747.053
+   ],
+   "tps_minus_similarity_mm": 8.739872672413297
+  },
+  {
+   "muscle": "ehl_r",
+   "point": "ehl_r-P6",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1734,
+    0.0139,
+    -0.028
+   ],
+   "lps_similarity_mm": [
+    -54.593,
+    -44.661,
+    -767.511
+   ],
+   "lps_tps_mm": [
+    -56.391,
+    -24.665,
+    -764.114
+   ],
+   "tps_minus_similarity_mm": 20.362435380310405
+  },
+  {
+   "muscle": "fdl_r",
+   "point": "fdl_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0023,
+    -0.1832,
+    -0.0018
+   ],
+   "lps_similarity_mm": [
+    -54.769,
+    38.431,
+    -496.606
+   ],
+   "lps_tps_mm": [
+    -53.349,
+    40.685,
+    -496.955
+   ],
+   "tps_minus_similarity_mm": 2.6870167518799777
+  },
+  {
+   "muscle": "fdl_r",
+   "point": "fdl_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0176,
+    -0.3645,
+    -0.0124
+   ],
+   "lps_similarity_mm": [
+    -44.086,
+    64.083,
+    -674.031
+   ],
+   "lps_tps_mm": [
+    -46.397,
+    60.758,
+    -673.452
+   ],
+   "tps_minus_similarity_mm": 4.090095164926406
+  },
+  {
+   "muscle": "fdl_r",
+   "point": "fdl_r-P3",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0436,
+    0.0315,
+    -0.028
+   ],
+   "lps_similarity_mm": [
+    -31.639,
+    66.898,
+    -708.618
+   ],
+   "lps_tps_mm": [
+    -41.532,
+    70.28,
+    -715.203
+   ],
+   "tps_minus_similarity_mm": 12.356405488893087
+  },
+  {
+   "muscle": "fdl_r",
+   "point": "fdl_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0708,
+    0.0176,
+    -0.0263
+   ],
+   "lps_similarity_mm": [
+    -32.158,
+    45.79,
+    -729.855
+   ],
+   "lps_tps_mm": [
+    -40.531,
+    50.107,
+    -728.729
+   ],
+   "tps_minus_similarity_mm": 9.487634660776017
+  },
+  {
+   "muscle": "fdl_r",
+   "point": "fdl_r-P5",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1658,
+    -0.0081,
+    0.0116
+   ],
+   "lps_similarity_mm": [
+    -71.143,
+    -18.777,
+    -800.341
+   ],
+   "lps_tps_mm": [
+    -63.101,
+    -6.613,
+    -782.443
+   ],
+   "tps_minus_similarity_mm": 23.08577858690738
+  },
+  {
+   "muscle": "fhl_r",
+   "point": "fhl_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.031,
+    -0.2163,
+    0.02
+   ],
+   "lps_similarity_mm": [
+    -72.44,
+    71.559,
+    -526.859
+   ],
+   "lps_tps_mm": [
+    -73.855,
+    73.652,
+    -526.756
+   ],
+   "tps_minus_similarity_mm": 2.528415748398193
+  },
+  {
+   "muscle": "fhl_r",
+   "point": "fhl_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0242,
+    -0.3671,
+    -0.0076
+   ],
+   "lps_similarity_mm": [
+    -47.893,
+    71.335,
+    -676.065
+   ],
+   "lps_tps_mm": [
+    -50.014,
+    66.684,
+    -674.824
+   ],
+   "tps_minus_similarity_mm": 5.260781343466652
+  },
+  {
+   "muscle": "fhl_r",
+   "point": "fhl_r-P3",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0374,
+    0.0276,
+    -0.0241
+   ],
+   "lps_similarity_mm": [
+    -30.948,
+    74.518,
+    -711.345
+   ],
+   "lps_tps_mm": [
+    -37.725,
+    77.029,
+    -715.162
+   ],
+   "tps_minus_similarity_mm": 8.172701753423413
+  },
+  {
+   "muscle": "fhl_r",
+   "point": "fhl_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1038,
+    0.0068,
+    -0.0256
+   ],
+   "lps_similarity_mm": [
+    -35.064,
+    18.693,
+    -750.177
+   ],
+   "lps_tps_mm": [
+    -40.16,
+    16.507,
+    -748.889
+   ],
+   "tps_minus_similarity_mm": 5.692320332108435
+  },
+  {
+   "muscle": "fhl_r",
+   "point": "fhl_r-P5",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1726,
+    -0.0053,
+    -0.0269
+   ],
+   "lps_similarity_mm": [
+    -44.709,
+    -40.524,
+    -783.009
+   ],
+   "lps_tps_mm": [
+    -49.212,
+    -21.809,
+    -774.656
+   ],
+   "tps_minus_similarity_mm": 20.98303874813756
+  },
+  {
+   "muscle": "gaslat_r",
+   "point": "gaslat_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.003,
+    -0.3814,
+    0.0277
+   ],
+   "lps_similarity_mm": [
+    -73.552,
+    24.231,
+    -287.865
+   ],
+   "lps_tps_mm": [
+    -75.187,
+    27.342,
+    -284.913
+   ],
+   "tps_minus_similarity_mm": 4.589728736694055
+  },
+  {
+   "muscle": "gaslat_r",
+   "point": "gaslat_r-P2",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0044,
+    0.031,
+    -0.0053
+   ],
+   "lps_similarity_mm": [
+    -39.015,
+    110.53,
+    -705.751
+   ],
+   "lps_tps_mm": [
+    -42.574,
+    100.208,
+    -710.845
+   ],
+   "tps_minus_similarity_mm": 12.04751971461823
+  },
+  {
+   "muscle": "gasmed_r",
+   "point": "gasmed_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.008,
+    -0.3788,
+    -0.0208
+   ],
+   "lps_similarity_mm": [
+    -25.835,
+    15.406,
+    -290.917
+   ],
+   "lps_tps_mm": [
+    -25.054,
+    16.234,
+    -289.493
+   ],
+   "tps_minus_similarity_mm": 1.8238010154758528
+  },
+  {
+   "muscle": "gasmed_r",
+   "point": "gasmed_r-P2",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0044,
+    0.031,
+    -0.0053
+   ],
+   "lps_similarity_mm": [
+    -39.015,
+    110.53,
+    -705.751
+   ],
+   "lps_tps_mm": [
+    -42.574,
+    100.208,
+    -710.845
+   ],
+   "tps_minus_similarity_mm": 12.04751971461823
+  },
+  {
+   "muscle": "glmax1_r",
+   "point": "glmax1_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1231,
+    0.0345,
+    0.0563
+   ],
+   "lps_similarity_mm": [
+    3.155,
+    79.75,
+    177.275
+   ],
+   "lps_tps_mm": [
+    4.248,
+    79.086,
+    176.502
+   ],
+   "tps_minus_similarity_mm": 1.4940701467644433
+  },
+  {
+   "muscle": "glmax1_r",
+   "point": "glmax1_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1257,
+    -0.0242,
+    0.0779
+   ],
+   "lps_similarity_mm": [
+    -18.127,
+    77.513,
+    121.254
+   ],
+   "lps_tps_mm": [
+    -14.29,
+    71.12,
+    128.801
+   ],
+   "tps_minus_similarity_mm": 10.609241304459422
+  },
+  {
+   "muscle": "glmax1_r",
+   "point": "glmax1_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0444,
+    -0.0326,
+    0.0302
+   ],
+   "lps_similarity_mm": [
+    -39.179,
+    56.952,
+    51.787
+   ],
+   "lps_tps_mm": [
+    -42.196,
+    55.954,
+    50.585
+   ],
+   "tps_minus_similarity_mm": 3.3972457974120673
+  },
+  {
+   "muscle": "glmax1_r",
+   "point": "glmax1_r-P4",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0277,
+    -0.0566,
+    0.047
+   ],
+   "lps_similarity_mm": [
+    -57.474,
+    40.506,
+    29.906
+   ],
+   "lps_tps_mm": [
+    -58.454,
+    41.797,
+    29.522
+   ],
+   "tps_minus_similarity_mm": 1.6650138114096718
+  },
+  {
+   "muscle": "glmax2_r",
+   "point": "glmax2_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1317,
+    0.0087,
+    0.0462
+   ],
+   "lps_similarity_mm": [
+    11.914,
+    87.421,
+    152.041
+   ],
+   "lps_tps_mm": [
+    9.246,
+    80.863,
+    156.199
+   ],
+   "tps_minus_similarity_mm": 8.210510451331348
+  },
+  {
+   "muscle": "glmax2_r",
+   "point": "glmax2_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1344,
+    -0.0609,
+    0.0813
+   ],
+   "lps_similarity_mm": [
+    -22.348,
+    83.655,
+    85.75
+   ],
+   "lps_tps_mm": [
+    -20.056,
+    78.721,
+    92.68
+   ],
+   "tps_minus_similarity_mm": 8.810349956723542
+  },
+  {
+   "muscle": "glmax2_r",
+   "point": "glmax2_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.045,
+    -0.0584,
+    0.0252
+   ],
+   "lps_similarity_mm": [
+    -37.192,
+    58.298,
+    26.234
+   ],
+   "lps_tps_mm": [
+    -40.03,
+    58.154,
+    25.067
+   ],
+   "tps_minus_similarity_mm": 3.0722414069272697
+  },
+  {
+   "muscle": "glmax2_r",
+   "point": "glmax2_r-P4",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0156,
+    -0.1016,
+    0.0419
+   ],
+   "lps_similarity_mm": [
+    -57.023,
+    29.886,
+    -14.611
+   ],
+   "lps_tps_mm": [
+    -55.457,
+    33.026,
+    -15.451
+   ],
+   "tps_minus_similarity_mm": 3.608095231042765
+  },
+  {
+   "muscle": "glmax3_r",
+   "point": "glmax3_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.13,
+    -0.0525,
+    0.009
+   ],
+   "lps_similarity_mm": [
+    47.086,
+    85.592,
+    93.141
+   ],
+   "lps_tps_mm": [
+    36.28,
+    76.483,
+    96.697
+   ],
+   "tps_minus_similarity_mm": 14.573245470210075
+  },
+  {
+   "muscle": "glmax3_r",
+   "point": "glmax3_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1273,
+    -0.1263,
+    0.0435
+   ],
+   "lps_similarity_mm": [
+    13.792,
+    76.51,
+    23.097
+   ],
+   "lps_tps_mm": [
+    11.713,
+    74.538,
+    25.812
+   ],
+   "tps_minus_similarity_mm": 3.947501600830714
+  },
+  {
+   "muscle": "glmax3_r",
+   "point": "glmax3_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0281,
+    -0.1125,
+    0.0094
+   ],
+   "lps_similarity_mm": [
+    -27.187,
+    43.626,
+    -28.4
+   ],
+   "lps_tps_mm": [
+    -27.572,
+    48.087,
+    -29.508
+   ],
+   "tps_minus_similarity_mm": 4.612612970376991
+  },
+  {
+   "muscle": "glmax3_r",
+   "point": "glmax3_r-P4",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.006,
+    -0.1419,
+    0.0411
+   ],
+   "lps_similarity_mm": [
+    -60.317,
+    21.428,
+    -54.035
+   ],
+   "lps_tps_mm": [
+    -58.075,
+    23.579,
+    -54.827
+   ],
+   "tps_minus_similarity_mm": 3.2065378052904667
+  },
+  {
+   "muscle": "glmed1_r",
+   "point": "glmed1_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.049137405979228686,
+    0.02615325592513409,
+    0.11528837513925504
+   ],
+   "lps_similarity_mm": [
+    -47.35,
+    4.16,
+    173.734
+   ],
+   "lps_tps_mm": [
+    -48.487,
+    5.288,
+    173.19
+   ],
+   "tps_minus_similarity_mm": 1.691142733093841
+  },
+  {
+   "muscle": "glmed1_r",
+   "point": "glmed1_r-P2_0",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.013891754716215282,
+    -0.018294705131702726,
+    0.059189619717761814
+   ],
+   "lps_similarity_mm": [
+    -64.558,
+    25.717,
+    68.027
+   ],
+   "lps_tps_mm": [
+    -66.536,
+    25.793,
+    67.94
+   ],
+   "tps_minus_similarity_mm": 1.9821728826451481
+  },
+  {
+   "muscle": "glmed2_r",
+   "point": "glmed2_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.08472732543945312,
+    0.05463391697803013,
+    0.0819835205078125
+   ],
+   "lps_similarity_mm": [
+    -18.16,
+    42.177,
+    198.78
+   ],
+   "lps_tps_mm": [
+    -17.464,
+    43.044,
+    189.501
+   ],
+   "tps_minus_similarity_mm": 9.34578808437048
+  },
+  {
+   "muscle": "glmed2_r",
+   "point": "glmed2_r-P2_0",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.022,
+    -0.01,
+    0.056
+   ],
+   "lps_similarity_mm": [
+    -60.859,
+    33.574,
+    75.936
+   ],
+   "lps_tps_mm": [
+    -63.545,
+    34.718,
+    75.501
+   ],
+   "tps_minus_similarity_mm": 2.9512271991016035
+  },
+  {
+   "muscle": "glmed3_r",
+   "point": "glmed3_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0998657990361005,
+    0.015559388703249284,
+    0.06390162866323869
+   ],
+   "lps_similarity_mm": [
+    -2.404,
+    56.029,
+    160.422
+   ],
+   "lps_tps_mm": [
+    -2.973,
+    56.57,
+    160.765
+   ],
+   "tps_minus_similarity_mm": 0.8569585025242432
+  },
+  {
+   "muscle": "glmed3_r",
+   "point": "glmed3_r-P2_0",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0309,
+    -0.0047,
+    0.0518
+   ],
+   "lps_similarity_mm": [
+    -56.541,
+    42.309,
+    80.85
+   ],
+   "lps_tps_mm": [
+    -60.054,
+    43.344,
+    78.029
+   ],
+   "tps_minus_similarity_mm": 4.6237820555939235
+  },
+  {
+   "muscle": "glmin1_r",
+   "point": "glmin1_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.02957953469056954,
+    -0.00010821664780098672,
+    0.11845450815398385
+   ],
+   "lps_similarity_mm": [
+    -49.024,
+    -16.082,
+    149.639
+   ],
+   "lps_tps_mm": [
+    -49.798,
+    -15.79,
+    149.612
+   ],
+   "tps_minus_similarity_mm": 0.8277675535803193
+  },
+  {
+   "muscle": "glmin1_r",
+   "point": "glmin1_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.002926869715247059,
+    -0.01548860110483734,
+    0.05603780271256673
+   ],
+   "lps_similarity_mm": [
+    -60.559,
+    9.381,
+    69.967
+   ],
+   "lps_tps_mm": [
+    -60.661,
+    8.269,
+    68.292
+   ],
+   "tps_minus_similarity_mm": 2.0130864262191417
+  },
+  {
+   "muscle": "glmin2_r",
+   "point": "glmin2_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.06159999847412109,
+    0.010000266523910681,
+    0.10114533125538022
+   ],
+   "lps_similarity_mm": [
+    -34.964,
+    16.327,
+    157.484
+   ],
+   "lps_tps_mm": [
+    -33.657,
+    15.382,
+    158.49
+   ],
+   "tps_minus_similarity_mm": 1.9007096568506334
+  },
+  {
+   "muscle": "glmin2_r",
+   "point": "glmin2_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.003543540930388376,
+    -0.009012268972666038,
+    0.0524643277089751
+   ],
+   "lps_similarity_mm": [
+    -56.36,
+    8.784,
+    75.843
+   ],
+   "lps_tps_mm": [
+    -56.122,
+    8.437,
+    72.89
+   ],
+   "tps_minus_similarity_mm": 2.9825372206232013
+  },
+  {
+   "muscle": "glmin3_r",
+   "point": "glmin3_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0789,
+    -0.0155,
+    0.0798
+   ],
+   "lps_similarity_mm": [
+    -16.158,
+    33.194,
+    131.962
+   ],
+   "lps_tps_mm": [
+    -12.7,
+    29.691,
+    132.576
+   ],
+   "tps_minus_similarity_mm": 4.961115762459082
+  },
+  {
+   "muscle": "glmin3_r",
+   "point": "glmin3_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.00357613733737982,
+    -0.0012667007688507124,
+    0.05126164952826784
+   ],
+   "lps_similarity_mm": [
+    -54.611,
+    15.608,
+    83.41
+   ],
+   "lps_tps_mm": [
+    -55.026,
+    17.094,
+    77.265
+   ],
+   "tps_minus_similarity_mm": 6.335276526415653
+  },
+  {
+   "muscle": "grac_r",
+   "point": "grac_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.04736,
+    -0.12932,
+    0.02456
+   ],
+   "lps_similarity_mm": [
+    38.195,
+    1.64,
+    24.019
+   ],
+   "lps_tps_mm": [
+    37.888,
+    1.612,
+    24.865
+   ],
+   "tps_minus_similarity_mm": 0.9004255257513416
+  },
+  {
+   "muscle": "grac_r",
+   "point": "grac_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.01842,
+    -0.04755,
+    -0.02961
+   ],
+   "lps_similarity_mm": [
+    -24.119,
+    41.23,
+    -362.73
+   ],
+   "lps_tps_mm": [
+    -22.796,
+    39.652,
+    -363.175
+   ],
+   "tps_minus_similarity_mm": 2.107254268035933
+  },
+  {
+   "muscle": "grac_r",
+   "point": "grac_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.00178,
+    -0.06962,
+    -0.01573
+   ],
+   "lps_similarity_mm": [
+    -40.637,
+    24.93,
+    -385.482
+   ],
+   "lps_tps_mm": [
+    -35.824,
+    22.699,
+    -386.465
+   ],
+   "tps_minus_similarity_mm": 5.395213995020089
+  },
+  {
+   "muscle": "iliacus_r",
+   "point": "iliacus_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0605,
+    0.0309,
+    0.0843
+   ],
+   "lps_similarity_mm": [
+    -18.633,
+    17.679,
+    177.329
+   ],
+   "lps_tps_mm": [
+    -20.235,
+    19.103,
+    176.447
+   ],
+   "tps_minus_similarity_mm": 2.3171641561778773
+  },
+  {
+   "muscle": "iliacus_r",
+   "point": "iliacus_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0135,
+    -0.0557,
+    0.0756
+   ],
+   "lps_similarity_mm": [
+    -7.27,
+    -30.885,
+    96.762
+   ],
+   "lps_tps_mm": [
+    -6.185,
+    -28.84,
+    94.899
+   ],
+   "tps_minus_similarity_mm": 2.97163535763418
+  },
+  {
+   "muscle": "iliacus_r",
+   "point": "iliacus_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0023,
+    -0.0565,
+    0.0139
+   ],
+   "lps_similarity_mm": [
+    -24.418,
+    17.069,
+    25.733
+   ],
+   "lps_tps_mm": [
+    -24.652,
+    15.973,
+    25.508
+   ],
+   "tps_minus_similarity_mm": 1.142836938529866
+  },
+  {
+   "muscle": "iliacus_r",
+   "point": "iliacus_r-P4",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0122,
+    -0.0637,
+    0.0196
+   ],
+   "lps_similarity_mm": [
+    -31.109,
+    26.65,
+    19.629
+   ],
+   "lps_tps_mm": [
+    -28.166,
+    25.878,
+    17.728
+   ],
+   "tps_minus_similarity_mm": 3.5869756402575357
+  },
+  {
+   "muscle": "perbrev_r",
+   "point": "perbrev_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0243,
+    -0.2532,
+    0.0251
+   ],
+   "lps_similarity_mm": [
+    -78.688,
+    68.209,
+    -563.474
+   ],
+   "lps_tps_mm": [
+    -79.097,
+    69.91,
+    -563.305
+   ],
+   "tps_minus_similarity_mm": 1.7578598384176898
+  },
+  {
+   "muscle": "perbrev_r",
+   "point": "perbrev_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0339,
+    -0.3893,
+    0.0249
+   ],
+   "lps_similarity_mm": [
+    -78.496,
+    86.682,
+    -696.642
+   ],
+   "lps_tps_mm": [
+    -77.156,
+    82.926,
+    -696.961
+   ],
+   "tps_minus_similarity_mm": 4.000470269999808
+  },
+  {
+   "muscle": "perbrev_r",
+   "point": "perbrev_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0285,
+    -0.4004,
+    0.0255
+   ],
+   "lps_similarity_mm": [
+    -79.926,
+    82.252,
+    -707.895
+   ],
+   "lps_tps_mm": [
+    -79.434,
+    80.729,
+    -708.108
+   ],
+   "tps_minus_similarity_mm": 1.6146256518743667
+  },
+  {
+   "muscle": "perbrev_r",
+   "point": "perbrev_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0471,
+    0.027,
+    0.0233
+   ],
+   "lps_similarity_mm": [
+    -69.595,
+    84.934,
+    -736.669
+   ],
+   "lps_tps_mm": [
+    -65.103,
+    81.807,
+    -734.991
+   ],
+   "tps_minus_similarity_mm": 5.724467617827836
+  },
+  {
+   "muscle": "perbrev_r",
+   "point": "perbrev_r-P5",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0677,
+    0.0219,
+    0.0343
+   ],
+   "lps_similarity_mm": [
+    -80.452,
+    71.966,
+    -752.839
+   ],
+   "lps_tps_mm": [
+    -71.197,
+    64.333,
+    -746.352
+   ],
+   "tps_minus_similarity_mm": 13.637903520251335
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.02,
+    -0.1373,
+    0.0282
+   ],
+   "lps_similarity_mm": [
+    -81.182,
+    56.648,
+    -449.763
+   ],
+   "lps_tps_mm": [
+    -83.313,
+    64.299,
+    -449.261
+   ],
+   "tps_minus_similarity_mm": 7.95767948800846
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0317,
+    -0.39,
+    0.0237
+   ],
+   "lps_similarity_mm": [
+    -77.632,
+    84.424,
+    -697.497
+   ],
+   "lps_tps_mm": [
+    -76.508,
+    81.041,
+    -697.794
+   ],
+   "tps_minus_similarity_mm": 3.5773885233379
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0272,
+    -0.4014,
+    0.024
+   ],
+   "lps_similarity_mm": [
+    -78.65,
+    80.85,
+    -708.991
+   ],
+   "lps_tps_mm": [
+    -78.394,
+    79.505,
+    -709.062
+   ],
+   "tps_minus_similarity_mm": 1.3707612406177305
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0438,
+    0.023,
+    0.0221
+   ],
+   "lps_similarity_mm": [
+    -65.647,
+    87.986,
+    -738.166
+   ],
+   "lps_tps_mm": [
+    -61.738,
+    85.275,
+    -737.035
+   ],
+   "tps_minus_similarity_mm": 4.889965774324142
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P5",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0681,
+    0.0106,
+    0.0284
+   ],
+   "lps_similarity_mm": [
+    -69.806,
+    71.028,
+    -759.292
+   ],
+   "lps_tps_mm": [
+    -65.197,
+    64.579,
+    -752.407
+   ],
+   "tps_minus_similarity_mm": 10.500145942187855
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P6",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0852,
+    0.0069,
+    0.0118
+   ],
+   "lps_similarity_mm": [
+    -59.276,
+    49.941,
+    -760.623
+   ],
+   "lps_tps_mm": [
+    -61.162,
+    51.043,
+    -756.09
+   ],
+   "tps_minus_similarity_mm": 5.032051497192314
+  },
+  {
+   "muscle": "perlong_r",
+   "point": "perlong_r-P7",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1203,
+    0.0085,
+    -0.0184
+   ],
+   "lps_similarity_mm": [
+    -45.692,
+    6.763,
+    -757.796
+   ],
+   "lps_tps_mm": [
+    -46.014,
+    5.2,
+    -756.128
+   ],
+   "tps_minus_similarity_mm": 2.308077585216576
+  },
+  {
+   "muscle": "piri_r",
+   "point": "piri_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.10181,
+    -0.00653,
+    0.01351
+   ],
+   "lps_similarity_mm": [
+    45.375,
+    60.722,
+    138.591
+   ],
+   "lps_tps_mm": [
+    30.269,
+    57.712,
+    139.466
+   ],
+   "tps_minus_similarity_mm": 15.427926764613359
+  },
+  {
+   "muscle": "piri_r",
+   "point": "piri_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.10202,
+    -0.03066,
+    0.06092
+   ],
+   "lps_similarity_mm": [
+    -0.088,
+    55.945,
+    116.067
+   ],
+   "lps_tps_mm": [
+    1.842,
+    50.363,
+    121.777
+   ],
+   "tps_minus_similarity_mm": 8.215228682212382
+  },
+  {
+   "muscle": "piri_r",
+   "point": "piri_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0148,
+    -0.0036,
+    0.0437
+   ],
+   "lps_similarity_mm": [
+    -47.96,
+    26.911,
+    80.615
+   ],
+   "lps_tps_mm": [
+    -50.376,
+    28.308,
+    75.255
+   ],
+   "tps_minus_similarity_mm": 6.0427198500041825
+  },
+  {
+   "muscle": "psoas_r",
+   "point": "psoas_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0606,
+    0.062,
+    0.039
+   ],
+   "lps_similarity_mm": [
+    24.845,
+    22.943,
+    206.53
+   ],
+   "lps_tps_mm": [
+    13.536,
+    28.634,
+    189.873
+   ],
+   "tps_minus_similarity_mm": 20.92218021305309
+  },
+  {
+   "muscle": "psoas_r",
+   "point": "psoas_r-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0205,
+    -0.0654,
+    0.0656
+   ],
+   "lps_similarity_mm": [
+    1.645,
+    -23.921,
+    87.01
+   ],
+   "lps_tps_mm": [
+    2.398,
+    -22.173,
+    85.769
+   ],
+   "tps_minus_similarity_mm": 2.2715665205576694
+  },
+  {
+   "muscle": "psoas_r",
+   "point": "psoas_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0132,
+    -0.0467,
+    0.0046
+   ],
+   "lps_similarity_mm": [
+    -14.736,
+    27.863,
+    34.508
+   ],
+   "lps_tps_mm": [
+    -19.677,
+    25.532,
+    34.682
+   ],
+   "tps_minus_similarity_mm": 5.46695492653262
+  },
+  {
+   "muscle": "psoas_r",
+   "point": "psoas_r-P4",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0235,
+    -0.0524,
+    0.0088
+   ],
+   "lps_similarity_mm": [
+    -19.823,
+    37.862,
+    29.705
+   ],
+   "lps_tps_mm": [
+    -25.132,
+    34.214,
+    28.5
+   ],
+   "tps_minus_similarity_mm": 6.553816085487262
+  },
+  {
+   "muscle": "recfem_r",
+   "point": "recfem_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.024,
+    -0.039,
+    0.093
+   ],
+   "lps_similarity_mm": [
+    -24.584,
+    -21.39,
+    112.414
+   ],
+   "lps_tps_mm": [
+    -26.086,
+    -22.855,
+    111.322
+   ],
+   "tps_minus_similarity_mm": 2.3658048202654363
+  },
+  {
+   "muscle": "recfem_r",
+   "point": "recfem_r-P2",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.01,
+    0.049,
+    0.0007
+   ],
+   "lps_similarity_mm": [
+    -68.37,
+    -29.164,
+    -287.371
+   ],
+   "lps_tps_mm": [
+    -68.413,
+    -28.978,
+    -288.38
+   ],
+   "tps_minus_similarity_mm": 1.026246741881284
+  },
+  {
+   "muscle": "recfem_r",
+   "point": "recfem_r-P3",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0121,
+    0.0437,
+    -0.001
+   ],
+   "lps_similarity_mm": [
+    -66.967,
+    -31.751,
+    -291.622
+   ],
+   "lps_tps_mm": [
+    -67.055,
+    -31.938,
+    -292.042
+   ],
+   "tps_minus_similarity_mm": 0.4680094448436637
+  },
+  {
+   "muscle": "recfem_r",
+   "point": "recfem_r-P4",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.005,
+    0.00247,
+    3e-05
+   ],
+   "lps_similarity_mm": [
+    -63.413,
+    -29.407,
+    -327.743
+   ],
+   "lps_tps_mm": [
+    -65.001,
+    -30.064,
+    -323.301
+   ],
+   "tps_minus_similarity_mm": 4.762458969176318
+  },
+  {
+   "muscle": "recfem_r",
+   "point": "recfem_r-P5",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0326,
+    -0.06312,
+    -0.00047
+   ],
+   "lps_similarity_mm": [
+    -59.676,
+    -3.446,
+    -380.816
+   ],
+   "lps_tps_mm": [
+    -59.983,
+    -2.852,
+    -380.687
+   ],
+   "tps_minus_similarity_mm": 0.6804235878369711
+  },
+  {
+   "muscle": "sart_r",
+   "point": "sart_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0195,
+    -0.0156,
+    0.1056
+   ],
+   "lps_similarity_mm": [
+    -36.073,
+    -25.473,
+    135.176
+   ],
+   "lps_tps_mm": [
+    -35.545,
+    -27.072,
+    134.872
+   ],
+   "tps_minus_similarity_mm": 1.7118267976192154
+  },
+  {
+   "muscle": "sart_r",
+   "point": "sart_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.003,
+    -0.3568,
+    -0.0421
+   ],
+   "lps_similarity_mm": [
+    -3.182,
+    26.518,
+    -271.615
+   ],
+   "lps_tps_mm": [
+    -2.798,
+    28.181,
+    -270.585
+   ],
+   "tps_minus_similarity_mm": 1.99313179080628
+  },
+  {
+   "muscle": "sart_r",
+   "point": "sart_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0251,
+    -0.0401,
+    -0.0365
+   ],
+   "lps_similarity_mm": [
+    -16.411,
+    46.298,
+    -355.1
+   ],
+   "lps_tps_mm": [
+    -15.754,
+    44.266,
+    -356.066
+   ],
+   "tps_minus_similarity_mm": 2.3442787620335848
+  },
+  {
+   "muscle": "sart_r",
+   "point": "sart_r-P4",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0159,
+    -0.0599,
+    -0.0264
+   ],
+   "lps_similarity_mm": [
+    -27.715,
+    40.043,
+    -374.974
+   ],
+   "lps_tps_mm": [
+    -26.53,
+    38.407,
+    -374.841
+   ],
+   "tps_minus_similarity_mm": 2.0239627921157246
+  },
+  {
+   "muscle": "sart_r",
+   "point": "sart_r-P5",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0136,
+    -0.081,
+    -0.0026
+   ],
+   "lps_similarity_mm": [
+    -55.174,
+    15.968,
+    -397.193
+   ],
+   "lps_tps_mm": [
+    -52.587,
+    13.346,
+    -397.904
+   ],
+   "tps_minus_similarity_mm": 3.7507730027396944
+  },
+  {
+   "muscle": "semimem_r",
+   "point": "semimem_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0987,
+    -0.114,
+    0.0614
+   ],
+   "lps_similarity_mm": [
+    -0.93,
+    48.465,
+    36.522
+   ],
+   "lps_tps_mm": [
+    -3.384,
+    48.662,
+    35.621
+   ],
+   "tps_minus_similarity_mm": 2.6216634355806545
+  },
+  {
+   "muscle": "semimem_r",
+   "point": "semimem_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.029,
+    -0.0417,
+    -0.0196
+   ],
+   "lps_similarity_mm": [
+    -32.385,
+    52.496,
+    -356.1
+   ],
+   "lps_tps_mm": [
+    -33.483,
+    49.022,
+    -355.793
+   ],
+   "tps_minus_similarity_mm": 3.6569119962074033
+  },
+  {
+   "muscle": "semiten_r",
+   "point": "semiten_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1038,
+    -0.1253,
+    0.0515
+   ],
+   "lps_similarity_mm": [
+    8.028,
+    53.528,
+    25.337
+   ],
+   "lps_tps_mm": [
+    6.704,
+    53.642,
+    25.175
+   ],
+   "tps_minus_similarity_mm": 1.3389287987266405
+  },
+  {
+   "muscle": "semiten_r",
+   "point": "semiten_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0312,
+    -0.0508,
+    -0.0229
+   ],
+   "lps_similarity_mm": [
+    -28.952,
+    54.803,
+    -364.964
+   ],
+   "lps_tps_mm": [
+    -30.328,
+    51.628,
+    -364.307
+   ],
+   "tps_minus_similarity_mm": 3.5216545711229155
+  },
+  {
+   "muscle": "semiten_r",
+   "point": "semiten_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0019,
+    -0.0773,
+    -0.0117
+   ],
+   "lps_similarity_mm": [
+    -44.66,
+    25.876,
+    -392.963
+   ],
+   "lps_tps_mm": [
+    -40.203,
+    24.181,
+    -393.823
+   ],
+   "tps_minus_similarity_mm": 4.84535966849871
+  },
+  {
+   "muscle": "soleus_r",
+   "point": "soleus_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0076,
+    -0.0916,
+    0.0098
+   ],
+   "lps_similarity_mm": [
+    -64.48,
+    39.005,
+    -405.995
+   ],
+   "lps_tps_mm": [
+    -63.484,
+    37.987,
+    -405.987
+   ],
+   "tps_minus_similarity_mm": 1.4235203061333839
+  },
+  {
+   "muscle": "soleus_r",
+   "point": "soleus_r-P2",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0044,
+    0.031,
+    -0.0053
+   ],
+   "lps_similarity_mm": [
+    -39.015,
+    110.53,
+    -705.751
+   ],
+   "lps_tps_mm": [
+    -42.574,
+    100.208,
+    -710.845
+   ],
+   "tps_minus_similarity_mm": 12.04751971461823
+  },
+  {
+   "muscle": "tfl_r",
+   "point": "tfl_r-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.020339785750612287,
+    0.010851346372734725,
+    0.12929754583925315
+   ],
+   "lps_similarity_mm": [
+    -58.557,
+    -25.183,
+    160.719
+   ],
+   "lps_tps_mm": [
+    -59.997,
+    -22.922,
+    158.947
+   ],
+   "tps_minus_similarity_mm": 3.213815868454595
+  },
+  {
+   "muscle": "tfl_r",
+   "point": "tfl_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0294,
+    -0.0995,
+    0.0597
+   ],
+   "lps_similarity_mm": [
+    -72.35,
+    -14.766,
+    -11.806
+   ],
+   "lps_tps_mm": [
+    -69.529,
+    -17.561,
+    -11.398
+   ],
+   "tps_minus_similarity_mm": 3.992232054573748
+  },
+  {
+   "muscle": "tfl_r",
+   "point": "tfl_r-P3",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0107,
+    -0.405,
+    0.0324
+   ],
+   "lps_similarity_mm": [
+    -80.187,
+    11.19,
+    -310.6
+   ],
+   "lps_tps_mm": [
+    -83.087,
+    10.191,
+    -310.454
+   ],
+   "tps_minus_similarity_mm": 3.0712423920431613
+  },
+  {
+   "muscle": "tfl_r",
+   "point": "tfl_r-P4",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0108,
+    -0.041,
+    0.0346
+   ],
+   "lps_similarity_mm": [
+    -90.706,
+    21.051,
+    -356.987
+   ],
+   "lps_tps_mm": [
+    -93.138,
+    21.245,
+    -357.638
+   ],
+   "tps_minus_similarity_mm": 2.5250375458530496
+  },
+  {
+   "muscle": "tibant_r",
+   "point": "tibant_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0154,
+    -0.1312,
+    0.0162
+   ],
+   "lps_similarity_mm": [
+    -74.25,
+    20.142,
+    -446.304
+   ],
+   "lps_tps_mm": [
+    -76.259,
+    21.301,
+    -446.271
+   ],
+   "tps_minus_similarity_mm": 2.319130464117257
+  },
+  {
+   "muscle": "tibant_r",
+   "point": "tibant_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0251,
+    -0.1906,
+    0.0128
+   ],
+   "lps_similarity_mm": [
+    -72.832,
+    14.231,
+    -505.393
+   ],
+   "lps_tps_mm": [
+    -71.462,
+    16.146,
+    -505.195
+   ],
+   "tps_minus_similarity_mm": 2.3631802552353034
+  },
+  {
+   "muscle": "tibant_r",
+   "point": "tibant_r-P3",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0233,
+    -0.3659,
+    -0.013
+   ],
+   "lps_similarity_mm": [
+    -49.103,
+    24.272,
+    -678.088
+   ],
+   "lps_tps_mm": [
+    -46.752,
+    20.583,
+    -677.127
+   ],
+   "tps_minus_similarity_mm": 4.478740715593967
+  },
+  {
+   "muscle": "tibant_r",
+   "point": "tibant_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.1166,
+    0.0178,
+    -0.0305
+   ],
+   "lps_similarity_mm": [
+    -40.536,
+    3.755,
+    -743.631
+   ],
+   "lps_tps_mm": [
+    -42.485,
+    5.107,
+    -746.88
+   ],
+   "tps_minus_similarity_mm": 4.022867688248162
+  },
+  {
+   "muscle": "tibpost_r",
+   "point": "tibpost_r-P1",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0041,
+    -0.1304,
+    0.0103
+   ],
+   "lps_similarity_mm": [
+    -65.821,
+    38.274,
+    -444.356
+   ],
+   "lps_tps_mm": [
+    -68.186,
+    43.126,
+    -444.181
+   ],
+   "tps_minus_similarity_mm": 5.400896712330855
+  },
+  {
+   "muscle": "tibpost_r",
+   "point": "tibpost_r-P2",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    -0.0164,
+    -0.3655,
+    -0.0175
+   ],
+   "lps_similarity_mm": [
+    -39.283,
+    62.289,
+    -675.188
+   ],
+   "lps_tps_mm": [
+    -42.066,
+    58.627,
+    -674.039
+   ],
+   "tps_minus_similarity_mm": 4.741806428499677
+  },
+  {
+   "muscle": "tibpost_r",
+   "point": "tibpost_r-P3",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0417,
+    0.0334,
+    -0.0286
+   ],
+   "lps_similarity_mm": [
+    -31.741,
+    68.036,
+    -706.177
+   ],
+   "lps_tps_mm": [
+    -41.531,
+    71.408,
+    -713.62
+   ],
+   "tps_minus_similarity_mm": 12.75199745224311
+  },
+  {
+   "muscle": "tibpost_r",
+   "point": "tibpost_r-P4",
+   "body": "calcn_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0772,
+    0.0159,
+    -0.0281
+   ],
+   "lps_similarity_mm": [
+    -31.446,
+    39.703,
+    -732.604
+   ],
+   "lps_tps_mm": [
+    -42.939,
+    43.954,
+    -729.563
+   ],
+   "tps_minus_similarity_mm": 12.626235228730687
+  },
+  {
+   "muscle": "vasint_r",
+   "point": "vasint_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.029,
+    -0.1924,
+    0.031
+   ],
+   "lps_similarity_mm": [
+    -54.76,
+    -11.205,
+    -105.028
+   ],
+   "lps_tps_mm": [
+    -53.574,
+    -14.338,
+    -104.664
+   ],
+   "tps_minus_similarity_mm": 3.3699267892036175
+  },
+  {
+   "muscle": "vasint_r",
+   "point": "vasint_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0335,
+    -0.2084,
+    0.0285
+   ],
+   "lps_similarity_mm": [
+    -53.926,
+    -15.146,
+    -120.936
+   ],
+   "lps_tps_mm": [
+    -52.599,
+    -18.354,
+    -120.636
+   ],
+   "tps_minus_similarity_mm": 3.4843853720770666
+  },
+  {
+   "muscle": "vasint_r",
+   "point": "vasint_r-P3",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0058,
+    0.048,
+    -0.0006
+   ],
+   "lps_similarity_mm": [
+    -66.368,
+    -25.965,
+    -288.424
+   ],
+   "lps_tps_mm": [
+    -66.319,
+    -25.42,
+    -289.083
+   ],
+   "tps_minus_similarity_mm": 0.8559898879988533
+  },
+  {
+   "muscle": "vasint_r",
+   "point": "vasint_r-P4",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.005,
+    0.00247,
+    -0.00039
+   ],
+   "lps_similarity_mm": [
+    -63.059,
+    -29.487,
+    -327.704
+   ],
+   "lps_tps_mm": [
+    -64.719,
+    -30.119,
+    -323.212
+   ],
+   "tps_minus_similarity_mm": 4.8306130448387075
+  },
+  {
+   "muscle": "vasint_r",
+   "point": "vasint_r-P5",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.03257,
+    -0.0632,
+    0.00043
+   ],
+   "lps_similarity_mm": [
+    -60.551,
+    -3.289,
+    -380.876
+   ],
+   "lps_tps_mm": [
+    -60.99,
+    -2.637,
+    -380.764
+   ],
+   "tps_minus_similarity_mm": 0.7938095223330396
+  },
+  {
+   "muscle": "vaslat_r",
+   "point": "vaslat_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0048,
+    -0.1854,
+    0.0349
+   ],
+   "lps_similarity_mm": [
+    -58.683,
+    12.088,
+    -97.183
+   ],
+   "lps_tps_mm": [
+    -57.285,
+    14.03,
+    -97.705
+   ],
+   "tps_minus_similarity_mm": 2.449406822921505
+  },
+  {
+   "muscle": "vaslat_r",
+   "point": "vaslat_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0269,
+    -0.2591,
+    0.0409
+   ],
+   "lps_similarity_mm": [
+    -71.771,
+    -8.112,
+    -168.587
+   ],
+   "lps_tps_mm": [
+    -72.346,
+    -9.321,
+    -168.486
+   ],
+   "tps_minus_similarity_mm": 1.3418889241074092
+  },
+  {
+   "muscle": "vaslat_r",
+   "point": "vaslat_r-P3",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0103,
+    0.0423,
+    0.0141
+   ],
+   "lps_similarity_mm": [
+    -79.236,
+    -27.49,
+    -294.352
+   ],
+   "lps_tps_mm": [
+    -80.1,
+    -28.233,
+    -293.705
+   ],
+   "tps_minus_similarity_mm": 1.3110876534177307
+  },
+  {
+   "muscle": "vaslat_r",
+   "point": "vaslat_r-P4",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.005,
+    0.00247,
+    0.00733
+   ],
+   "lps_similarity_mm": [
+    -69.567,
+    -28.017,
+    -328.415
+   ],
+   "lps_tps_mm": [
+    -69.784,
+    -29.143,
+    -324.332
+   ],
+   "tps_minus_similarity_mm": 4.241211984611954
+  },
+  {
+   "muscle": "vaslat_r",
+   "point": "vaslat_r-P5",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.03254,
+    -0.06338,
+    0.00511
+   ],
+   "lps_similarity_mm": [
+    -65.116,
+    -2.613,
+    -380.962
+   ],
+   "lps_tps_mm": [
+    -66.16,
+    -1.825,
+    -380.966
+   ],
+   "tps_minus_similarity_mm": 1.307566552381591
+  },
+  {
+   "muscle": "vasmed_r",
+   "point": "vasmed_r-P1",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.014,
+    -0.2099,
+    0.0188
+   ],
+   "lps_similarity_mm": [
+    -45.423,
+    4.296,
+    -122.941
+   ],
+   "lps_tps_mm": [
+    -43.696,
+    5.885,
+    -122.952
+   ],
+   "tps_minus_similarity_mm": 2.34625840733764
+  },
+  {
+   "muscle": "vasmed_r",
+   "point": "vasmed_r-P2",
+   "body": "femur_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0356,
+    -0.2769,
+    0.0009
+   ],
+   "lps_similarity_mm": [
+    -34.624,
+    -14.595,
+    -190.438
+   ],
+   "lps_tps_mm": [
+    -33.001,
+    -19.214,
+    -190.329
+   ],
+   "tps_minus_similarity_mm": 4.8963145923576885
+  },
+  {
+   "muscle": "vasmed_r",
+   "point": "vasmed_r-P3",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0063,
+    0.0445,
+    -0.017
+   ],
+   "lps_similarity_mm": [
+    -52.387,
+    -29.833,
+    -289.89
+   ],
+   "lps_tps_mm": [
+    -53.192,
+    -29.503,
+    -291.356
+   ],
+   "tps_minus_similarity_mm": 1.7045537355025333
+  },
+  {
+   "muscle": "vasmed_r",
+   "point": "vasmed_r-P4",
+   "body": "patella_r",
+   "type": "PathPoint",
+   "loc": [
+    0.005,
+    0.00247,
+    -0.0085
+   ],
+   "lps_similarity_mm": [
+    -56.223,
+    -31.03,
+    -326.957
+   ],
+   "lps_tps_mm": [
+    -58.978,
+    -31.502,
+    -321.584
+   ],
+   "tps_minus_similarity_mm": 6.056549016552675
+  },
+  {
+   "muscle": "vasmed_r",
+   "point": "vasmed_r-P5",
+   "body": "tibia_r",
+   "type": "PathPoint",
+   "loc": [
+    0.0319,
+    -0.06357,
+    -0.00678
+   ],
+   "lps_similarity_mm": [
+    -53.428,
+    -3.59,
+    -381.332
+   ],
+   "lps_tps_mm": [
+    -52.64,
+    -3.616,
+    -381.181
+   ],
+   "tps_minus_similarity_mm": 0.8021795030142466
+  },
+  {
+   "muscle": "addbrev_l",
+   "point": "addbrev_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0191,
+    -0.094,
+    -0.0154
+   ],
+   "lps_similarity_mm": [
+    78.859,
+    -20.337,
+    58.753
+   ],
+   "lps_tps_mm": [
+    61.622,
+    -22.964,
+    53.103
+   ],
+   "tps_minus_similarity_mm": 18.328240882993526
+  },
+  {
+   "muscle": "addlong_l",
+   "point": "addlong_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.00758,
+    -0.0889,
+    -0.01888
+   ],
+   "lps_similarity_mm": [
+    83.135,
+    -30.783,
+    64.171
+   ],
+   "lps_tps_mm": [
+    64.832,
+    -31.225,
+    56.322
+   ],
+   "tps_minus_similarity_mm": 19.920487785911718
+  },
+  {
+   "muscle": "addmagDist_l",
+   "point": "addmagDist_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.07404,
+    -0.12767,
+    -0.03982
+   ],
+   "lps_similarity_mm": [
+    97.548,
+    32.236,
+    23.478
+   ],
+   "lps_tps_mm": [
+    77.921,
+    25.28,
+    22.715
+   ],
+   "tps_minus_similarity_mm": 20.837601573568733
+  },
+  {
+   "muscle": "addmagIsch_l",
+   "point": "addmagIsch_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.08962,
+    -0.12976,
+    -0.04171
+   ],
+   "lps_similarity_mm": [
+    98.1,
+    47.131,
+    20.67
+   ],
+   "lps_tps_mm": [
+    78.481,
+    39.166,
+    20.793
+   ],
+   "tps_minus_similarity_mm": 21.17415565765047
+  },
+  {
+   "muscle": "addmagMid_l",
+   "point": "addmagMid_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.05266,
+    -0.12075,
+    -0.02854
+   ],
+   "lps_similarity_mm": [
+    88.531,
+    11.32,
+    31.313
+   ],
+   "lps_tps_mm": [
+    70.577,
+    5.813,
+    29.749
+   ],
+   "tps_minus_similarity_mm": 18.84442937672228
+  },
+  {
+   "muscle": "addmagProx_l",
+   "point": "addmagProx_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.03098,
+    -0.10755,
+    -0.01365
+   ],
+   "lps_similarity_mm": [
+    76.14,
+    -9.845,
+    45.212
+   ],
+   "lps_tps_mm": [
+    60.244,
+    -14.129,
+    43.096
+   ],
+   "tps_minus_similarity_mm": 16.598783777270164
+  },
+  {
+   "muscle": "bflh_l",
+   "point": "bflh_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.104,
+    -0.1191,
+    -0.0586
+   ],
+   "lps_similarity_mm": [
+    113.165,
+    62.718,
+    29.938
+   ],
+   "lps_tps_mm": [
+    88.908,
+    52.664,
+    29.347
+   ],
+   "tps_minus_similarity_mm": 26.26448655152949
+  },
+  {
+   "muscle": "glmax1_l",
+   "point": "glmax1_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1231,
+    0.0345,
+    -0.0563
+   ],
+   "lps_similarity_mm": [
+    110.646,
+    88.629,
+    175.926
+   ],
+   "lps_tps_mm": [
+    77.191,
+    79.168,
+    161.769
+   ],
+   "tps_minus_similarity_mm": 37.53864711097525
+  },
+  {
+   "muscle": "glmax1_l",
+   "point": "glmax1_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1257,
+    -0.0242,
+    -0.0779
+   ],
+   "lps_similarity_mm": [
+    130.604,
+    89.798,
+    119.386
+   ],
+   "lps_tps_mm": [
+    95.842,
+    77.404,
+    110.826
+   ],
+   "tps_minus_similarity_mm": 37.884964108761196
+  },
+  {
+   "muscle": "glmax2_l",
+   "point": "glmax2_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1317,
+    0.0087,
+    -0.0462
+   ],
+   "lps_similarity_mm": [
+    100.122,
+    94.707,
+    150.934
+   ],
+   "lps_tps_mm": [
+    69.928,
+    83.683,
+    143.202
+   ],
+   "tps_minus_similarity_mm": 33.05980180444354
+  },
+  {
+   "muscle": "glmax2_l",
+   "point": "glmax2_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1344,
+    -0.0609,
+    -0.0813
+   ],
+   "lps_similarity_mm": [
+    132.874,
+    96.476,
+    83.801
+   ],
+   "lps_tps_mm": [
+    100.022,
+    82.637,
+    79.206
+   ],
+   "tps_minus_similarity_mm": 35.943166751955346
+  },
+  {
+   "muscle": "glmax3_l",
+   "point": "glmax3_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.13,
+    -0.0525,
+    -0.009
+   ],
+   "lps_similarity_mm": [
+    64.269,
+    87.012,
+    92.925
+   ],
+   "lps_tps_mm": [
+    48.43,
+    76.908,
+    94.562
+   ],
+   "tps_minus_similarity_mm": 18.85876041871919
+  },
+  {
+   "muscle": "glmax3_l",
+   "point": "glmax3_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1273,
+    -0.1263,
+    -0.0435
+   ],
+   "lps_similarity_mm": [
+    96.844,
+    83.37,
+    22.055
+   ],
+   "lps_tps_mm": [
+    76.945,
+    72.58,
+    24.429
+   ],
+   "tps_minus_similarity_mm": 22.760500629302726
+  },
+  {
+   "muscle": "glmed1_l",
+   "point": "glmed1_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.049,
+    0.026,
+    -0.115
+   ],
+   "lps_similarity_mm": [
+    172.499,
+    22.18,
+    170.834
+   ],
+   "lps_tps_mm": [
+    127.01,
+    17.813,
+    144.415
+   ],
+   "tps_minus_similarity_mm": 52.785630796598696
+  },
+  {
+   "muscle": "glmed2_l",
+   "point": "glmed2_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.085,
+    0.055,
+    -0.082
+   ],
+   "lps_similarity_mm": [
+    138.364,
+    55.386,
+    197.151
+   ],
+   "lps_tps_mm": [
+    98.667,
+    49.811,
+    172.705
+   ],
+   "tps_minus_similarity_mm": 46.952890522906266
+  },
+  {
+   "muscle": "glmed3_l",
+   "point": "glmed3_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1,
+    0.016,
+    -0.064
+   ],
+   "lps_similarity_mm": [
+    119.687,
+    66.265,
+    159.304
+   ],
+   "lps_tps_mm": [
+    85.076,
+    58.798,
+    144.862
+   ],
+   "tps_minus_similarity_mm": 38.23979589568369
+  },
+  {
+   "muscle": "glmin1_l",
+   "point": "glmin1_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.03,
+    0.0,
+    -0.118
+   ],
+   "lps_similarity_mm": [
+    176.669,
+    2.969,
+    146.888
+   ],
+   "lps_tps_mm": [
+    131.625,
+    -0.34,
+    122.104
+   ],
+   "tps_minus_similarity_mm": 51.518153609285065
+  },
+  {
+   "muscle": "glmin2_l",
+   "point": "glmin2_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0616,
+    0.01,
+    -0.101
+   ],
+   "lps_similarity_mm": [
+    158.01,
+    32.267,
+    155.061
+   ],
+   "lps_tps_mm": [
+    116.007,
+    26.76,
+    133.426
+   ],
+   "tps_minus_similarity_mm": 47.566536976866146
+  },
+  {
+   "muscle": "glmin3_l",
+   "point": "glmin3_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0789,
+    -0.0155,
+    -0.0798
+   ],
+   "lps_similarity_mm": [
+    136.2,
+    45.779,
+    130.049
+   ],
+   "lps_tps_mm": [
+    99.863,
+    38.478,
+    115.57
+   ],
+   "tps_minus_similarity_mm": 39.791371533153075
+  },
+  {
+   "muscle": "grac_l",
+   "point": "grac_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.04736,
+    -0.12932,
+    -0.02456
+   ],
+   "lps_similarity_mm": [
+    85.086,
+    5.514,
+    23.43
+   ],
+   "lps_tps_mm": [
+    69.113,
+    1.14,
+    23.051
+   ],
+   "tps_minus_similarity_mm": 16.564779249145932
+  },
+  {
+   "muscle": "iliacus_l",
+   "point": "iliacus_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0605,
+    0.0309,
+    -0.0843
+   ],
+   "lps_similarity_mm": [
+    142.317,
+    30.974,
+    175.308
+   ],
+   "lps_tps_mm": [
+    102.871,
+    27.211,
+    152.111
+   ],
+   "tps_minus_similarity_mm": 45.91614881649507
+  },
+  {
+   "muscle": "iliacus_l",
+   "point": "iliacus_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0135,
+    -0.0557,
+    -0.0756
+   ],
+   "lps_similarity_mm": [
+    137.07,
+    -18.963,
+    94.95
+   ],
+   "lps_tps_mm": [
+    103.326,
+    -21.079,
+    78.911
+   ],
+   "tps_minus_similarity_mm": 37.421279792610996
+  },
+  {
+   "muscle": "piri_l",
+   "point": "piri_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.10181,
+    -0.00653,
+    -0.01351
+   ],
+   "lps_similarity_mm": [
+    71.169,
+    62.853,
+    138.267
+   ],
+   "lps_tps_mm": [
+    48.836,
+    57.469,
+    134.481
+   ],
+   "tps_minus_similarity_mm": 23.28239355479392
+  },
+  {
+   "muscle": "piri_l",
+   "point": "piri_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.10202,
+    -0.03066,
+    -0.06092
+   ],
+   "lps_similarity_mm": [
+    116.224,
+    65.553,
+    114.607
+   ],
+   "lps_tps_mm": [
+    85.199,
+    56.148,
+    106.248
+   ],
+   "tps_minus_similarity_mm": 33.47945407195798
+  },
+  {
+   "muscle": "psoas_l",
+   "point": "psoas_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0606,
+    0.062,
+    -0.039
+   ],
+   "lps_similarity_mm": [
+    99.306,
+    29.093,
+    205.595
+   ],
+   "lps_tps_mm": [
+    68.527,
+    29.648,
+    181.495
+   ],
+   "tps_minus_similarity_mm": 39.09559297408225
+  },
+  {
+   "muscle": "psoas_l",
+   "point": "psoas_l-P2",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0205,
+    -0.0654,
+    -0.0656
+   ],
+   "lps_similarity_mm": [
+    126.892,
+    -13.576,
+    85.437
+   ],
+   "lps_tps_mm": [
+    95.683,
+    -16.632,
+    71.841
+   ],
+   "tps_minus_similarity_mm": 34.1792206532069
+  },
+  {
+   "muscle": "recfem_l",
+   "point": "recfem_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.024,
+    -0.0388,
+    -0.0933
+   ],
+   "lps_similarity_mm": [
+    153.264,
+    -6.69,
+    110.373
+   ],
+   "lps_tps_mm": [
+    114.994,
+    -9.812,
+    91.977
+   ],
+   "tps_minus_similarity_mm": 42.57699804910523
+  },
+  {
+   "muscle": "sart_l",
+   "point": "sart_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0195,
+    -0.0156,
+    -0.1056
+   ],
+   "lps_similarity_mm": [
+    165.544,
+    -8.819,
+    132.645
+   ],
+   "lps_tps_mm": [
+    123.711,
+    -11.082,
+    109.941
+   ],
+   "tps_minus_similarity_mm": 47.650001999023054
+  },
+  {
+   "muscle": "semimem_l",
+   "point": "semimem_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.0987,
+    -0.114,
+    -0.0614
+   ],
+   "lps_similarity_mm": [
+    116.298,
+    58.148,
+    35.05
+   ],
+   "lps_tps_mm": [
+    90.915,
+    48.262,
+    33.461
+   ],
+   "tps_minus_similarity_mm": 27.286803000722404
+  },
+  {
+   "muscle": "semiten_l",
+   "point": "semiten_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.1038,
+    -0.1253,
+    -0.0515
+   ],
+   "lps_similarity_mm": [
+    106.355,
+    61.65,
+    24.102
+   ],
+   "lps_tps_mm": [
+    84.226,
+    52.089,
+    24.36
+   ],
+   "tps_minus_similarity_mm": 24.10663603712487
+  },
+  {
+   "muscle": "tfl_l",
+   "point": "tfl_l-P1",
+   "body": "pelvis",
+   "type": "PathPoint",
+   "loc": [
+    -0.02,
+    0.011,
+    -0.129
+   ],
+   "lps_similarity_mm": [
+    188.049,
+    -5.132,
+    157.783
+   ],
+   "lps_tps_mm": [
+    140.346,
+    -7.539,
+    129.673
+   ],
+   "tps_minus_similarity_mm": 55.421251503230444
+  }
+ ],
+ "wrap_objects": [
+  {
+   "name": "Gmax1_at_pelvis_r",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.077,
+    -0.099,
+    0.061
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    1.242,
+    30.232,
+    52.592
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "Gmax2_at_pelvis_r",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.08,
+    -0.083,
+    0.068
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    -3.763,
+    33.779,
+    68.24
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "Gmax3_at_pelvis_r",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.083,
+    -0.088,
+    0.068
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    -4.76,
+    36.093,
+    63.149
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "Gmax1_at_pelvis_l",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.077,
+    -0.099,
+    -0.061
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    90.79,
+    29.642,
+    45.836
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "Gmax2_at_pelvis_l",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.08,
+    -0.083,
+    -0.068
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    94.748,
+    33.476,
+    59.092
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "Gmax3_at_pelvis_l",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.083,
+    -0.088,
+    -0.068
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    94.891,
+    35.837,
+    54.918
+   ],
+   "radius_scaled_m": 0.038318084750530564
+  },
+  {
+   "name": "PS_at_brim_r",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.074,
+    -0.06,
+    0.0656
+   ],
+   "radius": 0.05,
+   "lps_tps_mm": [
+    -0.137,
+    28.817,
+    90.662
+   ],
+   "radius_scaled_m": 0.04789760593816321
+  },
+  {
+   "name": "PS_at_brim_l",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.074,
+    -0.06,
+    -0.0656
+   ],
+   "radius": 0.05,
+   "lps_tps_mm": [
+    92.067,
+    29.649,
+    78.736
+   ],
+   "radius_scaled_m": 0.04789760593816321
+  },
+  {
+   "name": "IL_at_brim_r",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.071,
+    -0.065,
+    0.0756
+   ],
+   "radius": 0.0549,
+   "lps_tps_mm": [
+    -8.736,
+    26.924,
+    88.596
+   ],
+   "radius_scaled_m": 0.0525915713201032
+  },
+  {
+   "name": "IL_at_brim_l",
+   "type": "WrapCylinder",
+   "body": "pelvis",
+   "translation": [
+    -0.071,
+    -0.065,
+    -0.0756
+   ],
+   "radius": 0.0549,
+   "lps_tps_mm": [
+    99.762,
+    27.244,
+    73.503
+   ],
+   "radius_scaled_m": 0.0525915713201032
+  },
+  {
+   "name": "Gastroc_at_condyles_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.005,
+    -0.41,
+    0.0
+   ],
+   "radius": 0.025,
+   "lps_tps_mm": [
+    -49.581,
+    18.864,
+    -320.728
+   ],
+   "radius_scaled_m": 0.024408872834776826
+  },
+  {
+   "name": "KnExt_at_fem_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.00358828,
+    -0.402732,
+    0.00209111
+   ],
+   "radius": 0.025,
+   "lps_tps_mm": [
+    -50.67,
+    20.06,
+    -312.088
+   ],
+   "radius_scaled_m": 0.024408872834776826
+  },
+  {
+   "name": "AB_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.0146434,
+    -0.112595,
+    0.023365
+   ],
+   "radius": 0.0165,
+   "lps_tps_mm": [
+    -39.604,
+    0.871,
+    -27.809
+   ],
+   "radius_scaled_m": 0.016109856070952704
+  },
+  {
+   "name": "AL_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.0307327,
+    -0.231909,
+    0.0151137
+   ],
+   "radius": 0.0201,
+   "lps_tps_mm": [
+    -41.482,
+    -15.989,
+    -144.951
+   ],
+   "radius_scaled_m": 0.019624733759160566
+  },
+  {
+   "name": "AMprox_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.00518299,
+    -0.0728948,
+    0.025403
+   ],
+   "radius": 0.0211,
+   "lps_tps_mm": [
+    -36.718,
+    9.88,
+    10.532
+   ],
+   "radius_scaled_m": 0.02060108867255164
+  },
+  {
+   "name": "AMmid_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.0230125,
+    -0.160711,
+    0.0205842
+   ],
+   "radius": 0.0214,
+   "lps_tps_mm": [
+    -41.236,
+    -8.813,
+    -74.845
+   ],
+   "radius_scaled_m": 0.02089399514656896
+  },
+  {
+   "name": "AMdist_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.0316065,
+    -0.260736,
+    0.0093646
+   ],
+   "radius": 0.0218,
+   "lps_tps_mm": [
+    -39.7,
+    -15.07,
+    -173.499
+   ],
+   "radius_scaled_m": 0.021284537111925392
+  },
+  {
+   "name": "AMisch_at_condyles_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    -0.0226511,
+    -0.376831,
+    -0.00315437
+   ],
+   "radius": 0.04,
+   "lps_tps_mm": [
+    -43.345,
+    49.864,
+    -283.646
+   ],
+   "radius_scaled_m": 0.03905419653564292
+  },
+  {
+   "name": "PECT_at_femshaft_r",
+   "type": "WrapCylinder",
+   "body": "femur_r",
+   "translation": [
+    0.00608573,
+    -0.0845029,
+    0.0304405
+   ],
+   "radius": 0.015,
+   "lps_tps_mm": [
+    -42.64,
+    9.796,
+    -0.102
+   ],
+   "radius_scaled_m": 0.014645323700866093
+  },
+  {
+   "name": "GasLat_at_shank_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.0074,
+    -0.074,
+    -0.0033
+   ],
+   "radius": 0.055,
+   "lps_tps_mm": [
+    -50.125,
+    35.536,
+    -389.029
+   ],
+   "radius_scaled_m": 0.0541957456230927
+  },
+  {
+   "name": "GasMed_at_shank_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.0074,
+    -0.074,
+    -0.0033
+   ],
+   "radius": 0.055,
+   "lps_tps_mm": [
+    -50.125,
+    35.536,
+    -389.029
+   ],
+   "radius_scaled_m": 0.0541957456230927
+  },
+  {
+   "name": "GR_at_condyles_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.003,
+    -0.02,
+    0.0
+   ],
+   "radius": 0.036,
+   "lps_tps_mm": [
+    -55.74,
+    27.796,
+    -337.431
+   ],
+   "radius_scaled_m": 0.03547357895329704
+  },
+  {
+   "name": "SM_at_condyles_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.001,
+    -0.02,
+    0.0
+   ],
+   "radius": 0.0352,
+   "lps_tps_mm": [
+    -55.925,
+    25.933,
+    -337.535
+   ],
+   "radius_scaled_m": 0.03468527719877933
+  },
+  {
+   "name": "ST_at_condyles_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.002,
+    -0.0205,
+    0.0
+   ],
+   "radius": 0.0425,
+   "lps_tps_mm": [
+    -55.841,
+    26.796,
+    -337.765
+   ],
+   "radius_scaled_m": 0.04187853070875345
+  },
+  {
+   "name": "BF_at_gastroc_r",
+   "type": "WrapCylinder",
+   "body": "tibia_r",
+   "translation": [
+    -0.058,
+    -0.06,
+    0.0
+   ],
+   "radius": 0.03,
+   "lps_tps_mm": [
+    -53.338,
+    82.198,
+    -371.485
+   ],
+   "radius_scaled_m": 0.029561315794414195
+  }
+ ],
+ "note": "generic Rajagopal path points mapped with similarity+TPS; atlas prior, not image-confirmed attachments"
+}

@@ -4,16 +4,17 @@
 · 基于多模态数据融合的个体化肌肉数字孪生系统设计
 
 **V1.0 — training-free proof of concept** · website: browser-tested (Playwright e2e against the live site) ·
-offline demo: [release v3.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v3.0.0-poc) (V1 archive: [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc))
+offline demo: [latest release](https://github.com/siyuan-mei/MIM-DT/releases/latest) (earlier sites: [v3.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v3.0.0-poc), [v1.0.0-poc](https://github.com/siyuan-mei/MIM-DT/releases/tag/v1.0.0-poc))
 
 ### ▶ Website (English / 简体中文)
 | Page | URL | Content |
 |---|---|---|
-| Home | <https://siyuan-mei.github.io/MIM-DT/> | one animated result: the MRI-derived lower limb moving with a recorded knee angle while the vastus lateralis is solved by FEM (recorded activation vs activation-off control), with a femur-fixed close-up; anatomy explorer and FEM-state lab on demand |
-| Research Proposal | <https://siyuan-mei.github.io/MIM-DT/proposal/> | the four assignment questions (anatomy, multimodal fusion, deformation, validation), seven deliverables, architecture (offline build / online path), 12-week PoC plan and budget |
+| Home | <https://siyuan-mei.github.io/MIM-DT/> | research page: Figure 1 (simulated vastus lateralis with recorded activation vs activation-off at the same knee motion, frame 42: 16.5 mm rigid-aligned RMS), contributions and method figure, then Q1 anatomy, Q2 multimodal fusion, Q3 deformation (effects vs numerical sensitivities), Q4 evaluation (incl. the quality/contact gate) and project management |
+| Interactive demo | <https://siyuan-mei.github.io/MIM-DT/demo/> | 3D viewer of the exact FEM frames (whole limb + femur-fixed inset, clip switch, active ↔ activation-off); anatomy explorer and historical FEM-state lab on demand |
+| Research Proposal / Technical Report | <https://siyuan-mei.github.io/MIM-DT/proposal/> | technical report (methods, experiments, results R1–R4, limitations, prospective validation, Q/D cross-reference), followed by an appendix with the four assignment questions (anatomy, multimodal fusion, deformation, validation), seven deliverables, architecture (offline build / online path), 12-week PoC plan and budget |
 | Exp Logs | <https://siyuan-mei.github.io/MIM-DT/logs/> | every experiment with code, inputs/outputs, command, Slurm jobs, metric, baseline, result, failures and blockers; traceability and reproducibility (`/docs/` redirects here) |
 
-![Home](results/figures/web_screenshots_v3/v3_en_home.png)
+![Home](results/figures/web_screenshots_v4/home_1440_en_first.png)
 
 ## Motivation and scope
 Muscle digital twins need subject-specific anatomy, motion, activation and tissue mechanics in one consistent
@@ -50,7 +51,7 @@ as in-vivo validated deformation; no cross-subject generalization is claimed.**
 [Limitations & future work](docs/limitations_and_future_work.md) · [Roadmap](docs/roadmap.md) ·
 [Literature](docs/literature_review.md) · [Web demo](docs/web_demo.md) · [Status](docs/implementation_status.md) ·
 [Interview summary](docs/interview_summary.md) · [Project management](docs/project_management.md) ·
-[Data provenance](docs/data_provenance.md)
+[Data provenance](docs/data_provenance.md) · [FEM failure investigation](docs/fem_failure_investigation.md)
 
 ## Repository structure
 ```

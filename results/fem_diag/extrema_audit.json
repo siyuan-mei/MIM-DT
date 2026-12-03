@@ -1,0 +1,454 @@
+{
+ "definition": "E26 \u2014 Sampling audit of reported FEM extrema (E17-E20 runs).\n\nEvery quantity is reported at the resolution it was actually computed at:\n  integrator   : every solver step (2 ms or 1 ms) \u2014 only the per-step minimum element det F is logged there\n                 (<tag>_log.txt: COMPLETED worstMinJ / lowJ lines, threshold 0.15);\n  frames       : every recorded output frame (frameDt; <tag>_frames.csv) \u2014 tendon force, volume, min det F, contact forces;\n  sampled      : every `step`-th recorded frame (scripts/18 default step=5) \u2014 expensive geometry analysis (sections,\n                 penetration, slip, nodal J), as stored in results/deformation/fem_traj_<matrix>.json;\n  clip         : frames exported to the web clip (configs/clips.json frame_step).\nCheap extrema are recomputed over ALL recorded frames. Output: results/fem_diag/extrema_audit.json",
+ "runs": [
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_uci_cycle",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 110,
+   "frame_dt_s": 0.020000000000000018,
+   "t_traj_window_s": [
+    0.0,
+    2.18
+   ],
+   "frames": {
+    "tendon_F_N_min": 101.3614,
+    "tendon_F_N_max": 640.6604,
+    "tendon_F_N_argmin_t": 0.26,
+    "tendon_F_N_argmax_t": 0.8,
+    "volume_rel_absmax": 0.006996868,
+    "min_detF": 0.175672,
+    "min_detF_elem": 8740,
+    "min_detF_t": 0.4,
+    "contact_obst_N_max": 509.62153398751997,
+    "contact_femur_N_max": 0.0
+   },
+   "sampled_step5": {
+    "n": 22,
+    "tendon_F_N_min": 135.3308,
+    "tendon_F_N_max": 640.6604,
+    "min_detF": 0.175672
+   },
+   "integrator": {
+    "worst_min_detF": 0.17524,
+    "elem": 8740,
+    "t_sim_s": 2.404,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_uci_cycle_passive",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 110,
+   "frame_dt_s": 0.020000000000000018,
+   "t_traj_window_s": [
+    0.0,
+    2.18
+   ],
+   "frames": {
+    "tendon_F_N_min": 83.52702,
+    "tendon_F_N_max": 223.61558,
+    "tendon_F_N_argmin_t": 0.24,
+    "tendon_F_N_argmax_t": 2.12,
+    "volume_rel_absmax": 0.0007973967,
+    "min_detF": 0.512147,
+    "min_detF_elem": 9808,
+    "min_detF_t": 0.22,
+    "contact_obst_N_max": 243.9530592461101,
+    "contact_femur_N_max": 6.926009629230962
+   },
+   "sampled_step5": {
+    "n": 22,
+    "tendon_F_N_min": 103.16752,
+    "tendon_F_N_max": 213.29001,
+    "min_detF": 0.554341
+   },
+   "integrator": {
+    "worst_min_detF": 0.50335,
+    "elem": 9808,
+    "t_sim_s": 2.226,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_uci_full",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 765,
+   "frame_dt_s": 0.019999999999999574,
+   "t_traj_window_s": [
+    0.0,
+    15.28
+   ],
+   "frames": {
+    "tendon_F_N_min": 85.78477,
+    "tendon_F_N_max": 650.34056,
+    "tendon_F_N_argmin_t": 10.18,
+    "tendon_F_N_argmax_t": 5.22,
+    "volume_rel_absmax": 0.007331355,
+    "min_detF": 0.034739,
+    "min_detF_elem": 8740,
+    "min_detF_t": 8.34,
+    "contact_obst_N_max": 566.6854317034179,
+    "contact_femur_N_max": 10.31719046078437
+   },
+   "sampled_step5": {
+    "n": 153,
+    "tendon_F_N_min": 88.9453,
+    "tendon_F_N_max": 649.86143,
+    "min_detF": 0.035049
+   },
+   "integrator": {
+    "worst_min_detF": 0.03337,
+    "elem": 8740,
+    "t_sim_s": 10.344,
+    "n_steps_below_0.15": 236
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_uci_full_passive",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 765,
+   "frame_dt_s": 0.019999999999999574,
+   "t_traj_window_s": [
+    0.0,
+    15.28
+   ],
+   "frames": {
+    "tendon_F_N_min": 82.89136,
+    "tendon_F_N_max": 234.76956,
+    "tendon_F_N_argmin_t": 8.12,
+    "tendon_F_N_argmax_t": 6.74,
+    "volume_rel_absmax": 0.0008448415,
+    "min_detF": 0.51975,
+    "min_detF_elem": 9808,
+    "min_detF_t": 1.46,
+    "contact_obst_N_max": 258.35956447568844,
+    "contact_femur_N_max": 15.792142824939877
+   },
+   "sampled_step5": {
+    "n": 153,
+    "tendon_F_N_min": 83.90379,
+    "tendon_F_N_max": 223.65386,
+    "min_detF": 0.572117
+   },
+   "integrator": {
+    "worst_min_detF": 0.5027,
+    "elem": 9808,
+    "t_sim_s": 3.47,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_st_k25_a0.0",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 11,
+   "frame_dt_s": 0.09999999999999998,
+   "t_traj_window_s": [
+    0.0,
+    1.0
+   ],
+   "frames": {
+    "tendon_F_N_min": 167.89947,
+    "tendon_F_N_max": 167.89947,
+    "tendon_F_N_argmin_t": 0.0,
+    "tendon_F_N_argmax_t": 0.0,
+    "volume_rel_absmax": 0.0002116306,
+    "min_detF": 0.705181,
+    "min_detF_elem": 5920,
+    "min_detF_t": 0.0,
+    "contact_obst_N_max": 170.70395915929163,
+    "contact_femur_N_max": 0.0
+   },
+   "sampled_step5": {
+    "n": 3,
+    "tendon_F_N_min": 167.89947,
+    "tendon_F_N_max": 167.89947,
+    "min_detF": 0.705181
+   },
+   "integrator": {
+    "worst_min_detF": 0.70518,
+    "elem": 5920,
+    "t_sim_s": 1.634,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_st_k25_a0.4",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 11,
+   "frame_dt_s": 0.09999999999999998,
+   "t_traj_window_s": [
+    0.0,
+    1.0
+   ],
+   "frames": {
+    "tendon_F_N_min": 348.78736,
+    "tendon_F_N_max": 353.25483,
+    "tendon_F_N_argmin_t": 0.9,
+    "tendon_F_N_argmax_t": 0.2,
+    "volume_rel_absmax": 0.003403354,
+    "min_detF": 0.43396,
+    "min_detF_elem": 5920,
+    "min_detF_t": 0.3,
+    "contact_obst_N_max": 352.6226319860514,
+    "contact_femur_N_max": 0.0
+   },
+   "sampled_step5": {
+    "n": 3,
+    "tendon_F_N_min": 352.19129,
+    "tendon_F_N_max": 352.32298,
+    "min_detF": 0.434217
+   },
+   "integrator": {
+    "worst_min_detF": 0.43393,
+    "elem": 5920,
+    "t_sim_s": 2.996,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_st_k25_a0.9",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 11,
+   "frame_dt_s": 0.09999999999999998,
+   "t_traj_window_s": [
+    0.0,
+    1.0
+   ],
+   "frames": {
+    "tendon_F_N_min": 603.59497,
+    "tendon_F_N_max": 603.71127,
+    "tendon_F_N_argmin_t": 0.9,
+    "tendon_F_N_argmax_t": 0.0,
+    "volume_rel_absmax": 0.006714912,
+    "min_detF": 0.371091,
+    "min_detF_elem": 5920,
+    "min_detF_t": 0.1,
+    "contact_obst_N_max": 539.4911294277274,
+    "contact_femur_N_max": 0.0
+   },
+   "sampled_step5": {
+    "n": 3,
+    "tendon_F_N_min": 603.59703,
+    "tendon_F_N_max": 603.71127,
+    "min_detF": 0.371092
+   },
+   "integrator": {
+    "worst_min_detF": 0.37109,
+    "elem": 5920,
+    "t_sim_s": 2.78,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_st_k70_a0.0",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 11,
+   "frame_dt_s": 0.09999999999999998,
+   "t_traj_window_s": [
+    0.0,
+    1.0
+   ],
+   "frames": {
+    "tendon_F_N_min": 223.3847,
+    "tendon_F_N_max": 223.3847,
+    "tendon_F_N_argmin_t": 0.0,
+    "tendon_F_N_argmax_t": 0.0,
+    "volume_rel_absmax": 0.0007626095,
+    "min_detF": 0.781693,
+    "min_detF_elem": 9808,
+    "min_detF_t": 0.0,
+    "contact_obst_N_max": 223.64750503484606,
+    "contact_femur_N_max": 15.945644728777824
+   },
+   "sampled_step5": {
+    "n": 3,
+    "tendon_F_N_min": 223.3847,
+    "tendon_F_N_max": 223.3847,
+    "min_detF": 0.781693
+   },
+   "integrator": {
+    "worst_min_detF": 0.64245,
+    "elem": 9808,
+    "t_sim_s": 1.28,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3",
+   "tag": "M3_st_k70_a0.4",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.002,
+   "recorded_frames": 11,
+   "frame_dt_s": 0.09999999999999998,
+   "t_traj_window_s": [
+    0.0,
+    1.0
+   ],
+   "frames": {
+    "tendon_F_N_min": 386.80097,
+    "tendon_F_N_max": 386.89494,
+    "tendon_F_N_argmin_t": 0.0,
+    "tendon_F_N_argmax_t": 0.2,
+    "volume_rel_absmax": 0.004249825,
+    "min_detF": 0.491125,
+    "min_detF_elem": 5920,
+    "min_detF_t": 0.7,
+    "contact_obst_N_max": 407.73112645574327,
+    "contact_femur_N_max": 0.0
+   },
+   "sampled_step5": {
+    "n": 3,
+    "tendon_F_N_min": 386.80097,
+    "tendon_F_N_max": 386.89493,
+    "min_detF": 0.491127
+   },
+   "integrator": {
+    "worst_min_detF": 0.49113,
+    "elem": 5920,
+    "t_sim_s": 3.108,
+    "n_steps_below_0.15": 0
+   }
+  },
+  {
+   "matrix": "traj_m3_retry",
+   "tag": "M3_opencap_passive_dt1ms",
+   "status": "COMPLETED",
+   "integrator_dt_s": 0.001,
+   "recorded_frames": 197,
+   "frame_dt_s": 0.016999999999999904,
+   "t_traj_window_s": [
+    0.0,
+    3.267
+   ],
+   "frames": {
+    "tendon_F_N_min": 70.05341,
+    "tendon_F_N_max": 970.41465,
+    "tendon_F_N_argmin_t": 1.817,
+    "tendon_F_N_argmax_t": 2.384,
+    "volume_rel_absmax": 0.0008906271,
+    "min_detF": 0.354259,
+    "min_detF_elem": 0,
+    "min_detF_t": 2.384,
+    "contact_obst_N_max": 978.2520527164318,
+    "contact_femur_N_max": 99.21640858081186
+   },
+   "sampled_step5": {
+    "n": 40,
+    "tendon_F_N_min": 83.11154,
+    "tendon_F_N_max": 954.94496,
+    "min_detF": 0.374797
+   },
+   "integrator": {
+    "worst_min_detF": 0.3148,
+    "elem": 8740,
+    "t_sim_s": 4.045,
+    "n_steps_below_0.15": 0
+   }
+  }
+ ],
+ "clips": [
+  {
+   "id": "uci_cycle_active",
+   "run": "M3_uci_cycle",
+   "frame_step": 1,
+   "n_frames": 110,
+   "tendon_F_N_min": 101.36,
+   "tendon_F_N_max": 640.66
+  },
+  {
+   "id": "uci_cycle_passive",
+   "run": "M3_uci_cycle_passive",
+   "frame_step": 1,
+   "n_frames": 110,
+   "tendon_F_N_min": 83.53,
+   "tendon_F_N_max": 223.62
+  },
+  {
+   "id": "uci_full_active",
+   "run": "M3_uci_full",
+   "frame_step": 2,
+   "n_frames": 383,
+   "tendon_F_N_min": 88.95,
+   "tendon_F_N_max": 649.86
+  },
+  {
+   "id": "uci_full_passive",
+   "run": "M3_uci_full_passive",
+   "frame_step": 2,
+   "n_frames": 383,
+   "tendon_F_N_min": 82.89,
+   "tendon_F_N_max": 229.12
+  },
+  {
+   "id": "opencap_passive",
+   "run": "M3_opencap_passive_dt1ms",
+   "frame_step": 1,
+   "n_frames": 197,
+   "tendon_F_N_min": 70.05,
+   "tendon_F_N_max": 970.41
+  }
+ ],
+ "published_E17_summary_ranges": {
+  "M3_st_k25_a0.0": [
+   167.89947,
+   167.89947
+  ],
+  "M3_st_k70_a0.0": [
+   223.3847,
+   223.3847
+  ],
+  "M3_st_k25_a0.4": [
+   352.19129,
+   352.32298
+  ],
+  "M3_st_k25_a0.9": [
+   603.59703,
+   603.71127
+  ],
+  "M3_st_k70_a0.4": [
+   386.80097,
+   386.89493
+  ],
+  "M3_opencap_passive": [
+   84.87239,
+   360.10006
+  ],
+  "M3_uci_cycle_passive": [
+   103.16752,
+   213.29001
+  ],
+  "M3_uci_cycle": [
+   135.3308,
+   640.6604
+  ],
+  "M3_uci_full_passive": [
+   83.90379,
+   223.65386
+  ],
+  "M3_uci_full": [
+   88.9453,
+   649.86143
+  ],
+  "M3_opencap_passive_dt1ms": [
+   83.11154,
+   954.94496
+  ]
+ },
+ "finding": "E17 'tendon force 135-641 N' (M3_uci_cycle) is the range over every 5th recorded frame (scripts/18 --step 5, 22 of 110 frames at 0.1 s spacing); over all 110 recorded frames (0.02 s, as in the web clip) the same run spans 101.4-640.7 N. Same run, same window; the difference is sampling only. Tendon force is not logged at integrator resolution."
+}

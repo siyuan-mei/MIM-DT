@@ -23,9 +23,9 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { if 
 async function readback(page: Page, clip: string, frames: number[]) {
   return page.evaluate(async ({ clip, frames }) => {
     const h = (window as any).__mimdt.hero; await h.setClip(clip); h.pause();
-    const c = await (await fetch(`demo-data/clips/${clip}.json`)).json();
-    const q = new Int16Array(await (await fetch(`demo-data/${c.vl.bin}`)).arrayBuffer());
-    const V0: number[] = (await (await fetch('demo-data/deformation/vl_surface.json')).json()).V0_femur_frame.flat();
+    const c = await (await fetch(`../demo-data/clips/${clip}.json`)).json();
+    const q = new Int16Array(await (await fetch(`../demo-data/${c.vl.bin}`)).arrayBuffer());
+    const V0: number[] = (await (await fetch('../demo-data/deformation/vl_surface.json')).json()).V0_femur_frame.flat();
     const n = V0.length / 3, idx = [0, 1, 250, 500, 751, 1000, 1250, n - 1];
     const inv = (M: number[]) => { // rigid 4x4, column-major (THREE.toArray): world = R x + t  ->  x = R^T (w - t)
       const R = [[M[0], M[4], M[8]], [M[1], M[5], M[9]], [M[2], M[6], M[10]]], t = [M[12], M[13], M[14]];
@@ -46,20 +46,17 @@ async function readback(page: Page, clip: string, frames: number[]) {
   }, { clip, frames });
 }
 
-test('home: one hero result, controls, readback of drawn FEM frames, language keeps state', async ({ page }) => {
+test('demo: exact FEM frames in 3D, controls, readback of drawn frames, language keeps state', async ({ page }) => {
   const w = watch(page); const t0 = Date.now();
-  await page.goto('./?paused');
-  // header: MIM-DT, Research Proposal, Exp Logs, GitHub, EN/中文 — nothing else
+  await page.goto('./demo/?paused');
   await expect(page.locator('.topbar .brand')).toHaveText('MIM-DT');
-  await expect(page.locator('.pagenav a.pn')).toHaveText(['Research Proposal', 'Exp Logs', 'GitHub']);
+  await expect(page.locator('.pagenav a.pn')).toHaveText(['Report', 'Interactive Demo', 'Exp Logs', 'Code']);
   await expect(page.locator('#lang-switch button')).toHaveCount(2);
   await ready(page); const readyMs = Date.now() - t0;
-  await expect(page.locator('.hero-vp canvas')).toHaveCount(2);
+  await expect(page.locator('.hero-vp canvas')).toHaveCount(2);           // desktop: main view + femur-fixed inset (created on demand)
   await expect(page.locator('.hero-prov')).toContainText('simulated VL');
   await expect(page.locator('#hero-fallback')).toBeHidden();
-  // first view only: no teaser grid, no numbered chapters, no budget tables
-  for (const sel of ['#teaser-grid', '#s1', '#s5-root', '.secnav']) await expect(page.locator(sel)).toHaveCount(0);
-  await shot(page, 'v3_en_home');
+  await shot(page, 'v4_en_demo');
   const idx = await page.evaluate(() => { const c = (window as any).__mimdt.hero.cur; const a: number[] = c.activation;
     let lo = 0, hi = 0; a.forEach((x, i) => { if (x < a[lo]) lo = i; if (x > a[hi]) hi = i; }); return { lo, hi, n: a.length }; });
   // ---- readback (active clip): drawn surface == exported frame within float error; negative controls must fail
@@ -101,14 +98,14 @@ test('home: one hero result, controls, readback of drawn FEM frames, language ke
   // optional layers on demand
   await page.locator('.hero-more summary').click();
   await page.locator('input[data-opt="ghost"]').check(); await page.locator('select[data-opt="color"]').selectOption('disp');
-  await shot(page, 'v3_en_home_options', '.hero');
+  await shot(page, 'v4_en_demo_options', '.hero');
   // language switch keeps every piece of state
   const before = await snap(page);
   await page.locator('#lang-switch button[data-lang="zh"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await expect(page.locator('.pagenav a.pn').first()).toHaveText('研究方案');
+  await expect(page.locator('.pagenav a.pn').first()).toHaveText('报告');
   expect(await snap(page)).toEqual(before);
-  await shot(page, 'v3_zh_home');
+  await shot(page, 'v4_zh_demo');
   await page.locator('#lang-switch button[data-lang="en"]').click(); expect(await snap(page)).toEqual(before);
   // squat (passive, other action): reframes, provenance changes
   await page.locator('.seg button[data-action="opencap"]').click();
@@ -127,35 +124,37 @@ test('home: one hero result, controls, readback of drawn FEM frames, language ke
   expect(w.failed).toEqual([]); expect(clean(w.errors)).toEqual([]);
 });
 
-test('home: fallbacks (no WebGL, failed assets, reduced motion) and legacy routes', async ({ page, browser }) => {
-  await page.goto('./?nowebgl');
+test('demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame, rapid clip switching', async ({ page, browser }) => {
+  await page.goto('./demo/?nowebgl');
   await expect(page.locator('#hero-fallback')).toBeVisible();
   await expect(page.locator('#hero-video source')).toHaveAttribute('src', /clips\/hero\.mp4$/);
-  const ok = await page.evaluate(async () => [(await fetch('demo-data/clips/hero.mp4', { method: 'HEAD' })).status, (await fetch('demo-data/clips/hero_poster.jpg', { method: 'HEAD' })).status]);
+  const ok = await page.evaluate(async () => [(await fetch('../demo-data/clips/hero.mp4', { method: 'HEAD' })).status, (await fetch('../demo-data/clips/hero_poster.jpg', { method: 'HEAD' })).status]);
   expect(ok).toEqual([200, 200]);
-  await shot(page, 'v3_home_nowebgl');
+  await shot(page, 'v4_demo_nowebgl');
+  const base = new URL('../', page.url()).href;
   // failed asset -> same video fallback, no crash
   const p2 = await browser.newPage();
   await p2.route('**/clips/*_vl.bin', (r) => r.abort());
-  await p2.goto(new URL('./', page.url()).href); await expect(p2.locator('#hero-fallback')).toBeVisible({ timeout: 60_000 }); await p2.close();
+  await p2.goto(base + 'demo/'); await expect(p2.locator('#hero-fallback')).toBeVisible({ timeout: 60_000 }); await p2.close();
   // reduced motion: interactive but not auto-playing
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1200, height: 800 } }); const p3 = await ctx.newPage();
-  await p3.goto(new URL('./', page.url()).href); await ready(p3); expect((await snap(p3)).playing).toBe(false); await ctx.close();
-  // legacy anchors of the former single page
-  await page.goto('./#validation'); await expect(page).toHaveURL(/proposal\/#q4$/);
-  await page.goto('./#s1'); await expect(page).toHaveURL(/proposal\/#q1$/);
-  await page.goto('./#s5'); await expect(page).toHaveURL(/proposal\/#plan$/);
-  await page.goto('./#lab'); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
-  await page.goto('./report.html#validation'); await page.waitForURL(/logs\/(#validation)?$/);
-  await page.goto('./docs/'); await page.waitForURL(/logs\/$/);
-});
-
-test('home: phone and laptop layouts, no horizontal overflow', async ({ page }) => {
-  for (const [w, h, name] of [[1366, 768, 'v3_laptop_1366'], [390, 844, 'v3_mobile_390']] as const) {
-    await page.setViewportSize({ width: w, height: h }); await page.goto('./?paused'); await ready(page);
-    const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(ov).toBeLessThanOrEqual(0);
-    await expect(page.locator('.hero-vp')).toBeVisible(); await expect(page.locator('.hero-bar button.primary')).toBeVisible();
-    await shot(page, name);
-  }
+  await p3.goto(base + 'demo/'); await ready(p3); expect((await snap(p3)).playing).toBe(false); await ctx.close();
+  // hand-over from Figure 1: clip and frame are kept, shown still
+  const p4 = await browser.newPage(); await p4.goto(base + 'demo/?clip=uci_cycle_active&frame=42'); await ready(p4);
+  const s4 = await snap(p4); expect(s4.clip).toBe('uci_cycle_active'); expect(s4.frame).toBe(42); expect(s4.playing).toBe(false);
+  // rapid selection: the slower, EARLIER request must not replace the later one
+  await p4.route('**/clips/uci_full_active.json', async (r) => { await new Promise((res) => setTimeout(res, 2500)); await r.continue(); });
+  await p4.locator('.seg button[data-action="uci_full"]').click();
+  await p4.locator('.seg button[data-action="opencap"]').click();
+  await p4.waitForTimeout(4000);
+  expect((await snap(p4)).clip).toBe('opencap_passive');
+  await expect(p4.locator('.seg button[data-action="opencap"]')).toHaveAttribute('aria-pressed', 'true');
+  await p4.close();
+  // phone: the femur-fixed inset is not mounted until requested (one WebGL context)
+  const ctx5 = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p5 = await ctx5.newPage();
+  await p5.goto(base + 'demo/?paused'); await ready(p5); await expect(p5.locator('.hero-vp canvas')).toHaveCount(1);
+  const ov = await p5.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); expect(ov).toBeLessThanOrEqual(0);
+  await shot(p5, 'v4_demo_mobile_390'); await ctx5.close();
+  // explorer deep links open their panel
+  await page.goto('./demo/#x-lab'); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
 });

@@ -1,0 +1,36 @@
+{
+ "timestep_2ms_vs_1ms_uci_cycle": {
+  "frames": 110,
+  "surface_rms_mm_max": 0.2784383391440505,
+  "surface_rms_mm_mean": 0.04014559133964624,
+  "surface_max_mm": 1.1544829730024222,
+  "tendon_F_rel_diff_max": 0.14241685747720786,
+  "tendon_F_N_last": [
+   210.57427,
+   210.43603
+  ],
+  "min_detF_last": [
+   0.644939,
+   0.66484
+  ]
+ },
+ "mesh_h6_vs_h4_st_k25_a0.9": {
+  "frames": 11,
+  "surface_rms_mm_max": 1.3030076255519214,
+  "surface_rms_mm_mean": 1.3016724352561522,
+  "surface_max_mm": 5.356485625544759,
+  "tendon_F_rel_diff_max": 0.035113061597639154,
+  "tendon_F_N_last": [
+   603.65646,
+   585.36925
+  ],
+  "min_detF_last": [
+   0.371092,
+   0.44916
+  ],
+  "n_tets": [
+   10855,
+   31879
+  ]
+ }
+}

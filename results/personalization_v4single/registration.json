@@ -1,0 +1,683 @@
+{
+ "R0_opensim_to_LPS": [
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "bodies": {
+  "pelvis": {
+   "generic_meshes": [
+    "r_pelvis.vtp",
+    "l_pelvis.vtp",
+    "sacrum.vtp"
+   ],
+   "subject_structures": [
+    "pelvis"
+   ],
+   "partial_subject": true,
+   "T_body_m_to_LPS_mm": [
+    [
+     79.37825018307235,
+     7.769679713232234,
+     -954.6260981756437,
+     66.40433778068781
+    ],
+    [
+     -953.3207639789612,
+     51.323943243094256,
+     -78.85198576811918,
+     -34.935111293038474
+    ],
+    [
+     50.50619969339928,
+     956.5446914651505,
+     11.984943278840781,
+     149.8171044766658
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 957.9521187632641,
+   "rotation": [
+    [
+     0.08286244022879902,
+     0.008110718230116814,
+     -0.996527988693303
+    ],
+    [
+     -0.9951653587965522,
+     0.053576731276876885,
+     -0.0823130762213029
+    ],
+    [
+     0.0527230940922223,
+     0.9985307957772142,
+     0.01251100451065716
+    ]
+   ],
+   "init_yaw_deg": 20,
+   "init_scale_length_based": 1000.0,
+   "selection_score_mm": 3.523204753509349,
+   "icp_trimmed_rms_mm": 3.523204753509349,
+   "icp_iterations": 129,
+   "surface_dist_similarity_mm": null,
+   "surface_dist_tps_mm": null,
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 3.966731770214656,
+     "p95": 11.899401705064658
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 1.4285181379290413,
+     "p95": 3.7726786131685897
+    },
+    "tps_displacement_mm": {
+     "mean": 4.349767883800827,
+     "max": 15.335252747484995
+    }
+   }
+  },
+  "femur_r": {
+   "generic_meshes": [
+    "r_femur.vtp"
+   ],
+   "subject_structures": [
+    "femur"
+   ],
+   "partial_subject": false,
+   "T_body_m_to_LPS_mm": [
+    [
+     37.71724561213248,
+     109.97265669709775,
+     -969.4082427261008,
+     -4.6429250166806355
+    ],
+    [
+     -975.2782026209085,
+     -21.65622523209758,
+     -40.402379931364514,
+     14.164205795393894
+    ],
+    [
+     -26.052903463063966,
+     969.8999637027364,
+     109.01478584790885,
+     78.95666752263654
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 976.354913391073,
+   "rotation": [
+    [
+     0.03863067117789478,
+     0.11263594333247225,
+     -0.9928850968334404
+    ],
+    [
+     -0.9988972137535265,
+     -0.02218068955773597,
+     -0.04138083331914528
+    ],
+    [
+     -0.02668384529615066,
+     0.9933887261693422,
+     0.11165487503850319
+    ]
+   ],
+   "init_yaw_deg": 0,
+   "init_scale_length_based": 973.1900296413714,
+   "selection_score_mm": 3.502404780020524,
+   "icp_trimmed_rms_mm": 3.2544359482863947,
+   "icp_iterations": 111,
+   "surface_dist_similarity_mm": {
+    "mean_mm": 3.046612990549953,
+    "median_mm": 2.6370829913695206,
+    "hd95_mm": 8.564905098712593,
+    "max_mm": 14.996341505068573
+   },
+   "surface_dist_tps_mm": {
+    "mean_mm": 0.8713186895716347,
+    "median_mm": 0.5817017953443171,
+    "hd95_mm": 2.709262426942732,
+    "max_mm": 10.382701007427475
+   },
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 3.0126838112921335,
+     "p95": 8.298399688798531
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 1.1033181636716083,
+     "p95": 3.0927616456478884
+    },
+    "tps_displacement_mm": {
+     "mean": 3.316560432884375,
+     "max": 14.77243757707836
+    }
+   }
+  },
+  "tibia_r": {
+   "generic_meshes": [
+    "r_tibia.vtp",
+    "r_fibula.vtp"
+   ],
+   "subject_structures": [
+    "tibia",
+    "fibula"
+   ],
+   "partial_subject": false,
+   "T_body_m_to_LPS_mm": [
+    [
+     -136.64500126344814,
+     9.656283049188925,
+     -975.8089529215854,
+     -55.07095428054133
+    ],
+    [
+     -973.671498582458,
+     -67.25261935094485,
+     135.68017840923702,
+     24.114803154502436
+    ],
+    [
+     -65.26997205788945,
+     983.0320717874088,
+     18.867680288033565,
+     -316.6303484200014
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 985.3771931471399,
+   "rotation": [
+    [
+     -0.1386727866382065,
+     0.009799580420923154,
+     -0.9902897689411756
+    ],
+    [
+     -0.9881205951933028,
+     -0.06825063520716423,
+     0.13769364599955458
+    ],
+    [
+     -0.06623856581196833,
+     0.9976200774931261,
+     0.01914767301217228
+    ]
+   ],
+   "init_yaw_deg": -20,
+   "init_scale_length_based": 970.5977745180941,
+   "selection_score_mm": 3.2639748143046394,
+   "icp_trimmed_rms_mm": 2.9914651688436718,
+   "icp_iterations": 102,
+   "surface_dist_similarity_mm": {
+    "mean_mm": 2.806711940352284,
+    "median_mm": 2.1331950012644603,
+    "hd95_mm": 8.861479308405883,
+    "max_mm": 16.183767301930306
+   },
+   "surface_dist_tps_mm": {
+    "mean_mm": 1.2703472926915744,
+    "median_mm": 0.7165054709941334,
+    "hd95_mm": 5.54794408091338,
+    "max_mm": 15.184985740604008
+   },
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 2.9052807645000445,
+     "p95": 7.617295015078089
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 1.3367400137258492,
+     "p95": 3.6695769733793715
+    },
+    "tps_displacement_mm": {
+     "mean": 3.3365429465448604,
+     "max": 14.249276848532649
+    }
+   }
+  },
+  "patella_r": {
+   "generic_meshes": [
+    "r_patella.vtp"
+   ],
+   "subject_structures": [
+    "patella"
+   ],
+   "partial_subject": false,
+   "T_body_m_to_LPS_mm": [
+    [
+     -198.4337182615543,
+     -73.07853238660478,
+     -842.9599586871693,
+     -62.21508798997413
+    ],
+    [
+     -842.858793975504,
+     93.03787369654617,
+     190.34419314742385,
+     -25.427802551342026
+    ],
+    [
+     74.23622608815899,
+     860.9886100007395,
+     -92.11677683213976,
+     -330.2377361772391
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 869.0787676550146,
+   "rotation": [
+    [
+     -0.22832650577458774,
+     -0.08408735215541899,
+     -0.9699465572742961
+    ],
+    [
+     -0.9698301527371811,
+     0.10705344228761327,
+     0.21901834474798948
+    ],
+    [
+     0.0854194451079116,
+     0.9906911111450757,
+     -0.10599358799282736
+    ]
+   ],
+   "init_yaw_deg": 20,
+   "init_scale_length_based": 731.4960489422407,
+   "selection_score_mm": 1.6436828193723136,
+   "icp_trimmed_rms_mm": 1.3878636889498124,
+   "icp_iterations": 150,
+   "surface_dist_similarity_mm": {
+    "mean_mm": 1.5497707943914623,
+    "median_mm": 1.0490338646637622,
+    "hd95_mm": 6.261951076938062,
+    "max_mm": 8.601100750338112
+   },
+   "surface_dist_tps_mm": {
+    "mean_mm": 0.5623883999502916,
+    "median_mm": 0.3820520446538797,
+    "hd95_mm": 1.7091420034832416,
+    "max_mm": 2.988686888677546
+   },
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 1.8538678850021595,
+     "p95": 6.882937425460866
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 0.2155907250161999,
+     "p95": 0.5962662782903626
+    },
+    "tps_displacement_mm": {
+     "mean": 1.8314762163345302,
+     "max": 8.46169160998257
+    }
+   }
+  },
+  "talus_r": {
+   "generic_meshes": [
+    "r_talus.vtp"
+   ],
+   "subject_structures": [
+    "talus"
+   ],
+   "partial_subject": false,
+   "T_body_m_to_LPS_mm": [
+    [
+     -504.7406872695861,
+     -264.14406329023967,
+     -1004.3688083915999,
+     -57.60825216925765
+    ],
+    [
+     -755.1583418368439,
+     -673.250196402629,
+     556.562667293509,
+     46.296036122340496
+    ],
+    [
+     -712.9268322876261,
+     900.1411209911249,
+     121.54523821189929,
+     -707.9005784047533
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 1154.6826190892527,
+   "rotation": [
+    [
+     -0.43712504105041133,
+     -0.22875901907883686,
+     -0.869822401227264
+    ],
+    [
+     -0.6539964569939308,
+     -0.5830608214520887,
+     0.48200488869616276
+    ],
+    [
+     -0.6174223293063351,
+     0.7795571753743937,
+     0.1052628975291645
+    ]
+   ],
+   "init_yaw_deg": -10,
+   "init_scale_length_based": 1444.8855030401724,
+   "selection_score_mm": 2.503305230965305,
+   "icp_trimmed_rms_mm": 2.309413964595334,
+   "icp_iterations": 127,
+   "surface_dist_similarity_mm": {
+    "mean_mm": 2.415674919153516,
+    "median_mm": 1.9998228541847813,
+    "hd95_mm": 6.8459869726063705,
+    "max_mm": 10.701341354329301
+   },
+   "surface_dist_tps_mm": {
+    "mean_mm": 0.8309647660303779,
+    "median_mm": 0.5437665665057507,
+    "hd95_mm": 2.6743825739107367,
+    "max_mm": 6.281755867462969
+   },
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 2.76074275388488,
+     "p95": 6.773582042214667
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 0.37482698859856156,
+     "p95": 0.9724788706862063
+    },
+    "tps_displacement_mm": {
+     "mean": 2.703475126740175,
+     "max": 9.952840629596345
+    }
+   }
+  },
+  "calcn_r": {
+   "generic_meshes": [
+    "r_foot.vtp"
+   ],
+   "subject_structures": [
+    "calcaneus",
+    "navicular",
+    "cuboid",
+    "lateral_cuneiform",
+    "intermediate_cuneiform",
+    "medial_cuneiform"
+   ],
+   "partial_subject": true,
+   "T_body_m_to_LPS_mm": [
+    [
+     -251.21783995269345,
+     -548.5083485212485,
+     -770.8610676141889,
+     -24.99183952540892
+    ],
+    [
+     -880.6153612094481,
+     -155.98245968183616,
+     397.9756964248565,
+     121.34929561360357
+    ],
+    [
+     -345.83923947803817,
+     795.6171572718802,
+     -453.4171992361515,
+     -731.2970088631229
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale_mm_per_m": 978.8761908797719,
+   "rotation": [
+    [
+     -0.25663903391797654,
+     -0.5603449686811494,
+     -0.7874959824299864
+    ],
+    [
+     -0.8996187356625651,
+     -0.15934850713004453,
+     0.40656387409645034
+    ],
+    [
+     -0.3533023304685884,
+     0.8127862999270762,
+     -0.4632017853336892
+    ]
+   ],
+   "init_yaw_deg": 0,
+   "init_scale_length_based": 1000.0,
+   "selection_score_mm": 3.4272928444001765,
+   "icp_trimmed_rms_mm": 3.4272928444001765,
+   "icp_iterations": 150,
+   "surface_dist_similarity_mm": null,
+   "surface_dist_tps_mm": null,
+   "tps": {
+    "n_ctrl_train": 400,
+    "n_holdout": 100,
+    "kernel": "phi(r)=r (3-D biharmonic TPS), affine part",
+    "smoothing_schedule": [
+     30.0,
+     10.0,
+     3.0,
+     1.0
+    ],
+    "holdout_dist_after_similarity_mm": {
+     "mean": 5.122682158777891,
+     "p95": 13.52503054552395
+    },
+    "holdout_dist_after_tps_mm": {
+     "mean": 1.3937595967463352,
+     "p95": 4.324716364789744
+    },
+    "tps_displacement_mm": {
+     "mean": 5.2799337034479645,
+     "max": 15.684361429927645
+    }
+   }
+  }
+ },
+ "tps_mode": "single_fit (V4: the validated interpolator is used for every warped point)",
+ "independent_checks": {
+  "hip_joint_centre": {
+   "femoral_head_sphere_fit_lps_mm": [
+    -19.37,
+    12.19,
+    78.48
+   ],
+   "radius_mm": 22.025176486518326,
+   "fit_residual_mm": 0.6294009255031014,
+   "n_vertices": 6304,
+   "err_femur_registration_mm": 9.702834033324034,
+   "err_pelvis_registration_mm": 11.29447460527445
+  },
+  "knee_joint_centre": {
+   "epicondylar_midpoint_lps_mm": [
+    -49.51,
+    30.74,
+    -312.81
+   ],
+   "epicondylar_width_mm": 77.54413496768267,
+   "model_knee_frame_lps_mm": [
+    -46.75,
+    32.0,
+    -317.25
+   ],
+   "err_mm": 5.372728934474575,
+   "method": "extreme points along registered femur ML axis in distal 12% (heuristic landmark)"
+  },
+  "ankle_joint_centre": {
+   "malleolar_midpoint_lps_mm": [
+    -57.17,
+    55.81,
+    -701.78
+   ],
+   "intermalleolar_width_mm": 60.749652256907,
+   "model_ankle_frame_lps_mm": [
+    -59.01,
+    57.48,
+    -705.05
+   ],
+   "err_mm": 4.100972891378942,
+   "method": "most medial distal-tibia point + most distal fibula point (heuristic landmark)"
+  }
+ },
+ "image_landmarks_lps_mm": {
+  "hjc": [
+   -19.365336097911158,
+   12.190233168913878,
+   78.47874416160796
+  ],
+  "knee_epicondylar_mid": [
+   -49.51019467138394,
+   30.74170903907907,
+   -312.81492312877003
+  ],
+  "lat_epicondyle": [
+   -88.0136839877232,
+   27.16958546658134,
+   -309.98747540672434
+  ],
+  "med_epicondyle": [
+   -11.006705355044687,
+   34.3138326115768,
+   -315.6423708508157
+  ],
+  "ankle_mid": [
+   -57.17226079548709,
+   55.81311923904627,
+   -701.7829284273698
+  ],
+  "med_malleolus": [
+   -35.09913620350562,
+   39.07990506703254,
+   -689.3167029940574
+  ],
+  "lat_malleolus": [
+   -79.24538538746856,
+   72.54633341106,
+   -714.2491538606821
+  ]
+ },
+ "joints_generic_body_m": {
+  "hip_r": {
+   "pelvis": [
+    -0.056276,
+    -0.07849,
+    0.07726
+   ],
+   "femur_r": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "walker_knee_r": {
+   "femur_r": [
+    -0.00809,
+    -0.40796,
+    -0.00275
+   ],
+   "tibia_r": [
+    -0.00808954,
+    -0.0035348,
+    -0.00148474
+   ]
+  },
+  "ankle_r": {
+   "tibia_r": [
+    -0.01,
+    -0.4,
+    0.0
+   ]
+  }
+ }
+}

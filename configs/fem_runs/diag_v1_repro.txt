@@ -1,0 +1,10 @@
+# E23/E24 step 1: reproduce the V1 failures with per-step diagnostics (VLFemDiag = VLFemModel + read-only monitor), plus controls.
+# Columns: tag parent class playFor args. V1 base: -c10 500 -kappa 1e7 -ktendon 2e5 (scripts/08d_fem_vl_runs.sh, 08e retry).
+R_act_a1.0          act_a1.0        VLFemDiag 1.5 -a 1.0  -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029
+R_act_a1.0_retry    act_a1.0_retry  VLFemDiag 2.5 -a 1.0  -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.001 -tramp 2.0 -watch 3447,3453,9457,8029
+R_act_a0.75         act_a0.75       VLFemDiag 1.5 -a 0.75 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029
+R_act_a1.0_noabort  act_a1.0        VLFemDiag 1.5 -a 1.0  -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3447,3453,9457,8029 -noAbort 1
+R_mesh_h10_a0.2     mesh_h10_a0.2   VLFemDiag 1.5 -dir $W/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068
+R_mesh_h10_a0.2_noabort mesh_h10_a0.2 VLFemDiag 1.5 -dir $W/fem/vl_h10 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0 -watch 3068 -noAbort 1
+R_mesh_h6_a0.2      act_a0.2        VLFemDiag 1.5 -a 0.2  -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0
+R_mesh_h4_a0.2      mesh_h4_a0.2    VLFemDiag 1.5 -dir $W/fem/vl_h4 -a 0.2 -c10 500 -kappa 1e7 -ktendon 2e5 -dt 0.002 -tramp 1.0

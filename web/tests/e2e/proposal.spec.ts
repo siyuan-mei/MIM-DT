@@ -17,27 +17,33 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { if 
 test('proposal: anchors, header, architecture, plan, both languages, reading position kept', async ({ page }) => {
   const w = watch(page);
   await page.goto('./proposal/'); await ready(page);
-  for (const id of ['summary', 'crosswalk', 'arch', 'q1', 'q2', 'q3', 'q4', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'plan', 'budget']) await expect(page.locator(`#${id}`)).toBeAttached();
+  for (const id of ['summary', 'data', 'arch', 'experiments', 'results', 'res-anat', 'res-mech', 'res-num', 'res-sw', 'discussion', 'validation', 'xref', 'appendix', 'crosswalk', 'q1', 'q2', 'q3', 'q4', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'plan', 'budget']) await expect(page.locator(`#${id}`)).toBeAttached();
   const nav = page.locator('.pagenav a');
-  await expect(nav).toHaveText(['Research Proposal', 'Exp Logs', 'GitHub']);
+  await expect(nav).toHaveText(['Report', 'Interactive Demo', 'Exp Logs', 'Code']);
   await expect(page.locator('.pagenav a[href="../logs/"]')).toHaveCount(1);
-  await expect(page.locator('#arch svg .pp-lane')).toHaveCount(2);
+  await expect(page.locator('#arch .mfig-wide svg .m-lane')).toHaveCount(3);                 // anatomy, signals, proposed (separate lane)
+  await expect(page.locator('#arch .mfig-wide svg .m-prop')).toHaveCount(4);                 // proposed extensions drawn apart from the implemented flow
+  await expect(page.locator('#arch .mfig-wide svg text', { hasText: 'validated lookup' })).toHaveCount(0);   // V3 ambiguity removed
+  // report numbers are filled from the shared result files (no '—' placeholders left in the head sections)
+  await expect(page.locator('#summary p').first()).not.toContainText('—');
+  for (const id of ['res-anat', 'res-mech', 'res-num']) await expect(page.locator(`#${id} + p`)).not.toContainText(' — ');
+  await expect(page.locator('#summary')).toContainText('16.5 mm');
   await expect(page.locator('#plan-table tbody tr')).toHaveCount(8);
   await expect(page.locator('#budget-tables table')).toHaveCount(3);
   await expect(page.locator('#q1 table.pp-card')).toBeVisible();
-  if (SHOTS) { await page.locator('#arch .pp-arch').screenshot({ path: `${SHOTS}/v3_en_proposal_arch.png` }); await page.locator('#d7').screenshot({ path: `${SHOTS}/v3_en_proposal_plan.png` }); }
+  if (SHOTS) { await page.locator('#arch .pp-arch').screenshot({ path: `${SHOTS}/v4_en_report_fig2.png` }); await page.locator('#d7').screenshot({ path: `${SHOTS}/v4_en_report_plan.png` }); }
   // crosswalk links land on their anchors
   await page.locator('#crosswalk a[href="#q3"]').first().click(); await expect(page).toHaveURL(/#q3$/);
-  await shot(page, 'v3_en_proposal_q3');
+  await shot(page, 'v4_en_report_q3');
   // language switch keeps the reading position (q3 stays at the top)
   const before = await page.locator('#q3').evaluate((e) => e.getBoundingClientRect().top);
   await page.locator('#lang-switch button[data-lang="zh"]').click();
   await expect(page.locator('#q3 h2')).toContainText('形变');
   const after = await page.locator('#q3').evaluate((e) => e.getBoundingClientRect().top);
   expect(Math.abs(after - before)).toBeLessThan(40);
-  await expect(page.locator('.pagenav a').nth(1)).toHaveText('实验日志');
+  await expect(page.locator('.pagenav a').nth(2)).toHaveText('实验日志');
   await expect(page.locator('#plan-table tbody tr').first()).toContainText('伦理');
-  await shot(page, 'v3_zh_proposal_q3');
+  await shot(page, 'v4_zh_report_q3');
   expect(await missing(page)).toEqual([]);
   expect(w.failed).toEqual([]); expect(w.errors).toEqual([]);
 });
@@ -51,5 +57,5 @@ test('proposal: legacy anchors redirect; phone layout has no horizontal overflow
   await page.goto('./proposal/#q2'); await ready(page);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
-  await shot(page, 'v3_mobile_proposal');
+  await shot(page, 'v4_mobile_report');
 });

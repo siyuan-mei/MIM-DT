@@ -7,12 +7,18 @@ attachment residuals, force balance (support + tendon spring + contact), signed 
 cumulative tangential slip of contacting surface vertices. Comparisons use a best-fit proper rigid transform (det +1).
 Clips: VL surface frames as int16 displacements from V0 (femur frame), round-trip error checked against the solver output.
 
+Sampling (E26): cheap per-frame scalars (tendon force, volume, min det F) are reported over ALL recorded frames
+("tendon_F_N_range", "*_all_frames"); geometry metrics are computed every `step`-th recorded frame and labelled via "sampling"
+("tendon_F_N_range_sampled" keeps the old sampled value). Integrator-step resolution exists only for the per-step min det F (log).
+
 Usage: python scripts/18_fem_trajectory_analysis.py <matrix_dir_name> [--clips spec.json] [--step N]
 """
 import json, os, sys, argparse
 from pathlib import Path
 import numpy as np
 import trimesh
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from mimdt.fem_runs import read_completed_run, read_partial_run, RunError, mesh_id  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 W = Path(os.environ["MIMDT_WORK"]); FV = W / "fem/vl"
@@ -58,6 +64,14 @@ def defgrad(X):
     return Dx @ DXI
 
 
+def _inside(pt, L):
+    """even-odd point-in-polygon test (2-D), used to detect nested section loops"""
+    x, y = pt; xs, ys = L[:, 0], L[:, 1]; c = False
+    for i in range(len(L) - 1):
+        if (ys[i] > y) != (ys[i + 1] > y) and x < (xs[i + 1] - xs[i]) * (y - ys[i]) / (ys[i + 1] - ys[i] + 1e-30) + xs[i]: c = not c
+    return c
+
+
 def section_metrics(Pf):
     """CSA (cm^2) and thickness (mm; min caliper width of the section) at fixed femur-frame heights (y = femur long axis)."""
     tm = trimesh.Trimesh(Pf, TRIS, process=False); out = {}
@@ -65,7 +79,11 @@ def section_metrics(Pf):
         sec = tm.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
         if sec is None: out[k] = None; continue
         loops = [d[:, [0, 2]] for d in sec.discrete if len(d) > 3]          # femur-frame x,z (plane normal = y)
-        area = float(sum(abs(0.5 * np.sum(L[:-1, 0] * L[1:, 1] - L[1:, 0] * L[:-1, 1])) for L in loops)) * 1e4
+        # E26: CSA only for simple sections — every loop closed and no loop inside another (no holes / nesting); otherwise None + flags
+        closed = all(np.allclose(L[0], L[-1], atol=1e-7) for L in loops)
+        nested = any(i != j and _inside(loops[i][0], loops[j]) for i in range(len(loops)) for j in range(len(loops)))
+        area_abs = float(sum(abs(0.5 * np.sum(L[:-1, 0] * L[1:, 1] - L[1:, 0] * L[:-1, 1])) for L in loops)) * 1e4
+        area = area_abs if (closed and not nested and loops) else None
         pts = np.vstack(loops) if loops else None
         width = None
         if pts is not None and len(pts) > 3:
@@ -75,7 +93,8 @@ def section_metrics(Pf):
                 e = h[(i + 1) % len(h)] - h[i]; n = np.array([-e[1], e[0]]) / (np.linalg.norm(e) + 1e-12)
                 best = min(best, np.ptp(h @ n))
             width = float(best * 1e3)
-        out[k] = {"csa_cm2": area, "thickness_mm": width}
+        out[k] = {"csa_cm2": area, "thickness_mm": width, "n_loops": len(loops), "closed": bool(closed), "nested": bool(nested),
+                  **({} if area is not None else {"csa_unsigned_sum_cm2_diagnostic": area_abs})}
     return out
 
 
@@ -90,15 +109,21 @@ class Obstacles:
 
 
 def load_run(d, tag):
-    csv = np.genfromtxt(d / f"{tag}_frames.csv", delimiter=",", names=True)
-    csv = np.atleast_1d(csv)
-    X = np.fromfile(d / f"{tag}_nodes.f32", np.float32).reshape(-1, len(NODES), 3).astype(float)
-    n = min(len(X), len(csv)); log = (d / f"{tag}_log.txt").read_text()
-    return csv[:n], X[:n], log
+    """E26: strict reader for completed runs (no trimming of CSV / payload to a common length); failed or interrupted runs are read
+    with the forensic prefix reader and labelled partial (never exported)."""
+    log = (d / f"{tag}_log.txt").read_text()
+    try:
+        r = read_completed_run(d, tag, len(NODES), mesh_dir=FV, rest_nodes=NODES)
+        return r.csv, r.nodes, log, {"reader": "strict", "warnings": r.warnings, "key": list(r.key), "partial": False}
+    except RunError as e:
+        p = read_partial_run(d, tag, len(NODES))
+        if not p.get("prefix_frames"): raise
+        return p["csv"], p["nodes"], log, {"reader": "forensic_prefix", "reject_reason": str(e), "partial": True,
+                                           "prefix_frames": p["prefix_frames"], "key": [d.name, tag, d.name, mesh_id(FV)]}
 
 
 def run_metrics(d, tag, obs, step=1, full=True):
-    csv, X, log = load_run(d, tag)
+    csv, X, log, reader = load_run(d, tag)
     rows = []
     lam_all = []
     cum_slip = {"VI": np.zeros(len(S2F)), "femur": np.zeros(len(S2F))}; was_contact = {"VI": np.zeros(len(S2F), bool), "femur": np.zeros(len(S2F), bool)}
@@ -132,26 +157,49 @@ def run_metrics(d, tag, obs, step=1, full=True):
             fb = np.array([csv[k][i] for k in ("prox_Rx", "prox_Ry", "prox_Rz")]) + np.array([csv[k][i] for k in ("tendon_Fx", "tendon_Fy", "tendon_Fz")])
             cf = np.array([csv[k][i] for k in ("contact_femur_Fx", "contact_femur_Fy", "contact_femur_Fz")]) + np.array([csv[k][i] for k in ("contact_obst_Fx", "contact_obst_Fy", "contact_obst_Fz")])
             ft = max(float(csv["tendon_F_N"][i]), 1e-9)
+            # E26: the contact-force sign convention of ArtiSynth ContactData is not verified with a one-contact fixture; both FIXED-sign
+            # candidates are kept per frame and summarised per sign over the whole run (never a per-frame min over the two signs)
             r["force_balance"] = {"support_plus_spring_N": float(np.linalg.norm(fb)), "with_contact_plus_N": float(np.linalg.norm(fb + cf)),
                                   "with_contact_minus_N": float(np.linalg.norm(fb - cf)), "contact_N": float(np.linalg.norm(cf)), "tendon_N": ft,
                                   "n_contact": int(csv["n_contact_femur"][i] + csv["n_contact_obst"][i])}
             pen = {}
             for name in ("femur", "VI"):
                 sd = obs.sd(name, S); pen[name] = {"max_mm": float(max(sd.max(), 0) * 1e3), "n_inside": int((sd > 0).sum())}
-                contact = np.abs(sd) < 1e-3
-                if prev is not None:
-                    dsp = S - prev; nr = obs.normals(name, S)
-                    tang = dsp - (dsp * nr).sum(1, keepdims=True) * nr
-                    m = contact & was_contact[name]; cum_slip[name][m] += np.linalg.norm(tang[m], axis=1)
-                was_contact[name] = contact
             r["penetration"] = pen
-        rows.append(r); prev = S.copy(); lam_all.append(lam)
-    status = "COMPLETED" if "COMPLETED" in log else "FAILED"
+        rows.append(r); lam_all.append(lam)
+    # E26 sliding over CONSECUTIVE recorded frames (obstacles are static in the femur-fixed solver frame, so displacements are
+    # obstacle-relative): 'near-surface tangential path' = vertices within 1 mm of the obstacle surface in both frames;
+    # 'force-bearing slip' = vertices inside the compliant contact layer (signed distance > 0) in both frames, i.e. carrying contact force
+    slip = {}
+    if full:
+        fb_slip = {k: np.zeros(len(S2F)) for k in cum_slip}; prev_sd = {}; prevS = None
+        for i in range(len(X)):
+            S = X[i][S2F]
+            for name in cum_slip:
+                sd = obs.sd(name, S)
+                if prevS is not None:
+                    dsp = S - prevS; nr = obs.normals(name, S); tang = np.linalg.norm(dsp - (dsp * nr).sum(1, keepdims=True) * nr, axis=1)
+                    near = (np.abs(sd) < 1e-3) & (np.abs(prev_sd[name]) < 1e-3); load = (sd > 0) & (prev_sd[name] > 0)
+                    cum_slip[name][near] += tang[near]; fb_slip[name][load] += tang[load]
+                prev_sd[name] = sd
+            prevS = S
+        st = lambda v, q: float(np.percentile(v[v > 0], q) * 1e3) if (v > 0).any() else 0.0
+        slip = {k: {"near_surface_tangential_path": {"n_vertices": int((v > 0).sum()), "median_mm": st(v, 50), "p95_mm": st(v, 95)},
+                    "force_bearing_slip": {"n_vertices": int((fb_slip[k] > 0).sum()), "median_mm": st(fb_slip[k], 50), "p95_mm": st(fb_slip[k], 95)},
+                    "frames": "all consecutive recorded frames"} for k, v in cum_slip.items()}
+    status = "COMPLETED" if not reader["partial"] else "FAILED"
     fail = [l for l in log.splitlines() if l.startswith("lowJ")][:3]
-    slip = {k: {"n_vertices_with_contact": int((v > 0).sum()), "median_mm": float(np.median(v[v > 0]) * 1e3) if (v > 0).any() else 0.0,
-                "p95_mm": float(np.percentile(v[v > 0], 95) * 1e3) if (v > 0).any() else 0.0} for k, v in cum_slip.items()}
+    # cheap per-frame scalars: extrema over ALL recorded frames (E26; geometry metrics above are computed every `step`-th frame)
+    fdt = float(np.median(np.diff(csv["t_traj_s"]))) if len(csv) > 1 else None
+    allf = {"n_frames": int(len(csv)), "frame_dt_s": fdt, "tendon_F_N_range": [float(csv["tendon_F_N"].min()), float(csv["tendon_F_N"].max())],
+            "volume_rel_absmax": float(np.abs(csv["volume_rel"]).max()), "min_detF": float(csv["min_detF"].min()),
+            "min_detF_elem": int(csv["elem_min_detF"][int(np.argmin(csv["min_detF"]))])}
+    sampling = {"recorded_frame_dt_s": fdt, "analysis_step": int(step), "n_frames_analysed": len(frames),
+                "cheap_extrema": "all recorded output frames (<tag>_frames.csv)",
+                "geometry_metrics": f"every {step}-th recorded frame (J distributions, fibre stretch, sections, penetration, slip)",
+                "integrator_resolution": "only the per-step minimum det F (log: COMPLETED worstMinJ / lowJ lines)"}
     return {"tag": tag, "status": status, "n_frames": int(len(X)), "first_lowJ": fail, "frames": rows, "slip_cumulative": slip,
-            "header": [l for l in log.splitlines()[:4]]}, X, csv
+            "header": [l for l in log.splitlines()[:4]], "all_frames": allf, "sampling": sampling, "reader": reader}, X, csv
 
 
 def summarize(m):
@@ -163,14 +211,19 @@ def summarize(m):
            "J_nodal_min": min(g(lambda r: r["J_nodal"]["min"])), "J_nodal_max": max(g(lambda r: r["J_nodal"]["max"])),
            "volfrac_J_dev_gt_0.05_max": max(g(lambda r: r["J_elem"]["volfrac_abs_dev_gt_0.05"])),
            "volume_rel_absmax": max(g(lambda r: abs(r["volume_rel"]))), "inverted_max": max(g(lambda r: r["J_elem"]["inverted"])),
-           "tendon_F_N_range": [min(g(lambda r: r["tendon_F_N"])), max(g(lambda r: r["tendon_F_N"]))],
+           "tendon_F_N_range": m["all_frames"]["tendon_F_N_range"] if "all_frames" in m else [min(g(lambda r: r["tendon_F_N"])), max(g(lambda r: r["tendon_F_N"]))],
+           "tendon_F_N_range_sampled": [min(g(lambda r: r["tendon_F_N"])), max(g(lambda r: r["tendon_F_N"]))],
+           "min_detF_all_frames": m.get("all_frames", {}).get("min_detF"), "volume_rel_absmax_all_frames": m.get("all_frames", {}).get("volume_rel_absmax"),
+           "sampling": m.get("sampling"),
            "fibre_stretch_median_range": [min(g(lambda r: r["fibre_stretch"]["median"])), max(g(lambda r: r["fibre_stretch"]["median"]))],
            "prox_residual_mm_max": max(g(lambda r: r["prox_residual_mm"])), "dist_rigid_residual_mm_max": max(g(lambda r: r["dist_rigid_residual_mm"])),
-           "slip_cumulative": m["slip_cumulative"], "first_lowJ": m["first_lowJ"]}
+           "slip_cumulative": m["slip_cumulative"], "first_lowJ": m["first_lowJ"], "reader": m.get("reader")}
     if "penetration" in fr[0]:
         out["penetration_max_mm"] = {k: max(r["penetration"][k]["max_mm"] for r in fr) for k in ("femur", "VI")}
         out["penetration_n_inside_max"] = {k: max(r["penetration"][k]["n_inside"] for r in fr) for k in ("femur", "VI")}
-        out["force_balance_rel_max"] = max(min(r["force_balance"]["with_contact_plus_N"], r["force_balance"]["with_contact_minus_N"]) / max(r["force_balance"]["tendon_N"], 1) for r in fr)
+        out["force_balance_rel_max_sign_plus"] = max(r["force_balance"]["with_contact_plus_N"] / max(r["force_balance"]["tendon_N"], 1) for r in fr)
+        out["force_balance_rel_max_sign_minus"] = max(r["force_balance"]["with_contact_minus_N"] / max(r["force_balance"]["tendon_N"], 1) for r in fr)
+        out["force_balance_note"] = "diagnostic: both fixed contact-sign candidates; the sign convention is not verified by a one-contact fixture"
         out["sections_first_last"] = [fr[0].get("sections"), fr[-1].get("sections")]
     return out
 
@@ -212,26 +265,33 @@ def export_clip(spec, d, X, csv):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("matrix"); ap.add_argument("--clips"); ap.add_argument("--step", type=int, default=5)
-    ap.add_argument("--compare"); a = ap.parse_args()
+    ap.add_argument("--compare"); ap.add_argument("--out-dir", help="write analysis JSONs here instead of results/deformation and the run dirs")
+    a = ap.parse_args(); out_dir = Path(a.out_dir) if a.out_dir else None
     d = W / "fem/vl_traj" / a.matrix; obs = Obstacles()
     idx = [l.split()[0:2] for l in open(d / "runs_index.txt") if l.strip()]
     out = {"matrix": a.matrix, "spec": (d / "spec.txt").read_text(), "git_commit": (d / "git_commit.txt").read_text().strip(),
            "runs_index": open(d / "runs_index.txt").read().splitlines(), "runs": {}, "y_levels_femur_frame_m": Y_LEVELS}
-    cache = {}
+    cache, keys = {}, {}   # cache keyed by (matrix, tag); the full identity (matrix, tag, attempt, mesh id) is stored in out["runs"][tag]["cache_key"]
+    if out_dir: out_dir.mkdir(parents=True, exist_ok=True)
     for tag, st in idx:
         if not (d / f"{tag}_frames.csv").exists() or (d / f"{tag}_frames.csv").stat().st_size < 400:
             out["runs"][tag] = {"tag": tag, "status": st, "n_frames": 0, "first_lowJ": [l for l in (d / f"{tag}_log.txt").read_text().splitlines() if l.startswith("lowJ")][:3]}
             continue
-        m, X, csv = run_metrics(d, tag, obs, step=a.step); cache[tag] = (X, csv, m)
-        out["runs"][tag] = summarize(m); out["runs"][tag]["status"] = st
-        json.dump(m, open(d / f"{tag}_metrics.json", "w"))
+        m, X, csv = run_metrics(d, tag, obs, step=a.step); cache[(a.matrix, tag)] = (X, csv, m); keys[tag] = tuple(m["reader"]["key"])
+        out["runs"][tag] = summarize(m); out["runs"][tag]["status"] = st if not m["reader"]["partial"] else "FAILED"
+        out["runs"][tag]["cache_key"] = list(keys[tag])
+        json.dump(m, open((out_dir / f"{a.matrix}_{tag}_metrics.json") if out_dir else (d / f"{tag}_metrics.json"), "w"))
         print(tag, st, {k: out["runs"][tag].get(k) for k in ("J_elem_min", "J_nodal_min", "inverted_max", "penetration_max_mm", "tendon_F_N_range")})
     if a.compare:   # pairs "tagA:tagB" — pose/time-matched comparisons after rigid alignment (all / attachment / belly)
         comp = []
         for pair in a.compare.split(","):
             ta, tb = pair.split(":")
-            if ta not in cache or tb not in cache: comp.append({"pair": pair, "skipped": "missing run"}); continue
-            XA, ca, _ = cache[ta]; XB, cb, _ = cache[tb]; n = min(len(XA), len(XB)); rr = []
+            if (a.matrix, ta) not in cache or (a.matrix, tb) not in cache: comp.append({"pair": pair, "skipped": "missing run"}); continue
+            XA, ca, _ = cache[(a.matrix, ta)]; XB, cb, _ = cache[(a.matrix, tb)]; rr = []
+            # E26: pose/time-matched comparisons only — identical frame count, trajectory time and knee angle (no prefix trimming)
+            if len(XA) != len(XB) or not np.allclose(ca["t_traj_s"], cb["t_traj_s"], atol=1e-6) or not np.allclose(ca["knee_deg"], cb["knee_deg"], atol=1e-3):
+                comp.append({"pair": pair, "rejected": "frames, trajectory time or knee angle differ"}); continue
+            n = len(XA)
             for i in range(0, n, max(1, n // 40)):
                 SA, SB = to_femur(XA[i][S2F]), to_femur(XB[i][S2F])
                 rr.append({"frame": i, "t": float(ca["t_traj_s"][i]), "knee_A": float(ca["knee_deg"][i]), "knee_B": float(cb["knee_deg"][i]),
@@ -242,10 +302,10 @@ def main():
             comp.append({"pair": pair, "frames": rr, "max_rms_mm": max(r["rms_mm"] for r in rr)})
         out["comparisons"] = comp
         # rigid control: every run vs the rigidly carried MRI rest surface (V0) after alignment
-        out["vs_rigid_rest"] = {tag: rigid_res(V0F, to_femur(c[0][-1][S2F]), REG) for tag, c in cache.items()}
+        out["vs_rigid_rest"] = {k[1]: rigid_res(V0F, to_femur(c[0][-1][S2F]), REG) for k, c in cache.items()}
     # loading vs unloading: frames of the driven trajectory with matched knee angle and activation but opposite da/dt
     hyst = {}
-    for tag, (X, csv, _) in cache.items():
+    for (_mx, tag), (X, csv, _) in cache.items():
         if "full" not in tag or "passive" in tag: continue
         kn, ac = np.array(csv["knee_deg"]), np.array(csv["activation"]); da = np.gradient(ac); pairs = []
         up, dn = np.where(da > 0.002)[0], np.where(da < -0.002)[0]
@@ -262,19 +322,20 @@ def main():
         spec = json.load(open(a.clips)); clips = []
         for c in spec["clips"]:
             dd = W / "fem/vl_traj" / c["matrix"] if c.get("matrix") else d
-            if c.get("matrix") and c["tag"] not in cache:
+            ck = (c.get("matrix", a.matrix), c["tag"])
+            if c.get("matrix") and ck not in cache:
                 lines = [l for l in open(dd / "runs_index.txt") if l.startswith(c["tag"] + " ")]
                 if lines and " COMPLETED " in lines[-1]:
-                    m_, X_, csv_ = run_metrics(dd, c["tag"], obs, step=a.step); cache[c["tag"]] = (X_, csv_, m_)
+                    m_, X_, csv_ = run_metrics(dd, c["tag"], obs, step=a.step); cache[ck] = (X_, csv_, m_)
                     out["runs"][c["tag"]] = {**summarize(m_), "status": "COMPLETED", "matrix": c["matrix"]}
             st_ = out["runs"].get(c["tag"], {}).get("status")
-            if c["tag"] not in cache or st_ != "COMPLETED":                # never export partial frames of a failed run
+            if ck not in cache or st_ != "COMPLETED":                # never export partial frames of a failed run
                 print("clip skipped (run missing or not COMPLETED):", c["id"], st_); continue
-            X, csv, _ = cache[c["tag"]]; clips.append({**export_clip(c, dd, X, csv), "matrix": c.get("matrix", a.matrix)})
+            X, csv, _ = cache[ck]; clips.append({**export_clip(c, dd, X, csv), "matrix": c.get("matrix", a.matrix)})
         json.dump({"default": spec["default"], "clips": clips}, open(WEB / "clips/index.json", "w"), indent=1)
         out["clips"] = clips
     txt = json.dumps(out, indent=1).replace(str(W), "$MIMDT_WORK")        # no private absolute paths in published results
-    open(RES / f"fem_traj_{a.matrix}.json", "w").write(txt)
+    open((out_dir or RES) / f"fem_traj_{a.matrix}.json", "w").write(txt)
 
 
 if __name__ == "__main__":

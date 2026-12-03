@@ -1,0 +1,227 @@
+{
+ "vl_h10": {
+  "dir": "vl_h10",
+  "n_nodes": 1839,
+  "n_elems": 5999,
+  "n_surface_nodes": 1502,
+  "rest_volume_ml": 712.2909601480932,
+  "radius_ratio": {
+   "min": 0.004048539125969695,
+   "p01": 0.10201781878104979,
+   "median": 0.6111468854310761,
+   "n_below_0.2": 213,
+   "n_below_0.1": 59
+  },
+  "min_dihedral_deg": {
+   "min": 2.46532601278007,
+   "p01": 9.36582366432102,
+   "n_below_5": 13
+  },
+  "edge_mm": {
+   "median": 14.253226217979236
+  },
+  "elements_with_all_nodes_on_surface": 445,
+  "fibre_coherence_median": 0.9978996381777933,
+  "watch": {
+   "3068": {
+    "nodes": [
+     597,
+     874,
+     738,
+     1617
+    ],
+    "rest_volume_mm3": 24.289535625666225,
+    "radius_ratio": 0.4872778341705237,
+    "radius_ratio_percentile": 28.871478579763295,
+    "min_dihedral_deg": 27.962958216809106,
+    "max_dihedral_deg": 126.58049829148933,
+    "edge_aspect": 2.478934002416804,
+    "edge_min_max_mm": [
+     3.974752460449345,
+     9.853149025397734
+    ],
+    "n_surface_nodes": 3,
+    "n_prox_nodes": 0,
+    "n_dist_nodes": 0,
+    "centroid_dist_to_prox_mm": 263.10014310545375,
+    "centroid_dist_to_dist_mm": 51.73139647206166,
+    "fibre": [
+     0.3994973,
+     -0.8562471,
+     0.3274794
+    ],
+    "fibre_coherence_face_neighbours": 0.9734803300039667,
+    "neighbours": [
+     {
+      "elem": 1493,
+      "radius_ratio": 0.8388944699318673,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.98669117569505
+     },
+     {
+      "elem": 2742,
+      "radius_ratio": 0.5916709589352271,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.9653379316418
+     },
+     {
+      "elem": 3332,
+      "radius_ratio": 0.7067071880262834,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.9684118826750501
+     }
+    ]
+   }
+  }
+ },
+ "vl": {
+  "dir": "vl",
+  "n_nodes": 2629,
+  "n_elems": 10855,
+  "n_surface_nodes": 1502,
+  "rest_volume_ml": 712.2909601480932,
+  "radius_ratio": {
+   "min": 0.0035350366005746014,
+   "p01": 0.15014287373702662,
+   "median": 0.7879839961816917,
+   "n_below_0.2": 198,
+   "n_below_0.1": 55
+  },
+  "min_dihedral_deg": {
+   "min": 1.855859878708354,
+   "p01": 13.13229767154564,
+   "n_below_5": 10
+  },
+  "edge_mm": {
+   "median": 10.76107721751303
+  },
+  "elements_with_all_nodes_on_surface": 214,
+  "fibre_coherence_median": 0.9991616348507475,
+  "watch": {
+   "3447": {
+    "nodes": [
+     2539,
+     456,
+     459,
+     502
+    ],
+    "rest_volume_mm3": 5.387416857606991,
+    "radius_ratio": 0.39066847234736396,
+    "radius_ratio_percentile": 7.001381851681253,
+    "min_dihedral_deg": 25.053689811665468,
+    "max_dihedral_deg": 122.31828094091998,
+    "edge_aspect": 3.666748799178144,
+    "edge_min_max_mm": [
+     1.9164558063594894,
+     7.027162026646639
+    ],
+    "n_surface_nodes": 3,
+    "n_prox_nodes": 0,
+    "n_dist_nodes": 0,
+    "centroid_dist_to_prox_mm": 238.91360830384411,
+    "centroid_dist_to_dist_mm": 44.50937267050085,
+    "fibre": [
+     0.1656402,
+     -0.9724733,
+     0.1638873
+    ],
+    "fibre_coherence_face_neighbours": 0.9808577935315133,
+    "neighbours": [
+     {
+      "elem": 3453,
+      "radius_ratio": 0.7556200530673302,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.97492013373832
+     },
+     {
+      "elem": 9457,
+      "radius_ratio": 0.542359985539348,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.9967709757371199
+     },
+     {
+      "elem": 8029,
+      "radius_ratio": 0.3059107096345706,
+      "n_dist_nodes": 0,
+      "fibre_dot": 0.9708822711191
+     }
+    ]
+   },
+   "8740": {
+    "nodes": [
+     465,
+     2513,
+     464,
+     376
+    ],
+    "rest_volume_mm3": 20.381357662336125,
+    "radius_ratio": 0.6880468265610767,
+    "radius_ratio_percentile": 32.29847996315062,
+    "min_dihedral_deg": 37.860656160800076,
+    "max_dihedral_deg": 108.36400599077454,
+    "edge_aspect": 2.1784820366759234,
+    "edge_min_max_mm": [
+     3.7532244751234916,
+     8.176332098668947
+    ],
+    "n_surface_nodes": 3,
+    "n_prox_nodes": 0,
+    "n_dist_nodes": 2,
+    "centroid_dist_to_prox_mm": 215.8588247643376,
+    "centroid_dist_to_dist_mm": 2.740132424301228,
+    "fibre": [
+     -0.0819293,
+     -0.596434,
+     -0.7984698
+    ],
+    "fibre_coherence_face_neighbours": 0.9255035491903333,
+    "neighbours": [
+     {
+      "elem": 7402,
+      "radius_ratio": 0.6680257450967304,
+      "n_dist_nodes": 1,
+      "fibre_dot": 0.99967370003984
+     },
+     {
+      "elem": 8749,
+      "radius_ratio": 0.6670078328071343,
+      "n_dist_nodes": 3,
+      "fibre_dot": 0.93287576411907
+     },
+     {
+      "elem": 10276,
+      "radius_ratio": 0.5537616631168274,
+      "n_dist_nodes": 1,
+      "fibre_dot": 0.84396118341209
+     }
+    ]
+   }
+  }
+ },
+ "vl_h4": {
+  "dir": "vl_h4",
+  "n_nodes": 6190,
+  "n_elems": 31879,
+  "n_surface_nodes": 1502,
+  "rest_volume_ml": 712.2909601480931,
+  "radius_ratio": {
+   "min": 0.0038670381413395795,
+   "p01": 0.26536008468902555,
+   "median": 0.8535189840704633,
+   "n_below_0.2": 175,
+   "n_below_0.1": 59
+  },
+  "min_dihedral_deg": {
+   "min": 2.3025655214611502,
+   "p01": 20.22101275966646,
+   "n_below_5": 11
+  },
+  "edge_mm": {
+   "median": 6.828859760903886
+  },
+  "elements_with_all_nodes_on_surface": 40,
+  "fibre_coherence_median": 0.9997400215203475,
+  "watch": {}
+ },
+ "note": "vl = h6 (V1 main mesh). Element indices are 0-based rows of elems.txt (= ArtiSynth element numbers)."
+}

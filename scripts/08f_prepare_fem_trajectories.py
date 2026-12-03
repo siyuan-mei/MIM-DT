@@ -25,7 +25,27 @@ to_g = lambda P: (np.asarray(P) - O) @ M_LPS2G.T / 1000.0
 to_lps = lambda G: np.asarray(G) * 1000.0 @ M_LPS2G + O     # inverse (M orthogonal)
 
 
+def validate_traj(t, k, a, name="traj"):
+    """V4 input gate (zip() would silently truncate): equal 1-D shapes, finite, strictly increasing time, activation in [0, 1]."""
+    t, k, a = (np.asarray(x, float) for x in (t, k, a))
+    if not (t.ndim == k.ndim == a.ndim == 1) or not (len(t) == len(k) == len(a)) or len(t) < 2:
+        raise ValueError(f"{name}: shape mismatch t{t.shape} k{k.shape} a{a.shape}")
+    for nm, x in (("t", t), ("knee", k), ("activation", a)):
+        if not np.isfinite(x).all(): raise ValueError(f"{name}: non-finite {nm}")
+    if not (np.diff(t) > 0).all(): raise ValueError(f"{name}: time not strictly increasing")
+    if a.min() < 0 or a.max() > 1: raise ValueError(f"{name}: activation outside [0, 1] ({a.min()}, {a.max()})")
+    return t, k, a
+
+
+def check_emg_channel(x, name):
+    """reject an unusable (flat or non-finite) EMG-derived channel explicitly instead of driving the solver with it."""
+    x = np.asarray(x, float)
+    if not np.isfinite(x).all() or np.ptp(x) <= 1e-9: raise ValueError(f"{name}: flat or non-finite channel")
+    return x
+
+
 def write_traj(name, t, k, a, note):
+    t, k, a = validate_traj(t, k, a, name)
     with open(TR / f"{name}.txt", "w") as f:
         f.write(f"# {note}\n# columns: t_s knee_deg activation\n")
         for x in zip(t, k, a): f.write("%.5f %.5f %.6f\n" % x)
@@ -35,8 +55,11 @@ def write_traj(name, t, k, a, note):
 
 def trajectories():
     m = json.load(open(WEB / "motion/uci_seated_extension.json")); e = json.load(open(WEB / "signals/emg_uci_n1_seated.json"))
-    t = np.array(e["time"]); k = np.array(e["knee_deg"]); a = np.array(e["channels"]["VM"]["activation_50hz"])
-    assert np.allclose(k, m["q"]["knee_angle_r"]) and len(t) == len(a)
+    t = np.array(e["time"]); k = np.array(e["knee_deg"]); a = check_emg_channel(e["channels"]["VM"]["activation_50hz"], "VM activation")
+    validate_traj(t, k, a, "uci_full")
+    km = np.asarray(m["q"]["knee_angle_r"], float); tm = np.asarray(m["time"], float) if "time" in m else t
+    if km.shape != k.shape or not np.allclose(k, km) or not np.allclose(tm, t, atol=1e-9):
+        raise ValueError("UCI motion and EMG export are not on the same clock/angle samples")
     src = "UCI EMG subject N1 seated knee extension (CC BY 4.0), goniometer + sEMG same device; VM activation as VL proxy; other person than MRI"
     out = [write_traj("uci_full", t, k, a, src), write_traj("uci_full_passive", t, k, 0 * a, src + "; activation set to 0 (control)")]
     from scipy.signal import find_peaks

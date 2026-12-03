@@ -147,7 +147,15 @@ public class VLFemTrajectory extends RootModel {
             trackMinJ(t1);
             double T0 = preroll + settle;
             if (t1 >= T0 - 1e-9 && t1 - T0 >= nextFrame - 1e-9 && t1 <= tEnd + 1e-9) { writeFrame(t1, t1 - T0); nextFrame += frameDt; }
-            if (t1 >= tEnd - 1e-9 && !done) { done = true; log.printf(Locale.US, "COMPLETED t=%.4f frames=%d worstMinJ=%.5f elem=%d at t=%.4f wall=%.1f%n", t1, frame, worstMinJ, worstElem, worstT, (System.nanoTime() - wall0) * 1e-9); log.flush(); csv.flush(); }
+            if (t1 >= tEnd - 1e-9 && !done) {
+               done = true;
+               // E26: all frame data are flushed and closed (errors propagate) BEFORE the single terminal COMPLETED marker is written
+               csv.flush(); if (csv.checkError()) throw new RuntimeException("CSV write error before COMPLETED");
+               try { nodesOut.force(true); nodesOut.close(); } catch (IOException e) { throw new RuntimeException("node payload close failed", e); }
+               csv.close();
+               log.printf(Locale.US, "COMPLETED t=%.4f frames=%d worstMinJ=%.5f elem=%d at t=%.4f wall=%.1f%n", t1, frame, worstMinJ, worstElem, worstT, (System.nanoTime() - wall0) * 1e-9);
+               log.flush();
+            }
          }
       });
       setMaxStepSize(dt);
@@ -206,12 +214,13 @@ public class VLFemTrajectory extends RootModel {
    }
 
    void writeFrame(double t, double tau) {
+      if (done) return;                                                                  // nothing is written after the COMPLETED marker
       try {
          fem.updateVolume();
          ByteBuffer bb = ByteBuffer.allocate(fem.numNodes() * 12).order(ByteOrder.LITTLE_ENDIAN);
          double vmax = 0;
          for (FemNode3d n : fem.getNodes()) { Point3d p = n.getPosition(); bb.putFloat((float) p.x).putFloat((float) p.y).putFloat((float) p.z); vmax = Math.max(vmax, n.getVelocity().norm()); }
-         bb.flip(); nodesOut.write(bb);
+         bb.flip(); while (bb.hasRemaining()) nodesOut.write(bb);   // E26: FileChannel.write may write fewer bytes than requested
          double[] jr = detFRange();
          Vector3d fp = new Vector3d(); for (FemNode3d n : prox) fp.add(n.getInternalForce());
          Vector3d ft = new Vector3d();
@@ -223,7 +232,8 @@ public class VLFemTrajectory extends RootModel {
             ft.x, ft.y, ft.z, ft.norm(), -fp.x, -fp.y, -fp.z, cf.x, cf.y, cf.z, co.x, co.y, co.z, nf[0], no[0], pp.x, pp.y, pp.z, vmax,
             (System.nanoTime() - wall0) * 1e-9);
          frame++;
-         csv.flush(); if (frame % 50 == 0) { log.printf(Locale.US, "frame %d tau=%.3f knee=%.2f a=%.3f minJ=%.4f%n", frame, tau, curKnee, curAct, jr[0]); log.flush(); }
+         csv.flush(); if (csv.checkError()) throw new IOException("CSV write error at frame " + frame);
+         if (frame % 50 == 0) { log.printf(Locale.US, "frame %d tau=%.3f knee=%.2f a=%.3f minJ=%.4f%n", frame, tau, curKnee, curAct, jr[0]); log.flush(); }
       } catch (IOException e) { throw new RuntimeException(e); }
    }
 }

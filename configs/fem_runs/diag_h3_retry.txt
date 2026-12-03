@@ -1,0 +1,2 @@
+# E25 single bounded retry of the failed h3 passive reference (dt 2 -> 1 ms, everything else identical).
+G_cycle_passive_h3_dt1ms G_cycle_passive_h3 VLFemTrajDiag 4.2 -dir $W/fem/vl_h3 -traj $TR/uci_cycle_passive.txt -preroll 1.5 -settle 0.5 -frameDt 0.02 -c10 5000 -kappa 1e7 -ktendon 2e5 -dt 0.001 -contactFemur 1 -obst $FV/vi_ground.obj -compliance 1e-5 -cdamping 10

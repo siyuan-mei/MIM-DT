@@ -545,44 +545,44 @@
   "wps": [
    [
     "P0",
-    "Protocol, ethics submission, lab booking",
+    "Protocol, ethics submission, lab and MRI booking",
     [],
     1,
     2,
     "acquisition protocol + ethics application",
-    "submitted; approval timeline known",
+    "submitted; approval date known by week 2 (go/no-go for P4)",
     "ethics board (may exceed 12 weeks)"
    ],
    [
     "P1",
-    "Tendon / aponeurosis labels + QA on the UM case",
+    "Insertions, tendon and aponeurosis labels on the existing MRI case",
     [],
     1,
     3,
-    "semi-automatic quadriceps tendon + VL aponeurosis meshes",
-    "quadriceps tendon Dice ≥ 0.75 vs expert on held-out slices",
-    "expert 8 h"
+    "expert-marked VL insertions; quadriceps tendon + VL aponeurosis meshes",
+    "agreement with the expert ≥ measured inter-rater agreement on the same slices",
+    "expert 8–12 h"
    ],
    [
     "P2",
-    "Multi-muscle FEM (VL+VI+RF) with aponeuroses and sliding contact",
+    "Coupled VL–VI(–RF) FEM from the existing single-VL contact model (M3)",
     [
      "P1"
     ],
     3,
     6,
-    "converged FEM states incl. a = 1.0",
-    "a = 1.0 converges; |ΔV/V| < 1 %; 0 inverted elements; penetration < 0.5 mm",
+    "full UCI trial solved for both arms (a(t) and a = 0)",
+    "complete trace, no inverted element, worst-J and contact gates of the V4 investigation; dt/mesh refinement differences < 10 % of the paired effect",
     "—"
    ],
    [
     "P3",
-    "Knee model with axial rotation + EMG-driven force pipeline on a public dataset with EMG and joint moments",
+    "EMG-to-activation calibration on public data with EMG, MVC and joint moments",
     [],
     3,
     7,
-    "calibrated EMG→force on public data",
-    "knee moment RMS error < 20 % of peak on held-out trials",
+    "calibrated excitation–activation–force chain",
+    "held-out-trial knee moment error reported against the dataset's own inverse-dynamics moments",
     "public dataset access"
    ],
    [
@@ -593,9 +593,9 @@
     ],
     6,
     8,
-    "same-session MRI, video+mocap, sEMG+MVC, ultrasound, dynamometer",
-    "all streams on one trigger; clock offset < 2 ms",
-    "ethics approval, MRI + lab slots"
+    "same-session MRI, calibrated video, VL+VM sEMG with MVC, ultrasound, dynamometer",
+    "all streams on one trigger; measured clock offset and its uncertainty reported",
+    "ethics approval, MRI and lab slots"
    ],
    [
     "P5",
@@ -608,33 +608,33 @@
     8,
     11,
     "subject-specific twin + validation report",
-    "video-IK knee RMSE vs mocap reported; FEM VL thickness vs ultrasound within inter-session variability",
+    "rigid, activation-off and activated predictions vs blinded ultrasound VL thickness/CSA in a registered plane, against test–retest repeatability",
     "P4 data (else public multimodal data, labelled)"
    ],
    [
     "P6",
-    "FEM state generation + reduced-order baseline",
+    "Trajectory state store + reduced baseline inside the covered (q, a) domain",
     [
      "P2"
     ],
     7,
     10,
-    "≈2,000 states (Slurm arrays), PCA reduced-order model",
-    "held-out state surface error < 2 mm",
+    "solved trajectories for all pilot trials; PCA/lookup baseline",
+    "held-out-trajectory surface error below the mesh-refinement difference",
     "—"
    ],
    [
     "P7",
-    "Web demo v2, laptop performance measurement, report",
+    "Release, QA and report update",
     [
      "P5",
      "P6"
     ],
     11,
     12,
-    "deployed demo + final report",
-    "≥ 30 fps measured on an integrated-GPU laptop; all claims traceable",
-    "laptop for testing"
+    "versioned release + technical report",
+    "deployed SHA verified; every reported number linked to a run ID; performance re-measured with the V4 protocol",
+    "—"
    ]
   ],
   "critical_path": [
@@ -646,41 +646,42 @@
   "person_weeks": {
    "Medical imaging & ML researcher": 12.0,
    "Biomechanics / FEM specialist": 12.0,
-   "Scientific software engineer": 6.0,
-   "Frontend / visualization": 2.4000000000000004,
-   "Anatomical / clinical expert": 1.2000000000000002,
+   "Scientific software engineer": 4.800000000000001,
+   "Frontend / visualization": 1.2000000000000002,
+   "Anatomical / clinical expert": 1.7999999999999998,
    "Acquisition & annotation staff": 3.5999999999999996
   },
-  "person_weeks_total": 37.2,
+  "person_weeks_total": 35.4,
   "compute": {
-   "cpu_core_h_fem_states": 885.3978775365082,
+   "cpu_core_h_fem_states": 218.22222222222223,
+   "fem_basis": "2 subjects x 2 arms x 10 trials x 491 s (measured, 4 threads, single VL, E17) x 10 (assumed multi-muscle factor)",
    "gpu_h_segmentation_and_optional_tests": 20,
    "storage_TB": 0.5
   },
   "budget_EUR": {
    "low": {
-    "personnel_internal": 42956.120092378755,
+    "personnel_internal": 40877.598152424944,
     "pilot_acquisition_direct": 3300,
     "annotation_expert_direct": 2080,
-    "compute_direct": 28.853978775365082,
-    "contingency_15pct": 7254.746110673117,
-    "total": 55619.72018182723
+    "compute_direct": 22.182222222222222,
+    "contingency_15pct": 6941.967056197075,
+    "total": 53221.74743084424
    },
    "expected": {
-    "personnel_internal": 55842.956120092385,
+    "personnel_internal": 53140.87759815242,
     "pilot_acquisition_direct": 5220,
     "annotation_expert_direct": 3120,
-    "compute_direct": 57.707957550730164,
-    "contingency_15pct": 9636.099611646467,
-    "total": 73876.76368928958
+    "compute_direct": 44.364444444444445,
+    "contingency_15pct": 9228.78630638953,
+    "total": 70754.0283489864
    },
    "high": {
-    "personnel_internal": 68729.79214780602,
+    "personnel_internal": 65404.1570438799,
     "pilot_acquisition_direct": 8080,
     "annotation_expert_direct": 4680,
-    "compute_direct": 105.41591510146033,
-    "contingency_15pct": 12239.281209436122,
-    "total": 93834.48927234359
+    "compute_direct": 78.72888888888889,
+    "contingency_15pct": 11736.432889915319,
+    "total": 89979.31882268412
    }
   },
   "note": "Ethics approval and MRI/lab access may not be obtainable within 12 weeks; P4/P5 then fall back to public multimodal data (explicitly cross-subject)."

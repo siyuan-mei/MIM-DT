@@ -1,0 +1,181 @@
+[
+ {
+  "id": "E27",
+  "date": "2026-12-03",
+  "stage": "V4",
+  "rq": [
+   "RQ3",
+   "infrastructure"
+  ],
+  "title": {
+   "en": "Paired anchor, Figure 1/2 and the result-first research page",
+   "zh": "配对锚点、图 1/图 2 与以结果为先的研究主页"
+  },
+  "status": "completed",
+  "evidence": [
+   "numerical"
+  ],
+  "source": "Published clip pair uci_cycle_active / uci_cycle_passive (M3, traj_m3) at 98d5896; reference.glb; MRI slices",
+  "code": [
+   "scripts/22_paired_anchor.py",
+   "scripts/23_figure1.py",
+   "scripts/23_figure1_job.sh",
+   "scripts/24_hero_bones_glb.py",
+   "scripts/25_export_evidence.py",
+   "scripts/26_sync_static_home.py",
+   "web/index.html",
+   "web/src/home.ts",
+   "web/src/method_fig.ts",
+   "web/src/hero.ts",
+   "web/demo/index.html",
+   "web/src/demo.ts",
+   "web/src/proposal_report.ts"
+  ],
+  "inputs": [
+   {
+    "path": "web/public/demo-data/clips/uci_cycle_active.json",
+    "units": "int16 displacement, femur frame, m"
+   },
+   {
+    "path": "web/public/demo-data/clips/uci_cycle_passive.json",
+    "units": "same mesh and pose arrays"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "results/deformation/paired_anchor.json",
+    "units": "mm (vertex RMS after proper rigid alignment, no scale)"
+   },
+   {
+    "path": "web/public/demo-data/figure1/figure1.json",
+    "units": "camera/light/frame spec, mm/px, section contours (mm), CSA (cm^2)"
+   },
+   {
+    "path": "web/public/demo-data/figure1/paired.mp4",
+    "units": "H.264 + VP9/WebM, 50 fps, every solver output frame"
+   },
+   {
+    "path": "web/public/demo-data/evidence.json",
+    "units": "Table 1, quality gate, full-trial J trace"
+   }
+  ],
+  "command": "python3 scripts/22_paired_anchor.py --check && sbatch scripts/23_figure1_job.sh && python3 scripts/25_export_evidence.py && python3 scripts/26_sync_static_home.py && sbatch scripts/web_test_job.sh",
+  "slurm": [
+   "1537599",
+   "1538112",
+   "1538189"
+  ],
+  "metric": "Exact pair identity (identical time, knee and bone arrays, same 1,502 vertex IDs); per-frame vertex RMS after Kabsch (det +1, no scale); static first-paint text equal to runtime text; browser tests of the page, viewer hand-over and offline package.",
+  "baseline": "V3 homepage (single WebGL hero with an inset, 98d5896).",
+  "result": "Peak vertex RMS 16.487 mm at frame 42 (t 0.84 s, knee 26.6 deg, a 0.9237), cycle median 8.51 mm; native femur-frame distance at that frame median 17.8 mm, max 47.2 mm; mid-belly section at that frame CSA 31.0 vs 27.4 cm^2. Figure 1: orthographic femur-fixed views (view chosen by maximum silhouette XOR among 27 lateral-hemisphere directions), fixed 0-50 mm map, section and cycle trace; Figure 2 shared with the report (proposed lane separate). Unit 33/33, e2e 10/10 under /MIM-DT/ and 10/10 on the extracted offline archive (job 1538189).",
+  "interpretation": {
+   "en": "The headline number is reproducible from the published bytes alone and is shown with its definition, its sampling and the numerical state of both arms; frame 42 passes the declared promotion gate (E25).",
+   "zh": "头条数值仅凭已发布的数据即可复现，并与其定义、采样方式及两种条件的数值状态一同展示；第 42 帧通过了预先声明的推广门槛（E25）。"
+  }
+ },
+ {
+  "id": "E28",
+  "date": "2026-12-03",
+  "stage": "V4",
+  "rq": [
+   "RQ1",
+   "RQ2"
+  ],
+  "title": {
+   "en": "Input-path integrity: single TPS fit, anti-aliased EMG display, trajectory input gate",
+   "zh": "输入链完整性：单次 TPS 拟合、抗混叠肌电显示、轨迹输入门槛"
+  },
+  "status": "completed",
+  "evidence": [
+   "numerical"
+  ],
+  "source": "Stage 05 (bone registration + TPS), stage 10 (sEMG processing), stage 08f (FEM trajectory inputs)",
+  "code": [
+   "scripts/05_register_bones_tps.py",
+   "scripts/05b_tps_singlefit_job.sh",
+   "scripts/05c_compare_tps.py",
+   "scripts/10_emg_activation.py",
+   "scripts/10b_emg_display_job.sh",
+   "scripts/08f_prepare_fem_trajectories.py",
+   "tests/test_v4_inputs.py"
+  ],
+  "inputs": [
+   {
+    "path": "results/personalization/warped_muscle_points.json",
+    "units": "LPS mm (historical, legacy refit)"
+   },
+   {
+    "path": "web/public/demo-data/signals/emg_uci_n1_seated.json",
+    "units": "mV, 50 Hz / 250 Hz display"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "results/personalization_v4single/tps_singlefit_effect.json",
+    "units": "mm"
+   },
+   {
+    "path": "web/public/demo-data/signals/emg_uci_n1_seated.json",
+    "units": "display traces resampled with an anti-alias FIR"
+   }
+  ],
+  "command": "sbatch scripts/05b_tps_singlefit_job.sh && sbatch scripts/10b_emg_display_job.sh",
+  "slurm": [
+   "1537625",
+   "1537628"
+  ],
+  "metric": "Stage 05: reproducibility of the historical outputs with the legacy option, then shift of every warped point with the single validated fit. Stage 10: bit-identity of every solver-relevant array. Stage 08f: rejection of truncated, non-finite, non-monotone or out-of-range inputs.",
+  "baseline": "Historical outputs (refit of a second smoothed RBF to fitted points; [::4] display decimation; zip() truncation possible).",
+  "result": "Legacy rerun reproduces the historical path points exactly (0.0 mm). Single fit: 166 path points shift by median 0.10 mm, p95 0.63 mm, max 0.83 mm (VL points <= 0.17 mm), wrap centres <= 0.51 mm; not propagated, because the FEM attachments are image-derived contact proxies, not these atlas points. EMG: 17 solver-relevant arrays bit-identical; only the 250 Hz display copies changed. 08f: input gate with explicit errors (regression tests).",
+  "interpretation": {
+   "en": "The registration defect was real but its effect (sub-millimetre) is below every other geometric uncertainty of the model; the display aliasing never reached the solver.",
+   "zh": "配准缺陷确实存在，但其影响（亚毫米）低于模型其他所有几何不确定性；显示混叠从未进入求解器。"
+  }
+ },
+ {
+  "id": "E29",
+  "date": "2026-12-03",
+  "stage": "V4",
+  "rq": [
+   "infrastructure"
+  ],
+  "title": {
+   "en": "Cold-cache performance: V3 (98d5896) vs V4",
+   "zh": "冷缓存性能：V3（98d5896）与 V4 对比"
+  },
+  "status": "completed",
+  "evidence": [
+   "numerical"
+  ],
+  "source": "Both builds served under /MIM-DT/ by one static server on one compute node; headless Chromium 1.49 (Playwright) with ANGLE SwiftShader software WebGL",
+  "code": [
+   "scripts/web_perf_bench.sh",
+   "web/tests/capture/perf_bench.mjs",
+   "web/src/viewer.ts",
+   "web/src/hero.ts"
+  ],
+  "inputs": [
+   {
+    "path": "web/",
+    "units": "V3 tree (git archive 98d5896) and the V4 working tree"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "results/metrics/web_perf_v4.json",
+    "units": "ms, bytes; 5 cold runs per profile"
+   }
+  ],
+  "command": "sbatch scripts/web_perf_bench.sh",
+  "slurm": [
+   "1538273"
+  ],
+  "metric": "First meaningful scientific figure, LCP, load/click-to-first-3D frame, first-view and interactive bytes, GLB/FEM-binary requests on landing, median/p95 frame interval; profiles desktop 1440x900 unthrottled and phone 390x844 at 10 Mbps / 100 ms RTT / 4x CPU (CDP emulation).",
+  "baseline": "V3 at 98d5896, same machine, browser and protocol.",
+  "result": "Phone profile (medians): first scientific figure 5.46 s (V3: first 3D frame) -> 0.41 s (V4: Figure 1 panels); LCP 1.11 s (V3 decorative poster) -> 0.36 s; first-view bytes 5.24 MB -> 0.32 MB; landing GLB/FEM-binary requests 2/1 -> 0/0; click-to-first-3D 2.88 s (V4 viewer, 2.45 MB). Desktop: first figure 0.20 s -> 0.01 s; frame p95 33.3 -> 16.8 ms. Engineering target (median first-figure paint <= 2.5 s on the phone profile) met.",
+  "interpretation": {
+   "en": "The scientific result is now visible before any 3D code loads; the interactive viewer costs about half of the V3 first view. Numbers are localhost with emulated throttling and software WebGL, not field measurements on a real phone.",
+   "zh": "科学结果现在在任何三维代码加载之前即可见；交互查看器的开销约为 V3 首屏的一半。数据来自本机服务器、模拟限速与软件 WebGL，并非真实手机上的现场测量。"
+  }
+ }
+]

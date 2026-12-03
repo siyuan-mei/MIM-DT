@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mimdt-root" content="../" />
+  <title>MIM-DT · Interactive demo</title>
+  <meta name="description" content="MIM-DT interactive viewer: the MRI-derived lower limb with exact finite-element frames of the vastus lateralis (activation on / off), anatomy explorer and historical FEM-state lab." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='8' ry='14' fill='%23b5483f'/%3E%3C/svg%3E" />
+</head>
+<body class="home demo">
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="../">MIM-DT</a>
+      <nav aria-label="Pages" class="pagenav">
+        <a class="pn" href="../proposal/" data-i18n="nav.rep">Report</a>
+        <a class="pn active" href="./" aria-current="page" data-i18n="nav.demo3d">Interactive Demo</a>
+        <a class="pn" href="../logs/" data-i18n="nav.logs">Exp Logs</a>
+        <a class="pn" href="https://github.com/siyuan-mei/MIM-DT" data-i18n="nav.code">Code</a>
+        <span class="lang" id="lang-switch" data-i18n-aria="nav.lang"></span>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap hm">
+    <h1 class="hm-title" data-i18n="dm.title">Interactive demo: exact solver frames in 3D</h1>
+    <p class="hm-cap"><span data-i18n="dm.cap">Viewer for the result in Figure 1. Same clips, same frames; rotate, scrub and switch activation on/off.</span> <a href="../#fig1" data-i18n="dm.back">← Figure 1 and the research page</a></p>
+    <section id="hero" class="hero" aria-labelledby="hero-h">
+      <h2 id="hero-h" class="sr-only" data-i18n="hm.hero.h">Simulated vastus lateralis during recorded knee motion</h2>
+      <div id="hero-root"></div>
+      <figure id="hero-fallback" class="hero-fallback" hidden>
+        <video id="hero-video" controls playsinline muted loop preload="metadata" poster="../demo-data/clips/hero_poster.jpg">
+          <source src="../demo-data/clips/hero.mp4" type="video/mp4" />
+        </video>
+        <figcaption id="hero-fallback-cap" class="small muted"></figcaption>
+      </figure>
+      <noscript><img src="../demo-data/clips/hero_poster.jpg" alt="MIM-DT: simulated vastus lateralis on the MRI-derived lower limb" style="width:100%" /></noscript>
+    </section>
+    <p class="hm-note" id="hm-note"></p>
+    <section id="explore" class="hm-explore">
+      <details id="x-anatomy"><summary data-i18n="hm.x.anatomy">Explore the individual anatomy (static MRI-derived model, MRI slices)</summary><div id="twin-root" class="x-body"></div><div id="twin-signals"></div></details>
+      <details id="x-lab"><summary data-i18n="hm.x.lab">Inspect solved FEM states (knee × activation grid, geometric Model A, differences)</summary><div id="lab-root" class="x-body"></div></details>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap" id="foot-root"></div></footer>
+  <script type="module" src="/src/demo.ts"></script>
+</body>
+</html>
