@@ -39,3 +39,8 @@ table.lg-kv td { vertical-align: top; padding: 4px 0; overflow-wrap: anywhere; }
 .lg-hidden { display: none !important; }
 .lg-head .hero-sub, .hero-sub { color: var(--muted); max-width: 860px; font-size: 1.0625rem; }
 .doclist { columns: 2; font-size: var(--type-caption); } @media (max-width: 800px) { .doclist { columns: 1; } }
+/* narrow screens with wide fallback fonts (e.g. DejaVu on CI runners): long identifiers break, controls and key/value tables never exceed the column */
+.lg-layout a, .lg-exp, .lg-kv td, .lg-kv th { overflow-wrap: anywhere; }
+.lg-filter label { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.lg-filter select { max-width: 100%; min-width: 0; }
+@media (max-width: 600px) { table.lg-kv { table-layout: fixed; } }
