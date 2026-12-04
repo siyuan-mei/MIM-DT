@@ -6,6 +6,8 @@
 #SBATCH --output=logs/slurm/mimdt-webtest-%j.out
 # Production build (Node SIF) + headless Chromium e2e test and screenshots (Playwright SIF, software WebGL).
 set -euo pipefail
+P0=$((4000 + ${SLURM_JOB_ID:-0} % 300))   # per-job port: concurrent jobs on a shared node must not hit each other's server
+P1=$((4300 + ${SLURM_JOB_ID:-0} % 300))   # per-job port: concurrent jobs on a shared node must not hit each other's server
 source "${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}/env.sh"; cd "$MIMDT_ROOT"; ls "$MIMDT_WORK" > /dev/null
 B=$MIMDT_WORK/webbuild; mkdir -p $B
 rsync -a --delete --exclude node_modules --exclude dist web/ $B/
@@ -16,8 +18,8 @@ apptainer exec --env MIMDT_DIST=$MIMDT_DIST,npm_config_cache=$MIMDT_WORK/cache/n
 SHOTS=$MIMDT_ROOT/results/figures/web_screenshots_v4/e2e; mkdir -p $SHOTS
 # serve the build under the GitHub Pages project subpath /MIM-DT/ (static server, no SPA rewrites — like Pages)
 SITE=$TMPDIR/site; mkdir -p $SITE && rm -rf $SITE/MIM-DT && cp -r $MIMDT_DIST $SITE/MIM-DT
-apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS,PERF_OUT=$MIMDT_ROOT/results/metrics/web_perf.json,BASE_URL=http://127.0.0.1:4174/MIM-DT/ $SIF_PW bash -c \
-  "cd $B && (python3 -m http.server 4174 --bind 127.0.0.1 --directory $SITE > $TMPDIR/http.log 2>&1 &) && sleep 1 && node --version && npx playwright --version && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_log.txt
+apptainer exec --env MIMDT_DIST=$MIMDT_DIST,HOME=$TMPDIR,SHOT_DIR=$SHOTS,PERF_OUT=$MIMDT_ROOT/results/metrics/web_perf.json,BASE_URL=http://127.0.0.1:$P0/MIM-DT/ $SIF_PW bash -c \
+  "cd $B && (python3 $MIMDT_ROOT/scripts/serve_range.py $P0 $SITE > $TMPDIR/http.log 2>&1 &) && sleep 1 && node --version && npx playwright --version && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_log.txt
 du -sh $MIMDT_DIST; (cd $MIMDT_DIST && find . -type f | wc -l)
 # offline package (compiled site + permitted demo data)
 mkdir -p $MIMDT_WORK/offline && rsync -a --delete $MIMDT_DIST/ $MIMDT_WORK/offline/MIM-DT-demo/
@@ -26,5 +28,5 @@ cp $MIMDT_ROOT/LICENSE $MIMDT_ROOT/THIRD_PARTY_NOTICES.md $MIMDT_WORK/offline/MI
 (cd $MIMDT_WORK/offline && tar -czf MIM-DT-demo-offline.tar.gz MIM-DT-demo && ls -la MIM-DT-demo-offline.tar.gz && sha256sum MIM-DT-demo-offline.tar.gz | tee MIM-DT-demo-offline.tar.gz.sha256)
 # offline check: extract the archive and run the same e2e suite against it served at the server ROOT (not /MIM-DT/)
 OFF=$TMPDIR/offline_check; rm -rf $OFF && mkdir -p $OFF && tar -xzf $MIMDT_WORK/offline/MIM-DT-demo-offline.tar.gz -C $OFF
-apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OFF/shots,BASE_URL=http://127.0.0.1:4175/ $SIF_PW bash -c \
-  "cd $B && (python3 -m http.server 4175 --bind 127.0.0.1 --directory $OFF/MIM-DT-demo > $TMPDIR/http_off.log 2>&1 &) && sleep 1 && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_offline_log.txt
+apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OFF/shots,BASE_URL=http://127.0.0.1:$P1/ $SIF_PW bash -c \
+  "cd $B && (python3 $MIMDT_ROOT/scripts/serve_range.py $P1 $OFF/MIM-DT-demo > $TMPDIR/http_off.log 2>&1 &) && sleep 1 && npx playwright test 2>&1" | tee $MIMDT_ROOT/results/metrics/web_e2e_offline_log.txt

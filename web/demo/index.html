@@ -25,17 +25,23 @@
   <main class="wrap hm">
     <h1 class="hm-title" data-i18n="dm.title">What changes when activation is switched on? Exact solver frames in 3D</h1>
     <p class="hm-cap"><span data-i18n="dm.cap">Same knee motion, activation on or off; rotate, scrub and switch. VM EMG is the proxy, motion and EMG come from another person, and all frames are precomputed.</span> <a href="../#paired" data-i18n="dm.back">← Figure 2 on the research page</a></p>
-    <section id="hero" class="hero" aria-labelledby="hero-h">
+    <section id="preview" class="pv" aria-labelledby="pv-h">
+      <h2 id="pv-h" class="sr-only" data-i18n="dm.pv.h">Activation on vs off under the same knee motion</h2>
+      <figure class="pv-fig plate">
+        <video id="pv-video" width="728" height="746" muted playsinline loop preload="none" poster="../demo-data/figure1/paired_poster.webp" aria-describedby="pv-cap">
+          <source data-src="../demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="../demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
+        <div class="f1-vlab"><span class="lg-on" data-i18n="p2.on">Activation on · a(t)</span><span class="lg-off" data-i18n="p2.off">Activation off · a = 0</span></div>
+        <p class="f1-vread" id="pv-read" aria-live="off"></p>
+        <figcaption class="f1-vcap" id="pv-cap" data-i18n="p2.vcap">Same recorded knee motion, simulated vastus lateralis; every solver frame in order. θ = knee flexion angle, a = activation proxy. Encoded duration 2.20 s; recorded time 0.00–2.18 s.</figcaption>
+      </figure>
+      <div class="pv-ctl"><button type="button" id="pv-play" aria-pressed="false" data-i18n="p2.play">▶ Play</button> <button type="button" class="btn primary" id="pv-3d" data-i18n="dm.open3d">Open interactive 3D</button></div>
+    </section>
+    <section id="hero" class="hero" aria-labelledby="hero-h" hidden>
       <h2 id="hero-h" class="sr-only" data-i18n="hm.hero.h">Simulated vastus lateralis during recorded knee motion</h2>
       <div id="hero-root"></div>
-      <figure id="hero-fallback" class="hero-fallback plate" hidden>
-        <video id="hero-video" controls playsinline muted loop preload="metadata" poster="../demo-data/clips/hero_poster.jpg">
-          <source src="../demo-data/clips/hero.mp4" type="video/mp4" />
-        </video>
-        <figcaption id="hero-fallback-cap" class="small muted"></figcaption>
-      </figure>
-      <noscript><img src="../demo-data/clips/hero_poster.jpg" alt="MIM-DT: simulated vastus lateralis on the MRI-derived lower limb" style="width:100%" /></noscript>
+      <p id="hero-fallback" class="hero-fallback-note" role="status" hidden></p>
     </section>
+    <noscript><img src="../demo-data/figure1/paired_poster.webp" alt="Simulated vastus lateralis, activation on (left) and off (right), same knee motion" style="width:100%;max-width:728px" /></noscript>
     <p class="hm-note" id="hm-note"></p>
     <section id="explore" class="hm-explore">
       <details id="x-anatomy"><summary data-i18n="hm.x.anatomy">Explore the individual anatomy (static MRI-derived model, MRI slices)</summary><div id="twin-root" class="x-body"></div><div id="twin-signals"></div></details>

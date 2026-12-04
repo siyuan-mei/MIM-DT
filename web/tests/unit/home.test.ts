@@ -5,6 +5,7 @@ import { en, zh } from '../../src/locales/home';
 import { LEGACY } from '../../src/home.legacy';
 import { methodFigureHTML, methodData, METHOD_GRAPH } from '../../src/method_fig';
 import { ANSWERS } from '../../src/proposal_report';
+import { solverFrame } from '../../src/paired_preview';
 
 const html = readFileSync('index.html', 'utf8');
 const f1 = JSON.parse(readFileSync('public/demo-data/figure1/figure1.json', 'utf8'));
@@ -92,3 +93,15 @@ describe('homepage dictionaries and routes', () => {
     }
   });
 });
+
+describe('paired movie frame mapping', () => {
+  it('one encoded frame per solver output frame (identity map); poster = peak frame; recorded vs encoded time', () => {
+    const v = f1.video; expect(v.fps).toBe(50); expect(v.frames).toBe(110); expect(v.peak_frame).toBe(f1.frame); expect(v.frame_map).toMatch(/identity/);
+    expect(v.encoded_duration_s).toBeCloseTo(2.2, 6); expect(v.recorded_time_s).toEqual([0, f1.trace.time_s[109]]); expect(f1.trace.time_s.length).toBe(110);
+    expect(solverFrame(0, 50, 110)).toBe(0); expect(solverFrame(0.84, 50, 110)).toBe(42); expect(solverFrame(0.855, 50, 110)).toBe(42);
+    expect(solverFrame(2.18, 50, 110)).toBe(109); expect(solverFrame(2.2, 50, 110)).toBe(109); expect(solverFrame(9, 50, 110)).toBe(109); expect(solverFrame(-1, 50, 110)).toBe(0);
+    expect(html).toContain(`<source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' />`);
+    expect(html).not.toMatch(/<source src="[^"]*paired/);
+  });
+});
+

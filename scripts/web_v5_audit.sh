@@ -8,6 +8,7 @@
 # V5 audit capture (tests/capture/v5_audit.mjs). Usage: sbatch scripts/web_v5_audit.sh <tag> [git-rev|WORKTREE]
 #   tag: output prefix (e.g. before / after); rev: build web/ from that git revision (git archive) or the working tree (default).
 set -euo pipefail
+P0=$((4000 + ${SLURM_JOB_ID:-0} % 300))   # per-job port: concurrent jobs on a shared node must not hit each other's server
 source "${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}/env.sh"; cd "$MIMDT_ROOT"; ls "$MIMDT_WORK" > /dev/null
 TAG=${1:-audit}; REV=${2:-WORKTREE}
 B=$MIMDT_WORK/webaudit_$TAG; rm -rf $B; mkdir -p $B
@@ -20,6 +21,6 @@ export MIMDT_DIST=$TMPDIR/dist
 apptainer exec --env MIMDT_DIST=$MIMDT_DIST,npm_config_cache=$MIMDT_WORK/cache/npm $SIF_NODE bash -c "cd $B && npm run build 2>&1 | tail -5"
 SITE=$TMPDIR/site; mkdir -p $SITE && cp -r $MIMDT_DIST $SITE/MIM-DT
 OUT=$MIMDT_ROOT/results/figures/web_v5_audit; mkdir -p $OUT results/metrics
-apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OUT,AUDIT_OUT=$MIMDT_ROOT/results/metrics/web_v5_audit_$TAG.json,AUDIT_TAG=$TAG,BASE_URL=http://127.0.0.1:4177/MIM-DT/ $SIF_PW bash -c \
-  "cd $B && (python3 -m http.server 4177 --bind 127.0.0.1 --directory $SITE > $TMPDIR/http.log 2>&1 &) && sleep 1 && node tests/capture/v5_audit.mjs"
+apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OUT,AUDIT_OUT=$MIMDT_ROOT/results/metrics/web_v5_audit_$TAG.json,AUDIT_TAG=$TAG,BASE_URL=http://127.0.0.1:$P0/MIM-DT/ $SIF_PW bash -c \
+  "cd $B && (python3 $MIMDT_ROOT/scripts/serve_range.py $P0 $SITE > $TMPDIR/http.log 2>&1 &) && sleep 1 && node tests/capture/v5_audit.mjs"
 rm -rf $B

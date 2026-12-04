@@ -1,17 +1,25 @@
 
-Running 10 tests using 4 workers
+Running 18 tests using 5 workers
 
-  ✓  3 logs.spec.ts:18:1 › exp logs: index, filters, details, language switch keeps filter and position (2.4s)
-  ✓  5 logs.spec.ts:57:1 › exp logs: direct experiment URL and legacy docs/report redirects (839ms)
-  ✓  6 logs.spec.ts:66:1 › exp logs: mobile layout has no horizontal overflow (532ms)
-  ✓  2 proposal.spec.ts:17:1 › proposal: anchors, header, architecture, plan, both languages, reading position kept (4.6s)
-  ✓  7 proposal.spec.ts:51:1 › proposal: legacy anchors redirect; phone layout has no horizontal overflow (687ms)
-  ✓  1 home.spec.ts:18:1 › home: title, resources, Figure 1 first, fixed section order, clean landing requests (5.4s)
-  ✓  8 home.spec.ts:57:1 › home: paired video, Q1 pick, Q2 scrub, language switch keeps state, then 3D hand-over (3.8s)
-  ✓  4 demo.spec.ts:49:1 › demo: exact FEM frames in 3D, controls, readback of drawn frames, language keeps state (9.7s)
-  ✓  9 home.spec.ts:93:1 › home: 390 px without WebGL, reduced motion, legacy routes (1.7s)
-  ✓  10 demo.spec.ts:127:1 › demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame, rapid clip switching (6.3s)
+  ✓  3 logs.spec.ts:19:1 › exp logs: index, filters, details, language switch keeps filter and position (2.5s)
+  ✓  6 logs.spec.ts:58:1 › exp logs: direct experiment URL and legacy docs/report redirects (1.1s)
+  ✓  4 theme.spec.ts:19:36 › theme: home follows the OS at first paint and after live changes (4.0s)
+  ✓  7 logs.spec.ts:67:1 › exp logs: mobile layout has no horizontal overflow (688ms)
+  ✓  1 proposal.spec.ts:18:1 › proposal: short default report, method figure (report variant), four answers with working links, disclosures (4.4s)
+  ✓  5 home.spec.ts:20:1 › home: method first in the initial HTML, paired figure second, fixed section order, clean landing requests (4.7s)
+  ✓  9 logs.spec.ts:75:1 › exp logs: Claude token usage header precedes the first experiment and matches docs/token_usage.json (627ms)
+  ✓  10 proposal.spec.ts:64:1 › proposal: legacy anchors redirect; phone layout has no horizontal overflow (742ms)
+  ✓  8 theme.spec.ts:19:36 › theme: demo follows the OS at first paint and after live changes (1.7s)
+  ✓  11 home.spec.ts:65:1 › home: MRI pick is semantic (label rasters), per overlay, localized, and robust to rapid changes (2.4s)
+  ✓  12 theme.spec.ts:19:36 › theme: proposal follows the OS at first paint and after live changes (1.7s)
+  ✓  14 theme.spec.ts:19:36 › theme: logs follows the OS at first paint and after live changes (758ms)
+  ✓  2 demo.spec.ts:49:1 › demo: exact FEM frames in 3D, controls, readback of drawn frames, language keeps state (8.6s)
+  ✓  13 home.spec.ts:101:1 › home: paired video, Q2 scrub, language switch keeps state, then 3D hand-over (1.9s)
+  ✓  15 theme.spec.ts:38:1 › theme: WebGL demo clear colours follow the OS live; clip, frame and camera are kept (1.3s)
+  ✓  17 home.spec.ts:128:1 › home: method graph geometry at 390 / 768 / 1440 in both languages (3.2s)
+  ✓  18 home.spec.ts:141:1 › home: 390 px without WebGL, reduced motion, legacy routes (792ms)
+  ✓  16 demo.spec.ts:127:1 › demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame, rapid clip switching (6.7s)
 
-  Slow test file: demo.spec.ts (16.0s)
+  Slow test file: demo.spec.ts (15.3s)
   Consider splitting slow test files to speed up parallel execution
-  10 passed (17.3s)
+  18 passed (16.5s)

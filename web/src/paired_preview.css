@@ -1,0 +1,6 @@
+/* Shared paired-movie preview (homepage Figure 2 and /demo/): condition labels, frame readout, caption; on the neutral plate */
+.plate { --c-on: #b3473e; --c-off: #2f6db5; }
+.lg-on { color: var(--c-on); } .lg-off { color: var(--c-off); }
+.f1-vlab { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: var(--type-small); font-weight: 650; padding: 2px 0; }
+.f1-vread { margin: 2px 6px; font-size: var(--type-small); color: var(--plate-fg); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.f1-vcap { margin: 2px 6px 6px; font-size: 13px; line-height: 1.45; color: #4f5966; }

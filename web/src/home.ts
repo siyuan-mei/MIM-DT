@@ -3,11 +3,13 @@
 // glossary. No WebGL, no GLB and no FEM binary on this page: the interactive 3D is a separate destination (demo/).
 import './site.css';
 import './home.css';
+import './paired_preview.css';
 import { initI18n, mountSwitch, onLang, onBeforeLang, t, setLang, getLang, registerDict, anatName } from './i18n';
 import { en as hmEn, zh as hmZh } from './locales/home';
 import { el, fmt, getJSON } from './data';
 import { LEGACY } from './home.legacy';
 import { mountMethodFigure, methodData } from './method_fig';
+import { PairedPreview, metaFromFigure1, PairState } from './paired_preview';
 import './method_fig.css';
 import { en as ppEn, zh as ppZh } from './locales/proposal';
 import { gantt, budget } from './planning_view';
@@ -84,21 +86,44 @@ function traceSvg() {
     line(T.knee_deg, kmin, kmax, 0, 'tr-q') + line(T.activation, 0, 1, 1, 'tr-a') + line(T.rms_mm, 0, rmax, 2, 'tr-r') +
     lab(0, t('f1.tr.q'), `${fmt(kmax, 0)}°`, `${fmt(kmin, 0)}°`) + lab(1, t('f1.tr.a'), '1', '0') + lab(2, t('f1.tr.r'), `${fmt(rmax, 1)} mm`, '0') +
     `<line class="tr-m" x1="${x(k)}" x2="${x(k)}" y1="${tp}" y2="${H - 14}"/>` +
+    `<line class="tr-cur" id="tr-cur" x1="${x(k)}" x2="${x(k)}" y1="${tp}" y2="${H - 14}"/>` +
     `<text class="tr-v" x="${l}" y="${H - 2}">0 s</text><text class="tr-v" x="${W - r}" y="${H - 2}" text-anchor="end">${fmt(T.time_s[n - 1], 2)} s</text>` +
     `<text class="tr-v tr-mk" x="${x(k)}" y="${H - 2}" text-anchor="middle">${fmt(T.time_s[k], 2)} s</text></svg>`;
-  $('f1-tr-svg').innerHTML = svg;
+  $('f1-tr-svg').innerHTML = svg; traceX = x;
+  if (pair) setCursor(pair.displayedFrame());
 }
+let traceX: ((i: number) => number) | null = null;
 
-function videoCtl() {
-  const b = $('f1-play') as HTMLButtonElement; const box = document.querySelector('.f1-vid') as HTMLElement; const v = $('f1-video') as HTMLVideoElement;
-  const fig = $('fig-paired');
-  b.onclick = () => {
-    const on = box.hidden; box.hidden = !on; fig.classList.toggle('f1-playing', on);
-    if (on) { v.controls = true; v.play().catch(() => { /* autoplay refused: controls stay visible */ }); b.textContent = t('f1.still'); hooks.video = 'playing'; }
-    else { v.pause(); b.textContent = t('f1.play'); hooks.video = 'still'; }
-  };
-  // a <source> error also fires here (capture); fall back only when NO source is playable (e.g. H.264 missing but WebM fine)
-  v.addEventListener('error', () => { if (v.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) return; box.hidden = true; fig.classList.remove('f1-playing'); b.disabled = true; b.textContent = t('f1.novideo'); hooks.video = 'error'; }, true);
+// ---------------------------------------------------------------- Figure 2 motion: one shared paired movie (paired_preview.ts)
+let pair: PairedPreview | null = null; let peakMode = false;
+function setCursor(k: number) {
+  const c = document.getElementById('tr-cur'); if (c && traceX) { const x = String(traceX(k)); c.setAttribute('x1', x); c.setAttribute('x2', x); }
+  if (!pair || !F1) return; const m = pair.meta;
+  $('f1-vread').textContent = t('p2.read', { t: fmt(m.time[k], 2), k, n: m.frames - 1, q: fmt(m.knee[k], 1), a: fmt(m.act[k], 2) }) + (m.excluded.includes(k) ? t('p2.qc') : '');
+  ($('f1-3d') as HTMLAnchorElement).href = `demo/?clip=uci_cycle_active&frame=${k}&paused=1`;    // hand-over: the frame on screen, still
+  hooks.pair = { state: pair.state, frame: k, userPaused: pair.userPaused, peakMode };
+}
+function pairButtons(s: PairState = pair?.state ?? 'poster') {
+  const b = $('f1-play') as HTMLButtonElement; const playing = s === 'playing' || s === 'loading';
+  b.disabled = s === 'failed'; b.textContent = s === 'failed' ? t('p2.fail') : t(playing ? 'p2.pause' : 'p2.play'); b.setAttribute('aria-pressed', String(playing));
+  const pk = $('f1-peak'); pk.textContent = t(peakMode ? 'p2.back' : 'p2.peakbtn'); pk.setAttribute('aria-pressed', String(peakMode));
+}
+function pairCtl() {
+  if (!F1?.video || pair) return;
+  const fig = $('fig-paired'); const v = $('f1-video') as HTMLVideoElement;
+  pair = new PairedPreview(v, metaFromFigure1(F1, EV), { frame: setCursor, state: (st) => { pairButtons(st); if (pair) hooks.pair = { ...hooks.pair, state: st }; } });
+  (window as any).__mimdt.pairObj = pair;
+  pair.observe(fig.querySelector('.f1-vid')!);
+  $('f1-play').onclick = () => { if (!pair) return; if (peakMode) togglePeak(); if (pair.state === 'playing' || pair.state === 'loading') pair.pause(true); else pair.play(true); };
+  $('f1-peak').onclick = togglePeak;
+  $('f1-3d').addEventListener('click', () => pair?.pause(true));
+  setCursor(pair.displayedFrame()); pairButtons();
+}
+/** peak-frame mode: the exact static comparison (b, c) at the selected frame; the movie pauses and is cued to the same frame */
+function togglePeak() {
+  if (!pair) return; peakMode = !peakMode; $('fig-paired').classList.toggle('f1-motion', !peakMode);
+  if (peakMode) { pair.pause(true); pair.seekFrame(pair.meta.peak); setCursor(pair.meta.peak); }
+  pairButtons(); hooks.pair = { ...hooks.pair, peakMode };
 }
 
 function method() { mountMethodFigure($('method'), getLang(), methodData(F1, FACTS, EV), { variant: 'public', root: './' }); }
@@ -294,11 +319,12 @@ function footer() { $('foot-build').textContent = build ? t('foot.build', { comm
 
 async function main() {
   mountSwitch($('lang-switch')); initI18n();
-  videoCtl(); q1Init(); q2Init();
+  q1Init(); q2Init();
   const [f1, ev, facts, b] = await Promise.all([getJSON('figure1/figure1.json').catch(() => null), getJSON('evidence.json').catch(() => null),
     getJSON('facts.json').catch(() => ({})), getJSON('build-info.json').catch(() => null)]);
   F1 = f1; EV = ev; FACTS = facts; build = b; hooks.f1 = F1;
-  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); glossary(); footer(); };
+  pairCtl();
+  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); glossary(); footer(); pairButtons(); if (pair) setCursor(pair.displayedFrame()); };
   onNear('q1', async () => { [MRI, ANAT] = await Promise.all([getJSON('mri/mri.json'), getJSON('anatomy/anatomy.json')]); q1(); });
   onNear('pm', async () => { PLAN = await getJSON('planning.json').catch(() => null); pm(); });
   all(); onLang(all);

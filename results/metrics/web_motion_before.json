@@ -1,0 +1,174 @@
+{
+ "tag": "before",
+ "base": "http://127.0.0.1:4309/MIM-DT/",
+ "runs": {
+  "desktop:demo/": [
+   {
+    "poster_ms": 29.5,
+    "first_move_ms": 3291.4000000059605,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2831771,
+    "webgl_contexts": 3,
+    "glb": 2,
+    "fem": 1,
+    "encodings": []
+   },
+   {
+    "poster_ms": 8.800000011920929,
+    "first_move_ms": 3058.7000000029802,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2831771,
+    "webgl_contexts": 3,
+    "glb": 2,
+    "fem": 1,
+    "encodings": []
+   },
+   {
+    "poster_ms": 9.699999988079071,
+    "first_move_ms": 3063,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2831771,
+    "webgl_contexts": 3,
+    "glb": 2,
+    "fem": 1,
+    "encodings": []
+   }
+  ],
+  "desktop:home": [
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 116.80000001192093,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 85.29999999701977,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 99.70000000298023,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   }
+  ],
+  "phone:demo/": [
+   {
+    "poster_ms": 406.20000000298023,
+    "first_move_ms": 6995.4000000059605,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2589136,
+    "webgl_contexts": 2,
+    "glb": 1,
+    "fem": 1,
+    "encodings": []
+   },
+   {
+    "poster_ms": 404.79999999701977,
+    "first_move_ms": 7000.20000000298,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2589136,
+    "webgl_contexts": 2,
+    "glb": 1,
+    "fem": 1,
+    "encodings": []
+   },
+   {
+    "poster_ms": 406.59999999403954,
+    "first_move_ms": 6996.4000000059605,
+    "first_move_kind": "3D hero ready",
+    "bytes_idle": 2589136,
+    "webgl_contexts": 2,
+    "glb": 1,
+    "fem": 1,
+    "encodings": []
+   }
+  ],
+  "phone:home": [
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 342.80000001192093,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 336.8999999910593,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 398109,
+    "enter_view_to_first_move_ms": 362.09999999403954,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "mp4",
+     "webm"
+    ]
+   }
+  ]
+ },
+ "desktop:demo/": {
+  "poster_ms": 9.699999988079071,
+  "first_move_ms": 3063,
+  "first_move_kind": "3D hero ready",
+  "bytes_idle": 2831771,
+  "webgl_contexts": 3,
+  "glb": 2,
+  "fem": 1,
+  "encodings": []
+ },
+ "desktop:home": {
+  "bytes_entry": 398109,
+  "enter_view_to_first_move_ms": 99.70000000298023,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "mp4",
+   "webm"
+  ]
+ },
+ "phone:demo/": {
+  "poster_ms": 406.20000000298023,
+  "first_move_ms": 6996.4000000059605,
+  "first_move_kind": "3D hero ready",
+  "bytes_idle": 2589136,
+  "webgl_contexts": 2,
+  "glb": 1,
+  "fem": 1,
+  "encodings": []
+ },
+ "phone:home": {
+  "bytes_entry": 398109,
+  "enter_view_to_first_move_ms": 342.80000001192093,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "mp4",
+   "webm"
+  ]
+ }
+}

@@ -1915,6 +1915,78 @@
     "zh": "构建后的站点满足发布简报中的全部可观测门槛；方法图前置在限速手机配置下约增加 75 kB 与 0.2 s。科学输入未改变（仅界面发布，已由哨兵检查确认）。测量来自本机服务器、模拟限速与软件 WebGL。"
    },
    "log_anchor": "e31--2026-12-04--v5-reader-facing-audit-theme-method-first-semantic-mri-pick-short-report"
+  },
+  {
+   "id": "E32",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "RQ3",
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Pre-rendered paired motion previews (homepage Figure 2 and /demo/ entry)",
+    "zh": "预渲染配对运动预览（主页图 2 与 /demo/ 入口）"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "One offline-encoded movie of the paired solver frames (activation on | off, same camera, every output frame), re-encoded language-neutral from the existing derived frames (no FEM solve); shared player paired_preview.ts",
+   "code": [
+    "scripts/23_figure1.py",
+    "scripts/23b_paired_video_job.sh",
+    "web/src/paired_preview.ts",
+    "web/src/home.ts",
+    "web/src/demo.ts",
+    "web/tests/e2e/preview.spec.ts",
+    "web/tests/capture/motion_bench.mjs",
+    "scripts/serve_range.py"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "110 solver frames (0.02 s), shared with uci_cycle_passive"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/demo-data/figure1/paired.mp4",
+     "units": "H.264 High@3.2, 728x746, 50 fps, 110 frames, 110,590 B"
+    },
+    {
+     "path": "web/public/demo-data/figure1/paired.webm",
+     "units": "VP9 profile 0, same frames, 193,401 B"
+    },
+    {
+     "path": "web/public/demo-data/figure1/paired_poster.webp",
+     "units": "frame 42, 18,742 B"
+    },
+    {
+     "path": "results/metrics/web_motion_before.json",
+     "units": "ms, bytes, counts"
+    },
+    {
+     "path": "results/metrics/web_motion_after.json",
+     "units": "ms, bytes, counts"
+    }
+   ],
+   "command": "sbatch scripts/23b_paired_video_job.sh; sbatch scripts/web_motion_bench.sh before fd220f9; sbatch scripts/web_motion_bench.sh after WORKTREE",
+   "slurm": [
+    "1542088",
+    "1542097",
+    "1542209",
+    "1542210",
+    "1542192"
+   ],
+   "metric": "Bytes before any interaction, WebGL contexts and GLB/FEM requests on the /demo/ entry, first poster paint, first moving frame; homepage entry bytes, time from Figure 2 entering view to the first moving frame, encodings requested (desktop 1280x860 and phone 390x844 at 10 Mbps / 100 ms / 4x CPU, cold cache, median of 3).",
+   "baseline": "fd220f9 (deployed V5): /demo/ opened the 3D viewer directly; Figure 2's movie played only on click and both encodings were fetched by browsers without H.264.",
+   "result": "/demo/ entry: 2.83 MB -> 0.40 MB before interaction (desktop), 3 -> 0 WebGL contexts, 2/1 -> 0/0 GLB/FEM requests, first moving frame 3.06 s (3D viewer ready) -> 0.08 s; phone 2.59 -> 0.40 MB, 7.0 -> 0.78 s. Homepage: entry 398 -> 406 kB (movie inert until near view), entering view -> first moving frame 100 -> 33 ms desktop and 343 -> 162 ms phone (before: click needed), encodings requested 2 -> 1 (codec-qualified source types). Hand-over: poster = frame 42, the displayed frame after playback (e.g. 77) and the loop end (109) reach the viewer exactly. Tests: unit 38/38, e2e 24/24 under /MIM-DT/ and 24/24 offline.",
+   "interpretation": {
+    "en": "Seeing the activation effect in motion no longer needs WebGL, Three.js or any model download; full interactive 3D remains one explicit action away and receives the frame on screen. Q2 keeps its scrubber: a second loop would only replay the trace/pose relationship the reader can already drag. Local measurements with software WebGL and an open-source Chromium (no H.264, so the WebM was used).",
+    "zh": "观看激活效应的运动过程不再需要 WebGL、Three.js 或任何模型下载；完整交互三维仍只需一次明确操作，并接收屏幕上正在显示的帧。Q2 保留其时间轴：第二段循环视频只会重放读者已能拖动查看的曲线与姿态关系。测量在本机进行，使用软件 WebGL 与开源 Chromium（不支持 H.264，因此使用 WebM）。"
+   },
+   "log_anchor": "e32--2026-12-04--v5-pre-rendered-paired-motion-previews-homepage-figure-2-demo-entry"
   }
  ],
  "token_usage": {
@@ -1929,52 +2001,52 @@
    "zh": "按请求累计的 token 数（含缓存读取）；不代表去重文本量，也不代表费用"
   },
   "generated_by": "scripts/30_token_usage.py",
-  "cutoff": "2026-12-04T02:28:17.935Z",
+  "cutoff": "2026-12-04T03:10:39.264Z",
   "cutoff_source": "latest attributed record",
   "release": {
    "id": "v5",
    "window_start": "2026-12-04T01:43:09.724Z",
-   "window_end": "2026-12-04T02:28:17.935Z",
+   "window_end": "2026-12-04T03:10:39.264Z",
    "start_rule": "timestamp of the first MIM-DT user record containing 'MIM-DT final delivery audit and visual polish'"
   },
   "scopes": {
    "project": {
-    "total": 439099764,
-    "input": 2706,
-    "cache_creation": 3526172,
-    "cache_read": 433678682,
-    "output": 1892204,
-    "n_calls": 1313,
+    "total": 477988075,
+    "input": 2826,
+    "cache_creation": 3666763,
+    "cache_read": 472325506,
+    "output": 1992980,
+    "n_calls": 1372,
     "n_sessions": 1,
     "n_subagent_calls": 292,
     "n_subagents": 7,
     "first_call": "2026-12-03T03:46:04.790Z",
-    "last_call": "2026-12-04T02:28:17.935Z",
+    "last_call": "2026-12-04T03:10:39.264Z",
     "calls_by_model": {
      "claude-haiku-5-5": 5,
-     "claude-opus-5-5": 1308
+     "claude-opus-5-5": 1367
     }
    },
    "release": {
-    "total": 53218517,
-    "input": 312,
-    "cache_creation": 591222,
-    "cache_read": 52366904,
-    "output": 260079,
-    "n_calls": 155,
+    "total": 92106828,
+    "input": 432,
+    "cache_creation": 731813,
+    "cache_read": 91013728,
+    "output": 360855,
+    "n_calls": 214,
     "n_sessions": 1,
     "n_subagent_calls": 55,
     "n_subagents": 2,
     "first_call": "2026-12-04T01:43:17.045Z",
-    "last_call": "2026-12-04T02:28:17.935Z",
+    "last_call": "2026-12-04T03:10:39.264Z",
     "calls_by_model": {
-     "claude-opus-5-5": 155
+     "claude-opus-5-5": 214
     }
    }
   },
   "coverage": {
    "earliest_record": "2026-12-03T03:46:02.730Z",
-   "latest_record": "2026-12-04T02:28:26.280Z",
+   "latest_record": "2026-12-04T03:10:45.075Z",
    "project_start": "2026-12-03T04:02:28.000Z",
    "project_start_rule": "date of the first git commit",
    "history_complete": true,
@@ -1982,16 +2054,16 @@
    "complete": false,
    "reason": "unlogged_compactions",
    "note": {
-    "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T02:28:17.935Z: 1 session(s), 7 sub-agent(s), 1313 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
-    "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T02:28:17.935Z：共 1 个会话、7 个子代理、1313 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
+    "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T03:10:39.264Z: 1 session(s), 7 sub-agent(s), 1372 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
+    "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T03:10:39.264Z：共 1 个会话、7 个子代理、1372 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
    }
   },
   "dedup": {
    "key": "requestId, fallback message.id",
-   "usage_records_seen": 2924,
-   "records_in_window": 2924,
-   "distinct_calls": 1313,
-   "duplicate_records_removed": 1611,
+   "usage_records_seen": 3084,
+   "records_in_window": 3084,
+   "distinct_calls": 1372,
+   "duplicate_records_removed": 1712,
    "skipped_non_claude": 0,
    "skipped_zero_or_unidentified": 0
   },

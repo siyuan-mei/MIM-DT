@@ -40,6 +40,9 @@ test('home: method first in the initial HTML, paired figure second, fixed sectio
   await page.locator('#paired').scrollIntoViewIfNeeded();
   await expect(page.locator('#paired-h')).toHaveText('What changes when activation is switched on?');
   await expect(page.locator('#paired .p2-res')).toContainText('16.5 mm');
+  await expect(page.locator('#f1-video')).toHaveAttribute('poster', /paired_poster\.webp$/);       // motion mode by default (poster → movie)
+  await page.locator('#f1-peak').click();                                                          // exact static comparison
+  await expect(page.locator('.f1-a img')).toBeVisible();
   const [ba, bp] = [await page.locator('.f1-a img').boundingBox(), await page.locator('.f1-p img').boundingBox()];
   expect(Math.abs(ba!.width - bp!.width)).toBeLessThan(1); expect(Math.abs(ba!.y - bp!.y)).toBeLessThan(1);
   const f1 = await page.evaluate(() => (window as any).__mimdt.f1);
@@ -102,9 +105,8 @@ test('home: paired video, Q2 scrub, language switch keeps state, then 3D hand-ov
   const w = watch(page);
   await page.goto('./'); await ready(page);
   await page.locator('#paired').scrollIntoViewIfNeeded();
-  await page.locator('#f1-play').click();
-  await expect(page.locator('.f1-vid')).toBeVisible(); await expect(page.locator('#fig-paired')).toHaveClass(/f1-playing/);
-  await page.locator('#f1-play').click(); await expect(page.locator('.f1-vid')).toBeHidden();
+  await expect(page.locator('.f1-vid')).toBeVisible(); await expect(page.locator('#fig-paired')).toHaveClass(/f1-motion/);
+  await page.locator('#f1-play').click(); await page.waitForFunction(() => (window as any).__mimdt.pairObj.state !== 'poster' || (window as any).__mimdt.pairObj.userPaused);
   await page.locator('#q2').scrollIntoViewIfNeeded(); await page.waitForFunction(() => !!(window as any).__mimdt.q2);
   await page.locator('#q2-t').fill('500'); expect((await page.evaluate(() => (window as any).__mimdt.q2)).i).toBe(500);
   await page.evaluate(() => { document.querySelector('#q2 .q-grid')!.scrollIntoView(); window.scrollBy(0, -((document.querySelector('.topbar') as HTMLElement).offsetHeight + 10)); });
@@ -145,6 +147,8 @@ test('home: 390 px without WebGL, reduced motion, legacy routes', async ({ brows
   const base = (test.info().project.use as any).baseURL as string; await p.goto(base); await ready(p);
   expect(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await p.locator('#paired').scrollIntoViewIfNeeded();
+  expect(await p.locator('#f1-video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);    // reduced motion: poster, no autoplay
+  await p.locator('#f1-peak').click();
   const [a, b] = [await p.locator('.f1-a img').boundingBox(), await p.locator('.f1-p img').boundingBox()];
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(1); expect(a!.width).toBeGreaterThan(150);
   const t0 = await p.locator('.f1-p .f1-t').textContent();
@@ -153,7 +157,6 @@ test('home: 390 px without WebGL, reduced motion, legacy routes', async ({ brows
   expect(Math.abs(a2!.y - b2!.y)).toBeLessThan(1);
   await p.locator('.f1-p .f1-t').evaluate((e, s) => { e.textContent = s; }, t0);
   expect(await p.locator('.f1-a .f1-t').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(13);
-  expect(await p.locator('#f1-video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await shot(p, 'v5_home_390_nowebgl');
   expect(w.failed).toEqual([]); expect(w.errors).toEqual([]); await ctx.close();
   // legacy anchors: V4 #fig1 (paired) and #fig2 (method) keep reaching the same content; V2/V3 anchors land on V5 sections or the viewer

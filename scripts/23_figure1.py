@@ -24,7 +24,7 @@ from matplotlib import cm
 from matplotlib.path import Path as MPath
 
 pv.OFF_SCREEN = True
-ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "web/public/demo-data"; OUT = D / "figure1"; OUT.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "web/public/demo-data"; OUT = Path(os.environ.get("FIG1_OUT", D / "figure1")); OUT.mkdir(exist_ok=True)   # FIG1_OUT: re-render without touching the published panels
 T34 = lambda a: np.vstack([np.asarray(a, float).reshape(3, 4), [0, 0, 0, 1]])
 BONE, VLC, EDGE = "#e7e0d1", "#b3473e", "#5b2019"
 W_PX, H_PX = 560, 1160                     # portrait panels (the VL is ~36 cm long, ~15 cm wide)
@@ -222,7 +222,8 @@ if "--video" in sys.argv:
         try: fnt = ImageFont.truetype("DejaVuSans.ttf", 18)
         except Exception: fnt = ImageFont.load_default()
         dr.text((12, 10), f"a = {ca['activation'][k]:.2f}", fill=(140, 40, 30), font=fnt); dr.text((VW + 20, 10), "a = 0", fill=(60, 60, 60), font=fnt)
-        dr.text((12, 34), f"t = {ca['time'][k]:.2f} s   knee {ca['knee_deg'][k]:.1f}°", fill=(60, 60, 60), font=fnt)
+        # V5: no time/angle text burned in (it overlapped the left belly and contained the English word "knee"); the page shows t, frame,
+        # θ and a for the displayed frame in a localized readout synchronized to the decoded frame
         canvas.save(FR / f"frame_{k:03d}.png")
         if k == K: canvas.save(OUT / "paired_poster.webp", "WEBP", quality=84)
     spec["video"] = {"file": "figure1/paired.mp4", "poster": "figure1/paired_poster.webp", "fps": 50, "frames": len(A), "size_px": [2 * VW + 8, VH],

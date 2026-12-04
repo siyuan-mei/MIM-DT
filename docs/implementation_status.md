@@ -55,6 +55,7 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | Claude token usage header (Exp Logs + research log) from one aggregate | ✅ | `scripts/30_token_usage.py`, `docs/token_usage.json` |
 | Numerical sentinel: shipped clips recompute 16.487187 mm at frame 42, files identical to 5a1505d | ✅ | `scripts/31_clip_sentinel.py`, `results/metrics/clip_sentinel.json` |
 | E30 boundary-model investigation | ✅ (partial result) | `docs/fem_boundary_investigation.md` |
+| Pre-rendered paired motion previews (Figure 2, /demo/ entry), language-neutral movie, viewer only on request | ✅ | E32; `web/src/paired_preview.ts`, `web/tests/e2e/preview.spec.ts` |
 
 ## V4 release checklist
 - [x] One canonical homepage at `/MIM-DT/` with the brief's title, subtitle, verified author and the four resources in order
@@ -114,3 +115,6 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1541788, 1541797, 1541839 | V5 E30 boundary investigation (smoke, matrix, retries + r1) | ✅ completed (DA ✅; deformable VI ❌ documented) |
 | 1541857, 1541859 | V5 MRI label rasters + check | ✅ 0 mismatches |
 | 1541924 | V5 baseline audit (5a1505d) | ✅ |
+| 1542088, 1542097 | V5 language-neutral paired movie | ✅ |
+| 1542209, 1542210 | V5 motion benchmark before/after | ✅ |
+| 1542192 | V5 web tests (unit 38, e2e 24, offline 24) | ✅ |

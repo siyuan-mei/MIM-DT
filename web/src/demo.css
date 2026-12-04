@@ -49,3 +49,8 @@
 @media (max-width: 640px) {
   .pagenav { gap: 6px; } .pn { font-size: .875rem; padding: 4px 8px; } .lang-btn { padding: 4px 8px; }
 }
+/* V5 preview (default entry): one shared paired movie on the neutral plate, play/pause and the explicit 3D action */
+.pv-fig { margin: 0 auto; max-width: min(760px, calc(64vh * 0.976 + 18px)); padding: 8px; }   /* movie + controls fit one screen */
+.pv-fig video { width: 100%; height: auto; display: block; aspect-ratio: 728 / 746; background: var(--plate); }
+.pv-ctl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.hero-fallback-note { font-size: var(--type-caption); border-left: 3px solid var(--accent); padding: 6px 10px; background: var(--panel); margin: 8px 0; }

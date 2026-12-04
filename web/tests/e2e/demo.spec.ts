@@ -125,20 +125,18 @@ test('demo: exact FEM frames in 3D, controls, readback of drawn frames, language
 });
 
 test('demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame, rapid clip switching', async ({ page, browser }) => {
-  await page.goto('./demo/?nowebgl');
-  await expect(page.locator('#hero-fallback')).toBeVisible();
-  await expect(page.locator('#hero-video source')).toHaveAttribute('src', /clips\/hero\.mp4$/);
-  const ok = await page.evaluate(async () => [(await fetch('../demo-data/clips/hero.mp4', { method: 'HEAD' })).status, (await fetch('../demo-data/clips/hero_poster.jpg', { method: 'HEAD' })).status]);
-  expect(ok).toEqual([200, 200]);
+  await page.goto('./demo/?nowebgl');                                       // explicit viewer request without WebGL: identified fallback = the same cycle's movie
+  await expect(page.locator('#hero-fallback')).toBeVisible(); await expect(page.locator('#hero-fallback')).toContainText('WebGL');
+  await expect(page.locator('#pv-video')).toBeVisible();
   await shot(page, 'v4_demo_nowebgl');
   const base = new URL('../', page.url()).href;
   // failed asset -> same video fallback, no crash
   const p2 = await browser.newPage();
   await p2.route('**/clips/*_vl.bin', (r) => r.abort());
-  await p2.goto(base + 'demo/'); await expect(p2.locator('#hero-fallback')).toBeVisible({ timeout: 60_000 }); await p2.close();
+  await p2.goto(base + 'demo/?clip=uci_cycle_active'); await expect(p2.locator('#hero-fallback')).toBeVisible({ timeout: 60_000 }); await p2.close();
   // reduced motion: interactive but not auto-playing
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1200, height: 800 } }); const p3 = await ctx.newPage();
-  await p3.goto(base + 'demo/'); await ready(p3); expect((await snap(p3)).playing).toBe(false); await ctx.close();
+  await p3.goto(base + 'demo/?clip=uci_cycle_active'); await ready(p3); expect((await snap(p3)).playing).toBe(false); await ctx.close();
   // hand-over from Figure 1: clip and frame are kept, shown still
   const p4 = await browser.newPage(); await p4.goto(base + 'demo/?clip=uci_cycle_active&frame=42'); await ready(p4);
   const s4 = await snap(p4); expect(s4.clip).toBe('uci_cycle_active'); expect(s4.frame).toBe(42); expect(s4.playing).toBe(false);

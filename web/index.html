@@ -43,21 +43,27 @@
     <section id="paired" class="sec s0" aria-labelledby="paired-h">
     <h2 id="paired-h" class="q-head" data-i18n="p2.h">What changes when activation is switched on?</h2>
     <p class="q-lead pr"><span data-i18n="p2.lead">Rigid motion is removed; the difference comes from a paired simulation with identical knee motion.</span> <strong class="p2-res" data-k="p2.res">Peak difference 16.5 mm at knee 26.6° (cycle median 8.5 mm).</strong></p>
-    <figure id="fig-paired" class="f1" aria-labelledby="f1-cap-h">
+    <figure id="fig-paired" class="f1 f1-motion" aria-labelledby="f1-cap-h">
       <div class="f1-grid plate">
         <div class="f1-pan f1-a">
           <div class="f1-h"><span class="f1-k">b</span> <span class="f1-t" data-k="f1.t.a">Activation proxy on · a = 0.92</span></div>
-          <div class="f1-im"><img src="./demo-data/figure1/active.webp" width="560" height="1160" fetchpriority="high" decoding="async" alt="Simulated vastus lateralis with the activation proxy on (a = 0.92), femur-fixed posterolateral view at knee 26.6 degrees" data-i18n-alt="f1.alt.a" />
+          <div class="f1-im"><img src="./demo-data/figure1/active.webp" width="560" height="1160" loading="lazy" decoding="async" alt="Simulated vastus lateralis with the activation proxy on (a = 0.92), femur-fixed posterolateral view at knee 26.6 degrees" data-i18n-alt="f1.alt.a" />
             <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span><span class="f1-mark f1-sec-m" aria-hidden="true" data-i18n="f1.sec.mark">section</span></div>
         </div>
         <div class="f1-pan f1-p">
           <div class="f1-h"><span class="f1-k">c</span> <span class="f1-t" data-k="f1.t.p">Activation off · a = 0</span></div>
-          <div class="f1-im"><img src="./demo-data/figure1/passive.webp" width="560" height="1160" decoding="async" alt="Same frame and camera with activation set to zero" data-i18n-alt="f1.alt.p" />
+          <div class="f1-im"><img src="./demo-data/figure1/passive.webp" width="560" height="1160" loading="lazy" decoding="async" alt="Same frame and camera with activation set to zero" data-i18n-alt="f1.alt.p" />
             <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span></div>
         </div>
-        <div class="f1-vid" hidden><video id="f1-video" playsinline muted loop preload="none" width="728" height="746" poster="./demo-data/figure1/paired_poster.webp" aria-label="Paired solver frames over the cycle: activation on (left) and off (right), same camera"><source src="./demo-data/figure1/paired.mp4" type="video/mp4" /><source src="./demo-data/figure1/paired.webm" type="video/webm" /></video></div>
+        <div class="f1-vid">
+          <video id="f1-video" playsinline muted loop preload="none" width="728" height="746" poster="./demo-data/figure1/paired_poster.webp" aria-describedby="f1-vcap">
+            <source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
+          <div class="f1-vlab"><span class="lg-on" data-i18n="p2.on">Activation on · a(t)</span><span class="lg-off" data-i18n="p2.off">Activation off · a = 0</span></div>
+          <p class="f1-vread" id="f1-vread" aria-live="off"></p>
+          <p class="f1-vcap" id="f1-vcap" data-i18n="p2.vcap">Same recorded knee motion, simulated vastus lateralis; every solver frame in order. θ = knee flexion angle, a = activation proxy. Encoded duration 2.20 s; recorded time 0.00–2.18 s.</p>
+        </div>
         <div class="f1-pan f1-d">
-          <div class="f1-h"><span class="f1-k">d</span> <span class="f1-t" data-k="f1.t.d">|x<sub>on</sub> − x<sub>off</sub>|, femur frame, 0–50 mm</span></div>
+          <div class="f1-h"><span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span> <span class="f1-k">d</span> <span class="f1-t" data-k="f1.t.d">|x<sub>on</sub> − x<sub>off</sub>|, femur frame, 0–50 mm</span></div>
           <div class="f1-im"><img src="./demo-data/figure1/diff.webp" width="560" height="1160" decoding="async" alt="Distance between corresponding vertices of the two solutions in the femur frame, colour scale 0 to 50 millimetres" data-i18n-alt="f1.alt.d" />
             <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span></div>
           <div class="f1-cbar" aria-hidden="true"><span class="f1-cb"></span><span class="f1-cbl"><b>0</b><b>25</b><b>50 mm</b></span></div>
@@ -68,17 +74,18 @@
             <div class="f1-im"><img src="./demo-data/figure1/locator.webp" width="900" height="470" decoding="async" alt="Locator: right thigh in the seated knee-extension posture, lateral view, vastus lateralis in red" data-i18n-alt="f1.alt.loc" />
               <span class="f1-sb f1-sb-l" data-mm="50"><i></i><b>50 mm</b></span><span class="f1-mark f1-knee" aria-hidden="true" data-i18n="f1.knee">knee</span></div>
           </div>
-          <div class="f1-sec"><div class="f1-h"><span class="f1-k">e</span> <span class="f1-t" data-k="f1.t.sec">Mid-belly cross-section at 26.6°</span></div><div id="f1-sec-svg" class="f1-svg"></div>
+          <div class="f1-sec"><div class="f1-h"><span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span> <span class="f1-k">e</span> <span class="f1-t" data-k="f1.t.sec">Mid-belly cross-section at 26.6°</span></div><div id="f1-sec-svg" class="f1-svg"></div>
             <p class="f1-leg"><span class="lg-on">━ <span data-k="f1.sec.on">activation on, CSA 31.0 cm²</span></span> <span class="lg-off">┅ <span data-k="f1.sec.off">activation off, CSA 27.4 cm²</span></span> <span class="lg-b" data-i18n="f1.sec.ref">femur (filled), VI (dotted)</span></p></div>
           <div class="f1-tr"><div class="f1-h"><span class="f1-k">f</span> <span class="f1-t" data-k="f1.t.tr">Cycle; shown frame marked</span></div><div id="f1-tr-svg" class="f1-svg"></div></div>
         </div>
       </div>
       <div class="f1-ctl">
-        <button type="button" class="btn primary" id="f1-play" data-i18n="f1.play">▶ Play the paired cycle (video)</button>
-        <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D</a>
+        <button type="button" class="btn primary" id="f1-play" aria-pressed="false" data-i18n="p2.play">▶ Play</button>
+        <button type="button" class="btn" id="f1-peak" aria-pressed="false" data-i18n="p2.peakbtn">Inspect peak frame</button>
+        <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42&amp;paused=1" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D</a>
       </div>
       <figcaption id="f1-cap">
-        <b id="f1-cap-h" data-i18n="f1.cap.h">Figure 2. Same knee trajectory, activation on vs off.</b>
+        <b id="f1-cap-h" data-i18n="f1.cap.h">Figure 2. Same knee trajectory, activation on vs off.</b> <span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span>
         <span id="f1-cap-body">One MRI-derived right thigh replays a recorded seated knee extension (UCI subject N1, a different person from the MRI subject). The vastus lateralis (VL) is solved twice by finite elements with identical kinematics: with an activation proxy derived from vastus medialis sEMG (b) and with activation set to zero (c). Shown: t = 0.84 s, knee 26.6°, a = 0.92, the frame with the largest difference in this cycle. (b–d) share one orthographic femur-fixed camera and scale bar; the black line marks the section plane. (d) Distance between corresponding vertices in the femur frame, no alignment, fixed 0–50 mm range (median 17.8 mm). (e) Mid-belly section at this frame: CSA 31.0 vs 27.4 cm², thickness 51.5 vs 45.9 mm (the static 25° values in Table 1 are separate). (f) After removing the best rigid motion (no scale), the vertex RMS difference peaks at 16.5 mm (cycle median 8.5 mm).</span>
       </figcaption>
       <p class="f1-gate" id="f1-gate" data-k="f1.gate">Scope: “activation off” is an intervention (a set to 0), not measured relaxation; the VM signal stands in for the unrecorded VL; one model and one subject cannot establish an in-vivo effect size. Both arms pass the numerical quality gate at this frame, but the contact penetration is close to its limit; see Q4.</p>

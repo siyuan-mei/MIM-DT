@@ -1,0 +1,182 @@
+{
+ "tag": "after",
+ "base": "http://127.0.0.1:4310/MIM-DT/",
+ "runs": {
+  "desktop:demo/": [
+   {
+    "poster_ms": 31.100000008940697,
+    "first_move_ms": 195.1000000089407,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "poster_ms": 8.299999997019768,
+    "first_move_ms": 62.79999999701977,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "poster_ms": 8.200000002980232,
+    "first_move_ms": 76.29999999701977,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   }
+  ],
+  "desktop:home": [
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 33.3999999910593,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 21.799999997019768,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 44.5,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   }
+  ],
+  "phone:demo/": [
+   {
+    "poster_ms": 350,
+    "first_move_ms": 774.5,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "poster_ms": 352.09999999403954,
+    "first_move_ms": 781.1999999880791,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "poster_ms": 348.6000000089407,
+    "first_move_ms": 782.6000000089407,
+    "first_move_kind": "preview video",
+    "bytes_idle": 396871,
+    "webgl_contexts": 0,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   }
+  ],
+  "phone:home": [
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 158,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 161.5,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   },
+   {
+    "bytes_entry": 406073,
+    "enter_view_to_first_move_ms": 166.30000001192093,
+    "glb": 0,
+    "fem": 0,
+    "encodings": [
+     "webm"
+    ]
+   }
+  ]
+ },
+ "desktop:demo/": {
+  "poster_ms": 8.299999997019768,
+  "first_move_ms": 76.29999999701977,
+  "first_move_kind": "preview video",
+  "bytes_idle": 396871,
+  "webgl_contexts": 0,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "webm"
+  ]
+ },
+ "desktop:home": {
+  "bytes_entry": 406073,
+  "enter_view_to_first_move_ms": 33.3999999910593,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "webm"
+  ]
+ },
+ "phone:demo/": {
+  "poster_ms": 350,
+  "first_move_ms": 781.1999999880791,
+  "first_move_kind": "preview video",
+  "bytes_idle": 396871,
+  "webgl_contexts": 0,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "webm"
+  ]
+ },
+ "phone:home": {
+  "bytes_entry": 406073,
+  "enter_view_to_first_move_ms": 161.5,
+  "glb": 0,
+  "fem": 0,
+  "encodings": [
+   "webm"
+  ]
+ }
+}

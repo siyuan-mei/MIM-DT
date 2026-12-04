@@ -58,9 +58,13 @@ text.sec-on { fill: var(--c-on); stroke: none; } text.sec-off { fill: var(--c-of
 .tr-q { fill: none; stroke: var(--c-knee); stroke-width: 1.3; } .tr-a { fill: none; stroke: var(--c-on); stroke-width: 1.5; } .tr-r { fill: none; stroke: #1c2530; stroke-width: 1.3; }
 .tr-m { stroke: var(--c-on); stroke-dasharray: 3 2; }
 .tr-l { font-size: 10.5px; fill: #1c2530; } .tr-v { font-size: 9.5px; fill: #4f5966; } .tr-mk { fill: var(--c-on); }
-.f1-vid { grid-column: 1 / span 2; grid-row: 1; }
-.f1-vid video { width: 100%; height: auto; display: block; background: var(--plate); }
-.f1-playing .f1-a, .f1-playing .f1-p { visibility: hidden; }
+/* motion mode (default): the paired movie replaces panels b and c; peak-frame mode shows the exact static pair */
+.f1-vid { grid-column: 1 / span 2; grid-row: 1; display: none; }
+.f1-motion .f1-vid { display: block; } .f1-motion .f1-a, .f1-motion .f1-p { display: none; }
+.f1-vid video { width: 100%; height: auto; display: block; background: var(--plate); aspect-ratio: 728 / 746; }
+.peak-badge { display: inline-block; font-size: 12.5px; font-weight: 650; padding: 0 6px; border-radius: 4px; border: 1px solid var(--c-on); color: var(--c-on); background: rgba(255,255,255,.9); white-space: nowrap; }
+.f1 figcaption .peak-badge { background: none; }
+.tr-cur { stroke: #1c2530; stroke-width: 1.4; }
 .f1-ctl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 4px; }
 .f1 figcaption { font-size: var(--type-caption); line-height: 1.6; color: var(--muted); max-width: 980px; margin: 8px auto 0; }
 .f1 figcaption b { color: var(--fg); }
