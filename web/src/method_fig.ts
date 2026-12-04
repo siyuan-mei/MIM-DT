@@ -5,7 +5,7 @@
 // measured node rectangles after layout, fonts and images (re-routed on resize and language change). Pure string generation, so the
 // same markup is injected into the static index.html at build time (vite.config.ts) and hydrated at runtime.
 type L2 = [string, string];
-export type Variant = 'public' | 'report';
+export type Variant = 'public' | 'report' | 'compact';
 export interface MethodData {
   time?: number[]; knee?: number[]; act?: number[]; mri?: { img: string; ref: string }; diceVL?: number; nTets?: number;
   rms?: number; gate?: { n: number; N: number }; surf?: { on: string; off: string }; locator?: string;
@@ -49,7 +49,7 @@ const EDGES: Edge[] = [
   { a: 'mesh', b: 'fem' }, { a: 'q', b: 'fem' }, { a: 'a', b: 'fem' }, { a: 'oc', b: 'fem', kind: 'ext' },
   { a: 'fem', b: 'play' }, { a: 'play', b: 'res' },
 ];
-const CAP: Record<Variant, { h: L2; body: L2 }> = {
+const CAP: Record<'public' | 'report', { h: L2; body: L2 }> = {
   public: { h: ['Figure 1. How the muscle twin is built and driven.', '图 1. 肌肉孪生如何构建与驱动。'],
     body: ['Anatomy (Q1) and the recorded movement (Q2) come from different people and meet in one offline muscle computation. The same knee motion is computed twice, with the activation proxy and with activation switched off (Q3). Q4 collects what has been checked. Automatic segmentation is only compared with the expert labels; it does not build the simulated muscle.',
       '解剖（Q1）与记录的运动（Q2）来自不同个体，在同一次离线肌肉计算中汇合。同一膝关节运动计算两次：一次使用激活代理，一次关闭激活（Q3）。Q4 汇总已经检查的内容。自动分割仅与专家标注比较，不用于构建仿真肌肉。'] },
@@ -102,14 +102,46 @@ export function methodFigureHTML(lang: 'en' | 'zh', d: MethodData, variant: Vari
     (g.id === 'q2' ? `<p class="mf-note" data-mf-label>${esc(L(['Cross-subject transfer: motion and EMG come from another person than the MRI.', '跨受试者迁移：运动与肌电来自 MRI 受试者以外的另一人。']))}</p>` : '') +
     `<div class="mf-body">${NODES.filter((n) => n.g === g.id).map(node).join('')}</div></section>`;
   const prop = variant === 'report' ? `<section class="mf-g mf-prop-lane" data-mf-group="prop" aria-label="${esc(L(['Proposed, not run', '拟议，尚未运行']))}"><h3 class="mf-gt" data-mf-title>${esc(L(['Proposed, not run: prospective validation', '拟议，尚未运行：前瞻性验证']))}</h3><div class="mf-body">${PROPOSED.map(node).join('')}</div></section>` : '';
-  const c = CAP[variant];
+  const c = CAP[variant === 'report' ? 'report' : 'public'];
   return `<div class="mf mf-${variant}" data-variant="${variant}" data-lang="${lang}"><svg class="mf-wires" aria-hidden="true"></svg>${GROUPS.map(group).join('')}${prop}</div>` +
     `<figcaption class="mf-cap"><b id="mf-cap-h-${variant}" data-mf-cap-h>${esc(L(c.h))}</b> <span>${esc(L(c.body))}</span></figcaption>`;
 }
 
+// ------------------------------------------------------------------ compact Figure 3 (homepage): only what runs, real thumbnails
+const C_NODES: { id: string; title: L2; sub?: L2; th?: 'mri' | 'seg' | 'geo' | 'q' | 'a' | 'out' }[] = [
+  { id: 'mri', th: 'mri', title: ['MRI', 'MRI'], sub: ['one public subject', '一名公开受试者'] },
+  { id: 'seg', th: 'seg', title: ['Anatomical segmentation', '解剖分割'], sub: ['expert reference labels', '专家参考标注'] },
+  { id: 'geo', th: 'geo', title: ['Individualized geometry', '个体化几何'], sub: ['vastus lateralis mesh, attachments, fibres', '股外侧肌网格、附着区、纤维'] },
+  { id: 'q', th: 'q', title: ['Joint motion q(t)', '关节运动 q(t)'], sub: ['recorded knee angle (another person)', '记录的膝角（另一人）'] },
+  { id: 'a', th: 'a', title: ['Activation a(t)', '激活 a(t)'], sub: ['from vastus medialis EMG (proxy)', '来自股内侧肌肌电（代理）'] },
+  { id: 'fem', title: ['Biomechanical model', '生物力学模型'], sub: ['finite elements, offline', '有限元，离线计算'] },
+  { id: 'out', th: 'out', title: ['Muscle deformation x(t)', '肌肉形变 x(t)'], sub: ['simulated, played back in the browser', '仿真结果，在浏览器中回放'] },
+];
+const C_EDGES: Edge[] = [{ a: 'mri', b: 'seg' }, { a: 'seg', b: 'geo' }, { a: 'geo', b: 'fem' }, { a: 'q', b: 'fem' }, { a: 'a', b: 'fem' }, { a: 'fem', b: 'out' }];
+const C_ROLES: Record<string, L2> = { geo: ['defines the spatial model', '定义空间模型'], q: ['moving boundary conditions', '运动边界条件'], a: ['drives the active fibres', '驱动主动纤维'] };
+export function compactMethodHTML(lang: 'en' | 'zh', d: MethodData, root = './'): string {
+  const L = (p: L2) => (lang === 'zh' ? p[1] : p[0]); const D = root + 'demo-data/';
+  const th = (k?: string) => {
+    if (k === 'mri' && d.mri) return `<div class="mc-th mc-th-mri"><img src="${D}${d.mri.img}" width="176" height="182" alt=""></div>`;
+    if (k === 'seg' && d.mri) return `<div class="mc-th mc-th-mri"><img src="${D}${d.mri.img}" width="176" height="182" alt=""><img class="mf-ov" src="${D}${d.mri.ref}" width="176" height="182" alt=""></div>`;
+    if (k === 'geo' && d.locator) return `<div class="mc-th mc-th-wide plate"><img src="${D}${d.locator}" width="900" height="470" alt=""></div>`;
+    if (k === 'q') return `<div class="mc-th mc-th-sp">${spark(d.time, d.knee, Math.min(...(d.knee ?? [0])), Math.max(...(d.knee ?? [1])), 'mf-sp-q')}</div>`;
+    if (k === 'a') return `<div class="mc-th mc-th-sp">${spark(d.time, d.act, 0, 1, 'mf-sp-a')}</div>`;
+    if (k === 'out' && d.surf) return `<div class="mc-th mc-th-out plate"><img src="${D}${d.surf.on}" width="560" height="1160" alt=""></div>`;
+    return '';
+  };
+  const node = (n: typeof C_NODES[number]) => `<div class="mc-n mc-n-${n.id}" data-mf="${n.id}">${th(n.th)}<div class="mf-tx"><span class="mf-t" data-mf-title>${esc(L(n.title))}</span>` +
+    (n.sub ? `<span class="mf-l" data-mf-label>${esc(L(n.sub))}</span>` : '') + (C_ROLES[n.id] ? `<span class="mc-role" data-mf-label>→ ${esc(L(C_ROLES[n.id]))}</span>` : '') +
+    (n.id === 'fem' ? `<span class="mc-arm mf-on" data-mf-label>${esc(L(['with activation a(t)', '有激活 a(t)']))}</span><span class="mc-arm mf-off" data-mf-label>${esc(L(['control: a = 0', '对照：a = 0']))}</span>` : '') + '</div></div>';
+  const cap = L(['Figure 3. Method. Individualized anatomy defines the spatial model, recorded joint motion moves the boundaries, and an EMG-derived activation proxy drives the active fibres; the same offline solve is repeated with activation switched off. Anatomy and recordings come from different people.',
+    '图 3. 方法。个体化解剖定义空间模型，记录的关节运动驱动边界，由肌电得到的激活代理驱动主动纤维；同一离线求解在关闭激活时重复一次。解剖与记录来自不同个体。']);
+  return `<div class="mf mf-compact" data-variant="compact" data-lang="${lang}"><svg class="mf-wires" aria-hidden="true"></svg><div class="mc-g" data-mf-group="all">${C_NODES.map(node).join('')}</div></div>` +
+    `<figcaption class="mf-cap"><b id="mf-cap-h-compact" data-mf-cap-h>${esc(cap.split(/(?<=\.)\s/)[0])}</b> <span>${esc(cap.split(/(?<=\.)\s/).slice(1).join(' '))}</span></figcaption>`;
+}
+
 // ------------------------------------------------------------------ connector routing (runtime)
 type R = { l: number; t: number; r: number; b: number; cx: number; cy: number };
-function routeAll(fig: HTMLElement) {
+function routeAll(fig: HTMLElement, edges: Edge[] = EDGES) {
   const host = fig.querySelector<HTMLElement>('.mf'); const svg = fig.querySelector<SVGSVGElement>('.mf-wires'); if (!host || !svg) return;
   const o = host.getBoundingClientRect(); if (!o.width) return;
   const rect = (e: Element): R => { const b = e.getBoundingClientRect(); const l = b.left - o.left, t = b.top - o.top, r = b.right - o.left, bb = b.bottom - o.top; return { l, t, r, b: bb, cx: (l + r) / 2, cy: (t + bb) / 2 }; };
@@ -119,7 +151,7 @@ function routeAll(fig: HTMLElement) {
     Math.max(x1, x2) > q.l + 1 && Math.min(x1, x2) < q.r - 1 && Math.max(y1, y2) > q.t + 1 && Math.min(y1, y2) < q.b - 1);
   const paths: string[] = []; let railL = 0, railR = 0;
   const clampY = (y: number, q: R) => Math.min(Math.max(y, q.t + 14), q.b - 14);
-  for (const e of EDGES) {
+  for (const e of edges) {
     const A = nodes.get(e.a), B = nodes.get(e.b); if (!A || !B) continue;
     let d = '';
     if (B.l >= A.r + 6) {                                  // target to the right: horizontal, elbow in the gap
@@ -149,14 +181,15 @@ function routeAll(fig: HTMLElement) {
 const observers = new WeakMap<HTMLElement, ResizeObserver>();
 /** render (or hydrate) the figure into host and route connectors once layout, fonts and images are ready; re-route on resize */
 export function mountMethodFigure(host: HTMLElement, lang: 'en' | 'zh', data: MethodData, opt: { variant?: Variant; root?: string } = {}) {
-  host.innerHTML = methodFigureHTML(lang, data, opt.variant ?? 'public', opt.root ?? './');
-  const go = () => routeAll(host);
+  const v = opt.variant ?? 'public';
+  host.innerHTML = v === 'compact' ? compactMethodHTML(lang, data, opt.root ?? './') : methodFigureHTML(lang, data, v, opt.root ?? './');
+  const go = () => routeAll(host, v === 'compact' ? C_EDGES : EDGES);
   go(); requestAnimationFrame(go);
   (document as any).fonts?.ready?.then(go);
   host.querySelectorAll('img').forEach((im) => { if (!(im as HTMLImageElement).complete) im.addEventListener('load', go, { once: true }); });
   if (!observers.has(host) && typeof ResizeObserver === 'function') { const ro = new ResizeObserver(go); ro.observe(host); observers.set(host, ro); }
 }
-export const METHOD_GRAPH = { GROUPS, NODES, PROPOSED, EDGES };
+export const METHOD_GRAPH = { GROUPS, NODES, PROPOSED, EDGES, C_NODES, C_EDGES };
 /** figure data from the published JSON (figure1.json, facts.json, evidence.json); used by the pages AND by the build (static HTML) */
 export function methodData(f1: any, facts: any, ev: any): MethodData {
   const tr = f1?.trace; const pg = ev?.promotion;

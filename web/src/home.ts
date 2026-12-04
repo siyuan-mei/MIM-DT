@@ -1,6 +1,7 @@
-// V5 homepage: title and resources → Figure 1 (method graph, static markup injected at build, hydrated here) → Figure 2 (paired
-// activation-on/off render, static in the initial HTML, paired video on request) → Q1–Q4 (topic frames) → project management →
-// glossary. No WebGL, no GLB and no FEM binary on this page: the interactive 3D is a separate destination (demo/).
+// Final homepage (HSMR-style research page): title + resources → Figure 1 (four synchronized animations, offline-rendered) →
+// Figure 2 (muscle dynamics: anatomical snapshots + recorded signals on one time axis) → Figure 3 (compact method) → More Results
+// (Q1–Q4, one result each with a details link) → Project Management → footer. No WebGL, GLB or FEM binary on this page; the full
+// interactive viewer is the /demo/ destination. Figures 1–3 are static markup in the initial HTML (vite.config.ts) and re-rendered here.
 import './site.css';
 import './home.css';
 import './paired_preview.css';
@@ -9,8 +10,10 @@ import { en as hmEn, zh as hmZh } from './locales/home';
 import { el, fmt, getJSON } from './data';
 import { LEGACY } from './home.legacy';
 import { mountMethodFigure, methodData } from './method_fig';
-import { PairedPreview, metaFromFigure1, PairState } from './paired_preview';
 import './method_fig.css';
+import { figure1HTML, figure2HTML, f2Frames } from './figures';
+import { TeaserPlayer } from './figure1_player';
+import { PairedPreview, metaFromFigure1, PairState } from './paired_preview';
 import { en as ppEn, zh as ppZh } from './locales/proposal';
 import { gantt, budget } from './planning_view';
 
@@ -18,124 +21,96 @@ registerDict(ppEn, ppZh); registerDict(hmEn, hmZh);
 const $ = (id: string) => document.getElementById(id)!;
 const hooks: any = { setLang, getLang }; (window as any).__mimdt = hooks;
 let F1: any = null; let EV: any = null; let FACTS: any = {}; let build: any = null; let PLAN: any = null; let MRI: any = null; let ANAT: any = null; let SIG: any = null;
+let M1: any = null; let M2: any = null;
 
 function legacy() {
   const g = LEGACY[location.hash]; if (!g) return;
   if (g.startsWith('#')) { history.replaceState(null, '', g); document.querySelector(g)?.scrollIntoView(); } else location.replace(g);
 }
 legacy(); window.addEventListener('hashchange', legacy);
-
 const svgNS = 'http://www.w3.org/2000/svg';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-/** numbers in the figure text come from figure1.json (one derived result, scripts/22 + 23) */
-function f1Params() {
-  const s = F1; return {
-    t: fmt(s.time_s, 2), knee: fmt(s.knee_deg, 1), a: fmt(s.activation, 2), rms: fmt(s.rigid_aligned_rms_mm, 1),
-    med: fmt(median(s.trace.rms_mm), 1), dmed: fmt(s.native_diff_mm.median, 1), dmax: fmt(s.native_diff_mm.max, 1),
-    csa_on: fmt(s.section.csa_cm2.active, 1), csa_off: fmt(s.section.csa_cm2.passive, 1),
-    th_on: fmt(s.section.thickness_mm.active, 1), th_off: fmt(s.section.thickness_mm.passive, 1), dmaxr: s.diff_map.range_mm[1],
-  };
-}
 function median(a: number[]) { const b = [...a].sort((x, y) => x - y); const n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
 
-function f1Text() {
-  if (!F1) return;
-  const p = f1Params();
-  document.querySelectorAll<HTMLElement>('[data-k]').forEach((e) => { e.innerHTML = t(e.dataset.k!, p); });
-  $('f1-cap-body').textContent = t('f1.cap', p);
-  document.querySelectorAll<HTMLImageElement>('img[data-i18n-alt]').forEach((e) => { e.alt = t(e.dataset.i18nAlt!, p); });
-  const stops = (F1.diff_map.stops as [number, string][]).map(([o, c]) => `${c} ${o * 100}%`).join(',');
-  (document.querySelector('.f1-cb') as HTMLElement).style.background = `linear-gradient(90deg,${stops})`;
-  const [w, h] = F1.camera.image_px; const pos = (sel: string, px: number[], W = w, H = h) => { const m = document.querySelector(sel) as HTMLElement; m.style.left = `${(px[0] / W) * 100}%`; m.style.top = `${(px[1] / H) * 100}%`; };
-  pos('.f1-sec-m', F1.landmarks_px.section);
-  pos('.f1-knee', F1.locator.knee_px, F1.locator.image_px[0], F1.locator.image_px[1]);
-  // scale bars: exact width from the orthographic mm/px of each render (true magnification at any display size)
-  document.querySelectorAll<HTMLElement>('.f1-sb').forEach((b) => {
-    const loc = b.classList.contains('f1-sb-l'); const mmpx = loc ? F1.locator.mm_per_px : F1.camera.mm_per_px; const W = loc ? F1.locator.image_px[0] : F1.camera.image_px[0];
-    b.style.width = `${((+b.dataset.mm! / mmpx) / W) * 100}%`;
-  });
-  sectionSvg(); traceSvg();
+// ---------------------------------------------------------------- Figure 1: four synchronized animations
+let teaser: TeaserPlayer | null = null;
+function figure1() {
+  const host = $('figure1'); const keepPaused = teaser?.userPaused ?? false;
+  if (!teaser) {   // the static markup (build) is hydrated in place: no reload of the videos, ever
+    if (!host.querySelector('.f1g')) host.innerHTML = figure1HTML(getLang(), M1);
+    const fps = { mri: M1?.panels?.A?.fps ?? 25, motion: M1?.panels?.C?.fps ?? 25 };
+    teaser = new TeaserPlayer(host, fps); hooks.teaser = teaser; teaser.userPaused = keepPaused;
+    teaser.onState = (on) => { const b = $('f1g-play'); b.textContent = t(on ? 'f1g.pause' : 'f1g.play'); b.setAttribute('aria-pressed', String(on)); };
+    $('f1g-play').onclick = () => { if (teaser!.playing()) teaser!.pause(true); else teaser!.play(true); };
+    teaser.observe(host.querySelector('.f1g-grid')!);
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(() => teaser?.warm(), { timeout: 1200 }); else setTimeout(() => teaser?.warm(), 300);
+  }
+  // language: only labels and caption change (the videos stay mounted)
+  const tmp = document.createElement('div'); tmp.innerHTML = figure1HTML(getLang(), M1);
+  host.querySelectorAll('.f1g-label').forEach((e, i) => { const n = tmp.querySelectorAll('.f1g-label')[i]; if (n) e.innerHTML = n.innerHTML; });
+  host.querySelectorAll('video.f1g-v').forEach((e, i) => { const n = tmp.querySelectorAll('video.f1g-v')[i]; if (n) e.setAttribute('aria-label', n.getAttribute('aria-label') ?? ''); });
+  const cap = host.querySelector('.f1g-cap'), ncap = tmp.querySelector('.f1g-cap'); if (cap && ncap) cap.innerHTML = ncap.innerHTML;
+  teaser.onState?.(teaser.playing());
 }
 
-/** (e) both VL contours (and femur / VI for reference) at the declared plane, true scale with a 10 mm bar */
-function sectionSvg() {
-  const S = F1.section; const C = S.contours_mm as Record<string, number[][][]>;
-  const all = [...C.active, ...C.passive, ...C.femur, ...C.vi].flat();
-  const xs = all.map((p) => p[0]), zs = all.map((p) => p[1]);
-  const x0 = Math.min(...xs) - 4, x1 = Math.max(...xs) + 4, z0 = Math.min(...zs) - 4, z1 = Math.max(...zs) + 4;
-  // view from distal (looking proximally): lateral (+z) to the right, anterior (+x) up
-  const W = z1 - z0, H = x1 - x0; const path = (L: number[][]) => 'M' + L.map((p) => `${(p[1] - z0).toFixed(2)},${(x1 - p[0]).toFixed(2)}`).join('L') + 'Z';
-  const g = (k: string, cls: string) => C[k].map((L) => `<path class="${cls}" d="${path(L)}"/>`).join('');
-  const bar = `<path class="sec-bar" d="M${W - 14},${H - 3} h10"/><text class="sec-tx" style="font-size:${(Math.max(W, H) * 0.045).toFixed(2)}px" x="${W - 9}" y="${H - 5}" text-anchor="middle">10 mm</text>`;
-  const fs = (Math.max(W, H) * 0.05).toFixed(2);   // label size relative to the drawing (mm units), legible at panel width
-  const lab = `<text class="sec-tx" style="font-size:${fs}px" x="1.5" y="${+fs + 1}">${esc(t('f1.sec.ant'))}</text><text class="sec-tx" style="font-size:${fs}px" x="${W - 1.5}" y="${H / 2}" text-anchor="end">${esc(t('f1.sec.lat'))}</text>`;
-  $('f1-sec-svg').innerHTML = `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" role="img" aria-label="${esc(t('f1.sec.aria', f1Params()))}" xmlns="${svgNS}">` +
-    g('femur', 'sec-bone') + g('vi', 'sec-vi') + g('passive', 'sec-off') + g('active', 'sec-on') + bar + lab + '</svg>';
+// ---------------------------------------------------------------- Figure 2: snapshots + signals, selection without layout change
+let f2Sel = 0;
+function figure2() {
+  const host = $('figure2'); if (!M2) return;
+  const fig = host.querySelector('.f2'); const tmp = document.createElement('div'); tmp.innerHTML = figure2HTML(getLang(), M2);
+  if (!fig) host.append(tmp.firstElementChild!, ...[...tmp.children]);
+  else {   // keep the images mounted; swap only text and the SVG
+    fig.querySelectorAll('.f2-lab').forEach((e, i) => { e.innerHTML = tmp.querySelectorAll('.f2-lab')[i]?.innerHTML ?? ''; });
+    fig.querySelectorAll('.f2-role').forEach((e, i) => { e.innerHTML = tmp.querySelectorAll('.f2-role')[i]?.innerHTML ?? ''; });
+    fig.querySelectorAll('.f2-snap img').forEach((e, i) => { e.setAttribute('alt', tmp.querySelectorAll('.f2-snap img')[i]?.getAttribute('alt') ?? ''); });
+    $('f2-plot').innerHTML = tmp.querySelector('#f2-plot')!.innerHTML; fig.querySelector('.f2-cap')!.innerHTML = tmp.querySelector('.f2-cap')!.innerHTML;
+  }
+  const select = (k: number) => { f2Sel = f2Sel === k ? 0 : k; host.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { const on = +e.dataset.t! === f2Sel; e.classList.toggle('sel', on); if (e.matches('button')) e.setAttribute('aria-pressed', String(on)); });
+    hooks.f2 = { selected: f2Sel, frame: f2Sel ? f2Frames(M2)[f2Sel - 1] : null }; };
+  host.querySelectorAll<HTMLElement>('.f2-snap, .f2-mk').forEach((e) => { e.onclick = () => select(+e.dataset.t!); e.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(+e.dataset.t!); } }; });
+  if (f2Sel) { const k = f2Sel; f2Sel = 0; select(k); }
+  hoverPlot();
+}
+/** hover readout on the signal plot (absolutely positioned tooltip: no layout change) */
+function hoverPlot() {
+  const svg = document.querySelector<SVGSVGElement>('#f2-plot svg'); const tip = $('f2-tip'); const S = M2?.signals; if (!svg || !S) return;
+  const time: number[] = S.t_s ?? []; const K: number[] = S.knee_deg?.values ?? []; const A: number[] = S.activation?.values ?? []; const vb = svg.viewBox.baseVal; const l = 118, r = 18;
+  const hl = svg.querySelector('.f2-hover') as SVGGElement, line = svg.querySelector('.f2-hl') as SVGLineElement;
+  svg.onmousemove = (ev) => {
+    const b = svg.getBoundingClientRect(); const X = ((ev.clientX - b.left) / b.width) * vb.width; if (X < l || X > vb.width - r) { hl.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
+    const tt = time[0] + ((X - l) / (vb.width - l - r)) * (time[time.length - 1] - time[0]); let i = 0; while (i < time.length - 1 && time[i + 1] <= tt) i++;
+    line.setAttribute('x1', String(X)); line.setAttribute('x2', String(X)); hl.setAttribute('visibility', 'visible');
+    tip.hidden = false; tip.style.left = `${((X / vb.width) * 100).toFixed(1)}%`;
+    tip.textContent = t('f2.tip', { t: fmt(time[i], 2), q: fmt(K[i], 1), a: fmt(A[i], 2) });
+  };
+  svg.onmouseleave = () => { hl.setAttribute('visibility', 'hidden'); tip.hidden = true; };
 }
 
-/** (f) knee angle, activation proxy and rigid-aligned RMS over the cycle; marker at the shown frame */
-function traceSvg() {
-  const T = F1.trace; const n = T.time_s.length; const W = 300, H = 120, l = 30, r = 30, tp = 8, rows = 3, rh = (H - tp - 14) / rows;
-  const x = (i: number) => l + (i / (n - 1)) * (W - l - r);
-  const line = (v: number[], lo: number, hi: number, row: number, cls: string) => `<polyline class="${cls}" points="${v.map((y, i) => `${x(i).toFixed(1)},${(tp + row * rh + rh - 3 - ((y - lo) / (hi - lo)) * (rh - 8)).toFixed(1)}`).join(' ')}"/>`;
-  const kmin = Math.min(...T.knee_deg), kmax = Math.max(...T.knee_deg), rmax = Math.max(...T.rms_mm);
-  const lab = (row: number, s: string, hi: string, lo: string) => `<text class="tr-l" x="2" y="${tp + row * rh + 9}">${esc(s)}</text><text class="tr-v" x="${W - 2}" y="${tp + row * rh + 9}" text-anchor="end">${hi}</text><text class="tr-v" x="${W - 2}" y="${tp + row * rh + rh - 3}" text-anchor="end">${lo}</text>`;
-  const k = F1.frame;
-  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('f1.tr.aria', f1Params()))}" xmlns="${svgNS}">` +
-    line(T.knee_deg, kmin, kmax, 0, 'tr-q') + line(T.activation, 0, 1, 1, 'tr-a') + line(T.rms_mm, 0, rmax, 2, 'tr-r') +
-    lab(0, t('f1.tr.q'), `${fmt(kmax, 0)}°`, `${fmt(kmin, 0)}°`) + lab(1, t('f1.tr.a'), '1', '0') + lab(2, t('f1.tr.r'), `${fmt(rmax, 1)} mm`, '0') +
-    `<line class="tr-m" x1="${x(k)}" x2="${x(k)}" y1="${tp}" y2="${H - 14}"/>` +
-    `<line class="tr-cur" id="tr-cur" x1="${x(k)}" x2="${x(k)}" y1="${tp}" y2="${H - 14}"/>` +
-    `<text class="tr-v" x="${l}" y="${H - 2}">0 s</text><text class="tr-v" x="${W - r}" y="${H - 2}" text-anchor="end">${fmt(T.time_s[n - 1], 2)} s</text>` +
-    `<text class="tr-v tr-mk" x="${x(k)}" y="${H - 2}" text-anchor="middle">${fmt(T.time_s[k], 2)} s</text></svg>`;
-  $('f1-tr-svg').innerHTML = svg; traceX = x;
-  if (pair) setCursor(pair.displayedFrame());
-}
-let traceX: ((i: number) => number) | null = null;
+// ---------------------------------------------------------------- Figure 3: compact method graph
+function method() { mountMethodFigure($('method'), getLang(), methodData(F1, FACTS, EV), { variant: 'compact', root: './' }); }
 
-// ---------------------------------------------------------------- Figure 2 motion: one shared paired movie (paired_preview.ts)
-let pair: PairedPreview | null = null; let peakMode = false;
+// ---------------------------------------------------------------- Q3: activation on / off, one shared paired movie (paired_preview.ts)
+let pair: PairedPreview | null = null;
+function p2Params() { const s = F1; return s ? { rms: fmt(s.rigid_aligned_rms_mm, 1), knee: fmt(s.knee_deg, 1), med: fmt(median(s.trace.rms_mm), 1), t: fmt(s.time_s, 2) } : {}; }
+function p2Text() { if (!F1) return; const p: any = p2Params(); document.querySelectorAll<HTMLElement>('[data-k]').forEach((e) => { e.innerHTML = t(e.dataset.k!, p); }); }
 function setCursor(k: number) {
-  const c = document.getElementById('tr-cur'); if (c && traceX) { const x = String(traceX(k)); c.setAttribute('x1', x); c.setAttribute('x2', x); }
   if (!pair || !F1) return; const m = pair.meta;
   $('f1-vread').textContent = t('p2.read', { t: fmt(m.time[k], 2), k, n: m.frames - 1, q: fmt(m.knee[k], 1), a: fmt(m.act[k], 2) }) + (m.excluded.includes(k) ? t('p2.qc') : '');
-  ($('f1-3d') as HTMLAnchorElement).href = `demo/?clip=uci_cycle_active&frame=${k}&paused=1`;    // hand-over: the frame on screen, still
-  hooks.pair = { state: pair.state, frame: k, userPaused: pair.userPaused, peakMode };
+  ($('f1-3d') as HTMLAnchorElement).href = `demo/?clip=uci_cycle_active&frame=${k}&paused=1`;
+  hooks.pair = { state: pair.state, frame: k, userPaused: pair.userPaused };
 }
 function pairButtons(s: PairState = pair?.state ?? 'poster') {
   const b = $('f1-play') as HTMLButtonElement; const playing = s === 'playing' || s === 'loading';
   b.disabled = s === 'failed'; b.textContent = s === 'failed' ? t('p2.fail') : t(playing ? 'p2.pause' : 'p2.play'); b.setAttribute('aria-pressed', String(playing));
-  const pk = $('f1-peak'); pk.textContent = t(peakMode ? 'p2.back' : 'p2.peakbtn'); pk.setAttribute('aria-pressed', String(peakMode));
 }
 function pairCtl() {
-  if (!F1?.video || pair) return;
-  const fig = $('fig-paired'); const v = $('f1-video') as HTMLVideoElement;
+  if (!F1?.video || pair) return; const v = $('f1-video') as HTMLVideoElement;
   pair = new PairedPreview(v, metaFromFigure1(F1, EV), { frame: setCursor, state: (st) => { pairButtons(st); if (pair) hooks.pair = { ...hooks.pair, state: st }; } });
-  (window as any).__mimdt.pairObj = pair;
-  pair.observe(fig.querySelector('.f1-vid')!);
-  $('f1-play').onclick = () => { if (!pair) return; if (peakMode) togglePeak(); if (pair.state === 'playing' || pair.state === 'loading') pair.pause(true); else pair.play(true); };
-  $('f1-peak').onclick = togglePeak;
+  hooks.pairObj = pair; pair.observe($('fig-paired'));
+  $('f1-play').onclick = () => { if (!pair) return; if (pair.state === 'playing' || pair.state === 'loading') pair.pause(true); else pair.play(true); };
   $('f1-3d').addEventListener('click', () => pair?.pause(true));
   setCursor(pair.displayedFrame()); pairButtons();
 }
-/** peak-frame mode: the exact static comparison (b, c) at the selected frame; the movie pauses and is cued to the same frame */
-function togglePeak() {
-  if (!pair) return; peakMode = !peakMode; $('fig-paired').classList.toggle('f1-motion', !peakMode);
-  if (peakMode) { pair.pause(true); pair.seekFrame(pair.meta.peak); setCursor(pair.meta.peak); }
-  pairButtons(); hooks.pair = { ...hooks.pair, peakMode };
-}
-
-function method() { mountMethodFigure($('method'), getLang(), methodData(F1, FACTS, EV), { variant: 'public', root: './' }); }
-
-function evidence() {
-  if (!EV) return; const L = getLang() === 'zh' ? 1 : 0;
-  const head = el('tr', {}, ...['ev.c.f', 'ev.c.m', 'ev.c.v', 'ev.c.s'].map((k) => el('th', {}, t(k))));
-  const rows = EV.rows.map((r: any) => el('tr', { class: `ev-${r.kind}`, 'data-row': r.id }, el('td', {}, el('span', { class: `ev-tag ev-tag-${r.kind}` }, t(`ev.k.${r.kind}`)), ' ', r.factor[L]),
-    el('td', {}, r.measure[L]), el('td', { class: 'num' }, r.value), el('td', {}, el('a', { href: `logs/#${r.exp}` }, r.exp))));
-  $('ev-t').replaceChildren(el('thead', {}, head), el('tbody', {}, ...rows));
-}
-
 
 // ---------------------------------------------------------------- shared helpers
 const row = (k: string, ...v: (Node | string)[]) => el('tr', {}, el('th', { scope: 'row' }, t(k)), el('td', {}, ...v));
@@ -253,16 +228,6 @@ function q2Init() {
   onNear('q2', async () => { try { SIG = await getJSON('signals/emg_uci_n1_seated.json'); s.max = String(SIG.time.length - 1); q2(); } catch (e) { $('q2-sig').textContent = String(e); } });
 }
 
-// ---------------------------------------------------------------- Q3: settings of the deployed model variant
-function q3() {
-  const v = F1?.variant; if (!v) return;
-  $('q3-cfg').replaceChildren(el('tbody', {},
-    row('q3.c.mesh', t('q3.v.mesh')), row('q3.c.mat', t('q3.v.mat', { c10: fmt(v.c10_Pa / 1000, 0), k: v.kappa_Pa.toExponential(0) })),
-    row('q3.c.fib', t('q3.v.fib')), row('q3.c.bc', t('q3.v.bc', { kt: v.k_tendon_Npm.toExponential(0) })),
-    row('q3.c.contact', t('q3.v.contact', { c: '1e-5', d: v.contact_damping_Nspm })), row('q3.c.solver', t('q3.v.solver')),
-    row('q3.c.kin', t('q3.v.kin')), row('q3.c.runs', t('q3.v.runs', { a: F1.run_active, p: F1.run_passive }))));
-}
-
 // ---------------------------------------------------------------- Q4: evaluation matrix + local quality trace
 function q4() {
   const f = FACTS; const g = EV?.gate; const pg = EV?.promotion;
@@ -283,19 +248,6 @@ function q4() {
   const head = el('tr', {}, ...['q4.h.what', 'q4.h.comp', 'q4.h.den', 'q4.h.res', 'q4.h.st', 'q4.h.ev'].map((k) => el('th', {}, t(k))));
   $('q4-t').replaceChildren(el('thead', {}, head), el('tbody', {}, ...rows.map(([w, c, d, r, s, e]) => el('tr', {}, el('td', {}, t(w)), el('td', {}, t(c)), el('td', {}, t(d)), el('td', {}, r), el('td', {}, st(s)),
     el('td', {}, e === 'plan' ? el('a', { href: 'proposal/#validation' }, t('q4.plan')) : el('a', { href: `logs/#${e}` }, e))))));
-  // worst element J per recorded frame of the full active trial (clip scalars = every recorded output frame of the run)
-  const FULL = EV?.fullJ;
-  if (FULL) {
-    const J = FULL.min_detF as number[], T = FULL.time_s as number[]; const n = J.length, W = 600, H = 150, l = 34, r = 8, tp = 8, bt = 22;
-    const x = (i: number) => l + ((T[i] - T[0]) / (T[n - 1] - T[0])) * (W - l - r), y = (v: number) => tp + (1 - v) * (H - tp - bt);
-    const k = J.indexOf(Math.min(...J));
-    $('q4-plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('q4.aria', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}" xmlns="${svgNS}">` +
-      [0, 0.5, 1].map((v) => `<line class="sg-ax" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="qj-tx" x="${l - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join('') +
-      `<polyline class="qj-l" points="${J.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>` +
-      `<circle class="qj-pt" cx="${x(k)}" cy="${y(J[k])}" r="3.5"/><text class="qj-tx" x="${x(k) + 6}" y="${y(J[k]) - 4}">${esc(t('q4.min', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}</text>` +
-      `<text class="qj-tx" x="${l}" y="${H - 6}">0 s</text><text class="qj-tx" x="${W - r}" y="${H - 6}" text-anchor="end">${fmt(T[n - 1] - T[0], 1)} s</text>` +
-      `<text class="qj-tx" x="${(l + W) / 2}" y="${H - 6}" text-anchor="middle">${esc(t('q4.ax'))}</text></svg>`;
-  }
 }
 
 // ---------------------------------------------------------------- 5: project management (compact; detail in the report)
@@ -320,19 +272,19 @@ function footer() { $('foot-build').textContent = build ? t('foot.build', { comm
 async function main() {
   mountSwitch($('lang-switch')); initI18n();
   q1Init(); q2Init();
-  const [f1, ev, facts, b] = await Promise.all([getJSON('figure1/figure1.json').catch(() => null), getJSON('evidence.json').catch(() => null),
-    getJSON('facts.json').catch(() => ({})), getJSON('build-info.json').catch(() => null)]);
-  F1 = f1; EV = ev; FACTS = facts; build = b; hooks.f1 = F1;
+  const [f1, ev, facts, b, m1, m2] = await Promise.all([getJSON('figure1/figure1.json').catch(() => null), getJSON('evidence.json').catch(() => null),
+    getJSON('facts.json').catch(() => ({})), getJSON('build-info.json').catch(() => null),
+    fetch('./media/figure1/figure1_media.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), fetch('./media/figure2/figure2.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  F1 = f1; EV = ev; FACTS = facts; build = b; M1 = m1; M2 = m2; hooks.f1 = F1; hooks.m1 = M1; hooks.m2 = M2;
   pairCtl();
-  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); glossary(); footer(); pairButtons(); if (pair) setCursor(pair.displayedFrame()); };
+  const all = () => { figure1(); figure2(); method(); p2Text(); q1(); q2(); q4(); pm(); glossary(); footer(); pairButtons(); if (pair) setCursor(pair.displayedFrame()); };
   onNear('q1', async () => { [MRI, ANAT] = await Promise.all([getJSON('mri/mri.json'), getJSON('anatomy/anatomy.json')]); q1(); });
   onNear('pm', async () => { PLAN = await getJSON('planning.json').catch(() => null); pm(); });
   all(); onLang(all);
-  // language switch keeps the reading position: anchor = first block whose top is at/below the header
   let keep: { el: Element; top: number } | null = null;
-  const blocks = () => [...document.querySelectorAll('main .tb, main figure, main h2, main h3, main .q-grid, main table, main .lim, main p.pr, main dl')];
+  const blocks = () => [...document.querySelectorAll('main .hp-title, main figure, main h2, main h3, main .mr-grid, main table, main p, main dl')];
   onBeforeLang(() => { const hdr = (document.querySelector('.topbar') as HTMLElement | null)?.offsetHeight ?? 0;
-    const el = blocks().find((e) => e.getBoundingClientRect().bottom > hdr + 4); keep = el ? { el, top: el.getBoundingClientRect().top } : null; });
+    const e = blocks().find((x) => x.getBoundingClientRect().bottom > hdr + 4); keep = e ? { el: e, top: e.getBoundingClientRect().top } : null; });
   onLang(() => { if (keep && window.scrollY > 0) window.scrollBy(0, keep.el.getBoundingClientRect().top - keep.top); keep = null; });
   hooks.ready = true;
 }

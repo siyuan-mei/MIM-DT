@@ -22,7 +22,9 @@ for f in files:
     # exception: the homepage fallback video is a rendering of our own derived (CC0 meshes + derived joint angles) clip frames,
     # produced by scripts/web_capture_video.sh — not a source recording. Allowed only here and only if small.
     # V4: the Figure 1 paired video (scripts/23_figure1_job.sh) is likewise rendered from our own solver frames.
-    if (f.startswith("web/public/demo-data/clips/") or f.startswith("web/public/demo-data/figure1/")) and p.suffix.lower() in (".mp4", ".webm") and p.stat().st_size < 2 * 2**20:
+    # Homepage media (scripts/32_homepage_media.py): renders of our own solver frames and of the CC0 UM MRI slices/labels.
+    if (f.startswith("web/public/demo-data/clips/") or f.startswith("web/public/demo-data/figure1/")
+            or f.startswith("web/public/media/figure1/")) and p.suffix.lower() in (".mp4", ".webm") and p.stat().st_size < 2 * 2**20:
         pass
     elif p.suffix.lower() in BLOCK_EXT or f.endswith(".nii.gz"):
         bad.append(f"restricted/binary data type: {f}")

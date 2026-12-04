@@ -1,5 +1,5 @@
-// V5 research page: method first (static markup, hydrated), paired activation-on/off second, Q1–Q4 topic frames, glossary.
-// Useful without WebGL; no GLB or FEM binary before 3D is requested. Measured typography/containment of the method graph.
+// Final homepage (HSMR-style): title + resources → Figure 1 (4 synchronized animations) → Figure 2 (snapshots + signals) →
+// Figure 3 (compact method) → More Results (Q1–Q4) → Project Management. Useful without WebGL; no GLB/FEM before the viewer.
 import { test, expect, Page } from '@playwright/test';
 import { methodGeometry } from './helpers';
 const SHOTS = process.env.SHOT_DIR;
@@ -15,157 +15,121 @@ function watch(page: Page) {
   page.on('response', (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
   return { errors, failed, urls };
 }
+const rect = (p: Page, sel: string) => p.locator(sel).first().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY, r.width, r.height]; });
+const maxDiff = (a: number[], b: number[]) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { if (!sessionStorage.getItem('__mimdt_init')) { localStorage.removeItem('mimdt.lang'); sessionStorage.setItem('__mimdt_init', '1'); } } catch {} }); });
 
-test('home: method first in the initial HTML, paired figure second, fixed section order, clean landing requests', async ({ page }) => {
+test('home: HSMR order, static figures in the initial HTML, resources, no limitation section, clean landing', async ({ page }) => {
   const w = watch(page);
-  const raw = await (await page.request.get('./')).text();                                     // cold visitors see the method without JS
-  expect(raw).toContain('data-mf="mri"'); expect(raw).toContain('data-mf="fem"'); expect(raw).not.toContain('<!--MFIG:start-->');
-  expect(raw.indexOf('id="method"')).toBeLessThan(raw.indexOf('id="paired"'));
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./'); await ready(page);
-  await expect(page.locator('.tb-title')).toHaveText('MIM-DT: Multimodal Individualized Muscle Digital Twin');
-  await expect(page.locator('.tb-res a').first()).toHaveAttribute('href', 'proposal/');
-  const order = await page.evaluate(() => [...document.querySelectorAll('main > figure, main > section')].map((e) => e.id).filter(Boolean));
-  expect(order).toEqual(['method', 'paired', 'q1', 'q2', 'q3', 'q4', 'pm', 'glossary']);
-  // Figure 1: on the first screen, legible, contained, routed
-  const m = await methodGeometry(page);
-  expect(m.minLabel).toBeGreaterThanOrEqual(14); expect(m.minTitle).toBeGreaterThanOrEqual(16);
-  expect(m.over).toEqual([]); expect(m.overlaps).toEqual([]); expect(m.cross).toEqual([]); expect(m.routed).toBe(11);
-  expect((await page.locator('#method').boundingBox())!.y).toBeLessThan(400);
-  await expect(page.locator('#method [data-mf-cap-h]')).toHaveText('Figure 1. How the muscle twin is built and driven.');
-  await expect(page.locator('#method .mf-g')).toHaveCount(4);
-  await shot(page, 'v5_en_home_first');
-  // Figure 2: matched panels share size, numbers from figure1.json, result next to the question
-  await page.locator('#paired').scrollIntoViewIfNeeded();
-  await expect(page.locator('#paired-h')).toHaveText('What changes when activation is switched on?');
-  await expect(page.locator('#paired .p2-res')).toContainText('16.5 mm');
-  await expect(page.locator('#f1-video')).toHaveAttribute('poster', /paired_poster\.webp$/);       // motion mode by default (poster → movie)
-  await page.locator('#f1-peak').click();                                                          // exact static comparison
-  await expect(page.locator('.f1-a img')).toBeVisible();
-  const [ba, bp] = [await page.locator('.f1-a img').boundingBox(), await page.locator('.f1-p img').boundingBox()];
-  expect(Math.abs(ba!.width - bp!.width)).toBeLessThan(1); expect(Math.abs(ba!.y - bp!.y)).toBeLessThan(1);
-  const f1 = await page.evaluate(() => (window as any).__mimdt.f1);
-  expect(f1.frame).toBe(42); expect(f1.rigid_aligned_rms_mm).toBeCloseTo(16.487, 3);
-  await expect(page.locator('#f1-cap-h')).toHaveText('Figure 2. Same knee trajectory, activation on vs off.');
-  await expect(page.locator('#f1-cap-body')).toContainText('16.5 mm'); await expect(page.locator('.f1-gate')).toContainText('intervention');
-  await expect(page.locator('#f1-sec-svg svg path.sec-on')).not.toHaveCount(0); await expect(page.locator('#f1-tr-svg svg line.tr-m')).toHaveCount(1);
-  // Q sections: topic frames, leads with one strong phrase, lazy data, tables filled; parameter tables behind disclosures
-  for (const id of ['q1', 'q2', 'q3', 'q4', 'pm', 'glossary']) await page.locator('#' + id).scrollIntoViewIfNeeded();
-  for (const q of [1, 2, 3, 4]) { await expect(page.locator(`#q${q}.qsec.qs-${q} .qn`)).toHaveText(`Q${q}`); await expect(page.locator(`#q${q} .q-lead strong`)).toHaveCount(1); }
-  await expect(page.locator('#q1-t tbody tr')).toHaveCount(6); await expect(page.locator('#q2-sig svg')).toBeVisible();
-  await expect(page.locator('#ev-t tbody tr')).toHaveCount(6); await expect(page.locator('#q4-t tbody tr')).toHaveCount(8);
-  await expect(page.locator('#q4-t')).toContainText('E30');
-  await expect(page.locator('#q3-cfg')).toBeHidden(); await expect(page.locator('#gl-list dt')).toHaveCount(10);
-  await expect(page.locator('#q1-find')).toContainText('Dice');
-  expect(w.urls.filter((u) => /\.glb(\?|$)/.test(u))).toEqual([]);
-  expect(w.urls.filter((u) => /_vl\.bin|fem_states\.bin|geometric_.*\.bin/.test(u))).toEqual([]);
-  await shot(page, 'v5_en_home_full', true);
-  expect(await missing(page)).toEqual([]);
-  expect(w.failed).toEqual([]); expect(w.errors).toEqual([]);
-});
-
-test('home: MRI pick is semantic (label rasters), per overlay, localized, and robust to rapid changes', async ({ page }) => {
-  const w = watch(page);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./'); await ready(page);
-  await page.locator('#lang-switch button[data-lang="zh"]').click();
-  await page.locator('#q1').scrollIntoViewIfNeeded(); await page.waitForFunction(() => !!document.querySelector('#q1-t tbody tr'));
-  const click = async (x: number, y: number) => {
-    const b = (await page.locator('#mri-img').boundingBox())!; const k = Math.min(b.width / 176, b.height / 182);
-    await page.mouse.click(b.x + (b.width - 176 * k) / 2 + (x + 0.5) * k, b.y + (b.height - 182 * k) / 2 + (y + 0.5) * k);
-    await page.waitForFunction(([x, y]) => (window as any).__mimdt.mriPick?.x === x && (window as any).__mimdt.mriPick?.y === y, [x, y]);
-  };
-  const mode = (m: string) => page.locator(`#mri-mode button[data-m="${m}"]`).click();
-  const info = page.locator('#mri-info'); const pick = () => page.evaluate(() => (window as any).__mimdt.mriPick);
-  // the audited pixel: expert = sartorius, automatic = background
-  await mode('pred'); await click(116, 104);
-  expect(await pick()).toMatchObject({ slice: 8, x: 116, y: 104, ref: 'sartorius', pred: 'background' });
-  await expect(info).toContainText('自动分割'); await expect(info).toContainText('背景'); await expect(info).not.toContainText('缝匠肌'); await expect(info).not.toContainText('Sartorius');
-  await mode('ref'); await expect(info).toContainText('缝匠肌'); await expect(info).toContainText('0.85'); await expect(info).toContainText('整个结构');
-  await mode('err'); await expect(info).toContainText('仅专家标注'); await expect(info).toContainText('缝匠肌');
-  // language round trip regenerates the sentence from identity
-  await page.locator('#lang-switch button[data-lang="en"]').click(); await expect(info).toContainText('Expert only'); await expect(info).toContainText('Sartorius'); await expect(info).not.toContainText('缝匠肌');
-  await page.locator('#lang-switch button[data-lang="zh"]').click(); await expect(info).toContainText('仅专家标注'); await expect(info).toContainText('缝匠肌');
-  // shared display colours resolve to ONE structure (femur shares its RGB with patella/tibia/fibula; semimembranosus with gluteus maximus)
-  await mode('ref'); await click(50, 91); expect((await pick()).ref).toBe('femur'); await expect(info).toContainText('股骨'); await expect(info).not.toContainText('髌骨');
-  await click(98, 127); expect((await pick()).ref).toBe('semimembranosus'); await expect(info).not.toContainText('臀大肌');
-  // background pixel
-  await click(2, 2); expect(await pick()).toMatchObject({ ref: 'background' }); await expect(info).toContainText('背景');
-  await shot(page, 'v5_zh_mri_pick');
-  // rapid change: a click followed at once by a slice change must not leave a stale readout
-  await page.evaluate(() => { const c = document.querySelector('#mri-pick')!; const r = c.getBoundingClientRect();
-    c.dispatchEvent(new MouseEvent('click', { clientX: r.left + r.width * 0.66, clientY: r.top + r.height * 0.57, bubbles: true }));
-    const s = document.querySelector('#mri-s') as HTMLInputElement; s.value = '3'; s.dispatchEvent(new Event('input', { bubbles: true })); });
-  await page.waitForTimeout(500); expect(await pick()).toBeNull(); await expect(info).toContainText('点击切片');
+  const raw = await (await page.request.get('./')).text();
+  for (const k of ['data-panel="mri_input"', 'data-panel="mri_segmentation"', 'data-panel="knee_motion"', 'data-panel="muscle_closeup"', 'class="f2-snap"', 'data-mf="fem"']) expect(raw, k).toContain(k);
+  expect(raw).not.toMatch(/<source src="[^"]*media\/figure1/);                                 // inert until near view
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
+  await expect(page.locator('.hp-h1')).toHaveText('MIM-DT'); await expect(page.locator('.hp-sub')).toHaveText('Multimodal Individualized Muscle Digital Twin');
+  await expect(page.locator('.hp-res a')).toHaveText(['Research Proposal', 'Interactive Demo', 'Technical Documentation', 'Experiment Logs', 'Code']);
+  await expect(page.locator('.hp-res a').first()).toHaveAttribute('href', 'proposal/');
+  expect(await page.evaluate(() => [...document.querySelectorAll('main > section')].map((e) => e.id).filter(Boolean))).toEqual(['figure1', 'figure2', 'figure3', 'results', 'pm']);
+  await expect(page.locator('.lim, .limitation, [class*="limit"]')).toHaveCount(0);
+  const g = (await page.locator('#figure1 .f1g-grid').boundingBox())!; expect(g.y).toBeLessThan(360); expect(g.width).toBeGreaterThan(1000); expect(g.y + g.height / 2).toBeLessThan(900 + 120);   // top row fully on the first screen
+  await expect(page.locator('#figure1 video.f1g-v')).toHaveCount(4);
+  for (const v of await page.locator('#figure1 video.f1g-v').all()) { expect(await v.getAttribute('poster')).toMatch(/media\/figure1\/.*\.(webp|png|jpg)$/); }
+  await shot(page, 'final_en_home_first');
+  for (const id of ['figure2', 'figure3', 'results', 'pm']) await page.locator('#' + id).scrollIntoViewIfNeeded();
+  await expect(page.locator('#q4-t tbody tr')).toHaveCount(8); await expect(page.locator('#pm-root .gantt svg')).toBeVisible();
+  for (const [q, href] of [['q1', 'proposal/#ans-q1'], ['q2', 'proposal/#ans-q2'], ['q3', 'proposal/#ans-q3'], ['q4', 'proposal/#ans-q4']]) await expect(page.locator(`#${q} .mr-link a`)).toHaveAttribute('href', href);
+  expect(w.urls.filter((u) => /\.glb(\?|$)/.test(u))).toEqual([]); expect(w.urls.filter((u) => /_vl\.bin|fem_states\.bin|geometric_.*\.bin/.test(u))).toEqual([]);
+  await shot(page, 'final_en_home_full', true);
   expect(await missing(page)).toEqual([]); expect(w.failed).toEqual([]); expect(w.errors).toEqual([]);
 });
 
-test('home: paired video, Q2 scrub, language switch keeps state, then 3D hand-over', async ({ page }) => {
+test('Figure 1: four animations play when visible, pairs stay in step, pause offscreen, size never changes, one encoding each', async ({ page }) => {
   const w = watch(page);
-  await page.goto('./'); await ready(page);
-  await page.locator('#paired').scrollIntoViewIfNeeded();
-  await expect(page.locator('.f1-vid')).toBeVisible(); await expect(page.locator('#fig-paired')).toHaveClass(/f1-motion/);
-  await page.locator('#f1-play').click(); await page.waitForFunction(() => (window as any).__mimdt.pairObj.state !== 'poster' || (window as any).__mimdt.pairObj.userPaused);
-  await page.locator('#q2').scrollIntoViewIfNeeded(); await page.waitForFunction(() => !!(window as any).__mimdt.q2);
-  await page.locator('#q2-t').fill('500'); expect((await page.evaluate(() => (window as any).__mimdt.q2)).i).toBe(500);
-  await page.evaluate(() => { document.querySelector('#q2 .q-grid')!.scrollIntoView(); window.scrollBy(0, -((document.querySelector('.topbar') as HTMLElement).offsetHeight + 10)); });
-  const top = () => page.locator('#q2 .q-grid').evaluate((e) => e.getBoundingClientRect().top); const y0 = await top();
-  await page.locator('#lang-switch button[data-lang="zh"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await expect(page.locator('#q2-h')).toContainText('多模态'); await expect(page.locator('#f1-cap-body')).toContainText('股外侧肌');
-  await expect(page.locator('#method [data-mf-cap-h]')).toHaveText('图 1. 肌肉孪生如何构建与驱动。');
-  expect((await page.evaluate(() => (window as any).__mimdt.q2)).i).toBe(500);
-  expect(Math.abs((await top()) - y0)).toBeLessThan(40);
-  expect(await missing(page)).toEqual([]);
-  await shot(page, 'v5_zh_home_q2');
-  await page.locator('#lang-switch button[data-lang="en"]').click();
-  await page.locator('#paired').scrollIntoViewIfNeeded(); await page.locator('#f1-3d').click();
-  await page.waitForURL(/demo\/\?clip=uci_cycle_active&frame=42/);
-  await page.waitForFunction(() => (window as any).__mimdt?.heroReady === true || (window as any).__mimdt?.fallback, null, { timeout: 90_000 });
-  const s = await page.evaluate(() => (window as any).__mimdt.hero?.snapshot()); if (s) { expect(s.frame).toBe(42); expect(s.clip).toBe('uci_cycle_active'); }
-  expect(w.failed).toEqual([]);
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
+  const r0 = await rect(page, '#figure1'); const r0n = await rect(page, '#figure2');
+  await page.waitForFunction(() => [...document.querySelectorAll<HTMLVideoElement>('#figure1 video')].every((v) => !v.paused && v.currentTime > 0.2), null, { timeout: 30_000 });
+  const d = await page.evaluate(() => (window as any).__mimdt.teaser.drift()); expect(d).toBeLessThan(0.1);
+  expect(maxDiff(r0, await rect(page, '#figure1'))).toBeLessThanOrEqual(2); expect(maxDiff(r0n, await rect(page, '#figure2'))).toBeLessThanOrEqual(2);
+  const per = (ext: string) => [...new Set(w.urls.filter((u) => u.includes('/media/figure1/') && u.endsWith(ext)).map((u) => u.split('/').pop()))].length;
+  expect(per('.mp4') + per('.webm')).toBe(4);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(600);
+  expect(await page.evaluate(() => [...document.querySelectorAll<HTMLVideoElement>('#figure1 video')].every((v) => v.paused))).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForFunction(() => !document.querySelector<HTMLVideoElement>('#figure1 video')!.paused, null, { timeout: 15_000 });
+  await page.locator('#f1g-play').click(); await page.evaluate(() => window.scrollTo(0, 3000)); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(800);
+  expect(await page.evaluate(() => [...document.querySelectorAll<HTMLVideoElement>('#figure1 video')].every((v) => v.paused))).toBe(true);
+  const t0 = await page.evaluate(() => document.querySelector<HTMLVideoElement>('#figure1 video')!.currentTime);
+  await page.locator('#lang-switch button[data-lang="zh"]').click(); await expect(page.locator('#figure1 .f1g-label').first()).toContainText('MRI 输入');
+  expect(await page.evaluate(() => document.querySelector<HTMLVideoElement>('#figure1 video')!.currentTime)).toBeCloseTo(t0, 2);
+  expect(await missing(page)).toEqual([]); expect(w.errors).toEqual([]);
 });
 
-test('home: method graph geometry at 390 / 768 / 1440 in both languages', async ({ page }) => {
-  for (const lang of ['en', 'zh']) for (const [wd, ht] of [[390, 844], [768, 1024], [1440, 900]]) {
-    await page.setViewportSize({ width: wd, height: ht });
-    await page.goto('./'); await ready(page);
-    await page.evaluate((l) => (window as any).__mimdt.setLang(l), lang);
-    const m = await methodGeometry(page);
-    expect(m.minLabel, `${lang} ${wd}`).toBeGreaterThanOrEqual(14); expect(m.minTitle, `${lang} ${wd}`).toBeGreaterThanOrEqual(16);
-    expect(m.over, `${lang} ${wd}`).toEqual([]); expect(m.overlaps, `${lang} ${wd}`).toEqual([]); expect(m.cross, `${lang} ${wd}`).toEqual([]);
-    expect(m.routed).toBe(11); expect(m.overflowX).toBeLessThanOrEqual(0);
-    if (SHOTS) await page.locator('#method').screenshot({ path: `${SHOTS}/v5_${lang}_method_${wd}.png` });
+test('Figure 1: reduced motion keeps posters; media failure leaves posters and no errors', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+  await p.goto('./'); await ready(p); await p.waitForTimeout(1500);
+  expect(await p.evaluate(() => [...document.querySelectorAll<HTMLVideoElement>('#figure1 video')].every((v) => v.paused && v.currentTime === 0))).toBe(true);
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 } }); const q = await c2.newPage(); const errs: string[] = []; q.on('pageerror', (e) => errs.push(String(e)));
+  await q.route(/media\/figure1\/.*\.(mp4|webm)/, (r) => r.abort()); await q.goto('./'); await ready(q); await q.waitForTimeout(2000);
+  for (const v of await q.locator('#figure1 video').all()) expect(await v.getAttribute('poster')).toBeTruthy();
+  const b = (await q.locator('#figure1 .f1g-grid').boundingBox())!; expect(b.height).toBeGreaterThan(400);
+  expect(errs).toEqual([]); await c2.close();
+});
+
+test('Figure 2: snapshots and markers come from one manifest; selection highlights without moving the layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
+  const m = await page.evaluate(() => (window as any).__mimdt.m2); const fr = m.frames ?? m.selected_frames;
+  await expect(page.locator('#figure2 .f2-snap')).toHaveCount(fr.length); await expect(page.locator('#figure2 .f2-mk')).toHaveCount(fr.length);
+  for (let i = 0; i < fr.length; i++) {
+    const t = fr[i].t_cycle_s;
+    await expect(page.locator('#figure2 .f2-lab').nth(i)).toContainText(`${t.toFixed(2)} s`); await expect(page.locator('#figure2 .f2-lab').nth(i)).toContainText(`θ = ${fr[i].knee_deg.toFixed(1)}°`);
+    await expect(page.locator('#figure2 .f2-lab').nth(i)).toContainText(`a = ${fr[i].activation.toFixed(2)}`);
   }
+  await page.locator('#figure2').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+  const sels = ['#figure2', '#figure2 .f2-media', '#figure3']; const before = await Promise.all(sels.map((s) => rect(page, s)));
+  await page.locator('#figure2 .f2-snap').nth(1).click(); await expect(page.locator('#figure2 .f2-mk[data-t="2"]')).toHaveClass(/sel/);
+  await page.locator('#figure2 .f2-mk[data-t="3"]').click(); await expect(page.locator('#figure2 .f2-snap').nth(2)).toHaveClass(/sel/);
+  const plot = (await page.locator('#figure2 .f2-svg').boundingBox())!; await page.mouse.move(plot.x + plot.width * 0.5, plot.y + plot.height * 0.4); await expect(page.locator('#f2-tip')).toBeVisible();
+  const after = await Promise.all(sels.map((s) => rect(page, s)));
+  for (let i = 0; i < sels.length; i++) expect(maxDiff(before[i], after[i]), sels[i]).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => (window as any).__mimdt.f2.selected)).toBe(3);
+  if (SHOTS) await page.locator('#figure2').screenshot({ path: `${SHOTS}/final_en_figure2.png` });
 });
 
-test('home: 390 px without WebGL, reduced motion, legacy routes', async ({ browser, page }) => {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+test('Figure 3 and More Results: compact method that shows what runs; MRI pick semantic; Q3 movie labels', async ({ page }) => {
+  for (const [wd, ht] of [[1440, 900], [390, 844]]) {
+    await page.setViewportSize({ width: wd, height: ht }); await page.goto('./'); await ready(page); await page.locator('#figure3').scrollIntoViewIfNeeded();
+    if (SHOTS) await page.locator('#figure3').screenshot({ path: `${SHOTS}/final_en_figure3_${wd}.png` });
+    const g = await methodGeometry(page, '#method');
+    expect(g.minLabel, String(wd)).toBeGreaterThanOrEqual(14); expect(g.minTitle).toBeGreaterThanOrEqual(16); expect(g.over).toEqual([]); expect(g.overlaps).toEqual([]); expect(g.cross).toEqual([]); expect(g.routed).toBe(6);
+    expect(g.overflowX).toBeLessThanOrEqual(0);
+    if (SHOTS) await page.locator('#figure3').screenshot({ path: `${SHOTS}/final_en_figure3_${wd}.png` });
+  }
+  await expect(page.locator('#method')).toContainText('expert reference labels'); await expect(page.locator('#method')).not.toContainText('MuscleMap');
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
+  await page.locator('#lang-switch button[data-lang="zh"]').click(); await page.locator('#q1').scrollIntoViewIfNeeded(); await page.waitForFunction(() => !!document.querySelector('#q1-t tbody tr'));
+  const b = (await page.locator('#mri-img').boundingBox())!; const k = Math.min(b.width / 176, b.height / 182);
+  await page.locator('#mri-mode button[data-m="pred"]').click(); await page.mouse.click(b.x + (b.width - 176 * k) / 2 + 116.5 * k, b.y + (b.height - 182 * k) / 2 + 104.5 * k);
+  await page.waitForFunction(() => (window as any).__mimdt.mriPick?.x === 116);
+  expect(await page.evaluate(() => (window as any).__mimdt.mriPick)).toMatchObject({ ref: 'sartorius', pred: 'background' }); await expect(page.locator('#mri-info')).toContainText('背景');
+  await expect(page.locator('#q3 .f1-vlab .lg-on')).toHaveText('有激活 · a(t)'); await expect(page.locator('#q3 .f1-vlab .lg-off')).toHaveText('无激活 · a = 0');
+  await expect(page.locator('#q3 [data-k="p2.res"]')).toContainText('16.5 mm');
+  expect(await missing(page)).toEqual([]);
+});
+
+test('home: 390 px without WebGL, legacy routes', async ({ browser, page }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; (HTMLCanvasElement.prototype as any).getContext = function (t: string, ...a: any[]) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
-  const p = await ctx.newPage(); const w = watch(p);
+  const p = await ctx.newPage(); const errs: string[] = []; p.on('pageerror', (e) => errs.push(String(e)));
   const base = (test.info().project.use as any).baseURL as string; await p.goto(base); await ready(p);
   expect(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-  await p.locator('#paired').scrollIntoViewIfNeeded();
-  expect(await p.locator('#f1-video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);    // reduced motion: poster, no autoplay
-  await p.locator('#f1-peak').click();
-  const [a, b] = [await p.locator('.f1-a img').boundingBox(), await p.locator('.f1-p img').boundingBox()];
-  expect(Math.abs(a!.y - b!.y)).toBeLessThan(1); expect(a!.width).toBeGreaterThan(150);
-  const t0 = await p.locator('.f1-p .f1-t').textContent();
-  await p.locator('.f1-p .f1-t').evaluate((e) => { e.textContent = 'Activation off · a = 0 · forced long label that wraps onto several lines'; });
-  const [a2, b2] = [await p.locator('.f1-a img').boundingBox(), await p.locator('.f1-p img').boundingBox()];
-  expect(Math.abs(a2!.y - b2!.y)).toBeLessThan(1);
-  await p.locator('.f1-p .f1-t').evaluate((e, s) => { e.textContent = s; }, t0);
-  expect(await p.locator('.f1-a .f1-t').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(13);
-  await shot(p, 'v5_home_390_nowebgl');
-  expect(w.failed).toEqual([]); expect(w.errors).toEqual([]); await ctx.close();
-  // legacy anchors: V4 #fig1 (paired) and #fig2 (method) keep reaching the same content; V2/V3 anchors land on V5 sections or the viewer
+  const cols = await p.evaluate(() => getComputedStyle(document.querySelector('#figure1 .f1g-grid')!).gridTemplateColumns.split(' ').length); expect(cols).toBe(2);
+  expect(await p.locator('#figure1 .f1g-label').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(13);
+  await shot(p, 'final_home_390_nowebgl'); expect(errs).toEqual([]); await ctx.close();
   await page.goto('./#fig1'); await expect(page).toHaveURL(/#paired$/);
   await page.goto('./#fig2'); await expect(page).toHaveURL(/#method$/);
   await page.goto('./#validation'); await expect(page).toHaveURL(/#q4$/);
   await page.goto('./#s1'); await expect(page).toHaveURL(/#q1$/);
   await page.goto('./#s5'); await expect(page).toHaveURL(/#pm$/);
-  await page.goto('./#lab'); await expect(page).toHaveURL(/demo\/#x-lab$/); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
+  await page.goto('./#lab'); await expect(page).toHaveURL(/demo\/#x-lab$/);
   await page.goto('./report.html#validation'); await page.waitForURL(/logs\/(#validation)?$/);
   await page.goto('./docs/'); await page.waitForURL(/logs\/$/);
 });

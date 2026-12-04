@@ -22,7 +22,7 @@ for (const [name, path] of ROUTES) test(`theme: ${name} follows the OS at first 
     const errs: string[] = []; page.on('pageerror', (e) => errs.push(String(e)));
     await page.goto(path); await ready(page);
     const s0 = await surfaces(page);
-    expect(s0.body).toBe(start === 'light' ? LIGHT : DARK); expect(s0.bar).toBe(s0.body); expect(s0.pn).toBe(s0.body);
+    expect(s0.body).toBe(start === 'light' ? LIGHT : DARK); expect(s0.bar).toBe(s0.body); if (s0.pn) expect(s0.pn).toBe(s0.body);
     expect(s0.contrast).toBeGreaterThanOrEqual(4.5); expect(s0.mutedContrast).toBeGreaterThanOrEqual(4.5);
     if (s0.node) expect(s0.node).toBe(s0.body);
     if (start === 'light') {                                                             // live light → dark → light on the open page

@@ -156,3 +156,16 @@ test('demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame
   // explorer deep links open their panel
   await page.goto('./demo/#x-lab'); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
 });
+
+test('demo: viewer geometry is reserved and stable — clip switching, playback and options do not move the sections below', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./demo/?clip=uci_cycle_active&paused');
+  await page.waitForFunction(() => (window as any).__mimdt?.heroReady === true || (window as any).__mimdt?.fallback, null, { timeout: 90_000 });
+  test.skip(!!(await page.evaluate(() => (window as any).__mimdt.fallback)), 'no WebGL');
+  const r = () => page.locator('#explore').evaluate((e) => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.height]; });
+  const r0 = await r(); const shifts: number[] = [];
+  for (const a of ['opencap', 'uci_full', 'uci_cycle']) { const b = page.locator(`.seg button[data-action="${a}"]`); if (await b.count()) { await b.click(); await page.waitForTimeout(1500); shifts.push(Math.abs((await r())[0] - r0[0])); } }
+  await page.evaluate(() => (window as any).__mimdt.hero.play()); await page.waitForTimeout(800); shifts.push(Math.abs((await r())[0] - r0[0]));
+  expect(Math.max(...shifts), JSON.stringify(shifts)).toBeLessThanOrEqual(2);
+});
+

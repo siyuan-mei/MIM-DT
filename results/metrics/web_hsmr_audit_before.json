@@ -1,0 +1,343 @@
+{
+ "tag": "before",
+ "base": "http://127.0.0.1:4007/MIM-DT/",
+ "when": "2026-12-04T03:25:53.623Z",
+ "shots": [
+  {
+   "w": 1440,
+   "lang": "en",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  },
+  {
+   "w": 1280,
+   "lang": "en",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  },
+  {
+   "w": 1280,
+   "lang": "zh",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  },
+  {
+   "w": 390,
+   "lang": "en",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  },
+  {
+   "w": 390,
+   "lang": "zh",
+   "sections": [
+    "pm",
+    "method",
+    "paired",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "errors": [],
+   "overflowX": 0
+  }
+ ],
+ "perf": {
+  "desktop": {
+   "runs": [
+    {
+     "fig": 13.099999994039536,
+     "lcp": 26.5,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 12.400000005960464,
+     "lcp": 27.400000005960464,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 15.199999988079071,
+     "lcp": 40.29999999701977,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 13.800000011920929,
+     "lcp": 38.79999999701977,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 27.099999994039536,
+     "lcp": 48,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "median": {
+    "fig": 13.800000011920929,
+    "lcp": 38.79999999701977,
+    "gl": 0,
+    "bytes": 405733,
+    "figure1_media_bytes": 0,
+    "glb": 0,
+    "fem": 0
+   }
+  },
+  "phone": {
+   "runs": [
+    {
+     "fig": 270.20000000298023,
+     "lcp": 393.6000000089407,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 268.09999999403954,
+     "lcp": 392.70000000298023,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 250.5,
+     "lcp": 374.09999999403954,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 268.59999999403954,
+     "lcp": 394.20000000298023,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 362.59999999403954,
+     "lcp": 492,
+     "gl": 0,
+     "bytes": 405733,
+     "figure1_media_bytes": 0,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "median": {
+    "fig": 268.59999999403954,
+    "lcp": 393.6000000089407,
+    "gl": 0,
+    "bytes": 405733,
+    "figure1_media_bytes": 0,
+    "glb": 0,
+    "fem": 0
+   }
+  },
+  "viewer": {
+   "runs": [
+    {
+     "click_to_3d_ms": 72,
+     "frame_p95_ms": 9.899999991059303,
+     "gl": 2
+    },
+    {
+     "click_to_3d_ms": 64,
+     "frame_p95_ms": 5.700000002980232,
+     "gl": 2
+    },
+    {
+     "click_to_3d_ms": 72,
+     "frame_p95_ms": 7.399999991059303,
+     "gl": 2
+    },
+    {
+     "click_to_3d_ms": 61,
+     "frame_p95_ms": 5.9000000059604645,
+     "gl": 2
+    },
+    {
+     "click_to_3d_ms": 69,
+     "frame_p95_ms": 6.200000002980232,
+     "gl": 2
+    }
+   ],
+   "median": {
+    "click_to_3d_ms": 69,
+    "frame_p95_ms": 6.200000002980232
+   }
+  }
+ },
+ "stability": {
+  "selectors": [
+   "#paired",
+   "#fig-paired .f1-grid",
+   "#q1"
+  ],
+  "clicks": [
+   "#f1-peak",
+   "#f1-play",
+   "#f1-peak"
+  ],
+  "before": [
+   [
+    146,
+    1352.7,
+    1148,
+    1201
+   ],
+   [
+    146,
+    1487.5,
+    1148,
+    749.2
+   ],
+   [
+    146,
+    2575.7,
+    1148,
+    777.5
+   ]
+  ],
+  "after": [
+   [
+    [
+     146,
+     1352.7,
+     1148,
+     1201
+    ],
+    [
+     146,
+     1487.5,
+     1148,
+     749.2
+    ],
+    [
+     146,
+     2575.7,
+     1148,
+     777.5
+    ]
+   ],
+   [
+    [
+     146,
+     1352.7,
+     1148,
+     1201
+    ],
+    [
+     146,
+     1487.5,
+     1148,
+     749.2
+    ],
+    [
+     146,
+     2575.7,
+     1148,
+     777.5
+    ]
+   ],
+   [
+    [
+     146,
+     1352.7,
+     1148,
+     1201
+    ],
+    [
+     146,
+     1487.5,
+     1148,
+     749.2
+    ],
+    [
+     146,
+     2575.7,
+     1148,
+     777.5
+    ]
+   ]
+  ],
+  "max_shift_px": 0
+ }
+}

@@ -55,7 +55,8 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | Claude token usage header (Exp Logs + research log) from one aggregate | ✅ | `scripts/30_token_usage.py`, `docs/token_usage.json` |
 | Numerical sentinel: shipped clips recompute 16.487187 mm at frame 42, files identical to 5a1505d | ✅ | `scripts/31_clip_sentinel.py`, `results/metrics/clip_sentinel.json` |
 | E30 boundary-model investigation | ✅ (partial result) | `docs/fem_boundary_investigation.md` |
-| Pre-rendered paired motion previews (Figure 2, /demo/ entry), language-neutral movie, viewer only on request | ✅ | E32; `web/src/paired_preview.ts`, `web/tests/e2e/preview.spec.ts` |
+| Pre-rendered paired motion previews (Q3, /demo/ entry), language-neutral movie, viewer only on request | ✅ | E32; `web/src/paired_preview.ts`, `web/tests/e2e/preview.spec.ts` |
+| Final HSMR-style homepage (Figure 1 four animations, Figure 2 muscle dynamics, Figure 3 compact method, More Results, PM); viewer layout stability | ✅ | E33; `scripts/32_homepage_media.py`, `web/src/figures.ts` |
 
 ## V4 release checklist
 - [x] One canonical homepage at `/MIM-DT/` with the brief's title, subtitle, verified author and the four resources in order
@@ -118,3 +119,5 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1542088, 1542097 | V5 language-neutral paired movie | ✅ |
 | 1542209, 1542210 | V5 motion benchmark before/after | ✅ |
 | 1542192 | V5 web tests (unit 38, e2e 24, offline 24) | ✅ |
+| 1542359 | V5 homepage media (Figures 1–2) | ✅ |
+| 1542307, 1542437 | V5 final-homepage audit before/after | ✅ |

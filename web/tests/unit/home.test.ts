@@ -3,7 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { en, zh } from '../../src/locales/home';
 import { LEGACY } from '../../src/home.legacy';
-import { methodFigureHTML, methodData, METHOD_GRAPH } from '../../src/method_fig';
+import { methodFigureHTML, methodData, METHOD_GRAPH, compactMethodHTML } from '../../src/method_fig';
+import { figure1HTML, figure2HTML } from '../../src/figures';
 import { ANSWERS } from '../../src/proposal_report';
 import { solverFrame } from '../../src/paired_preview';
 
@@ -24,17 +25,14 @@ describe('homepage Figure 2 (paired activation on/off)', () => {
     expect(f1.camera.projection).toBe('orthographic'); expect(f1.diff_map.range_mm).toEqual([0, 50]);
     expect(f1.section.note).toMatch(/not the static 25 deg/);
   });
-  it('static caption and labels equal the runtime templates filled from figure1.json', () => {
-    const cap = html.match(/<span id="f1-cap-body">([^<]*)<\/span>/)![1];
-    expect(cap).toBe(fill(en['f1.cap']));
+  it('static data-k text equals the runtime templates filled from figure1.json', () => {
     for (const m of html.matchAll(/data-k="([\w.]+)">(.*?)<\/(span|p|strong)>/g)) expect(m[2], m[1]).toBe(fill(en[m[1]]));
   });
-  it('initial HTML holds the paired figure (no JS needed) with reserved dimensions; the method figure comes first', () => {
-    for (const k of ['active', 'passive', 'diff', 'locator']) expect(html).toMatch(new RegExp(`src="./demo-data/figure1/${k}.webp" width="\\d+" height="\\d+"`));
-    expect(html).not.toMatch(/rel="preload" as="image"/);                        // V5: the paired render is Figure 2, no priority preload
-    expect(html.indexOf('id="method"')).toBeLessThan(html.indexOf('id="paired"'));
-    expect(html).toMatch(/<!--MFIG:start-->[\s\S]*<!--MFIG:end-->/);           // replaced by the build with methodFigureHTML (vite.config.ts)
-    expect(html).not.toMatch(/\.glb|_vl\.bin/); expect(html).toMatch(/<meta name="color-scheme" content="light dark"/);
+  it('initial HTML: HSMR order with build-injected figures; paired movie inert; no heavy assets', () => {
+    const at = (id: string) => html.indexOf(`id="${id}"`);
+    expect(at('figure1')).toBeLessThan(at('figure2')); expect(at('figure2')).toBeLessThan(at('figure3')); expect(at('figure3')).toBeLessThan(at('results')); expect(at('results')).toBeLessThan(at('pm'));
+    for (const k of ['F1', 'F2', 'MFIG']) expect(html).toMatch(new RegExp(`<!--${k}:start-->[\\s\\S]*<!--${k}:end-->`));
+    expect(html).not.toMatch(/\.glb|_vl\.bin/); expect(html).toMatch(/<meta name="color-scheme" content="light dark"/); expect(html).not.toMatch(/class="lim"/);
   });
   it('gate and evidence numbers come from the same anchor', () => {
     expect(ev.peak.rms_mm).toBe(f1.rigid_aligned_rms_mm); expect(ev.gate.active.worst_element_J_at_peak).toBeGreaterThan(0);
@@ -101,7 +99,33 @@ describe('paired movie frame mapping', () => {
     expect(solverFrame(0, 50, 110)).toBe(0); expect(solverFrame(0.84, 50, 110)).toBe(42); expect(solverFrame(0.855, 50, 110)).toBe(42);
     expect(solverFrame(2.18, 50, 110)).toBe(109); expect(solverFrame(2.2, 50, 110)).toBe(109); expect(solverFrame(9, 50, 110)).toBe(109); expect(solverFrame(-1, 50, 110)).toBe(0);
     expect(html).toContain(`<source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' />`);
+    expect(html).not.toMatch(/<source src="/);
     expect(html).not.toMatch(/<source src="[^"]*paired/);
+  });
+});
+
+describe('homepage figures (final page)', () => {
+  const j = (p: string) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
+  const m1 = j('public/media/figure1/figure1_media.json'), m2 = j('public/media/figure2/figure2.json');
+  it('Figure 1: four panels in two pairs, posters and intrinsic sizes, inert sources, bilingual labels', () => {
+    const h = figure1HTML('en', m1); const z = figure1HTML('zh', m1);
+    expect((h.match(/class="f1g-v"/g) ?? []).length).toBe(4); expect((h.match(/data-role="master"/g) ?? []).length).toBe(2);
+    expect(h).not.toMatch(/<source src=/); expect((h.match(/poster="\.\/media\/figure1\//g) ?? []).length).toBe(4);
+    expect(z).toContain('MRI 输入'); expect(z).toContain('肌肉形变');
+    if (m1) for (const p of Object.values<any>(m1.panels ?? {})) { expect(p.width % 2).toBe(0); expect(p.height % 2).toBe(0); }
+  });
+  it('Figure 1 pairs share a frame schedule (same frame count and fps per pair)', () => {
+    if (!m1) return; const P = m1.panels;
+    expect(P.A.frame_count).toBe(P.B.frame_count); expect(P.A.fps).toBe(P.B.fps); expect(P.C.frame_count).toBe(P.D.frame_count); expect(P.C.fps).toBe(P.D.fps);
+    expect(m1.pairs.A_B.pixel_check.unlabelled_pixels_differing).toBe(0); expect(m1.pairs.C_D.timestamps_identical).toBe(true);
+  });
+  it('Figure 2: labels are generated from the manifest values; no QC-failed frame is selected', () => {
+    if (!m2) return; const h = figure2HTML('en', m2); const fr = m2.frames ?? m2.selected_frames;
+    for (const x of fr) { expect(h).toContain(`θ = ${x.knee_deg.toFixed(1)}°`); expect([20, 21, 22, 103, 104]).not.toContain(x.index); }
+  });
+  it('Figure 3 (compact): only what runs — no automatic segmentation branch into the solver', () => {
+    const c = compactMethodHTML('en', methodData(f1, {}, ev)); expect(c).toContain('expert reference labels'); expect(c).not.toMatch(/MuscleMap|Automatic segmentation/);
+    const E = METHOD_GRAPH.C_EDGES; expect(E.map((e) => `${e.a}>${e.b}`)).toEqual(['mri>seg', 'seg>geo', 'geo>fem', 'q>fem', 'a>fem', 'fem>out']);
   });
 });
 

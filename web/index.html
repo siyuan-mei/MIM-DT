@@ -5,165 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mimdt-root" content="./" />
-  <title>MIM-DT · Knee motion vs activation in simulated muscle shape</title>
+  <title>MIM-DT · Multimodal Individualized Muscle Digital Twin</title>
   <meta name="description" content="MIM-DT: separating the effects of knee motion and activation on simulated vastus lateralis shape. One MRI-derived thigh, a recorded knee trajectory, an EMG-derived activation proxy switched on and off, finite-element mechanics." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='8' ry='14' fill='%23b5483f'/%3E%3C/svg%3E" />
 </head>
-<body class="home v4">
-  <header class="topbar">
+<body class="home v4 hp">
+  <header class="topbar hp-bar">
     <div class="wrap bar">
       <a class="brand" href="./">MIM-DT</a>
-      <nav aria-label="Pages" class="pagenav">
-        <a class="pn" href="proposal/" data-i18n="nav.rep">Report</a>
-        <a class="pn" href="demo/" data-i18n="nav.demo3d">Interactive Demo</a>
-        <a class="pn" href="logs/" data-i18n="nav.logs">Exp Logs</a>
-        <a class="pn" href="https://github.com/siyuan-mei/MIM-DT" data-i18n="nav.code">Code</a>
-        <span class="lang" id="lang-switch" data-i18n-aria="nav.lang"></span>
-      </nav>
+      <nav aria-label="Language" class="pagenav"><span class="lang" id="lang-switch" data-i18n-aria="nav.lang"></span></nav>
     </div>
   </header>
-  <main class="pg">
-    <section class="tb" aria-labelledby="pg-title">
-      <h1 id="pg-title" class="tb-title">MIM-DT: <span data-i18n="pg.formal">Multimodal Individualized Muscle Digital Twin</span></h1>
-      <p class="tb-sub" data-i18n="pg.title">Separating the effects of knee motion and activation on simulated muscle shape</p>
-      <p class="tb-auth">Siyuan Mei</p>
-      <p class="tb-note" data-i18n="pg.kind">Training-free proof of concept · one MRI subject · cross-subject motion and EMG</p>
-      <nav class="tb-res" aria-label="Resources">
-        <a class="rb" href="proposal/" data-i18n="pg.r.report">Research Proposal / Technical Report</a>
-        <a class="rb" href="demo/?clip=uci_cycle_active&amp;frame=42" data-i18n="pg.r.demo">Interactive Demo</a>
-        <a class="rb" href="logs/" data-i18n="pg.r.logs">Technical Documentation / Exp Logs</a>
-        <a class="rb" href="https://github.com/siyuan-mei/MIM-DT" data-i18n="pg.r.code">Code</a>
+  <main class="pg hp-page">
+    <section class="hp-title" aria-labelledby="pg-title">
+      <h1 id="pg-title" class="hp-h1">MIM-DT</h1>
+      <p class="hp-sub" data-i18n="pg.formal">Multimodal Individualized Muscle Digital Twin</p>
+      <p class="hp-tag" data-i18n="pg.title">Separating the effects of knee motion and activation on simulated muscle shape</p>
+      <p class="hp-auth">Siyuan Mei</p>
+      <nav class="hp-res" aria-label="Resources">
+        <a class="hp-btn" href="proposal/" data-i18n="pg.r.proposal">Research Proposal</a>
+        <a class="hp-btn" href="demo/" data-i18n="pg.r.demo">Interactive Demo</a>
+        <a class="hp-btn" href="logs/#overview" data-i18n="pg.r.docs">Technical Documentation</a>
+        <a class="hp-btn" href="logs/#index" data-i18n="pg.r.logs2">Experiment Logs</a>
+        <a class="hp-btn" href="https://github.com/siyuan-mei/MIM-DT" data-i18n="pg.r.code">Code</a>
       </nav>
     </section>
 
-    <figure id="method" class="mfig-host" aria-labelledby="mf-cap-h-public">
-      <!--MFIG:start--><p class="muted small">Method figure.</p><!--MFIG:end-->
-    </figure>
+    <section id="figure1" class="hp-sec hp-teaser" aria-label="Figure 1">
+      <!--F1:start--><p class="muted small">Figure 1.</p><!--F1:end-->
+    </section>
 
-    <section id="paired" class="sec s0" aria-labelledby="paired-h">
-    <h2 id="paired-h" class="q-head" data-i18n="p2.h">What changes when activation is switched on?</h2>
-    <p class="q-lead pr"><span data-i18n="p2.lead">Rigid motion is removed; the difference comes from a paired simulation with identical knee motion.</span> <strong class="p2-res" data-k="p2.res">Peak difference 16.5 mm at knee 26.6° (cycle median 8.5 mm).</strong></p>
-    <figure id="fig-paired" class="f1 f1-motion" aria-labelledby="f1-cap-h">
-      <div class="f1-grid plate">
-        <div class="f1-pan f1-a">
-          <div class="f1-h"><span class="f1-k">b</span> <span class="f1-t" data-k="f1.t.a">Activation proxy on · a = 0.92</span></div>
-          <div class="f1-im"><img src="./demo-data/figure1/active.webp" width="560" height="1160" loading="lazy" decoding="async" alt="Simulated vastus lateralis with the activation proxy on (a = 0.92), femur-fixed posterolateral view at knee 26.6 degrees" data-i18n-alt="f1.alt.a" />
-            <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span><span class="f1-mark f1-sec-m" aria-hidden="true" data-i18n="f1.sec.mark">section</span></div>
-        </div>
-        <div class="f1-pan f1-p">
-          <div class="f1-h"><span class="f1-k">c</span> <span class="f1-t" data-k="f1.t.p">Activation off · a = 0</span></div>
-          <div class="f1-im"><img src="./demo-data/figure1/passive.webp" width="560" height="1160" loading="lazy" decoding="async" alt="Same frame and camera with activation set to zero" data-i18n-alt="f1.alt.p" />
-            <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span></div>
-        </div>
-        <div class="f1-vid">
-          <video id="f1-video" playsinline muted loop preload="none" width="728" height="746" poster="./demo-data/figure1/paired_poster.webp" aria-describedby="f1-vcap">
-            <source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
-          <div class="f1-vlab"><span class="lg-on" data-i18n="p2.on">Activation on · a(t)</span><span class="lg-off" data-i18n="p2.off">Activation off · a = 0</span></div>
-          <p class="f1-vread" id="f1-vread" aria-live="off"></p>
-          <p class="f1-vcap" id="f1-vcap" data-i18n="p2.vcap">Same recorded knee motion, simulated vastus lateralis; every solver frame in order. θ = knee flexion angle, a = activation proxy. Encoded duration 2.20 s; recorded time 0.00–2.18 s.</p>
-        </div>
-        <div class="f1-pan f1-d">
-          <div class="f1-h"><span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span> <span class="f1-k">d</span> <span class="f1-t" data-k="f1.t.d">|x<sub>on</sub> − x<sub>off</sub>|, femur frame, 0–50 mm</span></div>
-          <div class="f1-im"><img src="./demo-data/figure1/diff.webp" width="560" height="1160" decoding="async" alt="Distance between corresponding vertices of the two solutions in the femur frame, colour scale 0 to 50 millimetres" data-i18n-alt="f1.alt.d" />
-            <span class="f1-sb" data-mm="20"><i></i><b>20 mm</b></span></div>
-          <div class="f1-cbar" aria-hidden="true"><span class="f1-cb"></span><span class="f1-cbl"><b>0</b><b>25</b><b>50 mm</b></span></div>
-        </div>
-        <div class="f1-side">
-          <div class="f1-loc">
-            <div class="f1-h"><span class="f1-k">a</span> <span class="f1-t" data-k="f1.t.loc">Right thigh, seated extension, lateral view</span></div>
-            <div class="f1-im"><img src="./demo-data/figure1/locator.webp" width="900" height="470" decoding="async" alt="Locator: right thigh in the seated knee-extension posture, lateral view, vastus lateralis in red" data-i18n-alt="f1.alt.loc" />
-              <span class="f1-sb f1-sb-l" data-mm="50"><i></i><b>50 mm</b></span><span class="f1-mark f1-knee" aria-hidden="true" data-i18n="f1.knee">knee</span></div>
+    <section id="figure2" class="hp-sec" aria-labelledby="f2-h">
+      <h2 id="f2-h" class="hp-h2" data-i18n="f2.h">Muscle Dynamics</h2>
+      <!--F2:start--><p class="muted small">Figure 2.</p><!--F2:end-->
+    </section>
+
+    <section id="figure3" class="hp-sec" aria-labelledby="f3-h">
+      <h2 id="f3-h" class="hp-h2" data-i18n="f3.h">Method</h2>
+      <figure id="method" class="mfig-host" aria-labelledby="mf-cap-h-compact">
+        <!--MFIG:start--><p class="muted small">Figure 3.</p><!--MFIG:end-->
+      </figure>
+    </section>
+
+    <section id="results" class="hp-sec" aria-labelledby="mr-h">
+      <h2 id="mr-h" class="hp-h2" data-i18n="mr.h">More Results</h2>
+
+      <div class="mr" id="q1">
+        <h3 class="mr-h3"><span class="qn">Q1</span> <span data-i18n="q1.h">Individualized anatomical reconstruction</span></h3>
+        <div class="mr-grid">
+          <div class="mr-vis" id="q1-viewer">
+            <div class="mri" id="mri-box"><img id="mri-img" alt="" width="176" height="182" /><img id="mri-ov" class="mri-ov" alt="" width="176" height="182" /><canvas id="mri-pick" width="176" height="182" aria-hidden="true"></canvas></div>
+            <div class="mri-ctl">
+              <label><span data-i18n="q1.slice">Axial slice</span> <input type="range" id="mri-s" min="0" max="17" value="8" /></label> <span id="mri-pos" class="small muted"></span>
+              <span class="seg" role="group" aria-label="Overlay" data-i18n-aria="q1.ovl" id="mri-mode"><button type="button" data-m="ref" aria-pressed="true" data-i18n="q1.ref">expert</button><button type="button" data-m="pred" aria-pressed="false" data-i18n="q1.pred">automatic</button><button type="button" data-m="err" aria-pressed="false" data-i18n="q1.err">disagreement</button></span>
+            </div>
+            <p class="small" id="mri-info" aria-live="polite" data-i18n="q1.pick">Click a structure on the slice to read its name and overlap.</p>
           </div>
-          <div class="f1-sec"><div class="f1-h"><span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span> <span class="f1-k">e</span> <span class="f1-t" data-k="f1.t.sec">Mid-belly cross-section at 26.6°</span></div><div id="f1-sec-svg" class="f1-svg"></div>
-            <p class="f1-leg"><span class="lg-on">━ <span data-k="f1.sec.on">activation on, CSA 31.0 cm²</span></span> <span class="lg-off">┅ <span data-k="f1.sec.off">activation off, CSA 27.4 cm²</span></span> <span class="lg-b" data-i18n="f1.sec.ref">femur (filled), VI (dotted)</span></p></div>
-          <div class="f1-tr"><div class="f1-h"><span class="f1-k">f</span> <span class="f1-t" data-k="f1.t.tr">Cycle; shown frame marked</span></div><div id="f1-tr-svg" class="f1-svg"></div></div>
-        </div>
-      </div>
-      <div class="f1-ctl">
-        <button type="button" class="btn primary" id="f1-play" aria-pressed="false" data-i18n="p2.play">▶ Play</button>
-        <button type="button" class="btn" id="f1-peak" aria-pressed="false" data-i18n="p2.peakbtn">Inspect peak frame</button>
-        <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42&amp;paused=1" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D</a>
-      </div>
-      <figcaption id="f1-cap">
-        <b id="f1-cap-h" data-i18n="f1.cap.h">Figure 2. Same knee trajectory, activation on vs off.</b> <span class="peak-badge" data-k="p2.peak">Peak frame · 0.84 s</span>
-        <span id="f1-cap-body">One MRI-derived right thigh replays a recorded seated knee extension (UCI subject N1, a different person from the MRI subject). The vastus lateralis (VL) is solved twice by finite elements with identical kinematics: with an activation proxy derived from vastus medialis sEMG (b) and with activation set to zero (c). Shown: t = 0.84 s, knee 26.6°, a = 0.92, the frame with the largest difference in this cycle. (b–d) share one orthographic femur-fixed camera and scale bar; the black line marks the section plane. (d) Distance between corresponding vertices in the femur frame, no alignment, fixed 0–50 mm range (median 17.8 mm). (e) Mid-belly section at this frame: CSA 31.0 vs 27.4 cm², thickness 51.5 vs 45.9 mm (the static 25° values in Table 1 are separate). (f) After removing the best rigid motion (no scale), the vertex RMS difference peaks at 16.5 mm (cycle median 8.5 mm).</span>
-      </figcaption>
-      <p class="f1-gate" id="f1-gate" data-k="f1.gate">Scope: “activation off” is an intervention (a set to 0), not measured relaxation; the VM signal stands in for the unrecorded VL; one model and one subject cannot establish an in-vivo effect size. Both arms pass the numerical quality gate at this frame, but the contact penetration is close to its limit; see Q4.</p>
-    </figure>
-
-    </section>
-
-    <section id="q1" class="sec qsec qs-1" aria-labelledby="q1-h">
-      <h2 id="q1-h"><span class="qn">Q1</span> <span data-i18n="q1.h">Individualized anatomy</span></h2>
-      <p class="q-lead pr" data-i18n-html="q1.lead"><strong>Compare automatic segmentation with the expert labels</strong> on the same MRI slice.</p>
-      <p class="q-int pr" data-i18n="q1.int">The simulated muscle is built from the expert labels; automatic segmentation is only scored against them.</p>
-      <div class="q-grid">
-        <div class="q-main" id="q1-viewer">
-          <div class="mri" id="mri-box"><img id="mri-img" alt="" width="176" height="182" /><img id="mri-ov" class="mri-ov" alt="" width="176" height="182" /><canvas id="mri-pick" width="176" height="182" aria-hidden="true"></canvas></div>
-          <div class="mri-ctl">
-            <label><span data-i18n="q1.slice">Axial slice</span> <input type="range" id="mri-s" min="0" max="17" value="8" /></label> <span id="mri-pos" class="small muted"></span>
-            <span class="seg" role="group" aria-label="Overlay" data-i18n-aria="q1.ovl" id="mri-mode"><button type="button" data-m="ref" aria-pressed="true" data-i18n="q1.ref">expert</button><button type="button" data-m="pred" aria-pressed="false" data-i18n="q1.pred">automatic</button><button type="button" data-m="err" aria-pressed="false" data-i18n="q1.err">disagreement</button></span>
+          <div class="mr-text">
+            <p data-i18n="q1.mr">Automatic segmentation of the same MRI is compared with the expert reference labels from which the simulated muscle is built.</p>
+            <p class="mr-metrics" id="q1-find"></p>
+            <details class="cfg"><summary data-i18n="q1.det">Segmentation scores and provenance</summary><table class="data q-t" id="q1-t"><tbody></tbody></table></details>
+            <p class="mr-link"><a href="proposal/#ans-q1" data-i18n="q1.link">Reconstruction Details →</a></p>
           </div>
-          <p class="small" id="mri-info" aria-live="polite" data-i18n="q1.pick">Click a structure on the slice to read its name and overlap.</p>
         </div>
-        <div class="q-side">
-          <p class="q-find" id="q1-find"></p>
-          <p class="lim"><b data-i18n="lim">Limitation</b> <span data-i18n="q1.lim">One subject; attachments are surface-contact proxies, not confirmed insertions.</span></p>
-          <details class="cfg"><summary data-i18n="q1.det">Segmentation scores and provenance</summary><table class="data q-t" id="q1-t"><tbody></tbody></table></details>
-          <p class="q-more small"><a href="demo/#x-anatomy" data-i18n="q1.open">Open the 3D anatomy explorer</a> · <a href="proposal/#ans-q1" data-i18n="q.more">Method details in the report →</a></p>
+      </div>
+
+      <div class="mr" id="q2">
+        <h3 class="mr-h3"><span class="qn">Q2</span> <span data-i18n="q2.h">Multimodal fusion and motion driving</span></h3>
+        <div class="mr-grid">
+          <div class="mr-vis"><div id="q2-sig" class="sig"><p class="muted small" data-i18n="q2.load">Signals load when this section is reached.</p></div>
+            <label class="q2-scrub"><span data-i18n="q2.scrub">Time</span> <input type="range" id="q2-t" min="0" max="764" value="306" /></label> <p id="q2-read" class="mr-metrics" aria-live="polite"></p></div>
+          <div class="mr-text">
+            <p data-i18n="q2.mr">The whole recorded trial on one device clock: knee angle, vastus medialis EMG, excitation and the activation proxy that drives the model. Drag the time slider; the knee sketch follows the recorded angle.</p>
+            <details class="cfg"><summary data-i18n="q2.det">Clock, channels and processing</summary><table class="data q-t" id="q2-t-info"><tbody></tbody></table></details>
+            <p class="mr-link"><a href="proposal/#ans-q2" data-i18n="q2.link">Motion and EMG Details →</a></p>
+          </div>
         </div>
+      </div>
+
+      <div class="mr" id="q3">
+        <h3 class="mr-h3"><span class="qn">Q3</span> <span data-i18n="q3.h">Biomechanical muscle deformation</span></h3>
+        <div class="mr-grid">
+          <div class="mr-vis" id="paired">
+            <figure id="fig-paired" class="pv-fig plate">
+              <video id="f1-video" playsinline muted loop preload="none" width="728" height="746" poster="./demo-data/figure1/paired_poster.webp" aria-describedby="f1-vcap">
+                <source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
+              <div class="f1-vlab"><span class="lg-on" data-i18n="q3.on">With activation · a(t)</span><span class="lg-off" data-i18n="q3.off">Without activation · a = 0</span></div>
+              <p class="f1-vread" id="f1-vread" aria-live="off"></p>
+            </figure>
+            <div class="f1-ctl"><button type="button" class="btn" id="f1-play" aria-pressed="false" data-i18n="p2.play">▶ Play</button> <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42&amp;paused=1" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D at this frame</a></div>
+          </div>
+          <div class="mr-text">
+            <p data-i18n="q3.mr">The same recorded knee motion is solved twice: with the activation proxy and with activation set to zero (a control, not measured relaxation; passive tissue forces remain).</p>
+            <p class="mr-metrics" data-k="p2.res">Peak difference 16.5 mm at knee 26.6° (cycle median 8.5 mm).</p>
+            <p class="small muted" id="f1-vcap" data-i18n="q3.vcap">Rigid motion removed (vertex RMS, no scaling); every solver frame in order, 2.20 s encoded for 0.00–2.18 s recorded.</p>
+            <p class="mr-link"><a href="proposal/#ans-q3" data-i18n="q3.link">Deformation Model and Experiments →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mr" id="q4">
+        <h3 class="mr-h3"><span class="qn">Q4</span> <span data-i18n="q4.h">Validation and generalization</span></h3>
+        <p class="mr-lead" data-i18n="q4.mr">What was compared, against what, over how many items. Numerical checks verify the model; they are not an independent biological validation.</p>
+        <div class="table-wrap"><table class="data q4-t" id="q4-t"><tbody></tbody></table></div>
+        <p class="mr-link"><a href="proposal/#ans-q4" data-i18n="q4.link">Full Evaluation →</a></p>
       </div>
     </section>
 
-    <section id="q2" class="sec qsec qs-2" aria-labelledby="q2-h">
-      <h2 id="q2-h"><span class="qn">Q2</span> <span data-i18n="q2.h">Multimodal fusion and motion driving</span></h2>
-      <p class="q-lead pr" data-i18n-html="q2.lead"><strong>Synchronize motion and EMG:</strong> drag the time slider to see the knee angle and the activation proxy change together.</p>
-      <p class="q-int pr" data-i18n="q2.int">Vastus medialis EMG stands in for the unrecorded vastus lateralis; motion and EMG come from another person than the MRI.</p>
-      <div class="q-grid">
-        <div class="q-main"><div id="q2-sig" class="sig"><p class="muted small" data-i18n="q2.load">Signals load when this section is reached.</p></div>
-          <label class="q2-scrub"><span data-i18n="q2.scrub">Time</span> <input type="range" id="q2-t" min="0" max="764" value="306" /></label> <p id="q2-read" class="q-find" aria-live="polite"></p></div>
-        <div class="q-side">
-          <p class="lim"><b data-i18n="lim">Limitation</b> <span data-i18n="q2.lim">No VL channel, no MVC, and three different people for anatomy, motion and EMG.</span></p>
-          <details class="cfg"><summary data-i18n="q2.det">Clock, channels and processing</summary><table class="data q-t" id="q2-t-info"><tbody></tbody></table></details>
-          <p class="q-more small"><a href="demo/?clip=opencap_passive" data-i18n="q2.oc">Separate passive example: squat from video (third person)</a> · <a href="proposal/#ans-q2" data-i18n="q.more">Method details in the report →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="q3" class="sec qsec qs-3" aria-labelledby="q3-h">
-      <h2 id="q3-h"><span class="qn">Q3</span> <span data-i18n="q3.h">Muscle deformation</span></h2>
-      <p class="q-lead pr" data-i18n-html="q3.lead"><strong>Under the same knee motion, compare the vastus lateralis with activation on and off</strong> (Figure 2).</p>
-      <p class="q-int pr" data-i18n="q3.int">Only the vastus lateralis deforms; bones and neighbouring muscles move rigidly. Table 1 sets the activation effect against a knee-angle change and against numerical sensitivity.</p>
-      <h3 class="tt" id="ev-h" data-i18n="ev.h">Table 1. Effect sizes versus numerical sensitivity</h3>
-      <div class="table-wrap"><table class="data ev-t" id="ev-t"><tbody><tr><td class="muted" data-i18n="ev.loading">loading…</td></tr></tbody></table></div>
-      <p class="lim pr"><b data-i18n="lim">Limitation</b> <span data-i18n="q3.lim">The muscle deforms against rigid neighbours, and material and attachment parameters are priors.</span></p>
-      <details class="cfg"><summary data-i18n="q3.cfg">Model settings</summary><table class="data q-t" id="q3-cfg"><tbody></tbody></table></details>
-      <p class="q-more small"><a href="proposal/#ans-q3" data-i18n="q.more">Method details in the report →</a></p>
-    </section>
-
-    <section id="q4" class="sec qsec qs-4" aria-labelledby="q4-h">
-      <h2 id="q4-h"><span class="qn">Q4</span> <span data-i18n="q4.h">Validation and generalization</span></h2>
-      <p class="q-lead pr" data-i18n-html="q4.lead"><strong>Verify the deformation:</strong> after removing global translation and rotation, compare the distance between corresponding surface points.</p>
-      <p class="q-int pr" data-i18n="q4.int">Each row names what was compared and its status. In-vivo deformation and cross-person generalization cannot yet be tested with these data.</p>
-      <div class="table-wrap"><table class="data q4-t" id="q4-t"><tbody></tbody></table></div>
-      <details class="cfg"><summary data-i18n="q4.det">Element quality over the full trial</summary>
-      <figure class="q4-fig"><div id="q4-plot" class="f1-svg"></div><figcaption class="small" id="q4-cap" data-i18n="q4.cap">Worst element volume ratio J at every recorded frame of the full active trial.</figcaption></figure></details>
-      <p class="lim pr"><b data-i18n="lim">Limitation</b> <span data-i18n="q4.lim">No independent deformation measurement exists for this subject.</span></p>
-      <p class="q-more small"><a href="proposal/#ans-q4" data-i18n="q.more">Method details in the report →</a></p>
-    </section>
-
-    <section id="pm" class="sec" aria-labelledby="pm-h">
-      <h2 id="pm-h" data-i18n="pm.h">Project management</h2>
-      <p class="pr" data-i18n="pm.p">A prospective 12-week same-subject pilot, revised against what is already implemented. Planning assumptions, not measured costs; formulas in the report.</p>
+    <section id="pm" class="hp-sec" aria-labelledby="pm-h">
+      <h2 id="pm-h" class="hp-h2" data-i18n="pm.h">Project Management</h2>
+      <p class="mr-lead" data-i18n="pm.p">A prospective 12-week same-subject pilot, revised against what is already implemented. Planning assumptions, not measured costs.</p>
       <div id="pm-root"></div>
-      <p class="small"><a href="proposal/#plan" data-i18n="pm.more">Full plan, assumptions and acceptance criteria in the report →</a></p>
-    </section>
-    <section id="glossary" class="sec gl-sec" aria-labelledby="gl-h">
-      <h2 id="gl-h" data-i18n="gl.h">Glossary</h2>
-      <dl class="gl-list" id="gl-list"></dl>
+      <p class="mr-link"><a href="proposal/#plan" data-i18n="pm.more">Full plan, assumptions and acceptance criteria →</a></p>
     </section>
   </main>
-  <footer class="foot"><div class="wrap" id="foot-root">
+  <footer class="foot hp-foot"><div class="wrap" id="foot-root">
+    <p class="small hp-tech"><span data-i18n="ft.tech">Technical resources:</span> <a href="proposal/" data-i18n="pg.r.proposal">Research Proposal</a> · <a href="demo/" data-i18n="pg.r.demo">Interactive Demo</a> · <a href="logs/#overview" data-i18n="pg.r.docs">Technical Documentation</a> · <a href="logs/#index" data-i18n="pg.r.logs2">Experiment Logs</a> · <a href="https://github.com/siyuan-mei/MIM-DT" data-i18n="pg.r.code">Code</a></p>
+    <details class="hp-gl" id="glossary"><summary data-i18n="gl.h">Glossary</summary><dl class="gl-list" id="gl-list"></dl></details>
     <p class="small" data-i18n="foot.licence">Source publicly viewable, All Rights Reserved. Third-party data and models under their own licences.</p>
     <p class="small muted" data-i18n="hm.foot.data">MRI: Universiti Malaya dataset (CC0). Motion: OpenCap public example (derived joint angles). EMG: UCI dataset, subject N1 (CC BY 4.0). Research prototype, not a medical device.</p>
     <p class="small muted" data-i18n="pg.ack">Page layout follows the structure of academic project pages such as HSMR; all code, figures and text here are original.</p>

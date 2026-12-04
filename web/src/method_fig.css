@@ -75,3 +75,25 @@
   .mf-q4 .mf-body { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .mf-n-fem { height: 100%; }
 }
+/* compact Figure 3 (homepage): inputs left (anatomy row, motion, activation), the model centre, the output right */
+.mf.mf-compact { display: block; }   /* the full graph's .mf grid must not apply: the compact layout is the inner .mc-g grid */
+.mf-compact .mc-g { position: relative; display: grid; gap: 18px 34px; padding: 4px 14px; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "mri" "seg" "geo" "q" "a" "fem" "out"; }
+.mc-n { position: relative; z-index: 2; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mc-n-mri { grid-area: mri; } .mc-n-seg { grid-area: seg; } .mc-n-geo { grid-area: geo; } .mc-n-q { grid-area: q; } .mc-n-a { grid-area: a; } .mc-n-fem { grid-area: fem; } .mc-n-out { grid-area: out; }
+.mc-n-fem { border: 1.5px solid var(--fg); justify-content: center; }
+.mc-th img { display: block; width: 100%; height: auto; }
+.mc-th-mri { position: relative; width: 100%; max-width: 120px; aspect-ratio: 176 / 182; background: #000; border-radius: 4px; overflow: hidden; }
+.mc-th-mri img { position: absolute; inset: 0; height: 100%; image-rendering: pixelated; } .mc-th-mri .mf-ov { opacity: .6; }
+.mc-th-wide { padding: 2px; max-width: 220px; } .mc-th-sp { height: 40px; } .mc-th-sp .mf-spark { height: 40px; }
+.mc-th-out { width: 84px; padding: 2px 6px; align-self: center; }
+.mc-role { font-size: 14px; color: var(--fg); font-weight: 600; }
+.mc-arm { font-size: 14px; line-height: 1.35; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); border-left-width: 4px; }
+@container (min-width: 640px) {
+  .mf-compact .mc-g { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "mri seg geo" "q q q" "a a a" "fem fem out"; }
+  .mc-n-q, .mc-n-a { flex-direction: row; align-items: center; } .mc-n-q .mc-th-sp, .mc-n-a .mc-th-sp { flex: 0 0 40%; }
+}
+@container (min-width: 1000px) {
+  .mf-compact .mc-g { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .95fr) minmax(0, .7fr); grid-template-areas: "mri seg geo fem out" "q q q fem out" "a a a fem out"; }
+  .mc-n-fem, .mc-n-out { align-self: center; }
+}

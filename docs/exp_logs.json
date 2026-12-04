@@ -1955,6 +1955,78 @@
     "en": "Seeing the activation effect in motion no longer needs WebGL, Three.js or any model download; full interactive 3D remains one explicit action away and receives the frame on screen. Q2 keeps its scrubber: a second loop would only replay the trace/pose relationship the reader can already drag. Local measurements with software WebGL and an open-source Chromium (no H.264, so the WebM was used).",
     "zh": "观看激活效应的运动过程不再需要 WebGL、Three.js 或任何模型下载；完整交互三维仍只需一次明确操作，并接收屏幕上正在显示的帧。Q2 保留其时间轴：第二段循环视频只会重放读者已能拖动查看的曲线与姿态关系。测量在本机进行，使用软件 WebGL 与开源 Chromium（不支持 H.264，因此使用 WebM）。"
    }
+  },
+  {
+   "id": "E33",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "RQ1",
+    "RQ3",
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Final HSMR-style homepage: four-panel animated Figure 1, muscle-dynamics Figure 2, compact method Figure 3",
+    "zh": "最终 HSMR 风格主页：四联动画图 1、肌肉动态图 2、精简方法图 3"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Existing outputs only (no FEM solve, no new segmentation): UM MRI and expert reference labels (CC0), uci_cycle_active solver frames and bone transforms (run M3_uci_cycle), UCI N1 VM EMG; rendering reuses scripts 06/06b (slicing, palette), 22 (decode) and 23 (lights, cameras)",
+   "code": [
+    "scripts/32_homepage_media.py",
+    "scripts/32_homepage_media_job.sh",
+    "web/src/figures.ts",
+    "web/src/figure1_player.ts",
+    "web/src/method_fig.ts",
+    "web/src/home.ts",
+    "web/index.html",
+    "web/tests/e2e/home.spec.ts",
+    "web/tests/capture/hsmr_audit.mjs"
+   ],
+   "inputs": [
+    {
+     "path": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1/",
+     "units": "T1 Dixon water MRI and reference label volume (LPS mm)"
+    },
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "110 solver frames, 0.02 s"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/media/figure1/figure1_media.json",
+     "units": "A/B 308 frames @25 fps (ping-pong axial traversal, 155 real slices, every 2nd, +67.0 to -288.4 mm); C/D 122 frames @25 fps (solver frames 0-109 forward + 12 hold = 0.5x real time); mp4/webm bytes A (968787, 708105), B (1270798, 1132630), C (127518, 97282), D (163722, 114452)"
+    },
+    {
+     "path": "web/public/media/figure2/figure2.json",
+     "units": "t1-t4 = frames 0, 23, 42, 66 (rule: first frame; first frame with a >= half rise; E25 representative frame; minimum knee angle; QC-failed frames 20-22, 103-104 excluded)"
+    },
+    {
+     "path": "results/metrics/web_hsmr_audit_before.json",
+     "units": "ms, bytes, px"
+    },
+    {
+     "path": "results/metrics/web_hsmr_audit_after.json",
+     "units": "ms, bytes, px"
+    }
+   ],
+   "command": "sbatch scripts/32_homepage_media_job.sh; sbatch scripts/web_hsmr_audit.sh before 1a81b06; sbatch scripts/web_hsmr_audit.sh after WORKTREE",
+   "slurm": [
+    "1542359",
+    "1542307",
+    "1542437",
+    "1542436"
+   ],
+   "metric": "A/B pixel identity outside labels and identical slice per frame; C/D identical solver-frame schedule; clip vs EMG activation consistency; Figure 2 labels generated from the manifest; homepage order, layout stability (<= 2 px) on interaction, method-graph text containment, playback/sync/pause/fallback tests; first figure paint, LCP, landing and Figure-1 media bytes (5 cold runs).",
+   "baseline": "Release 1a81b06 (method-first V5 page).",
+   "result": "A/B: 57,775,344 unlabelled pixels compared, 0 differ; C/D: 122 identical solver-frame timestamps; activation clip vs EMG json max |diff| 0.0 over 110 samples. Figure 2 stills t1-t4 = frames 0/23/42/66 (0.00/0.46/0.84/1.32 s; 71.6/42.9/26.6/21.0 deg; a 0.08/0.53/0.92/0.28). Homepage e2e 26/26 including Figure 2 selection shift <= 2 px and viewer clip switching shift <= 2 px (bar grid + two-row strip; before: 48 px on switching to the squat clip). Performance before/after: see results/metrics/web_hsmr_audit_*.json.",
+   "interpretation": {
+    "en": "The page now shows real imaging, motion and deformation before any text; MRI movies are the largest assets (0.7-1.3 MB each) and load after the posters. Figures are renders of existing outputs, labelled with their provenance; no new scientific result is claimed.",
+    "zh": "页面在任何文字之前即展示真实影像、运动与形变；MRI 动画是最大的资源（每个 0.7–1.3 MB），在海报之后加载。各图均为已有结果的渲染，并标注来源；未声称新的科学结果。"
+   }
   }
  ]
 }

@@ -259,10 +259,10 @@ export class Hero {
     const T = this.cur.time;
     const knee = el('div', { class: 'strip-row' }); this.ui.strip.append(knee);
     this.charts.push(new LineChart(knee, [{ t: T, y: this.cur.knee_deg, color: 'var(--c-knee)', label: t('hm.strip.knee') + ' (°)' }], { height: 54 }));
-    if (this.cur.activation) {
-      const act = el('div', { class: 'strip-row' }); this.ui.strip.append(act);
-      this.charts.push(new LineChart(act, [{ t: T, y: this.cur.activation, color: VL_RED_CSS, label: t('hm.strip.act'), width: 2 }], { height: 54, yRange: [0, 1] }));
-    }
+    // always two rows (stable geometry across clips): a clip without an activation trace gets a fixed-height placeholder row
+    const act = el('div', { class: 'strip-row' }); this.ui.strip.append(act);
+    if (this.cur.activation) this.charts.push(new LineChart(act, [{ t: T, y: this.cur.activation, color: VL_RED_CSS, label: t('hm.strip.act'), width: 2 }], { height: 54, yRange: [0, 1] }));
+    else act.append(el('div', { class: 'strip-none' }, t('hm.strip.noact')));
   }
 
   renderText() {

@@ -1,10 +1,10 @@
 {
- "domContentLoaded_ms": 1598.5,
- "transferred_bytes": 8803416,
- "js_heap_MB": 26.3214111328125,
+ "domContentLoaded_ms": 1559,
+ "transferred_bytes": 8806443,
+ "js_heap_MB": 23.365020751953125,
  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
- "hero_ready_ms": 2191,
- "playback_fps_software_webgl": 10,
+ "hero_ready_ms": 2000,
+ "playback_fps_software_webgl": 7.5,
  "readback": [
   {
    "frame": 0,

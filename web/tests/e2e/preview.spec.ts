@@ -64,37 +64,27 @@ test('poster → 3D at frame 42; after playback the displayed non-peak frame is 
   await ctx.close();
 });
 
-test('homepage: method first, movie inert until near view, autoplay when visible, explicit pause remembered, tab hide/return, peak mode', async ({ browser }) => {
+test('homepage Q3: movie inert until near view, autoplay when visible, explicit pause remembered, tab hide/return, 3D link carries the frame', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } }); await instrument(ctx); const p = await ctx.newPage(); const u = track(p);
   await p.goto('./'); await ready(p);
-  expect(await p.evaluate(() => [...document.querySelectorAll('main > figure, main > section')].map((e) => e.id).filter(Boolean).slice(0, 2))).toEqual(['method', 'paired']);
-  expect(await p.locator('#f1-video source').first().getAttribute('src')).toBeNull();               // inert in the initial HTML
-  await p.locator('#fig-paired .f1-vid').scrollIntoViewIfNeeded();
+  expect(await p.locator('#f1-video source').first().getAttribute('src')).toBeNull();
+  expect(reps(u)).toEqual([]);                                                                      // far below the fold: nothing fetched yet
+  await p.locator('#fig-paired').scrollIntoViewIfNeeded();
   await p.waitForFunction(() => (window as any).__mimdt.pairObj?.state === 'playing', null, { timeout: 30_000 });
   expect(reps(u).length).toBe(1);
-  // explicit pause survives scrolling away and back
   await p.locator('#f1-play').click(); expect((await pv(p)).userPaused).toBe(true);
-  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300); await p.locator('#fig-paired .f1-vid').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300); await p.locator('#fig-paired').scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
   expect((await pv(p)).paused).toBe(true);
-  // tab hidden → pause; visible again → resumes (no explicit pause)
   await p.locator('#f1-play').click(); await p.waitForFunction(() => (window as any).__mimdt.pairObj.state === 'playing');
   const vis = (h: boolean) => p.evaluate((h) => { Object.defineProperty(document, 'hidden', { get: () => h, configurable: true }); Object.defineProperty(document, 'visibilityState', { get: () => (h ? 'hidden' : 'visible'), configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h);
   await vis(true); await p.waitForTimeout(200); expect((await pv(p)).paused).toBe(true);
   await vis(false); await p.waitForFunction(() => (window as any).__mimdt.pairObj.state === 'playing');
-  // trace cursor follows the displayed frame; the 3D link carries it; peak-only panels are labelled
   await p.evaluate(() => (window as any).__mimdt.pairObj.pause(true)); await p.evaluate(() => (window as any).__mimdt.pairObj.seekFrame(21));
   await p.waitForFunction(() => (window as any).__mimdt.pairObj.displayedFrame() === 21);
-  await expect(p.locator('#f1-vread')).toContainText('did not pass the numerical quality gate');         // frame 21 is an excluded QC frame
+  await expect(p.locator('#f1-vread')).toContainText('did not pass the numerical quality gate');
   await expect(p.locator('#f1-3d')).toHaveAttribute('href', /frame=21&paused=1/);
-  await expect(p.locator('.f1-d .peak-badge')).toContainText('0.84'); await expect(p.locator('.f1-sec .peak-badge')).toContainText('0.84');
-  await p.locator('#f1-peak').click(); await expect(p.locator('#fig-paired')).not.toHaveClass(/f1-motion/);
-  await expect(p.locator('.f1-a img')).toBeVisible(); expect((await pv(p)).frame).toBe(42);
-  await expect(p.locator('#f1-3d')).toHaveAttribute('href', /frame=42&paused=1/);
-  if (SHOTS) await p.locator('#fig-paired').screenshot({ path: `${SHOTS}/v5_home_peak_mode.png` });
-  await p.locator('#f1-peak').click(); await expect(p.locator('#fig-paired')).toHaveClass(/f1-motion/);
-  // language switch: no reload, same decoded frame
   const t0 = (await pv(p)).t; await p.locator('#lang-switch button[data-lang="zh"]').click();
-  await expect(p.locator('.f1-vlab .lg-on')).toHaveText('激活开启 · a(t)'); await expect(p.locator('#f1-vread')).toContainText('第 42 帧');
+  await expect(p.locator('#q3 .f1-vlab .lg-on')).toHaveText('有激活 · a(t)'); await expect(p.locator('#f1-vread')).toContainText('第 21 帧');
   expect((await pv(p)).t).toBeCloseTo(t0, 3);
   await ctx.close();
 });

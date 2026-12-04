@@ -14,7 +14,7 @@ offline demo: [latest release](https://github.com/siyuan-mei/MIM-DT/releases/lat
 | Research Proposal / Technical Report | <https://siyuan-mei.github.io/MIM-DT/proposal/> | technical report (methods, experiments, results R1–R4, limitations, prospective validation, Q/D cross-reference), followed by an appendix with the four assignment questions (anatomy, multimodal fusion, deformation, validation), seven deliverables, architecture (offline build / online path), 12-week PoC plan and budget |
 | Exp Logs | <https://siyuan-mei.github.io/MIM-DT/logs/> | every experiment with code, inputs/outputs, command, Slurm jobs, metric, baseline, result, failures and blockers; traceability and reproducibility (`/docs/` redirects here) |
 
-![Home](results/figures/web_v5_audit/after_home_zh_light_1440_first.png)
+![Home](results/figures/final_homepage/after_en_1440_first.png)
 
 ## Motivation and scope
 Muscle digital twins need subject-specific anatomy, motion, activation and tissue mechanics in one consistent

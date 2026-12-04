@@ -34,6 +34,8 @@ diff review → secrets/size check (`scripts/publication_check.py`) → tests �
 No force-push. Identity is repo-local (GitHub noreply address).
 
 ## Current state (2026-12-04) — see docs/implementation_status.md
+- Final homepage (E33): HSMR order Figure 1 (4 animations, `media/figure1`, `scripts/32_homepage_media_job.sh`) → Figure 2 (stills+signals, `media/figure2`)
+  → Figure 3 (compact method) → More Results Q1–Q4 → PM; markup from `src/figures.ts` (also injected at build). Audit: `scripts/web_hsmr_audit.sh`.
 - V5 (reader audit): light/dark tokens in `site.css` (no hard-coded page colours; WebGL clear colour from `--viewport-bg`); Figure 1 = method graph
   (`method_fig.ts`, HTML nodes + routed connectors, static markup injected by `vite.config.ts`), Figure 2 = paired render (`#paired`; legacy `#fig1`/`#fig2`
   forwarded); MRI pick via `mri/*_lab.png` label rasters; Proposal = short default + disclosures; token header from `scripts/30_token_usage.py`.
