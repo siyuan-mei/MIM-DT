@@ -152,7 +152,12 @@ test('demo: fallbacks (no WebGL, failed assets, reduced motion), hand-over frame
   const ctx5 = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p5 = await ctx5.newPage();
   await p5.goto(base + 'demo/?paused'); await ready(p5); await expect(p5.locator('.hero-vp canvas')).toHaveCount(1);
   const ov = await p5.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); expect(ov).toBeLessThanOrEqual(0);
-  await shot(p5, 'v4_demo_mobile_390'); await ctx5.close();
+  await shot(p5, 'v4_demo_mobile_390');
+  for (const w of [340, 320]) {                       // margin for wider fallback fonts (CI runner): the bar must still fit
+    await p5.setViewportSize({ width: w, height: 844 }); await p5.waitForTimeout(100);
+    expect(await p5.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  await ctx5.close();
   // explorer deep links open their panel
   await page.goto('./demo/#x-lab'); await expect(page.locator('#x-lab')).toHaveAttribute('open', '');
 });

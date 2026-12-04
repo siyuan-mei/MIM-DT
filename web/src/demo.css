@@ -60,7 +60,8 @@
 .hero-bar > :nth-child(1) { grid-area: play; } .hero-bar > :nth-child(2) { grid-area: scrub; width: 100%; } .hero-bar > :nth-child(3) { grid-area: read; white-space: nowrap; }
 .hero-bar > :nth-child(4) { grid-area: acts; justify-self: start; } .hero-bar > :nth-child(5) { grid-area: modes; justify-self: start; } .hero-bar > :nth-child(6) { grid-area: more; justify-self: end; }
 .hero-bar .seg:empty { display: inline-flex; visibility: hidden; min-height: 30px; }   /* reserved: a clip with one mode keeps the bar geometry */
-@media (max-width: 640px) { .hero-bar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "play scrub" "read read" "acts acts" "modes more"; } .hero-bar > :nth-child(3) { white-space: normal; min-height: 2.9em; } }
+@media (max-width: 640px) { .hero-bar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "play scrub" "read read" "acts acts" "modes modes" "more more"; }
+  .hero-bar > :nth-child(6) { justify-self: start; } .hero-bar .seg { max-width: 100%; } .hero-bar .seg button { white-space: normal; } .hero-bar > :nth-child(3) { white-space: normal; min-height: 2.9em; } }
 .hero-strip { min-height: 116px; } .hero-strip .strip-row { height: 58px; overflow: hidden; }
 .strip-none { height: 56px; display: flex; align-items: center; font-size: var(--type-small); color: var(--muted); border-top: 1px dashed var(--line); }
 #hero-root:empty { min-height: calc(min(68vh, 640px) + 46px + 116px + 14px); }
