@@ -117,7 +117,8 @@ describe('homepage figures (final page)', () => {
   it('Figure 1 pairs share a frame schedule (same frame count and fps per pair)', () => {
     if (!m1) return; const P = m1.panels;
     expect(P.A.frame_count).toBe(P.B.frame_count); expect(P.A.fps).toBe(P.B.fps); expect(P.C.frame_count).toBe(P.D.frame_count); expect(P.C.fps).toBe(P.D.fps);
-    expect(m1.pairs.A_B.pixel_check.unlabelled_pixels_differing).toBe(0); expect(m1.pairs.C_D.timestamps_identical).toBe(true);
+    expect(m1.pairs.A_B.pixel_check.pixels_outside_predicted_labels_differing).toBe(0); expect(m1.panels.B.file).toMatch(/automatic-segmentation/);
+    for (const mo of m1.motions ?? []) { expect(m1.pairs.C_D[mo.id].timestamps_identical).toBe(true); expect(mo.full_anatomy.width).toBe(mo.muscle_closeup.width); }
   });
   it('Figure 2: labels are generated from the manifest values; no QC-failed frame is selected', () => {
     if (!m2) return; const h = figure2HTML('en', m2); const fr = m2.frames ?? m2.selected_frames;

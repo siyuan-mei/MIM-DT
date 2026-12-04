@@ -112,7 +112,7 @@ const C_NODES: { id: string; title: L2; sub?: L2; th?: 'mri' | 'seg' | 'geo' | '
   { id: 'mri', th: 'mri', title: ['MRI', 'MRI'], sub: ['one public subject', '一名公开受试者'] },
   { id: 'seg', th: 'seg', title: ['Anatomical segmentation', '解剖分割'], sub: ['expert reference labels', '专家参考标注'] },
   { id: 'geo', th: 'geo', title: ['Individualized geometry', '个体化几何'], sub: ['vastus lateralis mesh, attachments, fibres', '股外侧肌网格、附着区、纤维'] },
-  { id: 'q', th: 'q', title: ['Joint motion q(t)', '关节运动 q(t)'], sub: ['recorded knee angle (another person)', '记录的膝角（另一人）'] },
+  { id: 'q', th: 'q', title: ['Joint motion q(t)', '关节运动 q(t)'], sub: ['recorded knee angle (transferred recording)', '记录的膝角（迁移记录）'] },
   { id: 'a', th: 'a', title: ['Activation a(t)', '激活 a(t)'], sub: ['from vastus medialis EMG (proxy)', '来自股内侧肌肌电（代理）'] },
   { id: 'fem', title: ['Biomechanical model', '生物力学模型'], sub: ['finite elements, offline', '有限元，离线计算'] },
   { id: 'out', th: 'out', title: ['Muscle deformation x(t)', '肌肉形变 x(t)'], sub: ['simulated, played back in the browser', '仿真结果，在浏览器中回放'] },
@@ -132,9 +132,9 @@ export function compactMethodHTML(lang: 'en' | 'zh', d: MethodData, root = './')
   };
   const node = (n: typeof C_NODES[number]) => `<div class="mc-n mc-n-${n.id}" data-mf="${n.id}">${th(n.th)}<div class="mf-tx"><span class="mf-t" data-mf-title>${esc(L(n.title))}</span>` +
     (n.sub ? `<span class="mf-l" data-mf-label>${esc(L(n.sub))}</span>` : '') + (C_ROLES[n.id] ? `<span class="mc-role" data-mf-label>→ ${esc(L(C_ROLES[n.id]))}</span>` : '') +
-    (n.id === 'fem' ? `<span class="mc-arm mf-on" data-mf-label>${esc(L(['with activation a(t)', '有激活 a(t)']))}</span><span class="mc-arm mf-off" data-mf-label>${esc(L(['control: a = 0', '对照：a = 0']))}</span>` : '') + '</div></div>';
-  const cap = L(['Figure 3. Method. Individualized anatomy defines the spatial model, recorded joint motion moves the boundaries, and an EMG-derived activation proxy drives the active fibres; the same offline solve is repeated with activation switched off. Anatomy and recordings come from different people.',
-    '图 3. 方法。个体化解剖定义空间模型，记录的关节运动驱动边界，由肌电得到的激活代理驱动主动纤维；同一离线求解在关闭激活时重复一次。解剖与记录来自不同个体。']);
+    (n.id === 'fem' ? `<span class="mc-arm mf-on" data-mf-label>${esc(L(['EMG-driven active FEM: a(t)', '肌电驱动主动有限元：a(t)']))}</span><span class="mc-arm mf-off" data-mf-label>${esc(L(['Passive FEM: a(t) = 0', '被动有限元：a(t) = 0']))}</span>` : '') + '</div></div>';
+  const cap = L(['Figure 3. Method. Individualized anatomy defines the spatial model, recorded joint motion moves the boundaries, and an EMG-derived activation proxy drives the active fibres; the same offline FEM model is solved again with a(t) = 0 (passive FEM). MRI-derived anatomy with transferred motion and EMG recordings.',
+    '图 3. 方法。个体化解剖定义空间模型，记录的关节运动驱动边界，由肌电得到的激活代理驱动主动纤维；同一离线有限元模型在 a(t) = 0 时再次求解（被动有限元）。基于 MRI 的解剖，结合迁移的运动与肌电记录。']);
   return `<div class="mf mf-compact" data-variant="compact" data-lang="${lang}"><svg class="mf-wires" aria-hidden="true"></svg><div class="mc-g" data-mf-group="all">${C_NODES.map(node).join('')}</div></div>` +
     `<figcaption class="mf-cap"><b id="mf-cap-h-compact" data-mf-cap-h>${esc(cap.split(/(?<=\.)\s/)[0])}</b> <span>${esc(cap.split(/(?<=\.)\s/).slice(1).join(' '))}</span></figcaption>`;
 }

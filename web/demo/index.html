@@ -24,13 +24,13 @@
   </header>
   <main class="wrap hm">
     <h1 class="hm-title" data-i18n="dm.title">What changes when activation is switched on? Exact solver frames in 3D</h1>
-    <p class="hm-cap"><span data-i18n="dm.cap">Same knee motion, activation on or off; rotate, scrub and switch. VM EMG is the proxy, motion and EMG come from another person, and all frames are precomputed.</span> <a href="../#paired" data-i18n="dm.back">← Figure 2 on the research page</a></p>
+    <p class="hm-cap"><span data-i18n="dm.cap">Interactive FEM trajectory playback: the same joint motion with EMG-driven active FEM or passive FEM (a = 0); rotate, scrub and switch. MRI-derived anatomy with transferred motion and EMG recordings; VM-derived activation proxy.</span> <a href="../#paired" data-i18n="dm.back">← Figure 2 on the research page</a></p>
     <section id="preview" class="pv" aria-labelledby="pv-h">
       <h2 id="pv-h" class="sr-only" data-i18n="dm.pv.h">Activation on vs off under the same knee motion</h2>
       <figure class="pv-fig plate">
         <video id="pv-video" width="728" height="746" muted playsinline loop preload="none" poster="../demo-data/figure1/paired_poster.webp" aria-describedby="pv-cap">
           <source data-src="../demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="../demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
-        <div class="f1-vlab"><span class="lg-on" data-i18n="p2.on">Activation on · a(t)</span><span class="lg-off" data-i18n="p2.off">Activation off · a = 0</span></div>
+        <div class="f1-vlab"><span class="lg-on"><b data-i18n="q3.on">EMG-driven active FEM</b><small data-i18n="q3.on.s">Joint motion q(t) + EMG-derived activation a(t) (VM proxy)</small></span><span class="lg-off"><b data-i18n="q3.off">Passive FEM (zero activation)</b><small data-i18n="q3.off.s">Same joint motion q(t), a(t) = 0</small></span></div><p class="f1-same" data-i18n="q3.same">Identical prescribed joint motion · shared mesh, material, attachments, contact and initial state</p>
         <p class="f1-vread" id="pv-read" aria-live="off"></p>
         <figcaption class="f1-vcap" id="pv-cap" data-i18n="p2.vcap">Same recorded knee motion, simulated vastus lateralis; every solver frame in order. θ = knee flexion angle, a = activation proxy. Encoded duration 2.20 s; recorded time 0.00–2.18 s.</figcaption>
       </figure>
@@ -44,7 +44,7 @@
     <noscript><img src="../demo-data/figure1/paired_poster.webp" alt="Simulated vastus lateralis, activation on (left) and off (right), same knee motion" style="width:100%;max-width:728px" /></noscript>
     <p class="hm-note" id="hm-note"></p>
     <section id="explore" class="hm-explore">
-      <details id="x-anatomy"><summary data-i18n="hm.x.anatomy">Explore the individual anatomy (static MRI-derived model, MRI slices)</summary><div id="twin-root" class="x-body"></div><div id="twin-signals"></div></details>
+      <details id="x-anatomy"><summary data-i18n="hm.x.anatomy">Explore the individual anatomy (static MRI-derived model, MRI slices, motion with geometric Model A)</summary><div id="twin-root" class="x-body"></div><div id="twin-signals"></div></details>
       <details id="x-lab"><summary data-i18n="hm.x.lab">Inspect solved FEM states (knee × activation grid, geometric Model A, differences)</summary><div id="lab-root" class="x-body"></div></details>
     </section>
   </main>

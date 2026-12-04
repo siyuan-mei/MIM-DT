@@ -10,52 +10,52 @@
   "zh": "按请求累计的 token 数（含缓存读取）；不代表去重文本量，也不代表费用"
  },
  "generated_by": "scripts/30_token_usage.py",
- "cutoff": "2026-12-04T03:55:35.246Z",
+ "cutoff": "2026-12-04T04:54:00.784Z",
  "cutoff_source": "latest attributed record",
  "release": {
   "id": "v5",
   "window_start": "2026-12-04T01:43:09.724Z",
-  "window_end": "2026-12-04T03:55:35.246Z",
+  "window_end": "2026-12-04T04:54:00.784Z",
   "start_rule": "timestamp of the first MIM-DT user record containing 'MIM-DT final delivery audit and visual polish'"
  },
  "scopes": {
   "project": {
-   "total": 531609061,
-   "input": 3052,
-   "cache_creation": 4014739,
-   "cache_read": 525418717,
-   "output": 2172553,
-   "n_calls": 1480,
+   "total": 582181272,
+   "input": 3272,
+   "cache_creation": 4698440,
+   "cache_read": 575196445,
+   "output": 2283115,
+   "n_calls": 1577,
    "n_sessions": 1,
-   "n_subagent_calls": 344,
+   "n_subagent_calls": 403,
    "n_subagents": 8,
    "first_call": "2026-12-03T03:46:04.790Z",
-   "last_call": "2026-12-04T03:55:35.246Z",
+   "last_call": "2026-12-04T04:54:00.784Z",
    "calls_by_model": {
     "claude-haiku-5-5": 5,
-    "claude-opus-5-5": 1475
+    "claude-opus-5-5": 1572
    }
   },
   "release": {
-   "total": 145727814,
-   "input": 658,
-   "cache_creation": 1079789,
-   "cache_read": 144106939,
-   "output": 540428,
-   "n_calls": 322,
+   "total": 196300025,
+   "input": 878,
+   "cache_creation": 1763490,
+   "cache_read": 193884667,
+   "output": 650990,
+   "n_calls": 419,
    "n_sessions": 1,
-   "n_subagent_calls": 107,
+   "n_subagent_calls": 166,
    "n_subagents": 3,
    "first_call": "2026-12-04T01:43:17.045Z",
-   "last_call": "2026-12-04T03:55:35.246Z",
+   "last_call": "2026-12-04T04:54:00.784Z",
    "calls_by_model": {
-    "claude-opus-5-5": 322
+    "claude-opus-5-5": 419
    }
   }
  },
  "coverage": {
   "earliest_record": "2026-12-03T03:46:02.730Z",
-  "latest_record": "2026-12-04T03:59:05.505Z",
+  "latest_record": "2026-12-04T04:54:01.755Z",
   "project_start": "2026-12-03T04:02:28.000Z",
   "project_start_rule": "date of the first git commit",
   "history_complete": true,
@@ -63,16 +63,16 @@
   "complete": false,
   "reason": "unlogged_compactions",
   "note": {
-   "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T03:55:35.246Z: 1 session(s), 8 sub-agent(s), 1480 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
-   "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T03:55:35.246Z：共 1 个会话、8 个子代理、1480 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
+   "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T04:54:00.784Z: 1 session(s), 8 sub-agent(s), 1577 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
+   "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T04:54:00.784Z：共 1 个会话、8 个子代理、1577 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
   }
  },
  "dedup": {
   "key": "requestId, fallback message.id",
-  "usage_records_seen": 3329,
-  "records_in_window": 3329,
-  "distinct_calls": 1480,
-  "duplicate_records_removed": 1849,
+  "usage_records_seen": 3539,
+  "records_in_window": 3539,
+  "distinct_calls": 1577,
+  "duplicate_records_removed": 1962,
   "skipped_non_claude": 0,
   "skipped_zero_or_unidentified": 0
  },

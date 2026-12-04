@@ -6,6 +6,7 @@
 import { warmPair, motionAllowed } from './paired_preview';
 
 type Pair = { master: HTMLVideoElement; follower: HTMLVideoElement; fps: number };
+export type Src = { mp4: string; webm: string; poster: string; mp4type: string; webmtype: string };
 export class TeaserPlayer {
   readonly videos: HTMLVideoElement[]; readonly pairs: Pair[] = [];
   userPaused = false; private visible = false; private pauseSeq = 0; corrections = 0;
@@ -56,6 +57,28 @@ export class TeaserPlayer {
     new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) this.warm(); }, { rootMargin: '300px' }).observe(el);
     new IntersectionObserver((es) => { const e = es[es.length - 1]; const r = e.isIntersecting ? e.intersectionRatio : 0;
       this.visible = r >= 0.5 || (this.visible && r >= 0.1); if (r >= 0.5) this.maybeAuto(); else if (r < 0.1) this.autoPause(); }, { threshold: [0, 0.1, 0.5, 1] }).observe(el);
+  }
+  private swapVersion = 0;
+  /** switch one pair (e.g. the movement of the lower panels) atomically: both videos get their new poster and sources in the same
+   *  synchronous step, playback restarts from frame 0 together once both are ready; a newer switch supersedes an older one */
+  async swapPair(pair: 'mri' | 'motion', a: Src, b: Src, fps?: number): Promise<boolean> {
+    const p = this.pairs.find((x) => x.master.dataset.pair === pair); if (!p) return false;
+    const v = ++this.swapVersion; const resume = this.playing() || (this.visible && !this.userPaused && !document.hidden && motionAllowed());
+    this.pauseSeq++; p.master.pause(); p.follower.pause();
+    const apply = (vid: HTMLVideoElement, s: Src) => {
+      vid.poster = s.poster; const src = vid.querySelectorAll('source');
+      src[0].dataset.src = s.mp4; src[0].type = `video/mp4; codecs="${s.mp4type}"`; src[1].dataset.src = s.webm; src[1].type = `video/webm; codecs="${s.webmtype}"`;
+      if (vid.dataset.attached === '1') { src[0].src = s.mp4; src[1].src = s.webm; delete vid.dataset.state; vid.load(); }
+    };
+    apply(p.master, a); apply(p.follower, b); if (fps) p.fps = fps;
+    if (p.master.dataset.attached !== '1') return true;
+    const ready = (vid: HTMLVideoElement) => new Promise<void>((res) => { if (vid.readyState >= 2) return res(); const done = () => res();
+      vid.addEventListener('loadeddata', done, { once: true }); vid.addEventListener('error', done, { once: true }); setTimeout(done, 10000); });
+    await Promise.all([ready(p.master), ready(p.follower)]);
+    if (v !== this.swapVersion) return false;
+    p.master.currentTime = 0; p.follower.currentTime = 0;
+    if (resume) await Promise.all([p.master, p.follower].map((x) => x.play().catch(() => undefined)));
+    return true;
   }
   /** max |follower − master| over the pairs (seconds); QA hook */
   drift() { return Math.max(0, ...this.pairs.map((p) => Math.abs(p.follower.currentTime - p.master.currentTime))); }

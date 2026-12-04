@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => { try { if 
 test('home: HSMR order, static figures in the initial HTML, resources, no limitation section, clean landing', async ({ page }) => {
   const w = watch(page);
   const raw = await (await page.request.get('./')).text();
-  for (const k of ['data-panel="mri_input"', 'data-panel="mri_segmentation"', 'data-panel="knee_motion"', 'data-panel="muscle_closeup"', 'class="f2-snap"', 'data-mf="fem"']) expect(raw, k).toContain(k);
+  for (const k of ['data-panel="mri_input"', 'data-panel="auto_segmentation"', 'data-panel="full_anatomy"', 'data-panel="muscle_closeup"', 'automatic-segmentation', 'class="f2-snap"', 'data-mf="fem"']) expect(raw, k).toContain(k);
   expect(raw).not.toMatch(/<source src="[^"]*media\/figure1/);                                 // inert until near view
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
   await expect(page.locator('.hp-h1')).toHaveText('MIM-DT'); await expect(page.locator('.hp-sub')).toHaveText('Multimodal Individualized Muscle Digital Twin');
@@ -110,7 +110,7 @@ test('Figure 3 and More Results: compact method that shows what runs; MRI pick s
   await page.locator('#mri-mode button[data-m="pred"]').click(); await page.mouse.click(b.x + (b.width - 176 * k) / 2 + 116.5 * k, b.y + (b.height - 182 * k) / 2 + 104.5 * k);
   await page.waitForFunction(() => (window as any).__mimdt.mriPick?.x === 116);
   expect(await page.evaluate(() => (window as any).__mimdt.mriPick)).toMatchObject({ ref: 'sartorius', pred: 'background' }); await expect(page.locator('#mri-info')).toContainText('背景');
-  await expect(page.locator('#q3 .f1-vlab .lg-on')).toHaveText('有激活 · a(t)'); await expect(page.locator('#q3 .f1-vlab .lg-off')).toHaveText('无激活 · a = 0');
+  await expect(page.locator('#q3 .f1-vlab .lg-on b')).toHaveText('肌电驱动主动有限元'); await expect(page.locator('#q3 .f1-vlab .lg-off b')).toHaveText('被动有限元（零激活）');
   await expect(page.locator('#q3 [data-k="p2.res"]')).toContainText('16.5 mm');
   expect(await missing(page)).toEqual([]);
 });
@@ -133,3 +133,37 @@ test('home: 390 px without WebGL, legacy routes', async ({ browser, page }) => {
   await page.goto('./report.html#validation'); await page.waitForURL(/logs\/(#validation)?$/);
   await page.goto('./docs/'); await page.waitForURL(/logs\/$/);
 });
+
+test('Figure 1: automatic segmentation panel; movement selector switches both lower panels together, in step, without layout change', async ({ page }) => {
+  const w = watch(page);
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('./'); await ready(page);
+  await expect(page.locator('#figure1 [data-panel="auto_segmentation"] .f1g-label')).toContainText('Automatic Segmentation (MuscleMap)');
+  expect(await page.locator('#figure1 [data-panel="auto_segmentation"] video').getAttribute('poster')).toMatch(/automatic-segmentation-poster/);
+  const m = await page.evaluate(() => (window as any).__mimdt.m1); const motions = m.motions;
+  test.skip(!motions || motions.length < 2, 'single movement');
+  await expect(page.locator('#figure1 .f1g-mv')).toHaveCount(motions.length);
+  await expect(page.locator('#figure1 .f1g-mv').first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#f1g-method')).toContainText('EMG-driven active FEM');
+  await page.waitForFunction(() => [...document.querySelectorAll<HTMLVideoElement>('#figure1 video')].every((v) => !v.paused), null, { timeout: 30_000 });
+  const sel = ['#figure1', '#figure2']; const before = await Promise.all(sel.map((x) => rect(page, x)));
+  const mri0 = await page.evaluate(() => document.querySelector<HTMLVideoElement>('[data-panel="mri_input"] video')!.currentSrc);
+  const second = motions[1];
+  await page.locator(`#figure1 .f1g-mv[data-motion="${second.id}"]`).click();
+  await page.waitForFunction(() => (window as any).__mimdt.motion?.switching === false, null, { timeout: 30_000 });
+  const st = await page.evaluate(() => { const c = document.querySelector<HTMLVideoElement>('[data-panel="full_anatomy"] video')!, d = document.querySelector<HTMLVideoElement>('[data-panel="muscle_closeup"] video')!;
+    return { c: c.currentSrc, d: d.currentSrc, cp: c.poster, dp: d.poster, drift: Math.abs(c.currentTime - d.currentTime), playing: !c.paused && !d.paused }; });
+  expect(st.c).toContain(`motions/${second.id}/`); expect(st.d).toContain(`motions/${second.id}/`); expect(st.cp).toContain(second.id); expect(st.dp).toContain(second.id);
+  expect(st.drift).toBeLessThan(0.1); expect(st.playing).toBe(true);
+  await expect(page.locator('#f1g-method')).toContainText(second.method.en);
+  await expect(page.locator(`#figure1 .f1g-mv[data-motion="${second.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => document.querySelector<HTMLVideoElement>('[data-panel="mri_input"] video')!.currentSrc)).toBe(mri0);   // upper pair unchanged
+  const after = await Promise.all(sel.map((x) => rect(page, x))); for (let i = 0; i < sel.length; i++) expect(maxDiff(before[i], after[i]), sel[i]).toBeLessThanOrEqual(2);
+  // rapid double switch: the later selection wins
+  await page.locator(`#figure1 .f1g-mv[data-motion="${motions[0].id}"]`).click(); await page.locator(`#figure1 .f1g-mv[data-motion="${second.id}"]`).click();
+  await page.waitForFunction((id) => (window as any).__mimdt.motion?.id === id && (window as any).__mimdt.motion?.switching === false, second.id, { timeout: 30_000 });
+  expect(await page.evaluate(() => document.querySelector<HTMLVideoElement>('[data-panel="muscle_closeup"] video')!.currentSrc)).toContain(`motions/${second.id}/`);
+  await page.locator('#lang-switch button[data-lang="zh"]').click(); await expect(page.locator(`#figure1 .f1g-mv[data-motion="${second.id}"]`)).toHaveText(second.label.zh);
+  if (SHOTS) await page.locator('#figure1').screenshot({ path: `${SHOTS}/final_figure1_${second.id}.png` });
+  expect(w.errors).toEqual([]);
+});
+

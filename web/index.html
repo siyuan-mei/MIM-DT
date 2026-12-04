@@ -62,7 +62,7 @@
             <p class="small" id="mri-info" aria-live="polite" data-i18n="q1.pick">Click a structure on the slice to read its name and overlap.</p>
           </div>
           <div class="mr-text">
-            <p data-i18n="q1.mr">Automatic segmentation of the same MRI is compared with the expert reference labels from which the simulated muscle is built.</p>
+            <p data-i18n="q1.mr">Automatic segmentation of the same MRI is compared with the expert reference labels from which the simulated muscle is built. Pick a structure to read its overlap.</p>
             <p class="mr-metrics" id="q1-find"></p>
             <details class="cfg"><summary data-i18n="q1.det">Segmentation scores and provenance</summary><table class="data q-t" id="q1-t"><tbody></tbody></table></details>
             <p class="mr-link"><a href="proposal/#ans-q1" data-i18n="q1.link">Reconstruction Details →</a></p>
@@ -90,13 +90,13 @@
             <figure id="fig-paired" class="pv-fig plate">
               <video id="f1-video" playsinline muted loop preload="none" width="728" height="746" poster="./demo-data/figure1/paired_poster.webp" aria-describedby="f1-vcap">
                 <source data-src="./demo-data/figure1/paired.mp4" type='video/mp4; codecs="avc1.640020"' /><source data-src="./demo-data/figure1/paired.webm" type='video/webm; codecs="vp9"' /></video>
-              <div class="f1-vlab"><span class="lg-on" data-i18n="q3.on">With activation · a(t)</span><span class="lg-off" data-i18n="q3.off">Without activation · a = 0</span></div>
+              <div class="f1-vlab"><span class="lg-on"><b data-i18n="q3.on">EMG-driven active FEM</b><small data-i18n="q3.on.s">Joint motion q(t) + EMG-derived activation a(t) (VM proxy)</small></span><span class="lg-off"><b data-i18n="q3.off">Passive FEM (zero activation)</b><small data-i18n="q3.off.s">Same joint motion q(t), a(t) = 0</small></span></div><p class="f1-same" data-i18n="q3.same">Identical prescribed joint motion · shared mesh, material, attachments, contact and initial state</p>
               <p class="f1-vread" id="f1-vread" aria-live="off"></p>
             </figure>
             <div class="f1-ctl"><button type="button" class="btn" id="f1-play" aria-pressed="false" data-i18n="p2.play">▶ Play</button> <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42&amp;paused=1" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D at this frame</a></div>
           </div>
           <div class="mr-text">
-            <p data-i18n="q3.mr">The same recorded knee motion is solved twice: with the activation proxy and with activation set to zero (a control, not measured relaxation; passive tissue forces remain).</p>
+            <p data-i18n="q3.mr">One shared FEM model of the vastus lateralis is driven twice by the same recorded joint motion: with the EMG-derived activation a(t) and with a(t) = 0. Passive tissue mechanics, attachments, tendon loading and contact act in both runs, so the difference isolates the activation input.</p>
             <p class="mr-metrics" data-k="p2.res">Peak difference 16.5 mm at knee 26.6° (cycle median 8.5 mm).</p>
             <p class="small muted" id="f1-vcap" data-i18n="q3.vcap">Rigid motion removed (vertex RMS, no scaling); every solver frame in order, 2.20 s encoded for 0.00–2.18 s recorded.</p>
             <p class="mr-link"><a href="proposal/#ans-q3" data-i18n="q3.link">Deformation Model and Experiments →</a></p>
@@ -106,7 +106,7 @@
 
       <div class="mr" id="q4">
         <h3 class="mr-h3"><span class="qn">Q4</span> <span data-i18n="q4.h">Validation and generalization</span></h3>
-        <p class="mr-lead" data-i18n="q4.mr">What was compared, against what, over how many items. Numerical checks verify the model; they are not an independent biological validation.</p>
+        <p class="mr-lead" data-i18n="q4.mr">What was compared, against what, over how many items: anatomical agreement, kinematic agreement, signal consistency and numerical verification of the model; prospective in-vivo validation is part of the full evaluation plan.</p>
         <div class="table-wrap"><table class="data q4-t" id="q4-t"><tbody></tbody></table></div>
         <p class="mr-link"><a href="proposal/#ans-q4" data-i18n="q4.link">Full Evaluation →</a></p>
       </div>

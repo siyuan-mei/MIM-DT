@@ -11,7 +11,7 @@ import { el, fmt, getJSON } from './data';
 import { LEGACY } from './home.legacy';
 import { mountMethodFigure, methodData } from './method_fig';
 import './method_fig.css';
-import { figure1HTML, figure2HTML, f2Frames } from './figures';
+import { figure1HTML, figure2HTML, f2Frames, f1Motions, motionPanel } from './figures';
 import { TeaserPlayer } from './figure1_player';
 import { PairedPreview, metaFromFigure1, PairState } from './paired_preview';
 import { en as ppEn, zh as ppZh } from './locales/proposal';
@@ -45,12 +45,27 @@ function figure1() {
     teaser.observe(host.querySelector('.f1g-grid')!);
     if ('requestIdleCallback' in window) (window as any).requestIdleCallback(() => teaser?.warm(), { timeout: 1200 }); else setTimeout(() => teaser?.warm(), 300);
   }
-  // language: only labels and caption change (the videos stay mounted)
-  const tmp = document.createElement('div'); tmp.innerHTML = figure1HTML(getLang(), M1);
+  // language: only labels, selector, method line and caption change (the videos stay mounted)
+  const tmp = document.createElement('div'); tmp.innerHTML = figure1HTML(getLang(), M1, './', motionId);
+  const moves = host.querySelector('.f1g-moves'), nmoves = tmp.querySelector('.f1g-moves'); if (moves && nmoves) moves.innerHTML = nmoves.innerHTML;
+  const meth = host.querySelector('#f1g-method'), nmeth = tmp.querySelector('#f1g-method'); if (meth && nmeth) meth.innerHTML = nmeth.innerHTML;
+  host.querySelectorAll<HTMLButtonElement>('.f1g-mv').forEach((b) => { b.onclick = () => selectMotion(b.dataset.motion!); });
   host.querySelectorAll('.f1g-label').forEach((e, i) => { const n = tmp.querySelectorAll('.f1g-label')[i]; if (n) e.innerHTML = n.innerHTML; });
   host.querySelectorAll('video.f1g-v').forEach((e, i) => { const n = tmp.querySelectorAll('video.f1g-v')[i]; if (n) e.setAttribute('aria-label', n.getAttribute('aria-label') ?? ''); });
   const cap = host.querySelector('.f1g-cap'), ncap = tmp.querySelector('.f1g-cap'); if (cap && ncap) cap.innerHTML = ncap.innerHTML;
   teaser.onState?.(teaser.playing());
+}
+
+// movement selection (lower pair): one authoritative id; both panels switch together; a later click wins
+let motionId: string | undefined; let motionVersion = 0;
+async function selectMotion(id: string) {
+  const mo = f1Motions(M1).find((x) => x.id === id); if (!mo || !teaser || id === (motionId ?? f1Motions(M1)[0]?.id)) return;
+  const v = ++motionVersion; motionId = id; figure1();                                  // labels, pressed state and method line first
+  const a = motionPanel(mo, 'master')!, b = motionPanel(mo, 'follower')!;
+  const src = (x: typeof a) => ({ mp4: './' + x.file, webm: './' + x.webm, poster: './' + x.poster, mp4type: x.mp4type, webmtype: x.webmtype });
+  hooks.motion = { id, switching: true };
+  const ok = await teaser.swapPair('motion', src(a), src(b), mo.fps);
+  if (v === motionVersion) hooks.motion = { id, switching: false, committed: ok };
 }
 
 // ---------------------------------------------------------------- Figure 2: snapshots + signals, selection without layout change

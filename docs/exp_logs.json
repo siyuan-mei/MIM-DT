@@ -2027,6 +2027,65 @@
     "en": "The page now shows real imaging, motion and deformation before any text; MRI movies are the largest assets (0.7-1.3 MB each) and load after the posters. Figures are renders of existing outputs, labelled with their provenance; no new scientific result is claimed.",
     "zh": "页面在任何文字之前即展示真实影像、运动与形变；MRI 动画是最大的资源（每个 0.7–1.3 MB），在海报之后加载。各图均为已有结果的渲染，并标注来源；未声称新的科学结果。"
    }
+  },
+  {
+   "id": "E34",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "RQ1",
+    "RQ3",
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Figure 1 refinement: automatic segmentation panel, full anatomical motion, movement selector, method labels",
+    "zh": "图 1 细化：自动分割面板、完整解剖运动、动作选择与方法标注"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Existing outputs only: MuscleMap wholebody v1.4 prediction (inference only), 66 reference meshes with clip bone transforms, FEM surfaces of uci_cycle_active (M3_uci_cycle) and opencap_passive (M3_opencap_passive_dt1ms)",
+   "code": [
+    "scripts/32_homepage_media.py",
+    "scripts/32_homepage_media_job.sh",
+    "web/src/figures.ts",
+    "web/src/figure1_player.ts",
+    "web/src/home.ts",
+    "web/tests/e2e/home.spec.ts"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "110 frames, 0.02 s"
+    },
+    {
+     "path": "web/public/demo-data/clips/opencap_passive.json",
+     "units": "197 frames, 1/60 s"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/media/figure1/automatic-segmentation.mp4",
+     "units": "308 frames @25 fps, same schedule/crop as the MRI panel (0 differing pixels outside predicted labels)"
+    },
+    {
+     "path": "web/public/media/figure1/motions/",
+     "units": "seated-extension 122 frames @25 fps (0.5x), squat 212 frames @30 fps (0.5x); full-anatomy and muscle-closeup per movement"
+    }
+   ],
+   "command": "sbatch scripts/32_homepage_media_job.sh",
+   "slurm": [
+    "1542607",
+    "1542641"
+   ],
+   "metric": "Panel B pixel identity with panel A outside predicted labels; shared frame schedules per movement; connectivity gaps after the render-only body override; homepage e2e incl. atomic movement switching without layout change.",
+   "baseline": "ed84518: panel B showed expert reference labels; lower pair showed bones + VL only; one movement.",
+   "result": "Panel B = MuscleMap wholebody v1.4 prediction only (58,848,046 pixels outside predicted labels identical to panel A; 7 unmapped MuscleMap labels not shown). Full anatomy: 66 reference structures moved rigidly with their bodies, VL from FEM; opacity muscles 0.40, bones 0.80, tendons 0.75, ligaments/cartilage/meniscus 0.55, VL 1.0 (close-up context 0.7x), depth peeling. Render-only body override for 22 structures (knee tissues to femur/tibia, foot to talus): foot gaps 10.8/17.8 -> 1.9/1.6 mm; residual: quadriceps tendon carried by the femur separates from the patella in deep flexion (up to 49 mm at the deepest squat). Movements: seated extension (EMG-driven active FEM) and squat (passive FEM, a = 0; frames 115-196 outside the contact gate, noted).",
+   "interpretation": {
+    "en": "The teaser now shows the automatic segmentation capability and the full anatomical context; only the vastus lateralis carries computed FEM deformation, all other tissues follow rigid body transforms (render-only mapping documented in the media manifest).",
+    "zh": "预告图现在展示自动分割能力与完整解剖背景；只有股外侧肌具有计算的有限元形变，其余组织随刚体变换运动（仅用于渲染的映射已记录在媒体清单中）。"
+   }
   }
  ]
 }

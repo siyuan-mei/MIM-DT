@@ -44,6 +44,30 @@ BAR_MM_MRI, BAR_MM_3D = 50, 50
 POSTER_SIM_FRAME = 42
 VL_OPACITY_C = 0.60                 # panel C: VL as semi-transparent context over the femur
 SIZE_TARGET = 400_000
+# KEEP: published panel stems whose files are left untouched (no poster rewrite, no re-encode; the manifest re-probes them).
+# Default keeps A (mri-input) and the superseded expert-label/legacy panels byte-identical; HM32_KEEP="" regenerates everything.
+KEEP = {k for k in os.environ.get("HM32_KEEP", "mri-input,mri-seg,automatic-segmentation,knee-motion,muscle-closeup").replace(":", ",").split(",") if k}
+MOTIONS = [  # (id, clip, fps, hold_frames) -- one shared frame schedule per movement for full-anatomy and muscle-closeup
+    ("seated-extension", "uci_cycle_active", 25, 12),   # 50 Hz solver output -> 25 fps = 0.5x real time, 0.48 s hold
+    ("squat", "opencap_passive", 30, 15),               # 60 Hz solver output -> 30 fps = 0.5x real time, 0.50 s hold
+]
+# per-tissue opacity for the layered (SOMA-like) anatomy; VL = decoded FEM surface, opaque
+OPACITY = {"muscle": 0.40, "bone": 0.80, "tendon": 0.75, "ligament": 0.55, "cartilage": 0.55, "meniscus": 0.55, "vl": 1.0}
+CLOSEUP_CONTEXT_SCALE = 0.70        # muscle-closeup: context opacity = OPACITY * this (VL stays dominant)
+# RENDER-ONLY body override (clip data unchanged). The clip's body_of_structure for soft tissue comes from script 11's
+# nearest-bone-centroid rule ("visual orientation only"), which ties knee cartilage/ligaments/meniscus and the quadriceps tendon to
+# the patella and splits the foot between talus_r and calcn_r (whose transforms open a talus-calcaneus gap). For display, tissues are
+# carried by the bone they attach to; the foot is carried as one rigid unit by the talus.
+BODY_OVERRIDE = {
+    "femur_r": (["cart_femur_distal", "cart_femur_head", "quadriceps_tendon"],
+                "femoral cartilage belongs to the femur; the quadriceps tendon stays along the thigh instead of swinging with the patella"),
+    "tibia_r": (["cart_tibia", "acl", "pcl", "mcl", "lcl", "meniscus", "patellar_ligament"],
+                "tibial cartilage, cruciate/collateral ligaments, meniscus and patellar ligament are carried by their tibial attachment"),
+    "patella_r": (["patella", "cart_patella"], "only the patella and its cartilage move with the patella body"),
+    "talus_r": (["@calcn_r", "@toes_r"], "every structure the clip maps to calcn_r or toes_r (foot bones, intrinsic foot muscles) moves with "
+                                         "the talus so the foot stays connected to the ankle (removes the clip's talus-calcaneus gap)"),
+}
+FULL_VIEW_AZ_DEG = 30.0             # full-anatomy view: lateral (+z) rotated 30 deg towards anterior (+x), ground frame
 
 
 def rel_pub(p):
@@ -62,8 +86,10 @@ def render():
     T0 = time.time()
     for d in (OUT1, OUT2, TMP): d.mkdir(parents=True, exist_ok=True)
     sched = {"generator": "scripts/32_homepage_media.py", "panels": {}}
-    sched["mri"] = render_mri(np, Image, ImageDraw)
-    sched["sim"], fig2 = render_sim(np, Image, ImageDraw)
+    stages = os.environ.get("HM32_STAGES", "mri,sim,motions").replace(":", ",").split(",")     # smoke tests: HM32_STAGES=motions HM32_SMOKE=0:42
+    if "mri" in stages: sched["mri"] = render_mri(np, Image, ImageDraw)
+    if "sim" in stages: sched["sim"], fig2 = render_sim(np, Image, ImageDraw)
+    if "motions" in stages: sched["motions"] = [render_motion(np, Image, *m) for m in MOTIONS]
     sched["render_s"] = round(time.time() - T0, 1)
     json.dump(sched, open(TMP / "schedule.json", "w"), indent=1)
     print("render done", sched["render_s"], "s")
@@ -145,31 +171,34 @@ def render_mri(np, Image, ImageDraw):
         out = rgb * (1 - a) + pal[lab] * a
         return out.round().astype(np.uint8)
 
-    fa, fb = TMP / "mri_input", TMP / "mri_seg"
-    for d in (fa, fb): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    fa, fb, fp = TMP / "mri_input", TMP / "mri_seg", TMP / "automatic_segmentation"
+    for d in (fa, fb, fp): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     BAR_COLOR = (235, 235, 235)
-    ab_bad = 0; ab_bg = 0; bar = None
+    ab_bad = 0; ab_bg = 0; ap_bad = 0; ap_bg = 0; ap_fg = 0; bar = None; pred_ids = set()
     t0 = time.time()
     for idx in fwd:
-        g = gray(idx); lab = labels(REF, idx)
-        ia, ib = Image.fromarray(g).convert("RGB"), Image.fromarray(overlay(g, lab))
-        bar = scalebar(ia, BAR_MM_MRI, mmpx, BAR_COLOR); scalebar(ib, BAR_MM_MRI, mmpx, BAR_COLOR)
-        na, nb = np.asarray(ia), np.asarray(ib)
+        g = gray(idx); lab = labels(REF, idx); labp = labels(PRED, idx); pred_ids |= set(np.unique(labp).tolist())
+        ia, ib, ip_ = Image.fromarray(g).convert("RGB"), Image.fromarray(overlay(g, lab)), Image.fromarray(overlay(g, labp))
+        bar = scalebar(ia, BAR_MM_MRI, mmpx, BAR_COLOR); scalebar(ib, BAR_MM_MRI, mmpx, BAR_COLOR); scalebar(ip_, BAR_MM_MRI, mmpx, BAR_COLOR)
+        na, nb, npp = np.asarray(ia), np.asarray(ib), np.asarray(ip_)
         bg = lab == 0; ab_bg += int(bg.sum()); ab_bad += int((na[bg] != nb[bg]).any(-1).sum())   # A == B wherever no label
+        bgp = labp == 0; ap_bg += int(bgp.sum()); ap_fg += int((~bgp).sum()); ap_bad += int((na[bgp] != npp[bgp]).any(-1).sum())
         ia.save(fa / f"slice_{idx:04d}.png", compress_level=1); ib.save(fb / f"slice_{idx:04d}.png", compress_level=1)
-    for d in (fa, fb):
+        ip_.save(fp / f"slice_{idx:04d}.png", compress_level=1)
+    for d in (fa, fb, fp):
         for i, idx in enumerate(schedule): os.symlink(f"slice_{idx:04d}.png", d / f"f_{i:04d}.png")
-    assert ab_bad == 0, f"A/B differ on {ab_bad} unlabelled pixels"
+    assert ab_bad == 0, f"A/B(ref) differ on {ab_bad} unlabelled pixels"
+    assert ap_bad == 0, f"A/B(automatic) differ on {ap_bad} pixels outside predicted labels"
     mid = fwd[len(fwd) // 2]; mid_frame = schedule.index(mid)
-    for d, name in ((fa, "mri-input"), (fb, "mri-seg")):
-        Image.open(d / f"slice_{mid:04d}.png").save(OUT1 / f"{name}-poster.webp", "WEBP", quality=92, method=6)
+    for d, name in ((fa, "mri-input"), (fb, "mri-seg"), (fp, "automatic-segmentation")):
+        if name not in KEEP: Image.open(d / f"slice_{mid:04d}.png").save(OUT1 / f"{name}-poster.webp", "WEBP", quality=92, method=6)
     # optional comparison poster: automatic MuscleMap prediction, same slice, crop, grid, palette and style
     gp = gray(mid); ip = Image.fromarray(overlay(gp, labels(PRED, mid))); scalebar(ip, BAR_MM_MRI, mmpx, BAR_COLOR)
     ip.save(OUT1 / "mri-pred-poster.webp", "WEBP", quality=92, method=6)
     # previews for visual QA (few files, $MIMDT_WORK)
     pv_dir = Path(os.environ.get("HM32_PREVIEW", TMP / "preview")); pv_dir.mkdir(parents=True, exist_ok=True)
     for idx in (fwd[0], mid, fwd[-1]):
-        for d, n in ((fa, "A"), (fb, "B")): shutil.copy(d / f"slice_{idx:04d}.png", pv_dir / f"mri_{n}_{idx:04d}.png")
+        for d, n in ((fa, "A"), (fb, "Bref"), (fp, "Bauto")): shutil.copy(d / f"slice_{idx:04d}.png", pv_dir / f"mri_{n}_{idx:04d}.png")
     present_mid = sorted(int(v) for v in np.unique(plane(REF, "axial", mid)[0]) if v)
     print(f"MRI: VL slices {s_lo}..{s_hi} ({len(fwd)} unique, {len(schedule)} loop frames), crop {r0}:{r1},{c0}:{c1} px -> "
           f"{w_mm:.1f}x{h_mm:.1f} mm, {mmpx:.4f} mm/px, window {w_lo:.1f}..{w_hi:.1f}, A/B bg px checked {ab_bg}, {time.time()-t0:.1f}s")
@@ -198,9 +227,15 @@ def render_mri(np, Image, ImageDraw):
         "overlay": {"fill_alpha": MRI_ALPHA, "edge_alpha": MRI_EDGE_ALPHA, "edge": "1 px label boundary"},
         "ab_alignment": {"identical_slice_per_frame": True, "unlabelled_pixels_checked": ab_bg, "unlabelled_pixels_differing": ab_bad,
                          "rule": "B equals A exactly wherever the reference label is 0 (pre-encode PNGs)"},
+        "ab_alignment_automatic": {"identical_slice_per_frame": True, "pixels_outside_predicted_labels_checked": ap_bg,
+                                   "pixels_outside_predicted_labels_differing": ap_bad, "predicted_label_pixels": ap_fg,
+                                   "rule": "automatic-segmentation frame equals the A frame exactly wherever the predicted label is 0 "
+                                           "(pre-encode PNGs, unique slices, scale bar included)"},
+        "predicted_structures_shown": [s["id"] for s in mri["structures"] if s["index"] in pred_ids],
+        "pred_musclemap_label_to_index": {k: v for k, v in pred_map.items()}, "pred_musclemap_labels_not_shown": unmapped,
         "structures_at_poster_slice": [s["id"] for s in mri["structures"] if s["index"] in present_mid],
         "scale_bar": bar,
-        "frames_dir": {"mri-input": str(fa), "mri-seg": str(fb)},
+        "frames_dir": {"mri-input": str(fa), "mri-seg": str(fb), "automatic-segmentation": str(fp)},
     }
 
 
@@ -293,7 +328,7 @@ def render_sim(np, Image, ImageDraw):
         for i, k in enumerate(loop): os.symlink(f"sim_{k:03d}.png", d / f"f_{i:04d}.png")
     print(f"sim frames {len(frames)} x2 rendered in {time.time()-t0:.1f}s; C {mmpxC:.4f} mm/px, D {mmpxD:.4f} mm/px")
     for d, name in ((fc, "knee-motion"), (fd, "muscle-closeup")):
-        Image.open(d / f"sim_{POSTER_SIM_FRAME:03d}.png").save(OUT1 / f"{name}-poster.webp", "WEBP", quality=90, method=6)
+        if name not in KEEP: Image.open(d / f"sim_{POSTER_SIM_FRAME:03d}.png").save(OUT1 / f"{name}-poster.webp", "WEBP", quality=90, method=6)
     pv_dir = Path(os.environ.get("HM32_PREVIEW", TMP / "preview")); pv_dir.mkdir(parents=True, exist_ok=True)
     for k in (0, 42, 66, 109):
         shutil.copy(fc / f"sim_{k:03d}.png", pv_dir / f"C_{k:03d}.png"); shutil.copy(fd / f"sim_{k:03d}.png", pv_dir / f"D_{k:03d}.png")
@@ -412,6 +447,203 @@ def render_sim(np, Image, ImageDraw):
     return sim, fig2
 
 
+def render_motion(np, Image, mid, clip_id, fps, hold):
+    """Lower pair for one movement: full-anatomy (ground frame) + muscle-closeup (femur frame), ONE shared frame schedule.
+    Every reference structure is moved RIGIDLY with its body (clip body_of_structure + bone transforms, as web/src/hero.ts does);
+    only the VL is the decoded FEM surface. Transparency: VTK depth peeling (MSAA off, required for peeling), back faces culled on
+    translucent tissues so each closed surface contributes one layer; supersampled 2x for anti-aliasing."""
+    import trimesh, pyvista as pv
+    pv.OFF_SCREEN = True
+    s22 = load_script("s22", "22_paired_anchor.py")
+    T34 = lambda a: np.vstack([np.asarray(a, float).reshape(3, 4), [0, 0, 0, 1]])
+    VLC, EDGE = "#b3473e", "#5b2019"
+    surf = json.load(open(D / "deformation/vl_surface.json")); V0 = np.array(surf["V0_femur_frame"], float); F = np.array(surf["F"], int)
+    TF = T34(np.array(surf["femur_ref_pose"]).ravel()); TFI = np.linalg.inv(TF)
+    ca, A = s22.decode(clip_id, V0); n = len(A); t = np.array(ca["time"]); knee = np.array(ca["knee_deg"])
+    act = np.array(ca["activation"]) if ca.get("activation") else np.zeros(n)
+    assert ca["frame_step"] == 1 and n == len(t) == len(knee) == ca["vl"]["n_frames"]
+    dt_out = float(ca["numerics"]["frameDt_s"]); speed = fps * dt_out
+    anat = json.load(open(D / "anatomy/anatomy.json")); info = {s["id"]: s for s in anat["structures"]}
+    scene = trimesh.load(D / "anatomy/reference.glb")
+    G = {nm: scene.geometry[scene.graph[nm][1]].copy().apply_transform(scene.graph[nm][0]) for nm in scene.graph.nodes_geometry}
+    bos_clip = ca["body_of_structure"]; bos = dict(bos_clip); override_rows = []
+    for body, (sids, why) in BODY_OVERRIDE.items():
+        for sid in sids:
+            targets = [x for x, b in bos_clip.items() if b == sid[1:]] if sid.startswith("@") else [sid]
+            for x in targets:
+                if x in bos and bos[x] != body: override_rows.append({"structure": x, "clip_body": bos_clip[x], "render_body": body, "rationale": why})
+                bos[x] = body
+    no_mesh = [sid for sid in info if sid not in G]
+    unmapped = [sid for sid in info if sid in G and (sid not in bos or bos[sid] not in ca["bones"])]
+    draw = [sid for sid in info if sid in G and sid != "vastus_lateralis" and sid not in unmapped]
+    flipped, fixed = [], []
+    for sid in draw:                                   # outward faces so that back-face culling keeps the outer layer
+        m = G[sid]
+        if m.is_watertight:
+            if m.volume < 0: m.invert(); flipped.append(sid)
+        else: trimesh.repair.fix_normals(m); fixed.append(sid)
+    def Mg(sid, k): return T34(ca["bones"][bos[sid]][k])                      # body delta, ground frame
+    def Mf(sid, k): return TFI @ np.linalg.inv(T34(ca["bones"]["femur_r"][k])) @ Mg(sid, k)   # femur frame
+    def vl_g(k): M = T34(ca["bones"]["femur_r"][k]) @ TF; return A[k] @ M[:3, :3].T + M[:3, 3]
+    def xf(v, M): return v @ M[:3, :3].T + M[:3, 3]
+    def poly(v, f): return pv.PolyData(np.asarray(v, float), np.hstack([np.full((len(f), 1), 3), f]).astype(np.int64))
+
+    # ---- QC per frame: signed penetration of the decoded VL surface into the FEM obstacles (femur, rigid VI), as in
+    # scripts/21_fem_promotion_gate.py (simulation frame = ground MRI pose = TF * femur frame), + worst element J from the clip
+    obs = {k: trimesh.load(Path(os.environ["MIMDT_WORK"]) / f"fem/vl/{f}", process=False) for k, f in (("femur", "femur_ground.obj"), ("VI", "vi_ground.obj"))}
+    pen = {k: [] for k in obs}
+    for k in range(n):
+        X = xf(A[k], TF)
+        for kk, m in obs.items(): pen[kk].append(round(float(max(trimesh.proximity.signed_distance(m, X).max(), 0) * 1e3), 3))
+    pen_max = [max(pen["femur"][k], pen["VI"][k]) for k in range(n)]
+    jmin = ca["scalars"]["min_detF"]
+    if clip_id == "uci_cycle_active":
+        gate = json.load(open(ROOT / "results/fem_diag/promotion_gate.json")); bad = sorted(gate["inadmissible_frames"])
+        qc_rule = "E25 promotion gate (results/fem_diag/promotion_gate.json inadmissible_frames; both arms, J >= 0.2, penetration <= 2 mm)"
+        poster = POSTER_SIM_FRAME
+        poster_rule = "E25 representative frame (max paired active-vs-passive RMS among admissible frames) = Figure 1 poster frame"
+    else:
+        bad = [k for k in range(n) if pen_max[k] > 2.0 or jmin[k] < 0.2]
+        qc_rule = "single-arm E25 rule applied to the decoded clip: VL penetration into femur/VI <= 2 mm and worst element J >= 0.2 " \
+                  "(the run has no integrator step with J < 0.15, results/fem_diag/diag_summary.json)"
+        ok = [k for k in range(n) if k not in bad]
+        poster = max(ok, key=lambda k: (knee[k], -k))
+        poster_rule = "deepest admissible squat frame: maximum knee flexion among frames passing the QC rule"
+    assert poster not in bad
+    print(f"[{mid}] QC: {len(bad)} inadmissible frames {bad[:12]}{'...' if len(bad) > 12 else ''}; pen max {max(pen_max):.2f} mm; poster {poster}")
+
+    frames = list(range(n)); loop = frames + [frames[-1]] * hold
+    pv_dir = Path(os.environ.get("HM32_PREVIEW", TMP / "preview")); pv_dir.mkdir(parents=True, exist_ok=True)
+    outd = OUT1 / "motions" / mid; outd.mkdir(parents=True, exist_ok=True)
+
+    def light_rig(pl):          # scripts/23_figure1.py
+        pl.remove_all_lights()
+        key = pv.Light(light_type="camera light", intensity=0.85); key.position = (0.6, 0.9, 1.0); key.focal_point = (0, 0, 0)
+        fill = pv.Light(light_type="camera light", intensity=0.35); fill.position = (-1.0, -0.2, 0.8); fill.focal_point = (0, 0, 0)
+        head = pv.Light(light_type="headlight", intensity=0.18)
+        for l in (key, fill, head): pl.add_light(l)
+
+    def frame_fit(P, d, up, margin):
+        d = d / np.linalg.norm(d); up = up - (up @ d) * d; up /= np.linalg.norm(up); r = np.cross(up, d)
+        x, y = P @ r, P @ up; lo, hi = np.array([x.min(), y.min()]), np.array([x.max(), y.max()])
+        half = max((hi[1] - lo[1]) / 2 * margin, (hi[0] - lo[0]) / 2 * margin * H / W); c2 = (lo + hi) / 2
+        return c2[0] * r + c2[1] * up + (P @ d).mean() * d, half, up
+
+    # ---- cameras
+    az = np.radians(FULL_VIEW_AZ_DEG); vF = np.array([np.sin(az), 0.0, np.cos(az)])
+    FOOT_BODIES = {"talus_r", "calcn_r", "toes_r"}      # framing hip -> ankle: foot drawn, but not used for framing
+    if mid == "squat":   # tight framing: hip -> foot (incl. the reattached foot) over the motion; pelvis-borne tissue may leave the top
+        frame_sids = [sid for sid in draw if bos[sid] != "pelvis"]; Mframe = Mg; marginF = 1.02
+        framing_rule = ("tight hip -> foot framing: union of every drawn structure not carried by the pelvis (incl. the reattached foot) over "
+                        "every 2nd frame + last (every 5th vertex) and the VL (all frames), 2 % margin; pelvis-borne tissue may leave the top")
+    else:                # unchanged camera: framing with the clip mapping, foot bodies excluded (hip -> ankle)
+        frame_sids = [sid for sid in draw if bos_clip[sid] not in FOOT_BODIES]; Mframe = lambda sid, k: T34(ca["bones"][bos_clip[sid]][k]); marginF = 1.03
+        framing_rule = (f"framing hip -> ankle = union of all drawn structures except the foot (clip bodies talus_r, calcn_r, toes_r; still "
+                        "drawn, may leave the frame) over every 2nd frame + last (every 5th vertex) and the VL (all frames), 3 % margin")
+    sub = {sid: np.asarray(G[sid].vertices, float)[::5] for sid in frame_sids}
+    allF = np.vstack([xf(sub[sid], Mframe(sid, k)) for k in frames[::2] + [frames[-1]] for sid in frame_sids] + [vl_g(k) for k in frames])
+    cF, hF, upF = frame_fit(allF, vF, np.array([0.0, 1.0, 0.0]), marginF); mmpxF = 2 * hF * 1e3 / H
+    # connectivity check (render mapping): minimum surface-vertex distances between attached structures
+    from scipy.spatial import cKDTree
+    PAIRS = [("talus", "calcaneus"), ("talus", "navicular"), ("tibia", "talus"), ("femur", "tibia"), ("femur", "patella"),
+             ("cart_femur_distal", "femur"), ("cart_tibia", "tibia"), ("meniscus", "tibia"), ("patellar_ligament", "patella"),
+             ("patellar_ligament", "tibia"), ("quadriceps_tendon", "patella"), ("quadriceps_tendon", "femur"), ("cart_patella", "patella")]
+    def gaps(k):
+        X = {sid: xf(np.asarray(G[sid].vertices, float), Mg(sid, k)) for sid in {a for pr in PAIRS for a in pr}}
+        return {f"{a}-{b}": round(float(cKDTree(X[a]).query(X[b])[0].min() * 1e3), 2) for a, b in PAIRS}
+    gap_frames = {"reference_pose": None, "first": 0, "deepest_flexion": int(knee.argmax()), "max_extension": int(knee.argmin()), "last": n - 1}
+    gap_tab = {"reference_pose": {f"{a}-{b}": round(float(cKDTree(np.asarray(G[a].vertices)).query(np.asarray(G[b].vertices))[0].min() * 1e3), 2) for a, b in PAIRS}}
+    for nm, k in gap_frames.items():
+        if k is not None: gap_tab[f"{nm} (frame {k}, knee {knee[k]:.1f} deg)"] = gaps(k)
+    print(f"[{mid}] gaps:", json.dumps(gap_tab))
+    f1 = json.load(open(D / "figure1/figure1.json")); vD = np.array(f1["camera"]["view_dir"], float); vD /= np.linalg.norm(vD)
+    VL_KEEP = float(os.environ.get("HM32_VL_KEEP", 0.68))
+    ys = np.concatenate([A[k][:, 1] for k in frames]); y_cut = ys.min() + VL_KEEP * (ys.max() - ys.min())
+    allD = np.vstack([A[k][A[k][:, 1] <= y_cut] for k in frames] + [xf(np.asarray(G["patella"].vertices, float), Mf("patella", k)) for k in frames])
+    cD, hD, upD = frame_fit(allD, vD, np.array([1.0, 0.0, 0.0]), 1.02); mmpxD = 2 * hD * 1e3 / H
+
+    def make(op_scale, cam):
+        pl = pv.Plotter(off_screen=True, window_size=(W * SS, H * SS), lighting="none"); pl.ren_win.SetMultiSamples(0)
+        pl.set_background("white"); light_rig(pl); pl.enable_depth_peeling(number_of_peels=24, occlusion_ratio=0.0)
+        acts = {}; pl._vl_names = []
+        for sid in draw:
+            tis = info[sid]["tissue"]; op = min(1.0, OPACITY[tis] * op_scale)
+            acts[sid] = pl.add_mesh(poly(G[sid].vertices, G[sid].faces), color=info[sid]["color"], smooth_shading=True, opacity=op,
+                                    culling="back", ambient=0.30 if tis == "bone" else 0.26, diffuse=0.70, specular=0.0 if tis == "bone" else 0.06)
+        c, d, up, half = cam
+        pl.camera.focal_point = c; pl.camera.position = c + d * 2.0; pl.camera.up = tuple(up)
+        pl.enable_parallel_projection(); pl.camera.parallel_scale = half; pl.camera.clipping_range = (0.3, 4.0)
+        return pl, acts
+
+    def shoot(pl, acts, k, Mfun, vl):
+        for sid, a in acts.items(): a.user_matrix = Mfun(sid, k)
+        for nm in pl._vl_names: pl.remove_actor(nm, render=False)    # previous VL actor + its silhouette
+        before = set(pl.actors)
+        pl.add_mesh(poly(vl, F), color=VLC, smooth_shading=True, ambient=0.22, diffuse=0.78, specular=0.12, specular_power=18,
+                    silhouette=dict(color=EDGE, line_width=2.0 * SS))
+        pl._vl_names = list(set(pl.actors) - before)
+        pl.render(); im = Image.fromarray(pl.screenshot(None, return_img=True, transparent_background=False)).convert("RGB")
+        return im.resize((W, H), Image.LANCZOS)
+
+    BARC = (60, 60, 60); res = {}
+    for panel, scale, cam, Mfun, vlf, mmpx in (("full-anatomy", 1.0, (cF, vF, upF, hF), Mg, vl_g, mmpxF),
+                                              ("muscle-closeup", CLOSEUP_CONTEXT_SCALE, (cD, vD, upD, hD), Mf, lambda k: A[k], mmpxD)):
+        fdir = TMP / f"motion_{mid}_{panel}"; shutil.rmtree(fdir, ignore_errors=True); fdir.mkdir(parents=True)
+        pl, acts = make(scale, cam); t0 = time.time(); bar = None
+        smoke = [int(x) for x in os.environ.get("HM32_SMOKE", "").replace(":", ",").split(",") if x]
+        if smoke:
+            for k in smoke + [poster]:
+                im = shoot(pl, acts, k, Mfun, vlf(k)); im.save(pv_dir / f"smoke_{mid}_{panel}_{k:03d}.png")
+                im.resize((380, 285), Image.LANCZOS).save(pv_dir / f"smoke_{mid}_{panel}_{k:03d}_380.png")
+            print(f"[{mid}] smoke {panel}: {len(smoke) + 1} frames {time.time() - t0:.1f}s"); pl.close(); continue
+        for k in frames:
+            im = shoot(pl, acts, k, Mfun, vlf(k)); bar = scalebar(im, BAR_MM_3D if panel == "muscle-closeup" else 100, mmpx, BARC)
+            im.save(fdir / f"sim_{k:03d}.png", compress_level=1)
+        pl.close()
+        for i, k in enumerate(loop): os.symlink(f"sim_{k:03d}.png", fdir / f"f_{i:04d}.png")
+        Image.open(fdir / f"sim_{poster:03d}.png").save(outd / f"{panel}-poster.webp", "WEBP", quality=90, method=6)
+        for k in sorted({0, poster, n // 2, n - 1}): shutil.copy(fdir / f"sim_{k:03d}.png", pv_dir / f"{mid}_{panel}_{k:03d}.png")
+        Image.open(fdir / f"sim_{poster:03d}.png").resize((380, 285), Image.LANCZOS).save(pv_dir / f"{mid}_{panel}_poster_380.png")
+        print(f"[{mid}] {panel}: {n} frames in {time.time() - t0:.1f}s, {mmpx:.4f} mm/px")
+        c, d, up, half = cam
+        res[panel] = {"frames_dir": str(fdir), "scale_bar": bar, "camera": {
+            "projection": "orthographic", "view_dir": np.round(d, 4).tolist(), "up": np.round(up, 4).tolist(),
+            "center_m": np.round(c, 5).tolist(), "parallel_half_height_m": round(float(half), 5), "mm_per_px": round(float(mmpx), 5),
+            "frame": ("ground (OpenSim: x anterior, y superior, z right), fixed for all frames" if panel == "full-anatomy"
+                      else "femur (x anterior, y proximal, z lateral): femur-fixed"),
+            "view": (f"anterolateral: lateral (+z) rotated {FULL_VIEW_AZ_DEG:.0f} deg towards anterior; {framing_rule}" if panel == "full-anatomy" else
+                     f"Figure 1 view direction (figure1.json camera.view_dir), femur long axis horizontal, distal {VL_KEEP:.0%} of the VL "
+                     "over all frames + patella, 2 % margin")}}
+    out = {
+        "id": mid, "clip": clip_id, "run": ca["run"], "mode": ca["mode"], "variant": ca["variant"], "fps": fps, "hold_frames": hold,
+        "solver_dt_s": round(dt_out, 6), "playback_speed": round(speed, 4), "frame_count": len(loop), "duration_s": round(len(loop) / fps, 4),
+        "frame_schedule": {"solver_frames": loop, "t_s": [round(float(t[k]), 4) for k in loop], "knee_deg": [float(knee[k]) for k in loop],
+                           "activation": [float(act[k]) for k in loop],
+                           "order": f"every solver output frame forward once, then {hold} frames hold of the last frame"},
+        "poster_frame": {"solver_frame": int(poster), "t_s": round(float(t[poster]), 4), "knee_deg": float(knee[poster]),
+                         "activation": float(act[poster]), "rule": poster_rule},
+        "qc": {"inadmissible_frames": bad, "n_inadmissible": len(bad), "rule": qc_rule,
+               "penetration_mm_per_frame": {"femur": pen["femur"], "VI": pen["VI"]}, "min_detF_per_frame": jmin},
+        "opacity": {**{k: round(v, 3) for k, v in OPACITY.items()}, "closeup_context_scale": CLOSEUP_CONTEXT_SCALE,
+                    "vl_color": VLC, "structure_colors": "web/public/demo-data/anatomy/anatomy.json structures[].color",
+                    "transparency": "VTK depth peeling (24 peels, occlusion ratio 0, MSAA off), back faces culled on all anatomy meshes "
+                                    "(outward-oriented; one layer per closed surface), 2x supersampling + Lanczos"},
+        "anatomy": {"drawn": draw, "n_drawn": len(draw), "vl": "decoded FEM surface (clip vl.bin + vl_surface.json), not rigid",
+                    "without_reference_mesh": no_mesh, "without_body_mapping": unmapped,
+                    "body_of_structure_rendered": {sid: bos[sid] for sid in draw}, "body_of_structure_clip": {sid: bos_clip[sid] for sid in draw}, "faces_flipped_outward": flipped, "normals_fixed_non_watertight": fixed,
+                    "rule": "each structure moved rigidly with its body: v(k) = Delta_body(k) v_ref (clip bone transforms, as web/src/hero.ts; "
+                            "bodies from the clip mapping with the render-only BODY_OVERRIDE, see body_override); "
+                            "no VL displacement applied to any other structure"},
+        "panels": res,
+        "body_override": {"scope": "render only; clip data (web/public/demo-data/clips) unchanged", "table": override_rows,
+                          "rules": {b: {"structures": v[0], "rationale": v[1]} for b, v in BODY_OVERRIDE.items()},
+                          "unchanged": "pelvis/hip muscles and all other clip mappings as exported by scripts/11 (nearest-bone-centroid rule)"},
+        "connectivity_gaps_mm": {"what": "minimum vertex-to-vertex distance between reference meshes under the rendered rigid mapping",
+                                 "frames": gap_tab},
+    }
+    return out
+
+
 # ===================================================================================== encode stage (playwright SIF; stdlib only)
 def sh(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -460,58 +692,94 @@ def vp9_string(w, h, fps, profile="0", bitdepth=8):
     return "vp09.%02d.%02d.%02d" % (int(profile), lvl, bitdepth)
 
 
-def encode_panel(src, fps, n_expected, stem, crf_mp4, crf_webm, max_mp4, max_webm):
-    mp4, webm = OUT1 / f"{stem}.mp4", OUT1 / f"{stem}.webm"
+OLD_MANIFEST = {}
+
+
+def _old_record(stem):
+    """CRF ladder of a kept file from the previous manifest (panels or extra), if recorded there."""
+    for grp in ("panels", "extra"):
+        vals = list(OLD_MANIFEST.get(grp, {}).values())
+        vals += [w for v in vals if isinstance(v, dict) for w in v.values() if isinstance(w, dict)]
+        for v in vals:
+            if isinstance(v, dict) and str(v.get("file", "")).endswith(f"/{stem}.mp4"): return v
+    return {}
+
+
+def encode_panel(src, fps, n_expected, stem, crf_mp4, crf_webm, max_mp4, max_webm, out_dir=None):
+    out_dir = out_dir or OUT1; out_dir.mkdir(parents=True, exist_ok=True)
+    mp4, webm = out_dir / f"{stem}.mp4", out_dir / f"{stem}.webm"
     tries = {"mp4": [], "webm": []}
-    c = crf_mp4
-    while True:
-        enc_mp4(src, fps, mp4, c); sz = mp4.stat().st_size; tries["mp4"].append([c, sz])
-        if sz <= SIZE_TARGET or c >= max_mp4: break
-        c += 2
-    c = crf_webm
-    while True:
-        enc_webm(src, fps, webm, c); sz = webm.stat().st_size; tries["webm"].append([c, sz])
-        if sz <= SIZE_TARGET or c >= max_webm: break
-        c += 3
+    kept = out_dir == OUT1 and stem in KEEP and mp4.exists() and webm.exists()
+    if kept:
+        old = _old_record(stem)
+        tries = {"mp4": old.get("mp4", {}).get("crf_ladder", []), "webm": old.get("webm_info", {}).get("crf_ladder", [])}
+    else:
+        c = crf_mp4
+        while True:
+            enc_mp4(src, fps, mp4, c); sz = mp4.stat().st_size; tries["mp4"].append([c, sz])
+            if sz <= SIZE_TARGET or c >= max_mp4: break
+            c += 2
+        c = crf_webm
+        while True:
+            enc_webm(src, fps, webm, c); sz = webm.stat().st_size; tries["webm"].append([c, sz])
+            if sz <= SIZE_TARGET or c >= max_webm: break
+            c += 3
     pm, pw = probe(mp4), probe(webm)
     for p in (pm, pw):
         assert p["width"] == W and p["height"] == H and p["frames"] == n_expected and abs(p["fps"] - fps) < 1e-9, (stem, p)
     vp_prof = {"Profile 0": "0", "Profile 1": "1", "Profile 2": "2", "Profile 3": "3"}.get(pw["profile"], "0")
     return {"file": rel_pub(mp4), "webm": rel_pub(webm), "width": W, "height": H, "fps": fps, "frame_count": n_expected,
-            "duration_s": round(n_expected / fps, 4),
+            "duration_s": round(n_expected / fps, 4), "kept_unchanged": kept,
             "mp4": {"codec": avc1_string(mp4), "type": f'video/mp4; codecs="{avc1_string(mp4)}"', "bytes": pm["bytes"],
-                    "profile": pm["profile"], "level": pm["level"], "pix_fmt": pm["pix_fmt"], "crf": tries["mp4"][-1][0],
+                    "profile": pm["profile"], "level": pm["level"], "pix_fmt": pm["pix_fmt"], "crf": tries["mp4"][-1][0] if tries["mp4"] else None,
                     "ffprobe_frames": pm["frames"], "ffprobe_duration_s": pm["duration_s"], "crf_ladder": tries["mp4"],
                     "encoder": "libx264 -profile:v high -preset veryslow, yuv420p bt709 tv range, +faststart, no audio"},
             "webm_info": {"codec": vp9_string(W, H, fps, vp_prof), "type": f'video/webm; codecs="{vp9_string(W, H, fps, vp_prof)}"',
-                          "bytes": pw["bytes"], "profile": pw["profile"], "pix_fmt": pw["pix_fmt"], "crf": tries["webm"][-1][0],
+                          "bytes": pw["bytes"], "profile": pw["profile"], "pix_fmt": pw["pix_fmt"], "crf": tries["webm"][-1][0] if tries["webm"] else None,
                           "ffprobe_frames": pw["frames"], "ffprobe_duration_s": pw["duration_s"], "crf_ladder": tries["webm"],
                           "level_note": "VP9 level derived from the VP9 level limits (picture size, luma sample rate); profile from ffprobe",
                           "encoder": "libvpx-vp9 constant quality (-b:v 0 -crf), -deadline good -cpu-used 1, yuv420p bt709, no audio"}}
 
 
+def _poster(rec, path):
+    rec["poster"] = rel_pub(path); rec["poster_bytes"] = path.stat().st_size; return rec
+
+
+MOTION_TEXT = {
+    "seated-extension": {"label": {"en": "Seated knee extension", "zh": "坐姿伸膝"},
+                         "method": {"en": "EMG-driven active FEM", "zh": "肌电驱动的主动有限元"},
+                         "method_sub": {"en": "Joint motion q(t) + EMG-derived activation a(t) (VM proxy)",
+                                        "zh": "关节运动 q(t) + 肌电推导的激活 a(t)（股内侧肌代理）"},
+                         "source": {"en": "UCI N1 seated knee extension, goniometer + VM EMG", "zh": "UCI N1 坐姿伸膝，测角仪 + 股内侧肌肌电"},
+                         "provenance": ["measured_motion", "measured_emg", "cross_subject_transfer", "fem_simulation"]},
+    "squat": {"label": {"en": "Squat", "zh": "深蹲"},
+              "method": {"en": "Passive FEM (zero activation)", "zh": "被动有限元（零激活）"},
+              "method_sub": {"en": "Joint motion q(t), a(t) = 0", "zh": "关节运动 q(t)，a(t) = 0"},
+              "source": {"en": "OpenCap squat, video-derived inverse kinematics", "zh": "OpenCap 深蹲，视频推导的逆运动学"},
+              "provenance": ["measured_motion", "cross_subject_transfer", "fem_simulation", "synthetic_control"]},
+}
+
+
 def encode():
+    global OLD_MANIFEST
+    mpath = OUT1 / "figure1_media.json"
+    if mpath.exists(): OLD_MANIFEST = json.load(open(mpath))
     sched = json.load(open(TMP / "schedule.json")); m, s = sched["mri"], sched["sim"]
     nA = m["frame_count"]; nS = len(s["solver_frames"])
     P = {}
-    for stem, key in (("mri-input", "mri-input"), ("mri-seg", "mri-seg")):
-        P[stem] = encode_panel(m["frames_dir"][key], m["fps"], nA, stem, 24, 38, 26, 41)   # MRI quality floor: CRF <= 26 / 41
+    for stem in ("mri-input", "mri-seg", "automatic-segmentation"):
+        P[stem] = _poster(encode_panel(m["frames_dir"][stem], m["fps"], nA, stem, 24, 38, 26, 41), OUT1 / f"{stem}-poster.webp")  # MRI floor CRF 26/41
     for stem in ("knee-motion", "muscle-closeup"):
-        P[stem] = encode_panel(s["frames_dir"][stem], s["fps"], nS, stem, 20, 31, 26, 40)
-    for stem in P:
-        P[stem]["poster"] = rel_pub(OUT1 / f"{stem}-poster.webp"); P[stem]["poster_bytes"] = (OUT1 / f"{stem}-poster.webp").stat().st_size
+        P[stem] = _poster(encode_panel(s["frames_dir"][stem], s["fps"], nS, stem, 20, 31, 26, 40), OUT1 / f"{stem}-poster.webp")
     mri_sched = {"slice_indices": m["slices"], "positions_mm": m["positions_mm"], "position_axis": m["position_axis"],
                  "poster": m["poster"], "order": m["order"]}
     sim_sched = {"solver_frames": s["solver_frames"], "cycle_time_s": s["cycle_time_s"], "trial_time_s": s["trial_time_s"],
                  "knee_deg": s["knee_deg"], "activation": s["activation"], "poster": s["poster"]}
-    speed = {"en": f"played at {s['fps']} fps = {s['playback_speed']:.1f}x real time (solver output every 0.02 s); every solver frame "
-                   f"forward only, then a {s['hold_frames'] / s['fps']:.2f} s hold of the last frame (the cycle does not close)",
-             "zh": f"以 {s['fps']} fps 播放 = 实际速度的 {s['playback_speed']:.1f} 倍（求解器每 0.02 s 输出一帧）；逐帧正向播放，"
-                   f"末帧停留 {s['hold_frames'] / s['fps']:.2f} s 后循环（该周期首尾不闭合）"}
     prov = {
         "mri-input": ({"en": "MRI, one public subject (UM, CC0)", "zh": "MRI，单一公开受试者（UM，CC0）"}, ["image_derived"]),
         "mri-seg": ({"en": "expert reference labels (the labels the simulated muscle geometry is built from)",
                      "zh": "专家参考标注（模拟肌肉几何即由其构建）"}, ["published_reference"]),
+        "automatic-segmentation": ({"en": "Automatic Segmentation (MuscleMap)", "zh": "自动分割（MuscleMap）"}, ["model_inferred"]),
         "knee-motion": ({"en": "recorded knee extension (UCI N1, another person), skeletal model",
                          "zh": "记录的伸膝运动（UCI N1，另一人），骨骼模型"}, ["measured_motion", "cross_subject_transfer", "image_derived"]),
         "muscle-closeup": ({"en": "simulated vastus lateralis (FEM), activation proxy on",
@@ -519,52 +787,119 @@ def encode():
     }
     for stem, (lab, cats) in prov.items():
         P[stem]["provenance_label"] = lab; P[stem]["provenance"] = cats
-        if stem.startswith("mri"):
-            P[stem]["frame_schedule"] = mri_sched
-        else:
-            P[stem]["frame_schedule"] = sim_sched; P[stem]["playback"] = speed
+        P[stem]["frame_schedule"] = mri_sched if stem in ("mri-input", "mri-seg", "automatic-segmentation") else sim_sched
+    P["automatic-segmentation"]["provenance_note"] = {"en": "pretrained MuscleMap v1.4, no training", "zh": "预训练 MuscleMap v1.4，未训练"}
+    P["automatic-segmentation"]["model"] = {"name": "MuscleMap", "task": "wholebody segmentation", "weights_version": "1.4",
+                                             "code_commit": "35a2138a4a3a63be713bae5584632ffc6433b960",
+                                             "verified_from": "scripts/02_musclemap_infer.py + pred/inference_log.json ('-v 1.4', "
+                                                              "\"Using cached 'wholebody' model v1.4\")", "training": "none (inference only)"}
     P["mri-input"]["source"] = {"volume": m["volume"]}
     P["mri-seg"]["source"] = {"volume": m["volume"], "labels": m["reference_labels"], "palette": m["palette"]}
+    P["automatic-segmentation"]["source"] = {"volume": m["volume"], "labels": m["prediction_labels"], "palette": m["palette"],
+                                             "index_mapping": "MuscleMap label -> structures[].index via configs/anatomy_mapping.csv "
+                                                              "(musclemap_label column; scripts/06b build_volumes, as scripts/06)",
+                                             "pred_musclemap_label_to_index": m["pred_musclemap_label_to_index"],
+                                             "musclemap_labels_not_shown": m["pred_musclemap_labels_not_shown"],
+                                             "structures_shown": m["predicted_structures_shown"],
+                                             "unlabelled": "structures MuscleMap does not predict stay unlabelled; no expert labels in this panel"}
+    for stem in ("mri-input", "mri-seg", "automatic-segmentation"): P[stem]["scale_bar"] = m["scale_bar"]
     for stem in ("knee-motion", "muscle-closeup"):
-        P[stem]["source"] = {"clip": f"demo-data/clips/{s['clip']}.json", "clip_id": s["clip"], "fem_run": s["run"], "fem_run_dir": s["run_dir"],
-                             "bones": "demo-data/anatomy/reference.glb (expert-label-derived meshes) moved by the clip bone transforms",
-                             "rest_mesh": "demo-data/deformation/vl_surface.json"}
+        P[stem]["source"] = {"clip": f"demo-data/clips/{s['clip']}.json", "clip_id": s["clip"], "fem_run": s["run"], "fem_run_dir": s["run_dir"]}
+        P[stem]["scale_bar"] = s["scale_bar"][stem]
     P["knee-motion"]["camera"] = s["camera_C"]; P["muscle-closeup"]["camera"] = s["camera_D"]
-    P["knee-motion"]["scale_bar"] = s["scale_bar"]["knee-motion"]; P["muscle-closeup"]["scale_bar"] = s["scale_bar"]["muscle-closeup"]
-    P["mri-input"]["scale_bar"] = P["mri-seg"]["scale_bar"] = m["scale_bar"]
+
+    # ---- motions (lower pair per movement)
+    motions = []
+    for mo in sched["motions"]:
+        mid = mo["id"]; od = OUT1 / "motions" / mid; rec = {}
+        for panel in ("full-anatomy", "muscle-closeup"):
+            r = encode_panel(mo["panels"][panel]["frames_dir"], mo["fps"], mo["frame_count"], panel, 20, 31, 26, 40, out_dir=od)
+            _poster(r, od / f"{panel}-poster.webp")
+            rec[panel.replace("-", "_")] = {"file": r["file"], "webm": r["webm"], "poster": r["poster"], "poster_bytes": r["poster_bytes"],
+                                            "width": W, "height": H, "codec": {"mp4": r["mp4"]["codec"], "webm": r["webm_info"]["codec"]},
+                                            "type": {"mp4": r["mp4"]["type"], "webm": r["webm_info"]["type"]},
+                                            "bytes": {"mp4": r["mp4"]["bytes"], "webm": r["webm_info"]["bytes"]},
+                                            "crf": {"mp4": r["mp4"]["crf"], "webm": r["webm_info"]["crf"]},
+                                            "ffprobe": {"mp4_frames": r["mp4"]["ffprobe_frames"], "webm_frames": r["webm_info"]["ffprobe_frames"],
+                                                        "h264_profile": r["mp4"]["profile"], "h264_level": r["mp4"]["level"]},
+                                            "camera": mo["panels"][panel]["camera"], "scale_bar": mo["panels"][panel]["scale_bar"], "_full": r}
+        T = MOTION_TEXT[mid]; qc = mo["qc"]
+        if mid == "seated-extension":
+            qn = {"en": "solver frames 20-22 and 103-104 did not pass the E25 numerical quality gate; they are played for continuity "
+                        "and are not used as stills", "zh": "求解器第 20–22 与 103–104 帧未通过 E25 数值质量门限；视频中为保持连续性仍播放，但不用作静态图"}
+        else:
+            bad = qc["inadmissible_frames"]; t_bad = [mo["frame_schedule"]["t_s"][mo["frame_schedule"]["solver_frames"].index(b)] for b in (bad[0], bad[-1])] if bad else []
+            qn = {"en": f"no EMG exists for this trial (a = 0). {len(bad)} of {mo['frame_count'] - mo['hold_frames']} solver frames "
+                        f"(frames {bad[0]}-{bad[-1]}, t = {t_bad[0]:.2f}-{t_bad[1]:.2f} s, rising out of the squat) exceed 2 mm VL "
+                        f"penetration into the rigid vastus intermedius (max {max(qc['penetration_mm_per_frame']['VI']):.2f} mm): the "
+                        "VL ends wedged against the rigid VI - a contact artefact, not an admissible result (Exp Log E25). Shown for "
+                        "continuity; the poster frame is admissible.",
+                  "zh": f"该试次无肌电（a = 0）。{mo['frame_count'] - mo['hold_frames']} 个求解器帧中有 {len(bad)} 帧（第 {bad[0]}–{bad[-1]} 帧，"
+                        f"t = {t_bad[0]:.2f}–{t_bad[1]:.2f} s，起身阶段）股外侧肌穿入刚性股中间肌超过 2 mm（最大 "
+                        f"{max(qc['penetration_mm_per_frame']['VI']):.2f} mm）：末段股外侧肌卡在刚性股中间肌上，属接触伪影，不是可采纳结果（实验日志 E25）。"
+                        "视频中为保持连续性仍播放；封面帧为可采纳帧。"}
+        speed = {"en": f"played at {mo['fps']} fps = {mo['playback_speed']:.2f}x real time (solver output every {mo['solver_dt_s'] * 1e3:.2f} ms); "
+                       f"every solver frame forward once, then a {mo['hold_frames'] / mo['fps']:.2f} s hold of the last frame",
+                 "zh": f"以 {mo['fps']} fps 播放 = 实际速度的 {mo['playback_speed']:.2f} 倍（求解器每 {mo['solver_dt_s'] * 1e3:.2f} ms 输出一帧）；"
+                       f"逐帧正向播放一次，末帧停留 {mo['hold_frames'] / mo['fps']:.2f} s"}
+        motions.append({"id": mid, "label": T["label"], "clip": mo["clip"], "run": mo["run"], "mode": mo["mode"], "method": T["method"],
+                        "method_sub": T["method_sub"], "source": T["source"], "provenance": T["provenance"],
+                        "fps": mo["fps"], "frame_count": mo["frame_count"], "duration_s": mo["duration_s"], "playback_speed": mo["playback_speed"],
+                        "playback": speed, "solver_dt_s": mo["solver_dt_s"], "hold_frames": mo["hold_frames"],
+                        "full_anatomy": {k: v for k, v in rec["full_anatomy"].items() if k != "_full"},
+                        "muscle_closeup": {k: v for k, v in rec["muscle_closeup"].items() if k != "_full"},
+                        "frame_schedule": mo["frame_schedule"], "poster_frame": mo["poster_frame"], "opacity": mo["opacity"],
+                        "camera": {"full_anatomy": rec["full_anatomy"]["camera"], "muscle_closeup": rec["muscle_closeup"]["camera"]},
+                        "anatomy": mo["anatomy"], "body_override": mo["body_override"], "connectivity_gaps_mm": mo["connectivity_gaps_mm"],
+                        "qc": qc, "qc_note": qn, "_rec": rec})
+    seat = next(x for x in motions if x["id"] == "seated-extension")
+    for key, panel, lab in (("C", "full_anatomy", {"en": "recorded knee extension (UCI N1, another person) on the complete reference anatomy",
+                                                   "zh": "完整参考解剖上的记录伸膝运动（UCI N1，另一人）"}),
+                            ("D", "muscle_closeup", {"en": "simulated vastus lateralis (FEM), activation proxy on, anatomy as context",
+                                                     "zh": "模拟的股外侧肌（有限元），激活代理开启，周围解剖为背景"})):
+        r = dict(seat["_rec"][panel]["_full"]); r.update({"poster": seat["_rec"][panel]["poster"], "poster_bytes": seat["_rec"][panel]["poster_bytes"],
+                                                          "frame_schedule": seat["frame_schedule"], "playback": seat["playback"],
+                                                          "camera": seat["_rec"][panel]["camera"], "scale_bar": seat["_rec"][panel]["scale_bar"],
+                                                          "provenance_label": lab, "provenance": seat["provenance"], "motion": "seated-extension",
+                                                          "source": {"clip": f"demo-data/clips/{seat['clip']}.json", "clip_id": seat["clip"], "fem_run": seat["run"]}})
+        P[key] = r
+    for x in motions: x.pop("_rec")
     pred = {"poster": rel_pub(OUT1 / "mri-pred-poster.webp"), "bytes": (OUT1 / "mri-pred-poster.webp").stat().st_size, "width": W, "height": H,
             "slice": m["poster"]["slice"], "position_mm": m["poster"]["position_mm"], "labels": m["prediction_labels"],
             "provenance_label": {"en": "automatic segmentation (MuscleMap v1.4, pretrained, no fine-tuning)",
                                  "zh": "自动分割（MuscleMap v1.4，预训练，未微调）"}, "provenance": ["model_inferred"],
-            "note": "optional comparison panel; same slice, crop, sampling grid, palette and overlay style as mri-seg-poster"}
-    # cross-panel checks
-    assert P["mri-input"]["frame_schedule"] is P["mri-seg"]["frame_schedule"] and P["mri-input"]["frame_count"] == P["mri-seg"]["frame_count"]
-    assert P["knee-motion"]["frame_schedule"] is P["muscle-closeup"]["frame_schedule"] and P["knee-motion"]["frame_count"] == P["muscle-closeup"]["frame_count"]
+            "note": "same pixels as automatic-segmentation-poster.webp (kept for backward compatibility)"}
     man = {
-        "what": "Homepage Figure 1 media (2x2 teaser): A MRI input, B expert reference labels, C recorded knee motion on the skeletal "
-                "model, D simulated vastus lateralis close-up. Text-free frames (optional mm scale bar only, labelled by the page).",
+        "what": "Homepage Figure 1 media (2x2 teaser): A MRI input, B automatic segmentation (MuscleMap), C complete reference anatomy "
+                "moving with the recorded joint motion, D simulated vastus lateralis close-up; C/D exist per movement (motions[]). "
+                "Text-free frames (optional mm scale bar only, labelled by the page).",
         "paths_relative_to": "web/public (site base URL)",
-        "panels": {"A": P["mri-input"], "B": P["mri-seg"], "C": P["knee-motion"], "D": P["muscle-closeup"]},
-        "extra": {"mri-pred": pred},
+        "panels": {"A": P["mri-input"], "B": P["automatic-segmentation"], "C": P["C"], "D": P["D"]},
+        "motions": motions, "default_motion": "seated-extension",
+        "extra": {"mri-pred": pred, "mri-seg-reference": P["mri-seg"],
+                  "legacy_lower_pair": {"note": "previous C/D (bones + VL only), files kept unchanged, no longer referenced by panels",
+                                        "knee-motion": P["knee-motion"], "muscle-closeup": P["muscle-closeup"]}},
         "pairs": {"A_B": {"same_frame_schedule": True, "same_crop_and_sampling_grid": True, "fps": m["fps"], "frame_count": nA,
-                          "pixel_check": m["ab_alignment"]},
-                  "C_D": {"same_solver_frames": True, "fps": s["fps"], "frame_count": nS, "timestamps_identical": True}},
-        "size_note": "target <= 400 kB per file met for C and D; for A and B the CRF ladder stops at a quality floor (H.264 CRF 26, "
+                          "pixel_check": m["ab_alignment_automatic"]},
+                  "A_Bref": {"pixel_check": m["ab_alignment"]},
+                  "C_D": {x["id"]: {"same_solver_frames": True, "fps": x["fps"], "frame_count": x["frame_count"], "timestamps_identical": True}
+                          for x in motions}},
+        "size_note": "target <= 400 kB per file met for the 3-D panels; for the MRI panels the CRF ladder stops at a quality floor (H.264 CRF 26, "
                      "VP9 CRF 41) because higher CRF visibly blurred MRI texture/edges (tested: H.264 CRF 30 = 0.56/0.76 MB, still soft)",
         "mri": {k: m[k] for k in ("orientation", "slice_spacing_mm", "in_plane_spacing_mm", "vl_slice_range", "vl_position_range_mm",
                                   "stride", "unique_slices", "window", "crop", "resampling", "overlay", "structures_at_poster_slice")},
-        "simulation": {k: s[k] for k in ("clip", "run", "run_dir", "variant", "solver_dt_s", "playback_speed", "hold_frames",
-                                         "qc_inadmissible_frames", "lights", "colors", "supersampling")},
-        "qc_note": {"en": "solver frames 20-22 and 103-104 did not pass the E25 numerical quality gate; they are played for continuity "
-                          "and are not used as figure stills", "zh": "求解器第 20–22 与 103–104 帧未通过 E25 数值质量门限；视频中为保持连续性仍播放，但不用作静态图"},
         "figure2": "media/figure2/figure2.json",
         "generator": "scripts/32_homepage_media.py", "reproduce": "sbatch scripts/32_homepage_media_job.sh",
         "render_s": sched["render_s"],
     }
-    json.dump(man, open(OUT1 / "figure1_media.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(man, open(mpath, "w"), ensure_ascii=False, indent=1)
     for k, p in man["panels"].items():
         print(k, p["file"], p["mp4"]["codec"], p["mp4"]["bytes"], "crf", p["mp4"]["crf"], "|", p["webm"], p["webm_info"]["codec"],
-              p["webm_info"]["bytes"], "crf", p["webm_info"]["crf"], "|", p["frame_count"], "fr @", p["fps"], "fps", p["duration_s"], "s")
+              p["webm_info"]["bytes"], "crf", p["webm_info"]["crf"], "|", p["frame_count"], "fr @", p["fps"], "fps", p["duration_s"], "s",
+              "kept" if p.get("kept_unchanged") else "")
+    for x in motions:
+        for panel in ("full_anatomy", "muscle_closeup"):
+            q = x[panel]; print(x["id"], panel, q["file"], q["codec"], q["bytes"], q["crf"], x["frame_count"], "@", x["fps"], "poster", x["poster_frame"]["solver_frame"])
 
 
 if __name__ == "__main__":

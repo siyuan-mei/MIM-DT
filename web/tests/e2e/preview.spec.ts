@@ -84,7 +84,7 @@ test('homepage Q3: movie inert until near view, autoplay when visible, explicit 
   await expect(p.locator('#f1-vread')).toContainText('did not pass the numerical quality gate');
   await expect(p.locator('#f1-3d')).toHaveAttribute('href', /frame=21&paused=1/);
   const t0 = (await pv(p)).t; await p.locator('#lang-switch button[data-lang="zh"]').click();
-  await expect(p.locator('#q3 .f1-vlab .lg-on')).toHaveText('有激活 · a(t)'); await expect(p.locator('#f1-vread')).toContainText('第 21 帧');
+  await expect(p.locator('#q3 .f1-vlab .lg-on b')).toHaveText('肌电驱动主动有限元'); await expect(p.locator('#f1-vread')).toContainText('第 21 帧');
   expect((await pv(p)).t).toBeCloseTo(t0, 3);
   await ctx.close();
 });

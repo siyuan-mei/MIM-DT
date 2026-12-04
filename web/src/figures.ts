@@ -8,42 +8,58 @@ const f = (x: number | undefined, d: number) => (typeof x === 'number' && Number
 // ------------------------------------------------------------------ Figure 1: four synchronized animations (two pairs)
 export const F1_PANELS: { id: string; key: string; pair: 'mri' | 'motion'; role: 'master' | 'follower'; letter: string; label: L2 }[] = [
   { id: 'mri_input', key: 'mri-input', pair: 'mri', role: 'master', letter: 'a', label: ['MRI input', 'MRI 输入'] },
-  { id: 'mri_segmentation', key: 'mri-seg', pair: 'mri', role: 'follower', letter: 'b', label: ['MRI segmentation (expert labels)', 'MRI 分割（专家标注）'] },
-  { id: 'knee_motion', key: 'knee-motion', pair: 'motion', role: 'master', letter: 'c', label: ['Knee extension (recorded motion)', '膝关节伸展（记录的运动）'] },
-  { id: 'muscle_closeup', key: 'muscle-closeup', pair: 'motion', role: 'follower', letter: 'd', label: ['Muscle deformation (simulated)', '肌肉形变（仿真）'] },
+  { id: 'auto_segmentation', key: 'automatic-segmentation', pair: 'mri', role: 'follower', letter: 'b', label: ['Automatic Segmentation (MuscleMap)', '自动分割（MuscleMap）'] },
+  { id: 'full_anatomy', key: 'full-anatomy', pair: 'motion', role: 'master', letter: 'c', label: ['Full anatomical motion', '完整解剖运动'] },
+  { id: 'muscle_closeup', key: 'muscle-closeup', pair: 'motion', role: 'follower', letter: 'd', label: ['Muscle deformation close-up', '肌肉形变特写'] },
 ];
+/** movement examples with existing outputs (media manifest `motions`; first = default) */
+export function f1Motions(m: any): any[] { return Array.isArray(m?.motions) && m.motions.length ? m.motions : []; }
+const strip = (s?: string) => (s ? s.replace(/^.*media\/figure1\//, '') : undefined);
+/** sources of one lower panel for one movement */
+export function motionPanel(mo: any, role: 'master' | 'follower') {
+  const e = role === 'master' ? mo?.full_anatomy : mo?.muscle_closeup; if (!e) return null;
+  const base = 'media/figure1/';
+  return { file: base + strip(e.file), webm: base + strip(e.webm), poster: base + strip(e.poster), w: e.width ?? 800, h: e.height ?? 600,
+    mp4type: e.mp4?.codec ?? e.codec_mp4 ?? 'avc1.640028', webmtype: e.webm_info?.codec ?? e.codec_webm ?? 'vp9', fps: mo.fps, frames: mo.frame_count };
+}
 /** the manifest may key panels by id or by file stem; returns {file, webm, poster, width, height, codecs...} */
-export function f1Panel(m: any, p: typeof F1_PANELS[number]) {
+export function f1Panel(m: any, p: typeof F1_PANELS[number], motion?: any) {
+  if (p.pair === 'motion') { const mo = motion ?? f1Motions(m)[0]; const x = mo ? motionPanel(mo, p.role) : null; if (x) return { ...x, provenance: undefined }; }
   const P = m?.panels ?? m ?? {};
   const e = P[p.letter.toUpperCase()] ?? P[p.id] ?? P[p.key] ?? Object.values(P).find((x: any) => typeof x?.file === 'string' && x.file.includes(p.key)) ?? {};
   const base = 'media/figure1/';
-  const strip = (s?: string) => (s ? s.replace(/^.*media\/figure1\//, '') : undefined);
   return { file: base + (strip(e.file) ?? `${p.key}.mp4`), webm: base + (strip(e.webm) ?? `${p.key}.webm`), poster: base + (strip(e.poster) ?? `${p.key}-poster.webp`),
     w: e.width ?? 800, h: e.height ?? 600, mp4type: e.mp4?.codec ?? 'avc1.640028', webmtype: e.webm_info?.codec ?? 'vp9',
     fps: e.fps, frames: e.frame_count ?? e.frames, provenance: e.provenance_label };
 }
 const F1_CAP: { h: L2; body: L2 } = {
   h: ['Figure 1. From MRI-derived anatomy to motion-driven muscle deformation.', '图 1. 从 MRI 解剖到运动驱动的肌肉形变。'],
-  body: ['Top: the MRI and its segmentation, the same slices in step. Bottom: a recorded seated knee extension on the skeletal model and the simulated vastus lateralis at the same solver frames (half speed). The MRI subject and the recorded person are different people.',
-    '上：MRI 及其分割，逐层同步。下：在骨骼模型上回放的记录坐姿伸膝动作，以及同一求解帧的仿真股外侧肌（半速播放）。MRI 受试者与运动记录者并非同一人。'],
+  body: ['Top: the MRI and its automatic segmentation, slice by slice. Bottom: the complete reconstructed anatomy following the selected movement, and a close-up of the FEM-simulated vastus lateralis at the same solver frames (slowed playback). MRI-derived anatomy with transferred motion and EMG recordings.',
+    '上：MRI 及其自动分割，逐层同步。下：完整重建解剖随所选动作运动，以及同一求解帧的有限元仿真股外侧肌特写（慢速播放）。基于 MRI 的解剖，结合迁移的运动与肌电记录。'],
 };
-export function figure1HTML(lang: 'en' | 'zh', m: any, root = './'): string {
+const pickL = (lang: 'en' | 'zh', o: any, fb = '') => (o ? (typeof o === 'string' ? o : o[lang] ?? o.en ?? fb) : fb);
+export function figure1HTML(lang: 'en' | 'zh', m: any, root = './', motionId?: string): string {
   const L = (p: L2) => (lang === 'zh' ? p[1] : p[0]);
+  const motions = f1Motions(m); const mo = motions.find((x) => x.id === motionId) ?? motions[0];
+  const sub = (p: typeof F1_PANELS[number]) => (!mo || p.pair !== 'motion' ? '' : p.role === 'master' ? pickL(lang, mo.label) : pickL(lang, mo.method));
   const panel = (p: typeof F1_PANELS[number]) => {
-    const e = f1Panel(m, p);
+    const e = f1Panel(m, p, mo);
     return `<div class="f1g-panel" data-panel="${p.id}"><div class="f1g-media" style="aspect-ratio:${e.w} / ${e.h}">` +
       `<video class="f1g-v" data-pair="${p.pair}" data-role="${p.role}" muted playsinline loop preload="none" width="${e.w}" height="${e.h}" poster="${root}${e.poster}" aria-label="${esc(L(p.label))}">` +
       `<source data-src="${root}${e.file}" type='video/mp4; codecs="${esc(e.mp4type)}"' /><source data-src="${root}${e.webm}" type='video/webm; codecs="${esc(e.webmtype)}"' /></video></div>` +
-      `<p class="f1g-label"><b>${p.letter}</b> ${esc(L(p.label))}</p></div>`;
+      `<p class="f1g-label"><b>${p.letter}</b> <span class="f1g-lt">${esc(L(p.label))}</span>${sub(p) ? ` · <span class="f1g-sub" data-sub="${p.role}">${esc(sub(p))}</span>` : ''}</p></div>`;
   };
+  const moves = motions.length > 1 ? `<div class="f1g-moves" role="group" aria-label="${esc(L(['Movement', '动作']))}">` + motions.map((x) =>
+    `<button type="button" class="f1g-mv" data-motion="${esc(x.id)}" aria-pressed="${x.id === mo?.id}">${esc(pickL(lang, x.label, x.id))}</button>`).join('') + '</div>' : '<div></div>';
+  const method = mo ? `<p class="f1g-method" id="f1g-method"><b>${esc(pickL(lang, mo.method))}</b> · ${esc(pickL(lang, mo.method_sub))}</p>` : '<p class="f1g-method" id="f1g-method"></p>';
   return `<figure class="f1g" id="fig1-teaser" aria-labelledby="f1g-cap-h"><div class="f1g-grid">${F1_PANELS.map(panel).join('')}</div>` +
-    `<div class="f1g-ctl"><button type="button" class="f1g-btn" id="f1g-play" aria-pressed="false">${esc(L(['Pause', '暂停']))}</button></div>` +
-    `<figcaption class="f1g-cap"><b id="f1g-cap-h">${esc(L(F1_CAP.h))}</b> ${esc(L(F1_CAP.body))}</figcaption></figure>`;
+    `<div class="f1g-ctl">${moves}${method}<button type="button" class="f1g-btn" id="f1g-play" aria-pressed="false">${esc(L(['Pause', '暂停']))}</button></div>` +
+    `<figcaption class="f1g-cap"><b id="f1g-cap-h">${esc(L(F1_CAP.h))}</b> ${esc(L(F1_CAP.body))} <a href="${root}proposal/#data">${esc(L(['Data and Methods', '数据与方法']))}</a></figcaption></figure>`;
 }
 
 // ------------------------------------------------------------------ Figure 2: anatomical snapshots + stacked signals on one time axis
 const F2_CAP: { h: L2; body: L2 } = {
-  h: ['Figure 2. The simulated vastus lateralis through one recorded extension.', '图 2. 一次记录的伸膝过程中仿真股外侧肌的变化。'],
+  h: ['Figure 2. The simulated vastus lateralis through one recorded extension (seated knee extension, EMG-driven active FEM).', '图 2. 一次记录的伸膝过程中仿真股外侧肌的变化（坐姿伸膝，肌电驱动主动有限元）。'],
   body: ['Close-ups at the marked times share one camera and scale. Below, on the same time axis: the recorded knee angle, the vastus medialis EMG (a proxy for the unrecorded vastus lateralis) and the activation estimated from it, which drives the model. Click a snapshot or a marker to highlight the pair.',
     '标记时刻的特写使用相同视角与比例。下方在同一时间轴上给出：记录的膝角、股内侧肌肌电（未记录的股外侧肌的代理）以及由其估计、驱动模型的激活。点击特写或时间标记可高亮对应的一对。'],
 };

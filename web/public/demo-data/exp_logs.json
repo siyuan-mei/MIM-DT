@@ -2060,6 +2060,66 @@
     "zh": "页面在任何文字之前即展示真实影像、运动与形变；MRI 动画是最大的资源（每个 0.7–1.3 MB），在海报之后加载。各图均为已有结果的渲染，并标注来源；未声称新的科学结果。"
    },
    "log_anchor": "e33--2026-12-04--v5-final-hsmr-style-homepage-figures-13-from-existing-outputs"
+  },
+  {
+   "id": "E34",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "RQ1",
+    "RQ3",
+    "infrastructure"
+   ],
+   "title": {
+    "en": "Figure 1 refinement: automatic segmentation panel, full anatomical motion, movement selector, method labels",
+    "zh": "图 1 细化：自动分割面板、完整解剖运动、动作选择与方法标注"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Existing outputs only: MuscleMap wholebody v1.4 prediction (inference only), 66 reference meshes with clip bone transforms, FEM surfaces of uci_cycle_active (M3_uci_cycle) and opencap_passive (M3_opencap_passive_dt1ms)",
+   "code": [
+    "scripts/32_homepage_media.py",
+    "scripts/32_homepage_media_job.sh",
+    "web/src/figures.ts",
+    "web/src/figure1_player.ts",
+    "web/src/home.ts",
+    "web/tests/e2e/home.spec.ts"
+   ],
+   "inputs": [
+    {
+     "path": "web/public/demo-data/clips/uci_cycle_active.json",
+     "units": "110 frames, 0.02 s"
+    },
+    {
+     "path": "web/public/demo-data/clips/opencap_passive.json",
+     "units": "197 frames, 1/60 s"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "web/public/media/figure1/automatic-segmentation.mp4",
+     "units": "308 frames @25 fps, same schedule/crop as the MRI panel (0 differing pixels outside predicted labels)"
+    },
+    {
+     "path": "web/public/media/figure1/motions/",
+     "units": "seated-extension 122 frames @25 fps (0.5x), squat 212 frames @30 fps (0.5x); full-anatomy and muscle-closeup per movement"
+    }
+   ],
+   "command": "sbatch scripts/32_homepage_media_job.sh",
+   "slurm": [
+    "1542607",
+    "1542641"
+   ],
+   "metric": "Panel B pixel identity with panel A outside predicted labels; shared frame schedules per movement; connectivity gaps after the render-only body override; homepage e2e incl. atomic movement switching without layout change.",
+   "baseline": "ed84518: panel B showed expert reference labels; lower pair showed bones + VL only; one movement.",
+   "result": "Panel B = MuscleMap wholebody v1.4 prediction only (58,848,046 pixels outside predicted labels identical to panel A; 7 unmapped MuscleMap labels not shown). Full anatomy: 66 reference structures moved rigidly with their bodies, VL from FEM; opacity muscles 0.40, bones 0.80, tendons 0.75, ligaments/cartilage/meniscus 0.55, VL 1.0 (close-up context 0.7x), depth peeling. Render-only body override for 22 structures (knee tissues to femur/tibia, foot to talus): foot gaps 10.8/17.8 -> 1.9/1.6 mm; residual: quadriceps tendon carried by the femur separates from the patella in deep flexion (up to 49 mm at the deepest squat). Movements: seated extension (EMG-driven active FEM) and squat (passive FEM, a = 0; frames 115-196 outside the contact gate, noted).",
+   "interpretation": {
+    "en": "The teaser now shows the automatic segmentation capability and the full anatomical context; only the vastus lateralis carries computed FEM deformation, all other tissues follow rigid body transforms (render-only mapping documented in the media manifest).",
+    "zh": "预告图现在展示自动分割能力与完整解剖背景；只有股外侧肌具有计算的有限元形变，其余组织随刚体变换运动（仅用于渲染的映射已记录在媒体清单中）。"
+   },
+   "log_anchor": "e34--2026-12-04--v5-figure-1-refinement-automatic-segmentation-full-anatomy-movement-selector-method-labels"
   }
  ],
  "token_usage": {
@@ -2074,52 +2134,52 @@
    "zh": "按请求累计的 token 数（含缓存读取）；不代表去重文本量，也不代表费用"
   },
   "generated_by": "scripts/30_token_usage.py",
-  "cutoff": "2026-12-04T03:55:35.246Z",
+  "cutoff": "2026-12-04T04:54:00.784Z",
   "cutoff_source": "latest attributed record",
   "release": {
    "id": "v5",
    "window_start": "2026-12-04T01:43:09.724Z",
-   "window_end": "2026-12-04T03:55:35.246Z",
+   "window_end": "2026-12-04T04:54:00.784Z",
    "start_rule": "timestamp of the first MIM-DT user record containing 'MIM-DT final delivery audit and visual polish'"
   },
   "scopes": {
    "project": {
-    "total": 531609061,
-    "input": 3052,
-    "cache_creation": 4014739,
-    "cache_read": 525418717,
-    "output": 2172553,
-    "n_calls": 1480,
+    "total": 582181272,
+    "input": 3272,
+    "cache_creation": 4698440,
+    "cache_read": 575196445,
+    "output": 2283115,
+    "n_calls": 1577,
     "n_sessions": 1,
-    "n_subagent_calls": 344,
+    "n_subagent_calls": 403,
     "n_subagents": 8,
     "first_call": "2026-12-03T03:46:04.790Z",
-    "last_call": "2026-12-04T03:55:35.246Z",
+    "last_call": "2026-12-04T04:54:00.784Z",
     "calls_by_model": {
      "claude-haiku-5-5": 5,
-     "claude-opus-5-5": 1475
+     "claude-opus-5-5": 1572
     }
    },
    "release": {
-    "total": 145727814,
-    "input": 658,
-    "cache_creation": 1079789,
-    "cache_read": 144106939,
-    "output": 540428,
-    "n_calls": 322,
+    "total": 196300025,
+    "input": 878,
+    "cache_creation": 1763490,
+    "cache_read": 193884667,
+    "output": 650990,
+    "n_calls": 419,
     "n_sessions": 1,
-    "n_subagent_calls": 107,
+    "n_subagent_calls": 166,
     "n_subagents": 3,
     "first_call": "2026-12-04T01:43:17.045Z",
-    "last_call": "2026-12-04T03:55:35.246Z",
+    "last_call": "2026-12-04T04:54:00.784Z",
     "calls_by_model": {
-     "claude-opus-5-5": 322
+     "claude-opus-5-5": 419
     }
    }
   },
   "coverage": {
    "earliest_record": "2026-12-03T03:46:02.730Z",
-   "latest_record": "2026-12-04T03:59:05.505Z",
+   "latest_record": "2026-12-04T04:54:01.755Z",
    "project_start": "2026-12-03T04:02:28.000Z",
    "project_start_rule": "date of the first git commit",
    "history_complete": true,
@@ -2127,16 +2187,16 @@
    "complete": false,
    "reason": "unlogged_compactions",
    "note": {
-    "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T03:55:35.246Z: 1 session(s), 8 sub-agent(s), 1480 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
-    "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T03:55:35.246Z：共 1 个会话、8 个子代理、1480 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
+    "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T04:54:00.784Z: 1 session(s), 8 sub-agent(s), 1577 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
+    "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T04:54:00.784Z：共 1 个会话、8 个子代理、1577 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
    }
   },
   "dedup": {
    "key": "requestId, fallback message.id",
-   "usage_records_seen": 3329,
-   "records_in_window": 3329,
-   "distinct_calls": 1480,
-   "duplicate_records_removed": 1849,
+   "usage_records_seen": 3539,
+   "records_in_window": 3539,
+   "distinct_calls": 1577,
+   "duplicate_records_removed": 1962,
    "skipped_non_claude": 0,
    "skipped_zero_or_unidentified": 0
   },
