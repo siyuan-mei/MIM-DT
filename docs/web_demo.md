@@ -22,7 +22,7 @@ Public: https://siyuan-mei.github.io/MIM-DT/. On every push to `main`, `.github/
 - **i18n:** `src/i18n.ts` plus page dictionaries (`registerDict`; key parity is tested). A language switch re-renders text only. `onBeforeLang` keeps the block being read in place.
 
 ## Offline package
-Download `MIM-DT-demo-offline.tar.gz` from the latest release on <https://github.com/siyuan-mei/MIM-DT/releases>. Earlier sites stay available in `v3.0.0-poc` and `v1.0.0-poc`. Check the download against the `.sha256` asset, then:
+Download `MIM-DT-demo-offline.tar.gz` from the latest release on <https://github.com/siyuan-mei/MIM-DT/releases>. Earlier sites stay available in `v4.0.0-poc`, `v3.0.0-poc` and `v1.0.0-poc`. Check the download against the `.sha256` asset, then:
 ```bash
 tar -xzf MIM-DT-demo-offline.tar.gz && cd MIM-DT-demo
 python3 -m http.server 8000      # or: npx serve .
