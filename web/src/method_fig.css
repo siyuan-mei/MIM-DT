@@ -1,29 +1,77 @@
-/* Figure 2 (method) — shared by homepage and report. Two layouts; CSS picks the one that fits. */
-.mfig-narrow { display: none; }
-@media (max-width: 700px) { .mfig-wide { display: none; } .mfig-narrow { display: block; } }
-.mfig { width: 100%; height: auto; display: block; font-family: inherit; }
-.mfig text { fill: #26282b; font-size: 12px; }
-.mfig .m-t { font-weight: 600; font-size: 12.5px; }
-.mfig .m-l { fill: #4a4d52; font-size: 11.5px; }
-.mfig .m-lane { fill: #f7f7f5; stroke: #e2e0db; }
-.mfig .m-lane-prop { fill: #fff; stroke: #b9b5ac; stroke-dasharray: 5 4; }
-.mfig .m-lane-t { fill: #6b6e73; font-size: 10.5px; letter-spacing: .06em; font-weight: 600; }
-.mfig .m-n rect { fill: #fff; stroke: #9c9a94; stroke-width: 1; }
-.mfig .m-obs rect { stroke: #2f6db5; }
-.mfig .m-inf rect { stroke: #7a4ea0; }
-.mfig .m-ref rect { stroke: #8a857c; stroke-dasharray: 4 3; }
-.mfig .m-val rect { stroke: #2e7d4f; stroke-dasharray: 4 3; }
-.mfig .m-sim rect { stroke: #b5483f; stroke-width: 1.6; }
-.mfig .m-sw rect { stroke: #b5483f; }
-.mfig .m-out rect { stroke: #26282b; }
-.mfig .m-ext rect { stroke: #8a857c; stroke-dasharray: 2 3; }
-.mfig .m-prop rect { stroke: #8a857c; stroke-dasharray: 5 4; fill: #fbfbfa; }
-.mfig .m-prop text { fill: #6b6e73; }
-.mfig .m-e { fill: none; stroke: #77746e; stroke-width: 1.3; }
-.mfig .m-e-eval { stroke-dasharray: 4 3; stroke: #2e7d4f; }
-.mfig .m-e-ext { stroke-dasharray: 2 3; }
-.mfig .m-ahp { fill: #77746e; }
-.mfig .m-el { fill: #6b6e73; font-size: 10.5px; font-style: italic; }
-.mfig .m-sp-q { fill: none; stroke: #4a4d52; stroke-width: 1.4; }
-.mfig .m-sp-a { fill: none; stroke: #b5483f; stroke-width: 1.6; }
-.mfig-n text { font-size: 12.5px; }
+/* Figure 1 (V5) — method graph, shared by the homepage (public) and the report. Layout from the figure's own width (container
+   queries): wide ≥ 1000 px, stacked 640–999 px, narrow < 640 px. Text sizes are real CSS px: titles 16, labels 14.5, group titles 17. */
+.mfig-host { container-type: inline-size; margin: 0; }
+.mf { position: relative; display: grid; gap: 24px 44px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "q1" "q2" "q3" "q4" "prop"; }
+.mf-q1 { grid-area: q1; } .mf-q2 { grid-area: q2; } .mf-q3 { grid-area: q3; } .mf-q4 { grid-area: q4; } .mf-prop-lane { grid-area: prop; }
+.mf-wires { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.mf-e { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.mf-e-eval { stroke: var(--q1); stroke-dasharray: 6 4; }
+.mf-e-ext { stroke-dasharray: 2 4; }
+.mf-ahp { fill: var(--muted); }
+/* groups (topic frames Q1–Q4) */
+.mf-g { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 16px 16px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.mf-g.mf-q1 { border-color: var(--q1); background: var(--q1-bg); } .mf-g.mf-q2 { border-color: var(--q2); background: var(--q2-bg); }
+.mf-g.mf-q3 { border-color: var(--q3); background: var(--q3-bg); } .mf-g.mf-q4 { border-color: var(--q4); background: var(--q4-bg); }
+.mf-prop-lane { border-style: dashed; background: transparent; }
+.mf-gt { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 650; color: var(--fg); position: relative; z-index: 2; width: fit-content; max-width: 100%; padding: 0 6px 0 0; }
+/* group titles sit above the connector layer on their group's fill: a line entering the group passes behind the label */
+.mf-q1 .mf-gt { background: var(--q1-bg); } .mf-q2 .mf-gt { background: var(--q2-bg); } .mf-q3 .mf-gt { background: var(--q3-bg); } .mf-q4 .mf-gt { background: var(--q4-bg); } .mf-prop-lane .mf-gt { background: var(--bg); }
+.mf-q { font-weight: 750; margin-right: 4px; }
+.mf-q1 .mf-q { color: var(--q1); } .mf-q2 .mf-q { color: var(--q2); } .mf-q3 .mf-q { color: var(--q3); } .mf-q4 .mf-q { color: var(--q4); }
+.mf-note { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); position: relative; z-index: 2; }
+.mf-body { display: grid; gap: 22px 30px; min-width: 0; flex: 1; }
+/* nodes */
+.mf-n { position: relative; z-index: 2; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mf-n.mf-eval { border-style: dashed; } .mf-n.mf-ext { border-style: dotted; border-width: 2px; } .mf-n.mf-prop { border-style: dashed; color: var(--muted); }
+.mf-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mf-t { font-size: 16px; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; }
+.mf-l { font-size: 14.5px; line-height: 1.45; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.mf-det { color: var(--fg); font-size: 14px; }
+.mf-n-mri { flex-direction: row; align-items: center; }
+.mf-in { min-width: 0; }
+.mf-in img { display: block; width: 100%; height: auto; }
+.mf-in-mri { position: relative; width: 88px; flex: 0 0 88px; aspect-ratio: 176 / 182; background: #000; border-radius: 4px; overflow: hidden; }
+.mf-in-mri img { position: absolute; inset: 0; height: 100%; image-rendering: pixelated; }
+.mf-in-mri .mf-ov { opacity: .55; }
+.mf-in-loc { padding: 2px; }
+.mf-in-sp { height: 44px; }
+.mf-spark { width: 100%; height: 44px; display: block; }
+.mf-sp-q { fill: none; stroke: var(--c-knee); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mf-sp-a { fill: none; stroke: var(--c-on); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mf-arms { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.mf-arm { font-size: 14.5px; line-height: 1.4; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); border-left-width: 4px; background: var(--bg); }
+.mf-on { border-left-color: var(--c-on); } .mf-off { border-left-color: var(--c-off); border-left-style: dashed; }
+.mf-in-surf { display: flex; gap: 6px; justify-content: center; padding: 4px 8px; }
+.mf-in-surf figure { margin: 0; width: 56px; text-align: center; }
+.mf-in-surf figcaption { font-size: 14px; color: var(--plate-fg); }
+.mf-big strong { font-size: 1.75rem; line-height: 1.1; font-weight: 750; color: var(--fg); font-variant-numeric: tabular-nums; }
+.mf-n-fem { justify-content: center; }
+.mf-in-sec { margin: 4px 0 0; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; max-width: 360px; width: 100%; align-self: center; }
+.mf-in-sec svg { display: block; width: 100%; max-height: 190px; }
+.mf-in-sec figcaption { font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.mf-sec-b { fill: var(--panel); stroke: var(--muted); stroke-width: .5; }
+.mf-sec-on { fill: none; stroke: var(--c-on); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.mf-sec-off { fill: none; stroke: var(--c-off); stroke-width: 1.2; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.mf-cap { margin: 10px 0 0; font-size: var(--type-caption); line-height: 1.6; color: var(--muted); max-width: 980px; }
+.mf-cap b { color: var(--fg); }
+/* inner arrangements (narrow default): Q1 MRI on top, main path left, evaluation branch right; Q2 example first, recording, then q | a */
+.mf-q1 .mf-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mri mri" "mesh auto" "mesh cmp"; }
+.mf-n-mri { grid-area: mri; } .mf-n-mesh { grid-area: mesh; } .mf-n-auto { grid-area: auto; } .mf-n-cmp { grid-area: cmp; }
+.mf-q2 .mf-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "oc oc" "rec rec" "q a"; }
+.mf-n-oc { grid-area: oc; } .mf-n-rec { grid-area: rec; } .mf-n-q { grid-area: q; } .mf-n-a { grid-area: a; }
+.mf-q4 .mf-body { grid-template-columns: minmax(0, 1fr); }
+.mf-prop-lane .mf-body { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+/* stacked: Q1 | Q2 side by side, Q3 and Q4 full width */
+@container (min-width: 640px) {
+  .mf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "q1 q2" "q3 q3" "q4 q4" "prop prop"; }
+  .mf-q4 .mf-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* wide: inputs left (Q1 over Q2), deformation centre, output right; edges run left to right */
+@container (min-width: 1000px) {
+  .mf { grid-template-columns: minmax(0, 1.55fr) minmax(0, .9fr) minmax(0, 1fr); grid-template-areas: "q1 q3 q4" "q2 q3 q4" "prop prop prop"; }
+  .mf-q1 .mf-body { grid-template-areas: "mri mesh" "auto cmp"; }
+  .mf-q2 .mf-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "rec q" "rec a" "oc oc"; }
+  .mf-q3 .mf-body { grid-template-columns: minmax(0, 1fr); align-content: stretch; }
+  .mf-q4 .mf-body { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .mf-n-fem { height: 100%; }
+}

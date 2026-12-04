@@ -1,0 +1,1173 @@
+{
+ "definition": "E30 analysis \u2014 deformable VI and distributed distal attachment (pre-registered: docs/fem_boundary_investigation.md).\n\nReads only runs accepted by the strict reader (src/mimdt/fem_runs.py). For every cycle pair (C, DA, DVI, DVIDA; DVIDA_coact active vs\nDVIDA passive as a sensitivity) it applies the unchanged E25 frame metrics and admissibility rule (scripts/21_fem_promotion_gate.py);\nfor deformable-VI runs the VL penetration is measured into the DEFORMED VI surface of the same frame. Evaluates H0-H4 against the\nthresholds fixed before the runs. Output: results/fem_boundary/boundary_results.json",
+ "inputs": {
+  "n_nodes": 3958,
+  "n_tets": 13947,
+  "volume_ml": 490.48019051520805,
+  "inverted": 0,
+  "quality_mean_ratio": {
+   "min": 0.033510071670184965,
+   "p01": 0.269312286371739,
+   "median": 0.7155361354019516
+  },
+  "gmsh_minSICN": {
+   "min": 0.011274561958981928,
+   "p01": 0.20871128082709933
+  },
+  "before_optimisation": {
+   "min": 0.033510071670184965,
+   "n_lt_0.15": 26,
+   "bad_tets_all_surface_nodes": 4,
+   "optimised": {
+    "min": 0.033510071670184965,
+    "median": 0.6877759264827547,
+    "relocated_interior_nodes": 325
+   },
+   "kept": "raw (optimisation does not raise the minimum)"
+  },
+  "hmax_mm": 6.0,
+  "surface_preserved_exactly": true
+ },
+ "status": [
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVI_cycle_active",
+   "status": "FAILED",
+   "wall_s": 71,
+   "message": "wall_s=71  rc=0 check=[REJECT DVI_cycle_active: no COMPLETED marker] Warning: 5 inverted elements; min detJ=-2.0000150603198346E-8, element VLFemBoundary/models/mech/models/vi/elements/13027"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVI_cycle_passive",
+   "status": "FAILED",
+   "wall_s": 72,
+   "message": "wall_s=72  rc=0 check=[REJECT DVI_cycle_passive: no COMPLETED marker] Warning: 5 inverted elements; min detJ=-1.364817735538359E-8, element VLFemBoundary/models/mech/models/vi/elements/3786"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DA_st_k25_a0.0",
+   "status": "COMPLETED",
+   "wall_s": 103,
+   "message": "wall_s=103"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "C_cycle_passive",
+   "status": "COMPLETED",
+   "wall_s": 124,
+   "message": "wall_s=124"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DA_cycle_passive",
+   "status": "COMPLETED",
+   "wall_s": 128,
+   "message": "wall_s=128"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DA_cycle_active",
+   "status": "COMPLETED",
+   "wall_s": 129,
+   "message": "wall_s=129"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "C_cycle_active",
+   "status": "COMPLETED",
+   "wall_s": 131,
+   "message": "wall_s=131"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_cycle_active",
+   "status": "FAILED",
+   "wall_s": 68,
+   "message": "wall_s=68  rc=0 check=[REJECT DVIDA_cycle_active: no COMPLETED marker] Warning: 71 inverted elements; min detJ=-4.115152124863285E-5, element VLFemBoundary/models/mech/models/vi/elements/11573"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_cycle_passive",
+   "status": "FAILED",
+   "wall_s": 71,
+   "message": "wall_s=71  rc=0 check=[REJECT DVIDA_cycle_passive: no COMPLETED marker] Warning: 13 inverted elements; min detJ=-2.909553161514386E-7, element VLFemBoundary/models/mech/models/vi/elements/13027"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_full",
+   "status": "FAILED",
+   "wall_s": 74,
+   "message": "wall_s=74  rc=0 check=[REJECT DVIDA_full: no COMPLETED marker] Warning: 11 inverted elements; min detJ=-2.5740050481551757E-8, element VLFemBoundary/models/mech/models/vi/elements/8886"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_coact_cycle_active",
+   "status": "FAILED",
+   "wall_s": 67,
+   "message": "wall_s=67  rc=0 check=[REJECT DVIDA_coact_cycle_active: no COMPLETED marker] Warning: 35 inverted elements; min detJ=-1.9834836839146828E-7, element VLFemBoundary/models/mech/models/vi/elements/10378"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVI_opencap_passive",
+   "status": "FAILED",
+   "wall_s": 177,
+   "message": "wall_s=177  rc=0 check=[REJECT DVI_opencap_passive: no COMPLETED marker] Warning: 20 inverted elements; min detJ=-1.9676775104593166E-7, element VLFemBoundary/models/mech/models/vi/elements/11603"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_opencap_passive",
+   "status": "FAILED",
+   "wall_s": 174,
+   "message": "wall_s=174  rc=0 check=[REJECT DVIDA_opencap_passive: no COMPLETED marker] Warning: 3 inverted elements; min detJ=-5.149868581323961E-9, element VLFemBoundary/models/mech/models/vi/elements/12689"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVI_st_k25_a0.0",
+   "status": "COMPLETED",
+   "wall_s": 254,
+   "message": "wall_s=254"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DVIDA_st_k25_a0.0",
+   "status": "COMPLETED",
+   "wall_s": 238,
+   "message": "wall_s=238"
+  },
+  {
+   "matrix": "boundary_v5",
+   "tag": "DA_full",
+   "status": "COMPLETED",
+   "wall_s": 477,
+   "message": "wall_s=477"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVI_cycle_passive",
+   "status": "FAILED",
+   "wall_s": 53,
+   "message": "wall_s=53  rc=0 check=[REJECT R1_DVI_cycle_passive: no COMPLETED marker] Warning: 1 inverted elements; min detJ=-5.512728853105234E-10, element VLFemBoundary/models/mech/models/vi/elements/13129"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVI_cycle_active",
+   "status": "FAILED",
+   "wall_s": 56,
+   "message": "wall_s=56  rc=0 check=[REJECT R1_DVI_cycle_active: no COMPLETED marker] Warning: 6 inverted elements; min detJ=-1.0750111278995926E-7, element VLFemBoundary/models/mech/models/vi/elements/11462"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVI_st_k25_a0.0",
+   "status": "FAILED",
+   "wall_s": 76,
+   "message": "wall_s=76  rc=0 check=[REJECT R1_DVI_st_k25_a0.0: no COMPLETED marker] Warning: 32 inverted elements; min detJ=-2.5739640222354013E-7, element VLFemBoundary/models/mech/models/vi/elements/7751"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVIDA_coact_cycle_active_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 130,
+   "message": "wall_s=130  rc=0 check=[REJECT DVIDA_coact_cycle_active_retry_dt1ms: no COMPLETED marker] Warning: 13 inverted elements; min detJ=-1.0555687151101151E-7, element VLFemBoundary/models/mech/models/vi/el"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVIDA_cycle_active_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 133,
+   "message": "wall_s=133  rc=0 check=[REJECT DVIDA_cycle_active_retry_dt1ms: no COMPLETED marker] Warning: 1 inverted elements; min detJ=-2.199188360997479E-9, element VLFemBoundary/models/mech/models/vi/elements/7"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVIDA_full_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 136,
+   "message": "wall_s=136  rc=0 check=[REJECT DVIDA_full_retry_dt1ms: no COMPLETED marker] Warning: 5 inverted elements; min detJ=-8.431275266595495E-8, element VLFemBoundary/models/mech/models/vi/elements/7205"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVI_cycle_active_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 137,
+   "message": "wall_s=137  rc=0 check=[REJECT DVI_cycle_active_retry_dt1ms: no COMPLETED marker] Warning: 6 inverted elements; min detJ=-5.967999304165871E-8, element VLFemBoundary/models/mech/models/vi/elements/123"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVI_cycle_passive_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 138,
+   "message": "wall_s=138  rc=0 check=[REJECT DVI_cycle_passive_retry_dt1ms: no COMPLETED marker] Warning: 2 inverted elements; min detJ=-1.0687392945272529E-8, element VLFemBoundary/models/mech/models/vi/elements/1"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "DVIDA_cycle_passive_retry_dt1ms",
+   "status": "FAILED",
+   "wall_s": 141,
+   "message": "wall_s=141  rc=0 check=[REJECT DVIDA_cycle_passive_retry_dt1ms: no COMPLETED marker] Warning: 3 inverted elements; min detJ=-2.989779515682674E-7, element VLFemBoundary/models/mech/models/vi/elements/"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVI_opencap_passive",
+   "status": "FAILED",
+   "wall_s": 123,
+   "message": "wall_s=123  rc=0 check=[REJECT R1_DVI_opencap_passive: no COMPLETED marker] Warning: 17 inverted elements; min detJ=-5.399980624595977E-8, element VLFemBoundary/models/mech/models/vi/elements/12999"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_cycle_passive",
+   "status": "FAILED",
+   "wall_s": 53,
+   "message": "wall_s=53  rc=0 check=[REJECT R1_DVIDA_cycle_passive: no COMPLETED marker] Warning: 90 inverted elements; min detJ=-6.281284287051664E-7, element VLFemBoundary/models/mech/models/vi/elements/8607"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_cycle_active",
+   "status": "FAILED",
+   "wall_s": 54,
+   "message": "wall_s=54  rc=0 check=[REJECT R1_DVIDA_cycle_active: no COMPLETED marker] Warning: 34 inverted elements; min detJ=-5.1328209547697544E-8, element VLFemBoundary/models/mech/models/vi/elements/9617"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_coact_cycle_active",
+   "status": "FAILED",
+   "wall_s": 50,
+   "message": "wall_s=50  rc=0 check=[REJECT R1_DVIDA_coact_cycle_active: no COMPLETED marker] Warning: 106 inverted elements; min detJ=-8.024649266097028E-7, element VLFemBoundary/models/mech/models/vi/elements/102"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_full",
+   "status": "FAILED",
+   "wall_s": 55,
+   "message": "wall_s=55  rc=0 check=[REJECT R1_DVIDA_full: no COMPLETED marker] Warning: 310 inverted elements; min detJ=-9.736765074285367E-7, element VLFemBoundary/models/mech/models/vi/elements/13909"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_st_k25_a0.0",
+   "status": "FAILED",
+   "wall_s": 72,
+   "message": "wall_s=72  rc=0 check=[REJECT R1_DVIDA_st_k25_a0.0: no COMPLETED marker] Warning: 1 inverted elements; min detJ=-4.6155437389177616E-11, element VLFemBoundary/models/mech/models/vi/elements/13659"
+  },
+  {
+   "matrix": "boundary_v5_r1",
+   "tag": "R1_DVIDA_opencap_passive",
+   "status": "FAILED",
+   "wall_s": 142,
+   "message": "wall_s=142  rc=0 check=[REJECT R1_DVIDA_opencap_passive: no COMPLETED marker] Warning: 2 inverted elements; min detJ=-1.7591652383641678E-9, element VLFemBoundary/models/mech/models/vi/elements/747"
+  }
+ ],
+ "pairs": {
+  "C": {
+   "label": "C",
+   "runs": {
+    "active": "boundary_v5/C_cycle_active",
+    "passive": "boundary_v5/C_cycle_passive"
+   },
+   "integrator_worst": {
+    "active": {
+     "t": 4.18,
+     "frames": 110,
+     "worst_min_detF": 0.17554,
+     "elem": 8740,
+     "t_worst": 2.406
+    },
+    "passive": {
+     "t": 4.18,
+     "frames": 110,
+     "worst_min_detF": 0.50087,
+     "elem": 9808,
+     "t_worst": 2.228
+    }
+   },
+   "vi_integrator_worst": {
+    "active": null,
+    "passive": null
+   },
+   "frame42": {
+    "paired_rms_mm": 16.48303653015443,
+    "admissible": false,
+    "active": {
+     "frame": 42,
+     "t_traj_s": 0.84,
+     "knee_deg": 26.6,
+     "activation": 0.9237,
+     "J_min": 0.23190930461747822,
+     "J_min_elem": 5920,
+     "n_inverted": 0,
+     "bad_volfrac_J_lt_0.2": 0.0,
+     "tendon_F_N": 602.85243,
+     "contact_VI_N": 495.7402325209877,
+     "penetration_mm": {
+      "femur": 0.3546343827643987,
+      "VI": 2.032954304096146
+     },
+     "n_vl_vertices_in_VI_gt_2mm": 1,
+     "integrator_lowJ_within_1_frame": null
+    },
+    "passive": {
+     "frame": 42,
+     "t_traj_s": 0.84,
+     "knee_deg": 26.6,
+     "activation": 0.0,
+     "J_min": 0.8678992284681866,
+     "J_min_elem": 9808,
+     "n_inverted": 0,
+     "bad_volfrac_J_lt_0.2": 0.0,
+     "tendon_F_N": 172.36614,
+     "contact_VI_N": 185.68476566213639,
+     "penetration_mm": {
+      "femur": 0.3546343827643987,
+      "VI": 1.3599450430490267
+     },
+     "n_vl_vertices_in_VI_gt_2mm": 0,
+     "integrator_lowJ_within_1_frame": null
+    }
+   },
+   "peak": {
+    "frame": 42,
+    "rms_mm": 16.48303653015443
+   },
+   "representative_frame_by_rule": {
+    "frame": 43,
+    "rms_mm": 16.31184616368631
+   },
+   "n_admissible_frames": 101,
+   "inadmissible_frames": [
+    20,
+    21,
+    22,
+    39,
+    41,
+    42,
+    103,
+    104,
+    105
+   ],
+   "lowest_recorded_J": {
+    "active": {
+     "J": 0.17572324477389695,
+     "elem": 8740,
+     "frame": 20,
+     "elem_ring_to_distal": 0
+    },
+    "passive": {
+     "J": 0.5119246215882448,
+     "elem": 9808,
+     "frame": 11,
+     "elem_ring_to_distal": 0
+    }
+   },
+   "max_penetration_mm": {
+    "active": 2.2001732847458553,
+    "passive": 1.9245295525743609
+   },
+   "tendon_F_N_range": {
+    "active": [
+     101.35819,
+     641.81061
+    ],
+    "passive": [
+     83.66867,
+     223.61538
+    ]
+   },
+   "vi": {},
+   "paired_rms_mm": [
+    2.361943990627411,
+    2.394196469303548,
+    2.4583665584183634,
+    2.6815988922873863,
+    3.005295361181483,
+    3.612721570614004,
+    3.9236093392909352,
+    4.089298016237684,
+    4.068778570506742,
+    4.101588321538632,
+    4.1630355177406875,
+    4.195382215404268,
+    4.453037414030766,
+    4.584624612540133,
+    4.742760886671934,
+    4.910516195848887,
+    5.18482608804966,
+    5.424395125354043,
+    6.133424705719646,
+    7.2777610294432655,
+    8.53753134242585,
+    9.61933124733958,
+    10.314582467308359,
+    11.160733539149994,
+    11.648441495518972,
+    11.604092071710316,
+    11.667603738880945,
+    11.622171763429197,
+    11.594225585680958,
+    11.62688842595631,
+    11.562207095133582,
+    11.472707464092432,
+    11.458341543504792,
+    11.47207650164763,
+    11.455837374458353,
+    11.660650332565803,
+    11.899771012053007,
+    12.501266029871996,
+    13.81487085143785,
+    15.038908323865675,
+    15.9164008717042,
+    16.394915644018184,
+    16.48303653015443,
+    16.31184616368631,
+    15.862339251545752,
+    15.050574814861328,
+    14.439143748372913,
+    13.971318225257098,
+    13.56984347903574,
+    13.251165969672467,
+    13.004528320721969,
+    12.819960032904518,
+    12.652954119398078,
+    12.526502240288174,
+    12.487983972484669,
+    12.524994844924798,
+    12.578034357271342,
+    12.59356016072445,
+    12.526805653620707,
+    12.379282436387726,
+    12.127838836566115,
+    11.777428717556063,
+    11.387030712173136,
+    10.9900193392537,
+    10.600728089721645,
+    10.214598379503848,
+    9.835302105213325,
+    9.523815821509798,
+    9.31925410303355,
+    9.241277862961894,
+    9.258528589456823,
+    9.285226555465307,
+    9.26432005845505,
+    9.114743556904374,
+    8.861828921460038,
+    8.52047345179728,
+    8.158108593786645,
+    7.853273280326773,
+    7.643885682259924,
+    7.615380754753172,
+    7.680494426339672,
+    7.760413047506603,
+    7.762039142660244,
+    7.692014665899562,
+    7.530811999301786,
+    7.262464096412981,
+    6.950573514619037,
+    6.760364133207981,
+    6.639339040766832,
+    6.200030676583047,
+    5.8824740751831035,
+    5.745324362931482,
+    5.520057649707463,
+    5.335992318951159,
+    5.243093428493966,
+    5.124687602989959,
+    5.003895337843234,
+    4.905240755599147,
+    4.778414035075024,
+    4.777965842805453,
+    4.885049735598891,
+    4.94852780918284,
+    4.882548192054021,
+    4.665466410531842,
+    4.420516333012251,
+    4.175728208694762,
+    3.8759743640019946,
+    3.7846390776014127,
+    3.4720605244254186,
+    3.0547931807381805
+   ]
+  },
+  "DA": {
+   "label": "DA",
+   "runs": {
+    "active": "boundary_v5/DA_cycle_active",
+    "passive": "boundary_v5/DA_cycle_passive"
+   },
+   "integrator_worst": {
+    "active": {
+     "t": 4.18,
+     "frames": 110,
+     "worst_min_detF": 0.41934,
+     "elem": 8740,
+     "t_worst": 2.358
+    },
+    "passive": {
+     "t": 4.18,
+     "frames": 110,
+     "worst_min_detF": 0.76313,
+     "elem": 9808,
+     "t_worst": 2.338
+    }
+   },
+   "vi_integrator_worst": {
+    "active": null,
+    "passive": null
+   },
+   "frame42": {
+    "paired_rms_mm": 16.63287092196762,
+    "admissible": true,
+    "active": {
+     "frame": 42,
+     "t_traj_s": 0.84,
+     "knee_deg": 26.6,
+     "activation": 0.9237,
+     "J_min": 0.6954567906585624,
+     "J_min_elem": 8717,
+     "n_inverted": 0,
+     "bad_volfrac_J_lt_0.2": 0.0,
+     "tendon_F_N": 583.52323,
+     "contact_VI_N": 452.11282877898634,
+     "penetration_mm": {
+      "femur": 0.3546343827643987,
+      "VI": 0.3317780223490247
+     },
+     "n_vl_vertices_in_VI_gt_2mm": 0,
+     "integrator_lowJ_within_1_frame": null
+    },
+    "passive": {
+     "frame": 42,
+     "t_traj_s": 0.84,
+     "knee_deg": 26.6,
+     "activation": 0.0,
+     "J_min": 0.927035119598283,
+     "J_min_elem": 10297,
+     "n_inverted": 0,
+     "bad_volfrac_J_lt_0.2": 0.0,
+     "tendon_F_N": 38.59755,
+     "contact_VI_N": 49.28911583282561,
+     "penetration_mm": {
+      "femur": 0.3546343827643987,
+      "VI": 0.20626979713955307
+     },
+     "n_vl_vertices_in_VI_gt_2mm": 0,
+     "integrator_lowJ_within_1_frame": null
+    }
+   },
+   "peak": {
+    "frame": 42,
+    "rms_mm": 16.63287092196762
+   },
+   "representative_frame_by_rule": {
+    "frame": 42,
+    "rms_mm": 16.63287092196762
+   },
+   "n_admissible_frames": 110,
+   "inadmissible_frames": [],
+   "lowest_recorded_J": {
+    "active": {
+     "J": 0.4368612850774335,
+     "elem": 8740,
+     "frame": 18,
+     "elem_ring_to_distal": 0
+    },
+    "passive": {
+     "J": 0.7639751192082366,
+     "elem": 9808,
+     "frame": 17,
+     "elem_ring_to_distal": 0
+    }
+   },
+   "max_penetration_mm": {
+    "active": 1.0427041153124716,
+    "passive": 0.7520795609549803
+   },
+   "tendon_F_N_range": {
+    "active": [
+     103.21557,
+     611.55074
+    ],
+    "passive": [
+     28.35914,
+     134.68544
+    ]
+   },
+   "vi": {},
+   "paired_rms_mm": [
+    2.5799232128983904,
+    2.609443451983924,
+    2.7049595912931292,
+    2.9619511915663947,
+    3.4099023130912913,
+    3.6942368286002027,
+    3.895688753722997,
+    3.971964106450979,
+    4.145553863695962,
+    4.287476582202293,
+    4.439930342282087,
+    4.694881475250683,
+    4.788657912490705,
+    4.872182029315775,
+    4.986736352493852,
+    5.183099883286571,
+    5.446741995717888,
+    5.878266299597438,
+    6.45054615538002,
+    7.502729901052611,
+    8.867875716828033,
+    9.921481140267648,
+    10.97645070379283,
+    11.61655807698032,
+    11.989923623240086,
+    12.145707385846965,
+    12.051411211267036,
+    11.995259869688782,
+    11.95241279426186,
+    11.905250951638179,
+    11.867339834448844,
+    11.842237576774957,
+    11.874558524382895,
+    12.012475641558112,
+    12.09382308579304,
+    12.175815476121432,
+    12.519523014093759,
+    13.242753866557448,
+    14.261519145760035,
+    15.292320850011837,
+    16.142458062404952,
+    16.57240674206585,
+    16.63287092196762,
+    16.389481831191816,
+    15.948441255472657,
+    15.434534587419947,
+    14.958769107538295,
+    14.548034907618446,
+    14.209229906914622,
+    13.916753189558875,
+    13.678484147040326,
+    13.196885388607207,
+    12.932839278567808,
+    12.822680594859483,
+    12.798925448118425,
+    12.825596651128341,
+    12.853794849203917,
+    12.84764289558094,
+    12.773759011633677,
+    12.617266324059813,
+    12.388178846380287,
+    12.05905734448888,
+    11.70850440832944,
+    11.34310962627117,
+    10.965272398712955,
+    10.586276607142636,
+    10.263914970896483,
+    9.974329810121171,
+    9.782675959036128,
+    9.70812700941911,
+    9.733303071699616,
+    9.76634873176337,
+    9.74354263665017,
+    9.62298228640818,
+    9.394017064611214,
+    9.026475420983866,
+    8.630050545328803,
+    8.29293576730784,
+    8.079461791967471,
+    7.9919277135827045,
+    8.068141436058063,
+    8.158304340078717,
+    8.17173769427716,
+    8.06468333290777,
+    7.848257448472781,
+    7.556765186921593,
+    7.22679029286605,
+    6.921241399822984,
+    6.705323192496523,
+    6.54395186808169,
+    6.388592002027082,
+    6.22352627407834,
+    5.99494954487733,
+    5.807212535830578,
+    5.586873306101608,
+    5.410074390391844,
+    5.105938201507382,
+    4.88647551255825,
+    4.80010446239032,
+    4.8120457298105075,
+    4.932904069458925,
+    4.988319847521915,
+    4.924372331693975,
+    4.786662062493187,
+    4.54651224489422,
+    4.222517402872105,
+    3.8817308868421394,
+    3.57025443781861,
+    3.2449328131601862,
+    3.0145507884855274
+   ]
+  },
+  "DVI": {
+   "label": "DVI",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  },
+  "DVIDA": {
+   "label": "DVIDA",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  },
+  "DVIDA_coactVI": {
+   "label": "DVIDA_coactVI",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  },
+  "DVI_r1": {
+   "label": "DVI_r1",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  },
+  "DVIDA_r1": {
+   "label": "DVIDA_r1",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  },
+  "DVIDA_r1_coactVI": {
+   "label": "DVIDA_r1_coactVI",
+   "status": "missing",
+   "active": false,
+   "passive": false
+  }
+ },
+ "single": {
+  "DA_full": {
+   "run": "boundary_v5/DA_full",
+   "integrator_worst": {
+    "t": 17.28,
+    "frames": 765,
+    "worst_min_detF": 0.27991,
+    "elem": 8740,
+    "t_worst": 6.854
+   },
+   "vi_integrator_worst": null,
+   "integrator_worst_elem_ring_to_distal": 0,
+   "lowest_recorded_J": {
+    "J": 0.33537367518596467,
+    "elem": 8740,
+    "frame": 242,
+    "elem_ring_to_distal": 0
+   },
+   "final": {
+    "knee_deg": 71.0,
+    "activation": 0.0407,
+    "tendon_F_N": 129.8161,
+    "contact_VI_N": 149.39546894161484,
+    "penetration_mm": {
+     "femur": 0.3546343827643987,
+     "VI": 0.3179678174233732
+    }
+   },
+   "penetration_VI_mm": {
+    "max": 1.205326489545487,
+    "n_frames_gt_2mm": 0,
+    "n_frames": 765,
+    "frac_le_2mm": 1.0
+   },
+   "tendon_F_N_range": [
+    86.25034,
+    633.25552
+   ],
+   "n_frames": 765
+  },
+  "DVIDA_full": null,
+  "DA_st_k25_a0.0": {
+   "run": "boundary_v5/DA_st_k25_a0.0",
+   "integrator_worst": {
+    "t": 3.5,
+    "frames": 11,
+    "worst_min_detF": 0.8741,
+    "elem": 10263,
+    "t_worst": 1.222
+   },
+   "vi_integrator_worst": null,
+   "integrator_worst_elem_ring_to_distal": 0,
+   "lowest_recorded_J": {
+    "J": 0.8874862918313356,
+    "elem": 10263,
+    "frame": 0,
+    "elem_ring_to_distal": 0
+   },
+   "final": {
+    "knee_deg": 25.0,
+    "activation": 0.0,
+    "tendon_F_N": 35.94812,
+    "contact_VI_N": 37.10471593412487,
+    "penetration_mm": {
+     "femur": 0.3546343827643987,
+     "VI": 0.21577340596734182
+    }
+   },
+   "penetration_VI_mm": {
+    "max": 0.21577340596734182,
+    "n_frames_gt_2mm": 0,
+    "n_frames": 11,
+    "frac_le_2mm": 1.0
+   },
+   "tendon_F_N_range": [
+    35.94812,
+    35.94812
+   ],
+   "n_frames": 11
+  },
+  "DVI_st_k25_a0.0": {
+   "run": "boundary_v5/DVI_st_k25_a0.0",
+   "integrator_worst": {
+    "t": 3.5,
+    "frames": 11,
+    "worst_min_detF": 0.93564,
+    "elem": 206,
+    "t_worst": 1.492
+   },
+   "vi_integrator_worst": {
+    "J": 0.6831,
+    "elem": 7836,
+    "t": 3.108
+   },
+   "integrator_worst_elem_ring_to_distal": 0,
+   "lowest_recorded_J": {
+    "J": 0.9356452659439616,
+    "elem": 206,
+    "frame": 9,
+    "elem_ring_to_distal": 0
+   },
+   "final": {
+    "knee_deg": 25.0,
+    "activation": 0.0,
+    "tendon_F_N": 26.16979,
+    "contact_VI_N": 11.027947035300814,
+    "penetration_mm": {
+     "femur": 0.3546343827643987,
+     "VI": 0.09816451576144508
+    },
+    "vi": {
+     "J_min": 0.6831,
+     "tendon_F_N": 410.49081,
+     "contact_femur_N": 80.18996,
+     "max_disp_mm": 24.234566673974065,
+     "free_surface_into_femur_mm": 0.18281670719489604
+    }
+   },
+   "penetration_VI_mm": {
+    "max": 0.09816555270686901,
+    "n_frames_gt_2mm": 0,
+    "n_frames": 11,
+    "frac_le_2mm": 1.0
+   },
+   "tendon_F_N_range": [
+    26.16957,
+    26.16984
+   ],
+   "n_frames": 11
+  },
+  "DVIDA_st_k25_a0.0": {
+   "run": "boundary_v5/DVIDA_st_k25_a0.0",
+   "integrator_worst": {
+    "t": 3.5,
+    "frames": 11,
+    "worst_min_detF": 0.94906,
+    "elem": 7521,
+    "t_worst": 3.4
+   },
+   "vi_integrator_worst": {
+    "J": 0.68421,
+    "elem": 11869,
+    "t": 2.43
+   },
+   "integrator_worst_elem_ring_to_distal": 1,
+   "lowest_recorded_J": {
+    "J": 0.9490563436217425,
+    "elem": 7521,
+    "frame": 9,
+    "elem_ring_to_distal": 1
+   },
+   "final": {
+    "knee_deg": 25.0,
+    "activation": 0.0,
+    "tendon_F_N": 20.83852,
+    "contact_VI_N": 14.14465840582232,
+    "penetration_mm": {
+     "femur": 0.3546343827643987,
+     "VI": 0.05260556418524878
+    },
+    "vi": {
+     "J_min": 0.68425,
+     "tendon_F_N": 411.7057,
+     "contact_femur_N": 80.91336,
+     "max_disp_mm": 23.618152666098705,
+     "free_surface_into_femur_mm": 0.1791388309517393
+    }
+   },
+   "penetration_VI_mm": {
+    "max": 0.056689893791250806,
+    "n_frames_gt_2mm": 0,
+    "n_frames": 11,
+    "frac_le_2mm": 1.0
+   },
+   "tendon_F_N_range": [
+    20.60005,
+    20.93365
+   ],
+   "n_frames": 11
+  },
+  "DVI_opencap_passive": null,
+  "DVIDA_opencap_passive": null,
+  "R1_DVIDA_full": null,
+  "R1_DVI_st_k25_a0.0": null,
+  "R1_DVIDA_st_k25_a0.0": null,
+  "R1_DVI_opencap_passive": null,
+  "R1_DVIDA_opencap_passive": null
+ },
+ "references_M3": {
+  "M3_full_integrator_worst": {
+   "J": 0.035,
+   "elem": 8740,
+   "elem_ring_to_distal": 0
+  },
+  "M3_st_k25_tendon_N": 167.9,
+  "M3_st_k25_noVI_tendon_N": 13.6,
+  "M3_opencap_terminal_VI_contact_N": 965.0,
+  "M3_opencap_VI_penetration_max_mm": 4.87
+ },
+ "surface_rms_between_models": {
+  "C_active_vs_deployed": {
+   "frame42_mm": 0.0879728793270511,
+   "max_mm": 0.28155155393046055,
+   "median_mm": 0.025628920453987604
+  },
+  "C_active_vs_C": {
+   "frame42_mm": 0.0,
+   "max_mm": 0.0,
+   "median_mm": 0.0
+  },
+  "C_passive_vs_deployed": {
+   "frame42_mm": 0.0010513326840456264,
+   "max_mm": 0.05296095572088341,
+   "median_mm": 0.0011647638677971034
+  },
+  "C_passive_vs_C": {
+   "frame42_mm": 0.0,
+   "max_mm": 0.0,
+   "median_mm": 0.0
+  },
+  "DA_active_vs_deployed": {
+   "frame42_mm": 1.9983546150094254,
+   "max_mm": 2.341862159865278,
+   "median_mm": 1.7566282153351551
+  },
+  "DA_active_vs_C": {
+   "frame42_mm": 2.0051861070038277,
+   "max_mm": 2.3497639512865067,
+   "median_mm": 1.7607678532785025
+  },
+  "DA_passive_vs_deployed": {
+   "frame42_mm": 0.4792067241942373,
+   "max_mm": 1.2205891505702338,
+   "median_mm": 0.5102092444036874
+  },
+  "DA_passive_vs_C": {
+   "frame42_mm": 0.47894842176768015,
+   "max_mm": 1.2206117904967249,
+   "median_mm": 0.5099175571585274
+  }
+ },
+ "hypotheses": {
+  "H0": {
+   "paired_frame42_mm": 16.48303653015443,
+   "arm_rms_vs_deployed_frame42_mm": [
+    0.0879728793270511,
+    0.0010513326840456264
+   ],
+   "supported": true
+  },
+  "H1a": {
+   "DA_full_integrator_worst_J": 0.27991,
+   "supported": true
+  },
+  "preregistered_VI": {
+   "H1b": {
+    "lowest_J_locations": {
+     "DA_cycle_active": {
+      "J": 0.4368612850774335,
+      "elem": 8740,
+      "frame": 18,
+      "elem_ring_to_distal": 0
+     },
+     "DA_cycle_passive": {
+      "J": 0.7639751192082366,
+      "elem": 9808,
+      "frame": 17,
+      "elem_ring_to_distal": 0
+     },
+     "DA_full": {
+      "J": 0.33537367518596467,
+      "elem": 8740,
+      "frame": 242,
+      "elem_ring_to_distal": 0
+     },
+     "DA_st_k25_a0.0": {
+      "J": 0.8874862918313356,
+      "elem": 10263,
+      "frame": 0,
+      "elem_ring_to_distal": 0
+     },
+     "DVIDA_st_k25_a0.0": {
+      "J": 0.9490563436217425,
+      "elem": 7521,
+      "frame": 9,
+      "elem_ring_to_distal": 1
+     }
+    },
+    "low_J_events": {
+     "DA_cycle_active": {
+      "J": 0.4368612850774335,
+      "elem": 8740,
+      "frame": 18,
+      "elem_ring_to_distal": 0
+     },
+     "DA_full": {
+      "J": 0.33537367518596467,
+      "elem": 8740,
+      "frame": 242,
+      "elem_ring_to_distal": 0
+     }
+    },
+    "supported": false,
+    "M3_reference_elem8740_ring": 0
+   },
+   "H2": {
+    "DVI_final_tendon_N": 26.16979,
+    "VI_insertion_force_N": 410.49081,
+    "supported": true
+   },
+   "H3": {
+    "supported": false,
+    "note": "DVI_opencap_passive not accepted (completion is part of H3)"
+   },
+   "H4": {
+    "band_mm": [
+     13.5,
+     19.5
+    ],
+    "variants": {
+     "DA": {
+      "frame42_mm": 16.63287092196762,
+      "peak_mm": 16.63287092196762,
+      "peak_frame": 42
+     }
+    },
+    "missing": [
+     "DVI",
+     "DVIDA"
+    ],
+    "supported": null,
+    "range_frame42_mm": [
+     16.63287092196762,
+     16.63287092196762
+    ]
+   }
+  },
+  "revision_r1_VI": {
+   "H1b": {
+    "lowest_J_locations": {
+     "DA_cycle_active": {
+      "J": 0.4368612850774335,
+      "elem": 8740,
+      "frame": 18,
+      "elem_ring_to_distal": 0
+     },
+     "DA_cycle_passive": {
+      "J": 0.7639751192082366,
+      "elem": 9808,
+      "frame": 17,
+      "elem_ring_to_distal": 0
+     },
+     "DA_full": {
+      "J": 0.33537367518596467,
+      "elem": 8740,
+      "frame": 242,
+      "elem_ring_to_distal": 0
+     },
+     "DA_st_k25_a0.0": {
+      "J": 0.8874862918313356,
+      "elem": 10263,
+      "frame": 0,
+      "elem_ring_to_distal": 0
+     }
+    },
+    "low_J_events": {
+     "DA_cycle_active": {
+      "J": 0.4368612850774335,
+      "elem": 8740,
+      "frame": 18,
+      "elem_ring_to_distal": 0
+     },
+     "DA_full": {
+      "J": 0.33537367518596467,
+      "elem": 8740,
+      "frame": 242,
+      "elem_ring_to_distal": 0
+     }
+    },
+    "supported": false,
+    "M3_reference_elem8740_ring": 0
+   },
+   "H2": {
+    "supported": null,
+    "note": "R1_DVI_st_k25_a0.0 not accepted"
+   },
+   "H3": {
+    "supported": false,
+    "note": "R1_DVI_opencap_passive not accepted (completion is part of H3)"
+   },
+   "H4": {
+    "band_mm": [
+     13.5,
+     19.5
+    ],
+    "variants": {
+     "DA": {
+      "frame42_mm": 16.63287092196762,
+      "peak_mm": 16.63287092196762,
+      "peak_frame": 42
+     }
+    },
+    "missing": [
+     "DVI_r1",
+     "DVIDA_r1"
+    ],
+    "supported": null,
+    "range_frame42_mm": [
+     16.63287092196762,
+     16.63287092196762
+    ]
+   }
+  },
+  "G": {
+   "C": {
+    "frame42_admissible": false,
+    "n_admissible_frames": 101,
+    "representative_frame_by_rule": {
+     "frame": 43,
+     "rms_mm": 16.31184616368631
+    }
+   },
+   "DA": {
+    "frame42_admissible": true,
+    "n_admissible_frames": 110,
+    "representative_frame_by_rule": {
+     "frame": 42,
+     "rms_mm": 16.63287092196762
+    }
+   }
+  }
+ }
+}

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="mimdt-root" content="./" />
   <title>MIM-DT · Knee motion vs activation in simulated muscle shape</title>
   <meta name="description" content="MIM-DT: separating the effects of knee motion and activation on simulated vastus lateralis shape. One MRI-derived thigh, a recorded knee trajectory, an EMG-derived activation proxy switched on and off, finite-element mechanics." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='8' ry='14' fill='%23b5483f'/%3E%3C/svg%3E" />
-  <link rel="preload" as="image" href="./demo-data/figure1/active.webp" fetchpriority="high" />
 </head>
 <body class="home v4">
   <header class="topbar">
@@ -36,10 +36,15 @@
       </nav>
     </section>
 
-    <section id="s0" class="sec s0" aria-labelledby="s0-h">
-    <h2 id="s0-h" class="sr-only" data-i18n="s0.h">Final digital twin demonstration</h2>
-    <figure id="fig1" class="f1" aria-labelledby="f1-cap-h">
-      <div class="f1-grid">
+    <figure id="method" class="mfig-host" aria-labelledby="mf-cap-h-public">
+      <!--MFIG:start--><p class="muted small">Method figure.</p><!--MFIG:end-->
+    </figure>
+
+    <section id="paired" class="sec s0" aria-labelledby="paired-h">
+    <h2 id="paired-h" class="q-head" data-i18n="p2.h">What changes when activation is switched on?</h2>
+    <p class="q-lead pr"><span data-i18n="p2.lead">Rigid motion is removed; the difference comes from a paired simulation with identical knee motion.</span> <strong class="p2-res" data-k="p2.res">Peak difference 16.5 mm at knee 26.6° (cycle median 8.5 mm).</strong></p>
+    <figure id="fig-paired" class="f1" aria-labelledby="f1-cap-h">
+      <div class="f1-grid plate">
         <div class="f1-pan f1-a">
           <div class="f1-h"><span class="f1-k">b</span> <span class="f1-t" data-k="f1.t.a">Activation proxy on · a = 0.92</span></div>
           <div class="f1-im"><img src="./demo-data/figure1/active.webp" width="560" height="1160" fetchpriority="high" decoding="async" alt="Simulated vastus lateralis with the activation proxy on (a = 0.92), femur-fixed posterolateral view at knee 26.6 degrees" data-i18n-alt="f1.alt.a" />
@@ -73,78 +78,82 @@
         <a class="btn" href="demo/?clip=uci_cycle_active&amp;frame=42" id="f1-3d" data-i18n="f1.open3d">Open interactive 3D</a>
       </div>
       <figcaption id="f1-cap">
-        <b id="f1-cap-h" data-i18n="f1.cap.h">Figure 1. Same knee trajectory, activation on vs off.</b>
+        <b id="f1-cap-h" data-i18n="f1.cap.h">Figure 2. Same knee trajectory, activation on vs off.</b>
         <span id="f1-cap-body">One MRI-derived right thigh replays a recorded seated knee extension (UCI subject N1, a different person from the MRI subject). The vastus lateralis (VL) is solved twice by finite elements with identical kinematics: with an activation proxy derived from vastus medialis sEMG (b) and with activation set to zero (c). Shown: t = 0.84 s, knee 26.6°, a = 0.92, the frame with the largest difference in this cycle. (b–d) share one orthographic femur-fixed camera and scale bar; the black line marks the section plane. (d) Distance between corresponding vertices in the femur frame, no alignment, fixed 0–50 mm range (median 17.8 mm). (e) Mid-belly section at this frame: CSA 31.0 vs 27.4 cm², thickness 51.5 vs 45.9 mm (the static 25° values in Table 1 are separate). (f) After removing the best rigid motion (no scale), the vertex RMS difference peaks at 16.5 mm (cycle median 8.5 mm).</span>
       </figcaption>
-      <p class="f1-gate" id="f1-gate" data-k="f1.gate">Scope: “activation off” is an intervention (a set to 0), not measured relaxation; the VM signal stands in for the unrecorded VL; one model and one subject cannot establish an in-vivo effect size. Numerical state of both arms at this frame: see the quality gate in Q4.</p>
+      <p class="f1-gate" id="f1-gate" data-k="f1.gate">Scope: “activation off” is an intervention (a set to 0), not measured relaxation; the VM signal stands in for the unrecorded VL; one model and one subject cannot establish an in-vivo effect size. Both arms pass the numerical quality gate at this frame, but the contact penetration is close to its limit; see Q4.</p>
     </figure>
 
-    <ol class="co-list pr" id="co-list" aria-label="Contributions">
-      <li><b data-i18n="pg.c1.h">Traceable MRI anatomy.</b> <span data-i18n="pg.c1">Expert-reference, automatic and atlas-derived quantities are kept apart: the simulated VL comes from reference labels; MuscleMap is only benchmarked.</span> <a href="#q1" data-i18n="pg.c1.l">Q1</a> · <a href="logs/#E03">E03</a></li>
-      <li><b data-i18n="pg.c2.h">Paired activation-on/off experiment.</b> <span data-i18n="pg.c2">Same mesh, knee trajectory and contact model; only a(t) differs.</span> <a href="#fig1" data-i18n="pg.c2.l">Figure 1</a> · <a href="#q3" data-i18n="pg.c2.l2">Table 1</a> · <a href="logs/#E17">E17</a></li>
-      <li><b data-i18n="pg.c3.h">Numerical checks below the global numbers.</b> <span data-i18n="pg.c3">Volume stays within 1 % while single elements compress and contact settings change penetration and passive force.</span> <a href="#q4" data-i18n="pg.c3.l">Q4</a> · <a href="logs/#E21">E21</a></li>
-    </ol>
-
-    <figure id="fig2" class="f2" aria-labelledby="f2-cap-h">
-      <div id="f2-root" class="f2-root"><p class="muted small" data-i18n="f2.loading">Method figure loads with the page script.</p></div>
-      <figcaption class="pr"><b id="f2-cap-h" data-i18n="f2.cap.h">Figure 2. What actually runs.</b> <span data-i18n="f2.cap">Anatomy (top) and signals (bottom) come from different people. q(t) moves the bones and contact boundaries; a(t) drives the active fibres or is replaced by zero for the matched control; both runs use the same offline solve. The browser only plays back bone transforms and the solved surface on one clock. Automatic segmentation is evaluated, not simulated; the OpenCap squat is a separate passive example.</span></figcaption>
-    </figure>
     </section>
 
-    <section id="q1" class="sec" aria-labelledby="q1-h">
-      <h2 id="q1-h"><span class="sn">1</span> <span data-i18n="q1.h">Individualized anatomical reconstruction</span></h2>
-      <p class="pr" data-i18n="q1.p">One public T1 Dixon MRI of the right lower limb. Expert reference labels give the simulated VL surface and its tetrahedral mesh; the pretrained MuscleMap network segments the same scan and is scored against those labels only. Attachments are contact proxies and the fibre field is a Laplace prior.</p>
+    <section id="q1" class="sec qsec qs-1" aria-labelledby="q1-h">
+      <h2 id="q1-h"><span class="qn">Q1</span> <span data-i18n="q1.h">Individualized anatomy</span></h2>
+      <p class="q-lead pr" data-i18n-html="q1.lead"><strong>Compare automatic segmentation with the expert labels</strong> on the same MRI slice.</p>
+      <p class="q-int pr" data-i18n="q1.int">The simulated muscle is built from the expert labels; automatic segmentation is only scored against them.</p>
       <div class="q-grid">
         <div class="q-main" id="q1-viewer">
           <div class="mri" id="mri-box"><img id="mri-img" alt="" width="176" height="182" /><img id="mri-ov" class="mri-ov" alt="" width="176" height="182" /><canvas id="mri-pick" width="176" height="182" aria-hidden="true"></canvas></div>
           <div class="mri-ctl">
             <label><span data-i18n="q1.slice">Axial slice</span> <input type="range" id="mri-s" min="0" max="17" value="8" /></label> <span id="mri-pos" class="small muted"></span>
-            <span class="seg" role="group" aria-label="Overlay" id="mri-mode"><button type="button" data-m="ref" aria-pressed="true" data-i18n="q1.ref">expert</button><button type="button" data-m="pred" aria-pressed="false" data-i18n="q1.pred">automatic</button><button type="button" data-m="err" aria-pressed="false" data-i18n="q1.err">disagreement</button></span>
+            <span class="seg" role="group" aria-label="Overlay" data-i18n-aria="q1.ovl" id="mri-mode"><button type="button" data-m="ref" aria-pressed="true" data-i18n="q1.ref">expert</button><button type="button" data-m="pred" aria-pressed="false" data-i18n="q1.pred">automatic</button><button type="button" data-m="err" aria-pressed="false" data-i18n="q1.err">disagreement</button></span>
           </div>
-          <p class="small" id="mri-info" aria-live="polite" data-i18n="q1.pick">Click a structure on the slice to read its name and Dice.</p>
+          <p class="small" id="mri-info" aria-live="polite" data-i18n="q1.pick">Click a structure on the slice to read its name and overlap.</p>
         </div>
         <div class="q-side">
-          <table class="data q-t" id="q1-t"><tbody></tbody></table>
-          <p class="small"><a href="demo/#x-anatomy" data-i18n="q1.open">Open the 3D anatomy explorer (reference vs automatic surfaces)</a></p>
+          <p class="q-find" id="q1-find"></p>
+          <p class="lim"><b data-i18n="lim">Limitation</b> <span data-i18n="q1.lim">One subject; attachments are surface-contact proxies, not confirmed insertions.</span></p>
+          <details class="cfg"><summary data-i18n="q1.det">Segmentation scores and provenance</summary><table class="data q-t" id="q1-t"><tbody></tbody></table></details>
+          <p class="q-more small"><a href="demo/#x-anatomy" data-i18n="q1.open">Open the 3D anatomy explorer</a> · <a href="proposal/#ans-q1" data-i18n="q.more">Method details in the report →</a></p>
         </div>
       </div>
-      <p class="lim pr"><b data-i18n="lim">Limitation → next test.</b> <span data-i18n="q1.lim">One subject, and VL attachments are surface-contact proxies rather than confirmed insertions → expert-marked insertions and ultrasound on the same subjects; accept if the VL footprint differs from the proxy by less than the inter-rater spread.</span></p>
     </section>
 
-    <section id="q2" class="sec" aria-labelledby="q2-h">
-      <h2 id="q2-h"><span class="sn">2</span> <span data-i18n="q2.h">Multimodal fusion and motion driving</span></h2>
-      <p class="pr" data-i18n="q2.p">The UCI recording (subject N1) supplies knee angle and surface EMG on one clock. The VM channel is band-passed, rectified, low-passed and normalized to its trial peak (no MVC was recorded); first-order activation dynamics give the proxy a(t) that drives the VL. Motion and EMG belong to another person than the MRI.</p>
+    <section id="q2" class="sec qsec qs-2" aria-labelledby="q2-h">
+      <h2 id="q2-h"><span class="qn">Q2</span> <span data-i18n="q2.h">Multimodal fusion and motion driving</span></h2>
+      <p class="q-lead pr" data-i18n-html="q2.lead"><strong>Synchronize motion and EMG:</strong> drag the time slider to see the knee angle and the activation proxy change together.</p>
+      <p class="q-int pr" data-i18n="q2.int">Vastus medialis EMG stands in for the unrecorded vastus lateralis; motion and EMG come from another person than the MRI.</p>
       <div class="q-grid">
         <div class="q-main"><div id="q2-sig" class="sig"><p class="muted small" data-i18n="q2.load">Signals load when this section is reached.</p></div>
-          <label class="small"><span data-i18n="q2.scrub">Time</span> <input type="range" id="q2-t" min="0" max="764" value="306" /></label> <span id="q2-read" class="small" aria-live="polite"></span></div>
-        <div class="q-side"><table class="data q-t" id="q2-t-info"><tbody></tbody></table>
-          <p class="small"><a href="demo/?clip=opencap_passive" data-i18n="q2.oc">Separate passive example: OpenCap squat (video-derived angles, third person)</a></p></div>
+          <label class="q2-scrub"><span data-i18n="q2.scrub">Time</span> <input type="range" id="q2-t" min="0" max="764" value="306" /></label> <p id="q2-read" class="q-find" aria-live="polite"></p></div>
+        <div class="q-side">
+          <p class="lim"><b data-i18n="lim">Limitation</b> <span data-i18n="q2.lim">No VL channel, no MVC, and three different people for anatomy, motion and EMG.</span></p>
+          <details class="cfg"><summary data-i18n="q2.det">Clock, channels and processing</summary><table class="data q-t" id="q2-t-info"><tbody></tbody></table></details>
+          <p class="q-more small"><a href="demo/?clip=opencap_passive" data-i18n="q2.oc">Separate passive example: squat from video (third person)</a> · <a href="proposal/#ans-q2" data-i18n="q.more">Method details in the report →</a></p>
+        </div>
       </div>
-      <p class="lim pr"><b data-i18n="lim">Limitation → next test.</b> <span data-i18n="q2.lim">VM stands in for the unrecorded VL, and EMG, motion and anatomy come from different people → same-subject session with VL and VM electrodes, MVC and synchronized video; accept if the VL–VM envelope correlation and lag are within the repeatability of the measurement.</span></p>
     </section>
 
-    <section id="q3" class="sec" aria-labelledby="q3-h">
-      <h2 id="q3-h"><span class="sn">3</span> <span data-i18n="q3.h">Biomechanical muscle deformation</span></h2>
-      <p class="pr" data-i18n="q3.p">Bones and the other muscles move rigidly with the recorded angles; only the VL is a finite-element body (Mooney–Rivlin matrix plus Blemker active fibres, nearly incompressible), attached proximally, pulled through a tendon spring distally and in compliant contact with the femur and the vastus intermedius. Table 1 compares the activation effect with a knee-angle change and with numerical sensitivity.</p>
+    <section id="q3" class="sec qsec qs-3" aria-labelledby="q3-h">
+      <h2 id="q3-h"><span class="qn">Q3</span> <span data-i18n="q3.h">Muscle deformation</span></h2>
+      <p class="q-lead pr" data-i18n-html="q3.lead"><strong>Under the same knee motion, compare the vastus lateralis with activation on and off</strong> (Figure 2).</p>
+      <p class="q-int pr" data-i18n="q3.int">Only the vastus lateralis deforms; bones and neighbouring muscles move rigidly. Table 1 sets the activation effect against a knee-angle change and against numerical sensitivity.</p>
       <h3 class="tt" id="ev-h" data-i18n="ev.h">Table 1. Effect sizes versus numerical sensitivity</h3>
       <div class="table-wrap"><table class="data ev-t" id="ev-t"><tbody><tr><td class="muted" data-i18n="ev.loading">loading…</td></tr></tbody></table></div>
-      <details class="cfg"><summary data-i18n="q3.cfg">Model settings (mesh, material, boundary conditions, solver)</summary><table class="data q-t" id="q3-cfg"><tbody></tbody></table></details>
-      <p class="lim pr"><b data-i18n="lim">Limitation → next test.</b> <span data-i18n="q3.lim">The VL deforms against rigid neighbours, and material and attachment parameters are priors → coupled VL–VI model and calibration against same-subject ultrasound thickness at two knee angles and two contraction levels.</span></p>
+      <p class="lim pr"><b data-i18n="lim">Limitation</b> <span data-i18n="q3.lim">The muscle deforms against rigid neighbours, and material and attachment parameters are priors.</span></p>
+      <details class="cfg"><summary data-i18n="q3.cfg">Model settings</summary><table class="data q-t" id="q3-cfg"><tbody></tbody></table></details>
+      <p class="q-more small"><a href="proposal/#ans-q3" data-i18n="q.more">Method details in the report →</a></p>
     </section>
 
-    <section id="q4" class="sec" aria-labelledby="q4-h">
-      <h2 id="q4-h"><span class="sn">4</span> <span data-i18n="q4.h">Validation and generalization</span></h2>
-      <p class="pr" data-i18n="q4.p">Each row names what was compared, against what, over how many items, and its status. Anatomy, kinematics, signals and numerics are checked; in-vivo deformation and cross-person generalization are not yet testable with the available data.</p>
+    <section id="q4" class="sec qsec qs-4" aria-labelledby="q4-h">
+      <h2 id="q4-h"><span class="qn">Q4</span> <span data-i18n="q4.h">Validation and generalization</span></h2>
+      <p class="q-lead pr" data-i18n-html="q4.lead"><strong>Verify the deformation:</strong> after removing global translation and rotation, compare the distance between corresponding surface points.</p>
+      <p class="q-int pr" data-i18n="q4.int">Each row names what was compared and its status. In-vivo deformation and cross-person generalization cannot yet be tested with these data.</p>
       <div class="table-wrap"><table class="data q4-t" id="q4-t"><tbody></tbody></table></div>
-      <figure class="q4-fig"><div id="q4-plot" class="f1-svg"></div><figcaption class="small" id="q4-cap" data-i18n="q4.cap">Worst element volume ratio J (min det F) at every recorded frame of the full active trial.</figcaption></figure>
-      <p class="lim pr"><b data-i18n="lim">Limitation → next test.</b> <span data-i18n="q4.lim">No independent deformation measurement exists for this subject → registered dynamic ultrasound (or cine MRI) of VL thickness and CSA in a fixed plane, blinded, repeated; compare rigid, activation-off and activated predictions at the same pose.</span></p>
+      <details class="cfg"><summary data-i18n="q4.det">Element quality over the full trial</summary>
+      <figure class="q4-fig"><div id="q4-plot" class="f1-svg"></div><figcaption class="small" id="q4-cap" data-i18n="q4.cap">Worst element volume ratio J at every recorded frame of the full active trial.</figcaption></figure></details>
+      <p class="lim pr"><b data-i18n="lim">Limitation</b> <span data-i18n="q4.lim">No independent deformation measurement exists for this subject.</span></p>
+      <p class="q-more small"><a href="proposal/#ans-q4" data-i18n="q.more">Method details in the report →</a></p>
     </section>
 
     <section id="pm" class="sec" aria-labelledby="pm-h">
-      <h2 id="pm-h"><span class="sn">5</span> <span data-i18n="pm.h">Project management</span></h2>
+      <h2 id="pm-h" data-i18n="pm.h">Project management</h2>
       <p class="pr" data-i18n="pm.p">A prospective 12-week same-subject pilot, revised against what is already implemented. Planning assumptions, not measured costs; formulas in the report.</p>
       <div id="pm-root"></div>
       <p class="small"><a href="proposal/#plan" data-i18n="pm.more">Full plan, assumptions and acceptance criteria in the report →</a></p>
+    </section>
+    <section id="glossary" class="sec gl-sec" aria-labelledby="gl-h">
+      <h2 id="gl-h" data-i18n="gl.h">Glossary</h2>
+      <dl class="gl-list" id="gl-list"></dl>
     </section>
   </main>
   <footer class="foot"><div class="wrap" id="foot-root">

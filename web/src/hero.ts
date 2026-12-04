@@ -46,7 +46,7 @@ export class Hero {
     this.root.append(vp, this.ui.bar, this.ui.strip);
     this.ui.vp = vp; this.ui.insetBox = inset; inset.hidden = !this.insetOn; this.ui.insetLbl.hidden = !this.insetOn;
     vp.addEventListener('keydown', (e) => this.key(e as KeyboardEvent));
-    this.main = new Viewer(main, { maxDpr: 1.5, background: 0xf7f6f3 });
+    this.main = new Viewer(main, { maxDpr: 1.5, background: '--viewport-bg' });
     this.main.camera.fov = 30;
     const qs = new URLSearchParams(location.search);
     const [meta, index, surf, g] = await Promise.all([getJSON('anatomy/anatomy.json'), getJSON<any>('clips/index.json'), getJSON<any>('deformation/vl_surface.json'),
@@ -66,7 +66,7 @@ export class Hero {
   /** femur-fixed close-up: its own small renderer, created only when shown (hidden by default on phones) */
   ensureInset(): Promise<void> {
     if (!this.insetLoading) this.insetLoading = (async () => {
-      this.inset = new Viewer(this.ui.insetBox, { maxDpr: 1.5, background: 0xeeece7 }); this.inset.camera.fov = 28;
+      this.inset = new Viewer(this.ui.insetBox, { maxDpr: 1.5, background: '--viewport-inset' }); this.inset.camera.fov = 28;
       const lab = await this.inset.loadGLB(DATA + 'deformation/lab_bones.glb'); this.prepareInset(lab);
       this.vlInset = new THREE.Mesh(this.vl.geometry, this.vl.material); this.vlInset.matrixAutoUpdate = false; this.inset.root.add(this.vlInset);   // shares the drawn geometry
       const gi = new THREE.Mesh(this.ghost.geometry, this.ghost.material); gi.matrixAutoUpdate = false; gi.visible = false; this.inset.root.add(gi); this.ghost.userData.inset = gi;
@@ -258,7 +258,7 @@ export class Hero {
     this.ui.strip.replaceChildren(); this.charts = [];
     const T = this.cur.time;
     const knee = el('div', { class: 'strip-row' }); this.ui.strip.append(knee);
-    this.charts.push(new LineChart(knee, [{ t: T, y: this.cur.knee_deg, color: '#5b5b5b', label: t('hm.strip.knee') + ' (°)' }], { height: 54 }));
+    this.charts.push(new LineChart(knee, [{ t: T, y: this.cur.knee_deg, color: 'var(--c-knee)', label: t('hm.strip.knee') + ' (°)' }], { height: 54 }));
     if (this.cur.activation) {
       const act = el('div', { class: 'strip-row' }); this.ui.strip.append(act);
       this.charts.push(new LineChart(act, [{ t: T, y: this.cur.activation, color: VL_RED_CSS, label: t('hm.strip.act'), width: 2 }], { height: 54, yRange: [0, 1] }));
@@ -299,6 +299,9 @@ export class Hero {
   }
 
   // ------------------------------------------------------------------ test / capture hooks
+  /** resolved clear colours of the main view and inset (QA hook: they must follow the OS palette) */
+  clearColors() { return { main: this.main?.clearColor ?? null, inset: this.inset?.clearColor ?? null }; }
+
   snapshot() {
     const c = this.main.camera.position;
     return { clip: this.cur.id, frame: this.frame, time: this.cur.time[this.frame], playing: this.playing, color: this.colorMode, ghost: this.ghostOn,

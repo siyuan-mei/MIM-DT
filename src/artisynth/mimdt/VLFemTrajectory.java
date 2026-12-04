@@ -27,6 +27,7 @@ import artisynth.core.workspace.RootModel;
  * to <tag>_nodes.f32 and one CSV row with forces/diagnostics to <tag>_frames.csv. Every solver step the minimum element
  * det F and its element index are tracked, so a failure is localized to the last step/element in <tag>_log.txt.
  *
+ * E30: the distal boundary, obstacles and extra outputs are protected hooks (defaults unchanged); see VLFemBoundary.
  * Args: -dir -out -tag -traj <file> [-preroll 1.5] [-settle 0.5] [-frameDt 0.02] [-c10 500] [-kappa 1e7] [-ktendon 2e5]
  *       [-dt 0.002] [-contactFemur 0|1] [-obst <obj in ground frame>] [-prox <node file>] [-dist <node file>]
  *       [-compliance <m/N> -cdamping <Ns/m>] (compliant contact; 0 = hard constraint)
@@ -38,7 +39,7 @@ public class VLFemTrajectory extends RootModel {
    FemMuscleModel fem; MechModel mech; RigidBody plate, patella, femurBody = null, obstBody = null;
    CollisionResponse respFemur = null, respObst = null;
    ArrayList<FemNode3d> prox = new ArrayList<>(), dist = new ArrayList<>();
-   ArrayList<AxialSpring> springs = new ArrayList<>();
+   ArrayList<AxialSpring> springs = new ArrayList<>(); ArrayList<Double> springK = new ArrayList<>();   // E30: per-spring stiffness (plate: k/4 each)
    ArrayList<double[]> pmot = new ArrayList<>(), traj = new ArrayList<>();
    RigidTransform3d D0inv; MuscleBundle bundle;
    double nextFrame = 0, tEnd, curKnee = 0, curAct = 0, stepMinJ = 1, worstMinJ = 1; int stepMinElem = -1, worstElem = -1, frame = 0;
@@ -86,6 +87,7 @@ public class VLFemTrajectory extends RootModel {
             case "-obst": obstFile = v; break; case "-compliance": compliance = Double.parseDouble(v); break; case "-cdamping": cdamping = Double.parseDouble(v); break; case "-prox": proxFile = v; break; case "-dist": distFile = v; break;
          }
       }
+      parseExtra(args);
       new File(outDir).mkdirs();
       log = new PrintWriter(new FileWriter(new File(outDir, tag + "_log.txt")));
       csv = new PrintWriter(new FileWriter(new File(outDir, tag + "_frames.csv")));
@@ -117,18 +119,8 @@ public class VLFemTrajectory extends RootModel {
       Point3d cd = new Point3d();
       for (double[] r : readRows(df)) { FemNode3d n = fem.getNode((int) r[0]); if (!n.isDynamic()) continue; dist.add(n); cd.add(n.getPosition()); }
       cd.scale(1.0 / dist.size());
-      plate = RigidBody.createBox("aponeurosis", 0.01, 0.01, 0.01, 1060); plate.setPose(new RigidTransform3d(cd.x, cd.y, cd.z));
-      mech.addRigidBody(plate);
-      for (FemNode3d n : dist) mech.attachPoint(n, plate);
-      patella = RigidBody.createBox("distal_target", 0.01, 0.01, 0.01, 1000); patella.setDynamic(false); mech.addRigidBody(patella);
-      double h = 0.012; double[][] off = {{h, 0, 0}, {-h, 0, 0}, {0, h, 0}, {0, -h, 0}};
-      for (double[] o : off) {
-         Point3d pw = new Point3d(cd.x + o[0], cd.y + o[1], cd.z + o[2]);
-         FrameMarker mp = mech.addFrameMarkerWorld(plate, pw), ma = mech.addFrameMarkerWorld(patella, pw);
-         AxialSpring sp = new AxialSpring(null, kTendon / 4.0, 0.0, 0.0); sp.setPoints(ma, mp); mech.addAxialSpring(sp); springs.add(sp);
-      }
-      if (contactFemur) { femurBody = staticObstacle("femur", new File(dir, "femur_ground.obj")); respFemur = mech.setCollisionResponse(fem, femurBody); }
-      if (obstFile != null) { obstBody = staticObstacle("obstacle", new File(obstFile)); respObst = mech.setCollisionResponse(fem, obstBody); }
+      buildDistal(cd);
+      buildObstacles();
       pmot = readRows(new File(dir, "patella_motion.txt"));
       D0inv = new RigidTransform3d(); D0inv.invert(toRT(pmot.get(0), 1));
       log.printf("incompressibility soft=%s hard=%s (model setting %s)%n", FemModel3d.DEFAULT_SOFT_INCOMP, FemModel3d.DEFAULT_HARD_INCOMP, fem.getIncompressible());
@@ -152,7 +144,7 @@ public class VLFemTrajectory extends RootModel {
                // E26: all frame data are flushed and closed (errors propagate) BEFORE the single terminal COMPLETED marker is written
                csv.flush(); if (csv.checkError()) throw new RuntimeException("CSV write error before COMPLETED");
                try { nodesOut.force(true); nodesOut.close(); } catch (IOException e) { throw new RuntimeException("node payload close failed", e); }
-               csv.close();
+               csv.close(); closeExtra();
                log.printf(Locale.US, "COMPLETED t=%.4f frames=%d worstMinJ=%.5f elem=%d at t=%.4f wall=%.1f%n", t1, frame, worstMinJ, worstElem, worstT, (System.nanoTime() - wall0) * 1e-9);
                log.flush();
             }
@@ -224,16 +216,40 @@ public class VLFemTrajectory extends RootModel {
          double[] jr = detFRange();
          Vector3d fp = new Vector3d(); for (FemNode3d n : prox) fp.add(n.getInternalForce());
          Vector3d ft = new Vector3d();
-         for (AxialSpring sp : springs) { Vector3d u = new Vector3d(); u.sub(sp.getSecondPoint().getPosition(), sp.getFirstPoint().getPosition()); u.scale(kTendon / 4.0); ft.add(u); }
+         for (int s = 0; s < springs.size(); s++) { AxialSpring sp = springs.get(s); Vector3d u = new Vector3d(); u.sub(sp.getSecondPoint().getPosition(), sp.getFirstPoint().getPosition()); u.scale(springK.get(s)); ft.add(u); }
          int[] nf = {0}, no = {0}; Vector3d cf = contactSum(respFemur, nf), co = contactSum(respObst, no);
-         Point3d pp = plate.getPosition();
+         Point3d pp = distalPoint();
          csv.printf(Locale.US, "%d,%.5f,%.5f,%.4f,%.5f,%.6e,%.6f,%.6f,%d,%d,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%d,%d,%.7f,%.7f,%.7f,%.4e,%.2f%n",
             frame, t, tau, curKnee, curAct, fem.getVolume() / fem.getRestVolume() - 1, jr[0], jr[1], (int) jr[2], fem.getNumInverted(),
             ft.x, ft.y, ft.z, ft.norm(), -fp.x, -fp.y, -fp.z, cf.x, cf.y, cf.z, co.x, co.y, co.z, nf[0], no[0], pp.x, pp.y, pp.z, vmax,
             (System.nanoTime() - wall0) * 1e-9);
+         writeExtra(t, tau, frame);
          frame++;
          csv.flush(); if (csv.checkError()) throw new IOException("CSV write error at frame " + frame);
          if (frame % 50 == 0) { log.printf(Locale.US, "frame %d tau=%.3f knee=%.2f a=%.3f minJ=%.4f%n", frame, tau, curKnee, curAct, jr[0]); log.flush(); }
       } catch (IOException e) { throw new RuntimeException(e); }
    }
+
+   // ---- E30 hooks (defaults = the M3 model exactly; VLFemBoundary overrides them) ----
+   void parseExtra(String[] args) {}
+   /** distal boundary: rigid aponeurosis plate (distal nodes attached), 4 springs k/4 to the kinematic distal target */
+   void buildDistal(Point3d cd) {
+      plate = RigidBody.createBox("aponeurosis", 0.01, 0.01, 0.01, 1060); plate.setPose(new RigidTransform3d(cd.x, cd.y, cd.z));
+      mech.addRigidBody(plate);
+      for (FemNode3d n : dist) mech.attachPoint(n, plate);
+      patella = RigidBody.createBox("distal_target", 0.01, 0.01, 0.01, 1000); patella.setDynamic(false); mech.addRigidBody(patella);
+      double h = 0.012; double[][] off = {{h, 0, 0}, {-h, 0, 0}, {0, h, 0}, {0, -h, 0}};
+      for (double[] o : off) {
+         Point3d pw = new Point3d(cd.x + o[0], cd.y + o[1], cd.z + o[2]);
+         FrameMarker mp = mech.addFrameMarkerWorld(plate, pw), ma = mech.addFrameMarkerWorld(patella, pw);
+         AxialSpring sp = new AxialSpring(null, kTendon / 4.0, 0.0, 0.0); sp.setPoints(ma, mp); mech.addAxialSpring(sp); springs.add(sp); springK.add(kTendon / 4.0);
+      }
+   }
+   void buildObstacles() throws IOException {
+      if (contactFemur) { femurBody = staticObstacle("femur", new File(dir, "femur_ground.obj")); respFemur = mech.setCollisionResponse(fem, femurBody); }
+      if (obstFile != null) { obstBody = staticObstacle("obstacle", new File(obstFile)); respObst = mech.setCollisionResponse(fem, obstBody); }
+   }
+   Point3d distalPoint() { return plate.getPosition(); }
+   void writeExtra(double t, double tau, int frameIndex) throws IOException {}
+   void closeExtra() {}
 }

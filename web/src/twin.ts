@@ -373,8 +373,8 @@ export class Twin {
     const box = this.ui.strip; if (!box) return; box.replaceChildren(); this.stripCharts = [];
     const m = this.motions[this.seq]; if (!m || this.seq === 'static') { box.append(el('span', { class: 'small muted' }, t('demo.strip.static'))); return; }
     const s = this.selected ? this.info[this.selected] : null; const map = s ? EMG_OF[s.id] : undefined;
-    const series: Series[] = [{ t: m.time, y: m.q.knee_angle_r.map((x) => x / 120), color: '#b5483f', label: `${t('sig.knee')} (0–120°)` }];
-    if (this.seq === 'uci_seated_extension' && this.emg && map) series.push({ t: this.emg.time, y: this.emg.channels[map.ch].activation_50hz, color: '#2e8b57', label: `${t('sig.activation')} · ${map.ch}${map.proxy ? ' → VL proxy' : ''}`, width: 2 });
+    const series: Series[] = [{ t: m.time, y: m.q.knee_angle_r.map((x) => x / 120), color: 'var(--c-knee)', label: `${t('sig.knee')} (0–120°)` }];
+    if (this.seq === 'uci_seated_extension' && this.emg && map) series.push({ t: this.emg.time, y: this.emg.channels[map.ch].activation_50hz, color: 'var(--val)', label: `${t('sig.activation')} · ${map.ch}${map.proxy ? ' → VL proxy' : ''}`, width: 2 });
     const b = el('div', { class: 'strip-chart' }); box.append(b, el('span', { class: 'small muted' }, this.seq === 'uci_seated_extension' ? (map ? t('demo.strip.sync') : t('sig.noemg')) : t('demo.strip.noemg')));
     this.stripCharts.push(new LineChart(b, series, { yRange: [0, 1], height: 60 })); this.stripCursor();
   }
@@ -391,27 +391,27 @@ export class Twin {
     };
     const m = this.motions[this.seq];
     if (!m || this.seq === 'static') { box.append(el('p', { class: 'muted' }, t('demo.notice.static'))); return; }
-    add(t('sig.joint'), [{ t: m.time, y: m.q.knee_angle_r, color: '#b5483f', label: t('sig.knee') },
-      ...(m.q.hip_flexion_r ? [{ t: m.time, y: m.q.hip_flexion_r, color: '#3f6fb5', label: t('sig.hip') }] : []),
-      ...(m.q.ankle_angle_r ? [{ t: m.time, y: m.q.ankle_angle_r, color: '#6a9a3f', label: t('sig.ankle') }] : [])], '°');
+    add(t('sig.joint'), [{ t: m.time, y: m.q.knee_angle_r, color: 'var(--c-knee)', label: t('sig.knee') },
+      ...(m.q.hip_flexion_r ? [{ t: m.time, y: m.q.hip_flexion_r, color: 'var(--obs)', label: t('sig.hip') }] : []),
+      ...(m.q.ankle_angle_r ? [{ t: m.time, y: m.q.ankle_angle_r, color: 'var(--ref)', label: t('sig.ankle') }] : [])], '°');
     const s = this.selected ? this.info[this.selected] : null;
     const names = (s?.opensim ?? '').split('|').map((x) => x.trim()).filter((x) => m.muscles?.[x]);
-    const cols = ['#7a4ea0', '#2f6db5', '#c46a1a', '#2e7d4f'];
+    const cols = ['var(--inf)', 'var(--obs)', 'var(--sim)', 'var(--val)'];
     if (s && names.length) {
       const label = anatName(s.id, s.name);
       add(t('sig.mtu', { m: label }), names.map((n, k) => ({ t: m.time, y: m.muscles[n].mtu_length_mm, color: cols[k % 4], label: n })), 'mm');
       add(t('sig.ma', { m: label }), names.flatMap((n, k) => [{ t: m.time, y: m.muscles[n].knee_moment_arm_mm, color: cols[k % 4], label: `${n} · ${t('sig.knee')}` },
-        ...(k === 0 ? [{ t: m.time, y: m.muscles[n].hip_flexion_moment_arm_mm, color: '#999', label: `${n} · ${t('sig.hip')}`, width: 1 }] : [])]), 'mm');
+        ...(k === 0 ? [{ t: m.time, y: m.muscles[n].hip_flexion_moment_arm_mm, color: 'var(--off)', label: `${n} · ${t('sig.hip')}`, width: 1 }] : [])]), 'mm');
     } else box.append(el('p', { class: 'small muted' }, t('sig.nomuscle')));
     const map = s ? EMG_OF[s.id] : undefined;
     if (this.seq === 'uci_seated_extension' && this.emg && map) {
       const c = this.emg.channels[map.ch]; const tr = c.raw_mV_250hz.map((_: number, i: number) => i * 0.004);
       const note = [map.proxy ? t('sig.proxy') : '', c.noise_level ? t('sig.noise') : ''].filter(Boolean).join(' ');
-      add(t('sig.raw', { c: map.ch }), [{ t: tr, y: c.raw_mV_250hz, color: '#aaa', label: 'raw', width: 0.5 }], 'mV', undefined, note);
-      add(t('sig.bp'), [{ t: tr, y: c.bandpass_mV_250hz, color: '#777', label: 'band-pass', width: 0.5 }], 'mV');
+      add(t('sig.raw', { c: map.ch }), [{ t: tr, y: c.raw_mV_250hz, color: 'var(--c-emg)', label: t('sig.rawl'), width: 0.5 }], 'mV', undefined, note);
+      add(t('sig.bp'), [{ t: tr, y: c.bandpass_mV_250hz, color: 'var(--muted)', label: t('sig.bpl'), width: 0.5 }], 'mV');
       const envN = c.envelope_mV_50hz.map((x: number) => x / Math.max(...c.envelope_mV_50hz));
-      add(t('sig.env'), [{ t: this.emg.time, y: envN, color: '#c9a', label: t('sig.envelope') }, { t: this.emg.time, y: c.excitation_50hz, color: '#a0522d', label: t('sig.excitation'), width: 1 }], '', [0, 1]);
-      add(t('sig.act'), [{ t: this.emg.time, y: c.excitation_50hz, color: '#ddd', label: t('sig.excitation'), width: 1 }, { t: this.emg.time, y: c.activation_50hz, color: '#2e8b57', label: t('sig.activation'), width: 2 }], '', [0, 1]);
+      add(t('sig.env'), [{ t: this.emg.time, y: envN, color: 'var(--c-exc)', label: t('sig.envelope') }, { t: this.emg.time, y: c.excitation_50hz, color: 'var(--sim)', label: t('sig.excitation'), width: 1 }], '', [0, 1]);
+      add(t('sig.act'), [{ t: this.emg.time, y: c.excitation_50hz, color: 'var(--c-grid)', label: t('sig.excitation'), width: 1 }, { t: this.emg.time, y: c.activation_50hz, color: 'var(--val)', label: t('sig.activation'), width: 2 }], '', [0, 1]);
     } else box.append(el('p', { class: 'small muted' }, t('sig.noemg')));
     for (const c of this.charts) c.setCursor(this.time);
   }

@@ -1,0 +1,1559 @@
+{
+ "tag": "after",
+ "base": "http://127.0.0.1:4177/MIM-DT/",
+ "when": "2026-12-04T02:25:04.395Z",
+ "surfaces": [
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 139,
+    "words": 7
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 282,
+    "words": 10
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 333,
+    "words": 11
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 139,
+    "words": 7
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 282,
+    "words": 10
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 3157,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 333,
+    "words": 11
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 7736,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 54
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 7736,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 166
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 7736,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 54
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 23,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 7,
+   "main_chars": 7736,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 166
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 283,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 219,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": "rgb(237, 241, 244)",
+   "clear": {
+    "main": "#edf1f4",
+    "inset": "#e6ebf0"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 411,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 171,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": "rgb(237, 241, 244)",
+   "clear": {
+    "main": "#edf1f4",
+    "inset": "#e6ebf0"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 411,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 169,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 283,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 219,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": "rgb(33, 42, 51)",
+   "clear": {
+    "main": "#212a33",
+    "inset": "#29333d"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 411,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 171,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": "rgb(33, 42, 51)",
+   "clear": {
+    "main": "#212a33",
+    "inset": "#29333d"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 411,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 169,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 753,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 122
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": "rgb(237, 241, 244)",
+   "clear": {
+    "main": "#edf1f4",
+    "inset": "#e6ebf0"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 966,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 79
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 14,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 753,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 122
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": "rgb(33, 42, 51)",
+   "clear": {
+    "main": "#212a33",
+    "inset": "#29333d"
+   },
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 966,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 79
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 2810,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 271,
+    "words": 6
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 2810,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 445,
+    "words": 17
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 3082,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 578,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 2810,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 271,
+    "words": 6
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 2810,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 445,
+    "words": 17
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 3082,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 578,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 6838,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 161
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 7593,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 292
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 6838,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 161
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v5",
+    "n_labels": 36,
+    "min_label_px": 14,
+    "min_title_px": 16,
+    "overflow": [],
+    "where": "#method"
+   },
+   "h2": 5,
+   "main_chars": 7593,
+   "blob_links": 32,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 292
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 204,
+    "words": 20
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 336,
+    "words": 21
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 699,
+    "words": 44
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 204,
+    "words": 20
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 336,
+    "words": 21
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", system-ui, sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 58047,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 699,
+    "words": 44
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 70976,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 108
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(23, 33, 43)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(255, 255, 255)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(23, 33, 43)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 70976,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 346
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 70976,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 108
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(20, 24, 30)",
+   "body_fg": "rgb(238, 242, 246)",
+   "body_font_px": 17,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"WenQuanYi Zen Hei\", sans-serif",
+   "topbar_bg": "rgb(20, 24, 30)",
+   "nav_font_px": 15,
+   "lang_btn_bg": "rgb(238, 242, 246)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 3,
+   "main_chars": 70976,
+   "blob_links": 291,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 346
+   },
+   "errors": []
+  }
+ ],
+ "live_switch": [
+  {
+   "route": "home",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(20, 24, 30)",
+     "bar": "rgb(20, 24, 30)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "demo",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(20, 24, 30)",
+     "bar": "rgb(20, 24, 30)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "proposal",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(20, 24, 30)",
+     "bar": "rgb(20, 24, 30)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "logs",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(20, 24, 30)",
+     "bar": "rgb(20, 24, 30)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgb(255, 255, 255)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "demo_webgl",
+   "seq": [
+    {
+     "scheme": "light",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": {
+      "main": "#edf1f4",
+      "inset": "#e6ebf0"
+     }
+    },
+    {
+     "scheme": "dark",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": {
+      "main": "#212a33",
+      "inset": "#29333d"
+     }
+    },
+    {
+     "scheme": "light",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": {
+      "main": "#edf1f4",
+      "inset": "#e6ebf0"
+     }
+    }
+   ]
+  }
+ ],
+ "mri": {
+  "pred_zh": "自动分割 · 背景：此像素无标注结构。",
+  "ref_zh": "专家标注 · 缝匠肌：与专家标注的重叠程度 0.85（Dice），HD95 2.7 mm（整个结构）",
+  "err_zh": "仅专家标注（自动分割漏分）：缝匠肌。",
+  "err_after_en": "Expert only (missed by automatic segmentation): Sartorius.",
+  "err_after_zh": "仅专家标注（自动分割漏分）：缝匠肌。",
+  "bg_ref_zh": "专家标注 · 背景：此像素无标注结构。"
+ },
+ "timing": {
+  "desktop": {
+   "runs": [
+    {
+     "fig": 34.5,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 40.20000000298023,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 19.200000002980232,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "first_figure_ms": 34.5,
+   "bytes": 399839,
+   "glb": 0,
+   "fem": 0
+  },
+  "phone": {
+   "runs": [
+    {
+     "fig": 377.1000000089407,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 388.5,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 363.5,
+     "lcp": null,
+     "bytes": 399839,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "first_figure_ms": 377.1000000089407,
+   "bytes": 399839,
+   "glb": 0,
+   "fem": 0
+  }
+ },
+ "prose": {}
+}

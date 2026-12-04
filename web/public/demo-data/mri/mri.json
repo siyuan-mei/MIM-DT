@@ -8,7 +8,9 @@
      "pred": "mri/axial_00_pred.png",
      "err": "mri/axial_00_err.png",
      "voxel_index": 140,
-     "position_mm": -713.0
+     "position_mm": -713.0,
+     "ref_lab": "mri/axial_00_ref_lab.png",
+     "pred_lab": "mri/axial_00_pred_lab.png"
     },
     {
      "img": "mri/axial_01_img.png",
@@ -16,7 +18,9 @@
      "pred": "mri/axial_01_pred.png",
      "err": "mri/axial_01_err.png",
      "voxel_index": 184,
-     "position_mm": -662.2
+     "position_mm": -662.2,
+     "ref_lab": "mri/axial_01_ref_lab.png",
+     "pred_lab": "mri/axial_01_pred_lab.png"
     },
     {
      "img": "mri/axial_02_img.png",
@@ -24,7 +28,9 @@
      "pred": "mri/axial_02_pred.png",
      "err": "mri/axial_02_err.png",
      "voxel_index": 228,
-     "position_mm": -611.4
+     "position_mm": -611.4,
+     "ref_lab": "mri/axial_02_ref_lab.png",
+     "pred_lab": "mri/axial_02_pred_lab.png"
     },
     {
      "img": "mri/axial_03_img.png",
@@ -32,7 +38,9 @@
      "pred": "mri/axial_03_pred.png",
      "err": "mri/axial_03_err.png",
      "voxel_index": 272,
-     "position_mm": -560.7
+     "position_mm": -560.7,
+     "ref_lab": "mri/axial_03_ref_lab.png",
+     "pred_lab": "mri/axial_03_pred_lab.png"
     },
     {
      "img": "mri/axial_04_img.png",
@@ -40,7 +48,9 @@
      "pred": "mri/axial_04_pred.png",
      "err": "mri/axial_04_err.png",
      "voxel_index": 316,
-     "position_mm": -509.9
+     "position_mm": -509.9,
+     "ref_lab": "mri/axial_04_ref_lab.png",
+     "pred_lab": "mri/axial_04_pred_lab.png"
     },
     {
      "img": "mri/axial_05_img.png",
@@ -48,7 +58,9 @@
      "pred": "mri/axial_05_pred.png",
      "err": "mri/axial_05_err.png",
      "voxel_index": 360,
-     "position_mm": -459.1
+     "position_mm": -459.1,
+     "ref_lab": "mri/axial_05_ref_lab.png",
+     "pred_lab": "mri/axial_05_pred_lab.png"
     },
     {
      "img": "mri/axial_06_img.png",
@@ -56,7 +68,9 @@
      "pred": "mri/axial_06_pred.png",
      "err": "mri/axial_06_err.png",
      "voxel_index": 404,
-     "position_mm": -408.4
+     "position_mm": -408.4,
+     "ref_lab": "mri/axial_06_ref_lab.png",
+     "pred_lab": "mri/axial_06_pred_lab.png"
     },
     {
      "img": "mri/axial_07_img.png",
@@ -64,7 +78,9 @@
      "pred": "mri/axial_07_pred.png",
      "err": "mri/axial_07_err.png",
      "voxel_index": 448,
-     "position_mm": -357.6
+     "position_mm": -357.6,
+     "ref_lab": "mri/axial_07_ref_lab.png",
+     "pred_lab": "mri/axial_07_pred_lab.png"
     },
     {
      "img": "mri/axial_08_img.png",
@@ -72,7 +88,9 @@
      "pred": "mri/axial_08_pred.png",
      "err": "mri/axial_08_err.png",
      "voxel_index": 492,
-     "position_mm": -306.8
+     "position_mm": -306.8,
+     "ref_lab": "mri/axial_08_ref_lab.png",
+     "pred_lab": "mri/axial_08_pred_lab.png"
     },
     {
      "img": "mri/axial_09_img.png",
@@ -80,7 +98,9 @@
      "pred": "mri/axial_09_pred.png",
      "err": "mri/axial_09_err.png",
      "voxel_index": 537,
-     "position_mm": -254.9
+     "position_mm": -254.9,
+     "ref_lab": "mri/axial_09_ref_lab.png",
+     "pred_lab": "mri/axial_09_pred_lab.png"
     },
     {
      "img": "mri/axial_10_img.png",
@@ -88,7 +108,9 @@
      "pred": "mri/axial_10_pred.png",
      "err": "mri/axial_10_err.png",
      "voxel_index": 581,
-     "position_mm": -204.1
+     "position_mm": -204.1,
+     "ref_lab": "mri/axial_10_ref_lab.png",
+     "pred_lab": "mri/axial_10_pred_lab.png"
     },
     {
      "img": "mri/axial_11_img.png",
@@ -96,7 +118,9 @@
      "pred": "mri/axial_11_pred.png",
      "err": "mri/axial_11_err.png",
      "voxel_index": 625,
-     "position_mm": -153.4
+     "position_mm": -153.4,
+     "ref_lab": "mri/axial_11_ref_lab.png",
+     "pred_lab": "mri/axial_11_pred_lab.png"
     },
     {
      "img": "mri/axial_12_img.png",
@@ -104,7 +128,9 @@
      "pred": "mri/axial_12_pred.png",
      "err": "mri/axial_12_err.png",
      "voxel_index": 669,
-     "position_mm": -102.6
+     "position_mm": -102.6,
+     "ref_lab": "mri/axial_12_ref_lab.png",
+     "pred_lab": "mri/axial_12_pred_lab.png"
     },
     {
      "img": "mri/axial_13_img.png",
@@ -112,7 +138,9 @@
      "pred": "mri/axial_13_pred.png",
      "err": "mri/axial_13_err.png",
      "voxel_index": 713,
-     "position_mm": -51.8
+     "position_mm": -51.8,
+     "ref_lab": "mri/axial_13_ref_lab.png",
+     "pred_lab": "mri/axial_13_pred_lab.png"
     },
     {
      "img": "mri/axial_14_img.png",
@@ -120,7 +148,9 @@
      "pred": "mri/axial_14_pred.png",
      "err": "mri/axial_14_err.png",
      "voxel_index": 757,
-     "position_mm": -1.1
+     "position_mm": -1.1,
+     "ref_lab": "mri/axial_14_ref_lab.png",
+     "pred_lab": "mri/axial_14_pred_lab.png"
     },
     {
      "img": "mri/axial_15_img.png",
@@ -128,7 +158,9 @@
      "pred": "mri/axial_15_pred.png",
      "err": "mri/axial_15_err.png",
      "voxel_index": 801,
-     "position_mm": 49.7
+     "position_mm": 49.7,
+     "ref_lab": "mri/axial_15_ref_lab.png",
+     "pred_lab": "mri/axial_15_pred_lab.png"
     },
     {
      "img": "mri/axial_16_img.png",
@@ -136,7 +168,9 @@
      "pred": "mri/axial_16_pred.png",
      "err": "mri/axial_16_err.png",
      "voxel_index": 845,
-     "position_mm": 100.5
+     "position_mm": 100.5,
+     "ref_lab": "mri/axial_16_ref_lab.png",
+     "pred_lab": "mri/axial_16_pred_lab.png"
     },
     {
      "img": "mri/axial_17_img.png",
@@ -144,7 +178,9 @@
      "pred": "mri/axial_17_pred.png",
      "err": "mri/axial_17_err.png",
      "voxel_index": 889,
-     "position_mm": 151.3
+     "position_mm": 151.3,
+     "ref_lab": "mri/axial_17_ref_lab.png",
+     "pred_lab": "mri/axial_17_pred_lab.png"
     }
    ],
    "pixel_spacing_mm": [
@@ -171,7 +207,9 @@
      "pred": "mri/coronal_00_pred.png",
      "err": "mri/coronal_00_err.png",
      "voxel_index": 138,
-     "position_mm": -51.3
+     "position_mm": -51.3,
+     "ref_lab": "mri/coronal_00_ref_lab.png",
+     "pred_lab": "mri/coronal_00_pred_lab.png"
     },
     {
      "img": "mri/coronal_01_img.png",
@@ -179,7 +217,9 @@
      "pred": "mri/coronal_01_pred.png",
      "err": "mri/coronal_01_err.png",
      "voxel_index": 156,
-     "position_mm": -30.5
+     "position_mm": -30.5,
+     "ref_lab": "mri/coronal_01_ref_lab.png",
+     "pred_lab": "mri/coronal_01_pred_lab.png"
     },
     {
      "img": "mri/coronal_02_img.png",
@@ -187,7 +227,9 @@
      "pred": "mri/coronal_02_pred.png",
      "err": "mri/coronal_02_err.png",
      "voxel_index": 175,
-     "position_mm": -8.6
+     "position_mm": -8.6,
+     "ref_lab": "mri/coronal_02_ref_lab.png",
+     "pred_lab": "mri/coronal_02_pred_lab.png"
     },
     {
      "img": "mri/coronal_03_img.png",
@@ -195,7 +237,9 @@
      "pred": "mri/coronal_03_pred.png",
      "err": "mri/coronal_03_err.png",
      "voxel_index": 193,
-     "position_mm": 12.2
+     "position_mm": 12.2,
+     "ref_lab": "mri/coronal_03_ref_lab.png",
+     "pred_lab": "mri/coronal_03_pred_lab.png"
     },
     {
      "img": "mri/coronal_04_img.png",
@@ -203,7 +247,9 @@
      "pred": "mri/coronal_04_pred.png",
      "err": "mri/coronal_04_err.png",
      "voxel_index": 212,
-     "position_mm": 34.1
+     "position_mm": 34.1,
+     "ref_lab": "mri/coronal_04_ref_lab.png",
+     "pred_lab": "mri/coronal_04_pred_lab.png"
     },
     {
      "img": "mri/coronal_05_img.png",
@@ -211,7 +257,9 @@
      "pred": "mri/coronal_05_pred.png",
      "err": "mri/coronal_05_err.png",
      "voxel_index": 230,
-     "position_mm": 54.9
+     "position_mm": 54.9,
+     "ref_lab": "mri/coronal_05_ref_lab.png",
+     "pred_lab": "mri/coronal_05_pred_lab.png"
     },
     {
      "img": "mri/coronal_06_img.png",
@@ -219,7 +267,9 @@
      "pred": "mri/coronal_06_pred.png",
      "err": "mri/coronal_06_err.png",
      "voxel_index": 249,
-     "position_mm": 76.8
+     "position_mm": 76.8,
+     "ref_lab": "mri/coronal_06_ref_lab.png",
+     "pred_lab": "mri/coronal_06_pred_lab.png"
     },
     {
      "img": "mri/coronal_07_img.png",
@@ -227,7 +277,9 @@
      "pred": "mri/coronal_07_pred.png",
      "err": "mri/coronal_07_err.png",
      "voxel_index": 267,
-     "position_mm": 97.6
+     "position_mm": 97.6,
+     "ref_lab": "mri/coronal_07_ref_lab.png",
+     "pred_lab": "mri/coronal_07_pred_lab.png"
     }
    ],
    "pixel_spacing_mm": [
@@ -254,7 +306,9 @@
      "pred": "mri/sagittal_00_pred.png",
      "err": "mri/sagittal_00_err.png",
      "voxel_index": 20,
-     "position_mm": 47.2
+     "position_mm": 47.2,
+     "ref_lab": "mri/sagittal_00_ref_lab.png",
+     "pred_lab": "mri/sagittal_00_pred_lab.png"
     },
     {
      "img": "mri/sagittal_01_img.png",
@@ -262,7 +316,9 @@
      "pred": "mri/sagittal_01_pred.png",
      "err": "mri/sagittal_01_err.png",
      "voxel_index": 38,
-     "position_mm": 25.6
+     "position_mm": 25.6,
+     "ref_lab": "mri/sagittal_01_ref_lab.png",
+     "pred_lab": "mri/sagittal_01_pred_lab.png"
     },
     {
      "img": "mri/sagittal_02_img.png",
@@ -270,7 +326,9 @@
      "pred": "mri/sagittal_02_pred.png",
      "err": "mri/sagittal_02_err.png",
      "voxel_index": 57,
-     "position_mm": 2.8
+     "position_mm": 2.8,
+     "ref_lab": "mri/sagittal_02_ref_lab.png",
+     "pred_lab": "mri/sagittal_02_pred_lab.png"
     },
     {
      "img": "mri/sagittal_03_img.png",
@@ -278,7 +336,9 @@
      "pred": "mri/sagittal_03_pred.png",
      "err": "mri/sagittal_03_err.png",
      "voxel_index": 76,
-     "position_mm": -20.0
+     "position_mm": -20.0,
+     "ref_lab": "mri/sagittal_03_ref_lab.png",
+     "pred_lab": "mri/sagittal_03_pred_lab.png"
     },
     {
      "img": "mri/sagittal_04_img.png",
@@ -286,7 +346,9 @@
      "pred": "mri/sagittal_04_pred.png",
      "err": "mri/sagittal_04_err.png",
      "voxel_index": 94,
-     "position_mm": -41.6
+     "position_mm": -41.6,
+     "ref_lab": "mri/sagittal_04_ref_lab.png",
+     "pred_lab": "mri/sagittal_04_pred_lab.png"
     },
     {
      "img": "mri/sagittal_05_img.png",
@@ -294,7 +356,9 @@
      "pred": "mri/sagittal_05_pred.png",
      "err": "mri/sagittal_05_err.png",
      "voxel_index": 113,
-     "position_mm": -64.4
+     "position_mm": -64.4,
+     "ref_lab": "mri/sagittal_05_ref_lab.png",
+     "pred_lab": "mri/sagittal_05_pred_lab.png"
     },
     {
      "img": "mri/sagittal_06_img.png",
@@ -302,7 +366,9 @@
      "pred": "mri/sagittal_06_pred.png",
      "err": "mri/sagittal_06_err.png",
      "voxel_index": 132,
-     "position_mm": -87.2
+     "position_mm": -87.2,
+     "ref_lab": "mri/sagittal_06_ref_lab.png",
+     "pred_lab": "mri/sagittal_06_pred_lab.png"
     },
     {
      "img": "mri/sagittal_07_img.png",
@@ -310,7 +376,9 @@
      "pred": "mri/sagittal_07_pred.png",
      "err": "mri/sagittal_07_err.png",
      "voxel_index": 150,
-     "position_mm": -108.8
+     "position_mm": -108.8,
+     "ref_lab": "mri/sagittal_07_ref_lab.png",
+     "pred_lab": "mri/sagittal_07_pred_lab.png"
     }
    ],
    "pixel_spacing_mm": [
@@ -718,5 +786,206 @@
   "3": "reference only (FN)",
   "4": "label confusion"
  },
- "source": "T1 VIBE Dixon water (UM dataset, CC0); reference = published segmentation; prediction = MuscleMap v1.4"
+ "source": "T1 VIBE Dixon water (UM dataset, CC0); reference = published segmentation; prediction = MuscleMap v1.4",
+ "label_rasters": {
+  "description": "Per-slice indexed label rasters: pixel value = structures[].index (0 = background); pixel-aligned with the img/ref/pred PNGs of the same slice (same shape, crop, orientation). Use these, not overlay RGB, to identify structures (several structures share a display RGB).",
+  "keys": {
+   "ref_lab": "published reference segmentation",
+   "pred_lab": "MuscleMap v1.4 prediction"
+  },
+  "encoding": {
+   "format": "PNG grayscale",
+   "bit_depth": 8,
+   "background": 0,
+   "index_to_structure": "structures[].index"
+  },
+  "source": {
+   "image_grid": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1/mri/t1_dixon_w.nii.gz",
+   "reference": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1/ref/ref_structures_layered.nii.gz (+ .json layer/label map); ref segments mapped to structures[].index via configs/anatomy_mapping.csv (ref_segment column)",
+   "prediction": "$MIMDT_DATA/MIMDT_UM_5T6TZ7_v1.2/processed_v1/pred/w_dseg.nii.gz (nearest-neighbour onto image grid); MuscleMap labels mapped to structures[].index via configs/anatomy_mapping.csv (musclemap_label column)",
+   "pred_musclemap_label_to_index": {
+    "6172": 1,
+    "7232": 2,
+    "8162": 3,
+    "8172": 4,
+    "6122": 5,
+    "6112": 6,
+    "6102": 7,
+    "6132": 8,
+    "6142": 9,
+    "5122": 10,
+    "6182": 11,
+    "6192": 12,
+    "6202": 13,
+    "6212": 14,
+    "6222": 15,
+    "7102": 16,
+    "7112": 17,
+    "7122": 18,
+    "7132": 19,
+    "7142": 20,
+    "7152": 21,
+    "7162": 22,
+    "7172": 23,
+    "7182": 24,
+    "7192": 25,
+    "7202": 26,
+    "7212": 27,
+    "7222": 28,
+    "8102": 29,
+    "8112": 30,
+    "8122": 31,
+    "8132": 32,
+    "8142": 33,
+    "8152": 34,
+    "8182": 35,
+    "8192": 36,
+    "8202": 37,
+    "8212": 38
+   },
+   "pred_musclemap_labels_not_shown": [
+    5101,
+    5102,
+    5112,
+    6151,
+    6152,
+    6160,
+    8222
+   ],
+   "license": "UM dataset CC0; MuscleMap prediction derived (already published as pred overlays)"
+  },
+  "generator": "scripts/06b_export_mri_label_rasters.py (slicing/crop reproduce scripts/06_export_web_anatomy.py)",
+  "verification": {
+   "rule": "overlay alpha==0 <=> label 0; alpha>0 => structures[label].rgb == overlay RGB",
+   "ref": {
+    "alpha_pos_label0": 0,
+    "alpha0_label_pos": 0,
+    "rgb_mismatch": 0,
+    "fg_pixels": 643055
+   },
+   "pred": {
+    "alpha_pos_label0": 0,
+    "alpha0_label_pos": 0,
+    "rgb_mismatch": 0,
+    "fg_pixels": 617169
+   }
+  },
+  "shared_rgb_structures": [
+   {
+    "rgb": [
+     232,
+     220,
+     196
+    ],
+    "structures": [
+     {
+      "index": 1,
+      "id": "femur",
+      "ref_example": {
+       "view": "coronal",
+       "slice": 3,
+       "x": 73,
+       "y": 427,
+       "pixels_in_slice": 7771
+      }
+     },
+     {
+      "index": 2,
+      "id": "patella",
+      "ref_example": {
+       "view": "coronal",
+       "slice": 1,
+       "x": 63,
+       "y": 429,
+       "pixels_in_slice": 569
+      }
+     },
+     {
+      "index": 3,
+      "id": "tibia",
+      "ref_example": {
+       "view": "sagittal",
+       "slice": 5,
+       "x": 94,
+       "y": 477,
+       "pixels_in_slice": 6733
+      }
+     },
+     {
+      "index": 4,
+      "id": "fibula",
+      "ref_example": {
+       "view": "sagittal",
+       "slice": 6,
+       "x": 123,
+       "y": 479,
+       "pixels_in_slice": 524
+      }
+     }
+    ]
+   },
+   {
+    "rgb": [
+     187,
+     242,
+     84
+    ],
+    "structures": [
+     {
+      "index": 5,
+      "id": "gluteus_maximus",
+      "ref_example": {
+       "view": "coronal",
+       "slice": 6,
+       "x": 97,
+       "y": 117,
+       "pixels_in_slice": 17415
+      }
+     },
+     {
+      "index": 22,
+      "id": "semimembranosus",
+      "ref_example": {
+       "view": "coronal",
+       "slice": 5,
+       "x": 102,
+       "y": 342,
+       "pixels_in_slice": 5440
+      }
+     }
+    ]
+   },
+   {
+    "rgb": [
+     242,
+     132,
+     84
+    ],
+    "structures": [
+     {
+      "index": 6,
+      "id": "gluteus_medius",
+      "ref_example": {
+       "view": "sagittal",
+       "slice": 5,
+       "x": 82,
+       "y": 45,
+       "pixels_in_slice": 4509
+      }
+     },
+     {
+      "index": 15,
+      "id": "grp_gemelli_quadratus_femoris",
+      "ref_example": {
+       "view": "coronal",
+       "slice": 5,
+       "x": 83,
+       "y": 124,
+       "pixels_in_slice": 1076
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

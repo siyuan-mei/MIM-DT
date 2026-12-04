@@ -1,118 +1,166 @@
-// Figure 2 — what actually runs. One diagram definition shared by the homepage and the technical report.
-// Two layouts (wide / narrow) of the same nodes and edges. Text is real SVG text (selectable); small insets are real data
-// (MRI slice with expert labels, recorded q(t) and a(t) of the shown cycle). Proposed extensions are drawn only when
-// `proposed` is set, in their own dashed lane, never connected to the implemented data flow.
+// Figure 1 (V5) — how the muscle twin is built and driven. ONE graph definition (groups, nodes, edges) shared by the homepage
+// (public variant: capabilities, no tool names) and the technical report (report variant: tools, parameters, proposed lane).
+// Nodes are HTML (text wraps inside its box, sizes in CSS px), laid out by CSS grid + container queries (wide / stacked / narrow
+// chosen from the figure's own width, so a narrow report column gets the narrow layout). Connectors are an SVG layer routed from the
+// measured node rectangles after layout, fonts and images (re-routed on resize and language change). Pure string generation, so the
+// same markup is injected into the static index.html at build time (vite.config.ts) and hydrated at runtime.
 type L2 = [string, string];
-type Node = { id: string; w: [number, number, number, number]; n: [number, number, number, number]; cls: string; title: L2; lines?: L2[]; inset?: 'mri' | 'q' | 'a' };
-type Edge = { a: string; b: string; cls?: string; label?: L2; side?: 'r' | 'b' | 'l' | 't'; to?: 'l' | 't' | 'r' | 'b' };
-export interface MethodData { time?: number[]; knee?: number[]; act?: number[]; mri?: { img: string; ref: string }; diceVL?: number; nTets?: number }
+export type Variant = 'public' | 'report';
+export interface MethodData {
+  time?: number[]; knee?: number[]; act?: number[]; mri?: { img: string; ref: string }; diceVL?: number; nTets?: number;
+  rms?: number; gate?: { n: number; N: number }; surf?: { on: string; off: string }; locator?: string;
+  section?: { active: number[][][]; passive: number[][][]; femur: number[][][] }; frameKnee?: number;
+}
+type Node = { id: string; g: 'q1' | 'q2' | 'q3' | 'q4' | 'prop'; cls?: string; title: L2; lines?: L2[]; detail?: L2[]; inset?: 'mri' | 'loc' | 'q' | 'a' | 'arms' | 'surf' | 'big' | 'sec' };
+type Edge = { a: string; b: string; kind?: 'eval' | 'ext' };
 
+const GROUPS: { id: Node['g']; q: string; title: L2 }[] = [
+  { id: 'q1', q: 'Q1', title: ['Individualized anatomy', '个体化解剖重建'] },
+  { id: 'q2', q: 'Q2', title: ['Multimodal fusion and motion driving', '多模态融合与运动驱动'] },
+  { id: 'q3', q: 'Q3', title: ['Muscle deformation', '肌肉形变'] },
+  { id: 'q4', q: 'Q4', title: ['Validation and generalization', '验证与泛化'] },
+];
 const NODES: Node[] = [
-  { id: 'mri', w: [20, 52, 180, 104], n: [16, 64, 328, 92], cls: 'm-obs', inset: 'mri', title: ['MRI + expert labels', 'MRI + 专家标注'], lines: [['T1 Dixon, one subject', 'T1 Dixon，单一受试者'], ['(UM dataset, CC0)', '（UM 数据集，CC0）']] },
-  { id: 'mesh', w: [228, 52, 180, 104], n: [16, 176, 328, 62], cls: 'm-inf', title: ['Subject surface → tetrahedra', '受试者表面 → 四面体'], lines: [['VL from the reference labels', 'VL 取自参考标注'], ['{tets} tets, h = 6 mm', '{tets} 个四面体，h = 6 mm']] },
-  { id: 'att', w: [436, 52, 176, 104], n: [16, 258, 328, 62], cls: 'm-inf', title: ['Attachments + fibre prior', '附着区 + 纤维先验'], lines: [['contact-proxy patches', '接触代理附着区'], ['Laplace field (no DTI)', 'Laplace 场（无 DTI）']] },
-  { id: 'mm', w: [20, 176, 180, 50], n: [16, 340, 156, 58], cls: 'm-ref', title: ['MuscleMap (automatic)', 'MuscleMap（自动）'], lines: [['pretrained, no training', '预训练，未训练']] },
-  { id: 'cmp', w: [228, 176, 180, 50], n: [188, 340, 156, 58], cls: 'm-val', title: ['vs expert labels', '与专家标注比较'], lines: [['VL Dice {dice} · evaluation only', 'VL Dice {dice} · 仅用于评估']] },
-  { id: 'gon', w: [20, 274, 150, 50], n: [16, 444, 156, 50], cls: 'm-obs', title: ['Goniometer', '测角仪'], lines: [['UCI subject N1', 'UCI 受试者 N1']] },
-  { id: 'q', w: [196, 274, 212, 50], n: [188, 444, 156, 50], cls: 'm-obs', inset: 'q', title: ['knee angle q(t)', '膝角 q(t)'] },
-  { id: 'emg', w: [20, 342, 150, 50], n: [16, 512, 156, 50], cls: 'm-obs', title: ['VM sEMG', '股内侧肌表面肌电'], lines: [['same trial, synchronized', '同一试次，同步']] },
-  { id: 'a', w: [196, 342, 212, 50], n: [188, 512, 156, 50], cls: 'm-inf', inset: 'a', title: ['e(t) → activation proxy a(t)', 'e(t) → 激活代理 a(t)'] },
-  { id: 'bnd', w: [436, 274, 176, 50], n: [16, 588, 156, 58], cls: 'm-inf', title: ['moving boundaries', '运动边界'], lines: [['bones + femur/VI contact', '骨骼 + 股骨/股中间肌接触']] },
-  { id: 'sw', w: [436, 342, 176, 50], n: [188, 588, 156, 58], cls: 'm-sw', title: ['active fibres: a(t)', '主动纤维：a(t)'], lines: [['control: a ≡ 0', '对照：a ≡ 0']] },
-  { id: 'fem', w: [648, 52, 214, 340], n: [16, 672, 328, 92], cls: 'm-sim', title: ['ArtiSynth, offline', 'ArtiSynth，离线'],
-    lines: [['FEM of the VL only', '仅 VL 有限元'], ['Mooney–Rivlin matrix', 'Mooney–Rivlin 基质'], ['+ Blemker fibres', '+ Blemker 纤维'], ['compliant femur/VI contact', '柔性股骨/股中间肌接触'], ['same q(t) for both runs:', '两次计算 q(t) 相同：'], ['run A: a(t) · run B: a ≡ 0', '计算 A：a(t) · 计算 B：a ≡ 0']] },
-  { id: 'play', w: [898, 52, 202, 150], n: [16, 790, 328, 62], cls: 'm-out', title: ['Playback (browser)', '回放（浏览器）'], lines: [['bone transforms T_b(t)', '骨骼变换 T_b(t)'], ['+ VL surface x(t)', '+ VL 表面 x(t)'], ['one clock, no simulation', '同一时钟，不做仿真']] },
-  { id: 'fig', w: [898, 236, 202, 60], n: [16, 878, 328, 46], cls: 'm-out', title: ['Figure 1 · 3D demo', '图 1 · 三维演示'] },
-  { id: 'oc', w: [20, 420, 388, 44], n: [16, 950, 328, 58], cls: 'm-ext', title: ['OpenCap video, a third person → IK q(t)', 'OpenCap 视频（第三人）→ 逆运动学 q(t)'], lines: [['separate passive example (a ≡ 0)', '独立的被动示例（a ≡ 0）']] },
+  { id: 'mri', g: 'q1', inset: 'mri', title: ['MRI with expert labels', 'MRI 与专家标注'], lines: [['one public subject, right thigh', '一名公开受试者，右大腿']], detail: [['T1 Dixon, UM dataset (CC0)', 'T1 Dixon，UM 数据集（CC0）']] },
+  { id: 'mesh', g: 'q1', inset: 'loc', title: ['Individual muscle mesh', '个体化肌肉网格'], lines: [['vastus lateralis from the expert labels', '股外侧肌取自专家标注'], ['attachments and fibre direction inferred', '附着区与纤维方向为推断']],
+    detail: [['{tets} tetrahedra, h = 6 mm (Gmsh)', '{tets} 个四面体，h = 6 mm（Gmsh）'], ['contact-proxy patches, Laplace fibre field (no DTI)', '接触代理附着区，Laplace 纤维场（无 DTI）']] },
+  { id: 'auto', g: 'q1', cls: 'mf-eval', title: ['Automatic segmentation', '自动分割'], lines: [['pretrained model, no training', '预训练模型，未训练']], detail: [['MuscleMap inference', 'MuscleMap 推断']] },
+  { id: 'cmp', g: 'q1', cls: 'mf-eval', title: ['Overlap with expert labels', '与专家标注的重叠程度'], lines: [['vastus lateralis {dice} (Dice) · evaluation only', '股外侧肌 {dice}（Dice）· 仅用于评估']] },
+  { id: 'rec', g: 'q2', title: ['UCI paired recording', 'UCI 同步记录'], lines: [['knee goniometer and sEMG, one trial, one clock', '膝关节测角仪与表面肌电，同一试次、同一时钟'], ['another person than the MRI subject', '与 MRI 受试者并非同一人']] },
+  { id: 'q', g: 'q2', inset: 'q', title: ['Knee angle q(t)', '膝角 q(t)'] },
+  { id: 'a', g: 'q2', inset: 'a', title: ['Activation proxy a(t)', '激活代理 a(t)'], lines: [['from vastus medialis EMG; the VL was not recorded', '来自股内侧肌肌电；股外侧肌未记录']],
+    detail: [['band-pass, rectify, low-pass, peak-normalised, first-order dynamics', '带通、整流、低通、峰值归一化、一阶激活动力学']] },
+  { id: 'oc', g: 'q2', cls: 'mf-ext', title: ['Separate example: squat from video', '独立示例：视频推导的深蹲'], lines: [['a third person; passive only (a = 0)', '第三人；仅被动（a = 0）']], detail: [['OpenCap inverse kinematics', 'OpenCap 逆运动学']] },
+  { id: 'fem', g: 'q3', inset: 'arms', title: ['Offline muscle deformation', '离线肌肉形变计算'], lines: [['only the vastus lateralis deforms', '仅股外侧肌可变形'], ['identical skeletal motion in both runs', '两次计算的骨骼运动完全相同']],
+    detail: [['ArtiSynth FEM: Mooney–Rivlin matrix + Blemker fibres', 'ArtiSynth 有限元：Mooney–Rivlin 基质 + Blemker 纤维'], ['compliant contact with femur and a rigid vastus intermedius', '与股骨及刚性股中间肌的柔性接触']] },
+  { id: 'play', g: 'q4', inset: 'surf', title: ['Synchronized playback', '同步回放'], lines: [['muscle mesh and bones on one clock', '肌肉网格与骨骼同一时钟']], detail: [['int16 solver frames + bone transforms; no simulation in the browser', 'int16 求解帧 + 骨骼变换；浏览器内不做仿真']] },
+  { id: 'res', g: 'q4', inset: 'big', title: ['Paired difference', '配对差异'], lines: [['peak vertex RMS after removing rigid motion', '去除整体刚体运动后的顶点均方根峰值']] },
+  { id: 'ev', g: 'q4', cls: 'mf-evid', title: ['What has been checked', '已检查的内容'], lines: [['segmentation overlap (from Q1)', '分割重叠度（来自 Q1）'], ['frame quality gate: {gn} of {gN} frames', '帧级质量门：{gN} 帧中 {gn} 帧'], ['same-person validation: planned', '同一受试者验证：计划中']],
+    detail: [['dt / mesh sensitivity 0.28 / 1.3 mm (E20)', '时间步 / 网格敏感性 0.28 / 1.3 mm（E20）']] },
 ];
 const PROPOSED: Node[] = [
-  { id: 'p1', w: [20, 512, 260, 60], n: [16, 1062, 328, 52], cls: 'm-prop', title: ['same-subject video + sEMG (MVC)', '同一受试者视频 + 表面肌电（MVC）'], lines: [['+ dynamometer, one trigger', '+ 测力计，共享触发']] },
-  { id: 'p2', w: [300, 512, 260, 60], n: [16, 1124, 328, 52], cls: 'm-prop', title: ['ultrasound VL thickness / pennation', '超声 VL 厚度 / 羽状角'], lines: [['held-out validation reference', '留出的验证参考']] },
-  { id: 'p3', w: [580, 512, 260, 60], n: [16, 1186, 328, 52], cls: 'm-prop', title: ['subject-held-out evaluation', '受试者留出评估'], lines: [['N subjects, preregistered criteria', 'N 名受试者，预注册标准']] },
-  { id: 'p4', w: [860, 512, 240, 60], n: [16, 1248, 328, 52], cls: 'm-prop', title: ['surrogate / reduced model', '代理 / 降阶模型'], lines: [['only inside a validated domain', '仅在已验证域内']] },
+  { id: 'p1', g: 'prop', cls: 'mf-prop', title: ['Same-subject video + sEMG (MVC)', '同一受试者视频 + 表面肌电（MVC）'], lines: [['dynamometer, one trigger', '测力计，共享触发']] },
+  { id: 'p2', g: 'prop', cls: 'mf-prop', title: ['Ultrasound VL thickness and pennation', '超声测量股外侧肌厚度与羽状角'], lines: [['held-out validation reference', '留出的验证参考']] },
+  { id: 'p3', g: 'prop', cls: 'mf-prop', title: ['Subject-held-out evaluation', '受试者留出评估'], lines: [['pre-registered acceptance criteria', '预注册的验收标准']] },
 ];
 const EDGES: Edge[] = [
-  { a: 'mri', b: 'mesh' }, { a: 'mesh', b: 'att' }, { a: 'att', b: 'fem', label: ['geometry', '几何'] },
-  { a: 'mri', b: 'mm', side: 'b', to: 't', cls: 'm-e-eval' }, { a: 'mm', b: 'cmp', cls: 'm-e-eval' },
-  { a: 'gon', b: 'q' }, { a: 'emg', b: 'a' }, { a: 'q', b: 'bnd' }, { a: 'a', b: 'sw' },
-  { a: 'bnd', b: 'fem' }, { a: 'sw', b: 'fem' }, { a: 'fem', b: 'play', label: ['x(t) per frame', '逐帧 x(t)'] }, { a: 'play', b: 'fig', side: 'b', to: 't' },
-  { a: 'oc', b: 'fem', cls: 'm-e-ext' },
+  { a: 'mri', b: 'mesh' }, { a: 'mri', b: 'auto', kind: 'eval' }, { a: 'auto', b: 'cmp', kind: 'eval' },
+  { a: 'rec', b: 'q' }, { a: 'rec', b: 'a' },
+  { a: 'mesh', b: 'fem' }, { a: 'q', b: 'fem' }, { a: 'a', b: 'fem' }, { a: 'oc', b: 'fem', kind: 'ext' },
+  { a: 'fem', b: 'play' }, { a: 'play', b: 'res' },
 ];
+const CAP: Record<Variant, { h: L2; body: L2 }> = {
+  public: { h: ['Figure 1. How the muscle twin is built and driven.', '图 1. 肌肉孪生如何构建与驱动。'],
+    body: ['Anatomy (Q1) and the recorded movement (Q2) come from different people and meet in one offline muscle computation. The same knee motion is computed twice, with the activation proxy and with activation switched off (Q3). Q4 collects what has been checked. Automatic segmentation is only compared with the expert labels; it does not build the simulated muscle.',
+      '解剖（Q1）与记录的运动（Q2）来自不同个体，在同一次离线肌肉计算中汇合。同一膝关节运动计算两次：一次使用激活代理，一次关闭激活（Q3）。Q4 汇总已经检查的内容。自动分割仅与专家标注比较，不用于构建仿真肌肉。'] },
+  report: { h: ['Figure 1. Method: what runs, and what is only evaluated or proposed.', '图 1. 方法：实际运行、仅用于评估与拟议的部分。'],
+    body: ['Same graph as on the homepage, with tools and parameters. Solid arrows are implemented data flow; dashed arrows are evaluation only; the dotted node is a separate passive example; the dashed lane is proposed and has not been run.',
+      '与主页为同一张图，并给出工具与参数。实线箭头为已实现的数据流；虚线箭头仅用于评估；点线节点为独立的被动示例；虚线泳道为拟议内容，尚未运行。'] },
+};
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-function spark(x: number, y: number, w: number, h: number, t: number[], v: number[], lo: number, hi: number, cls: string) {
-  if (!t?.length) return '';
-  const T = t[t.length - 1] - t[0] || 1;
-  const pts = t.map((ti, i) => `${(x + ((ti - t[0]) / T) * w).toFixed(1)},${(y + h - ((v[i] - lo) / (hi - lo)) * h).toFixed(1)}`).join(' ');
-  return `<polyline class="${cls}" points="${pts}"/>`;
+function spark(t: number[] | undefined, v: number[] | undefined, lo: number, hi: number, cls: string) {
+  if (!t?.length || !v?.length) return '';
+  const W = 200, H = 44, T = t[t.length - 1] - t[0] || 1;
+  const pts = t.map((ti, i) => `${(((ti - t[0]) / T) * W).toFixed(1)},${(H - 2 - ((v[i] - lo) / (hi - lo || 1)) * (H - 4)).toFixed(1)}`).join(' ');
+  return `<svg class="mf-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline class="${cls}" points="${pts}"/></svg>`;
 }
 
-export function methodFigure(lang: 'en' | 'zh', data: MethodData, opt: { narrow?: boolean; proposed?: boolean; root?: string } = {}): string {
+export function methodFigureHTML(lang: 'en' | 'zh', d: MethodData, variant: Variant = 'public', root = './'): string {
   const L = (p: L2) => (lang === 'zh' ? p[1] : p[0]);
-  const fill = (s: string) => s.replace('{tets}', data.nTets ? data.nTets.toLocaleString('en-US') : '—').replace('{dice}', data.diceVL ? data.diceVL.toFixed(2) : '—');
-  const nodes = [...NODES, ...(opt.proposed ? PROPOSED : [])];
-  const box = (n: Node) => (opt.narrow ? n.n : n.w);
-  const at = Object.fromEntries(nodes.map((n) => [n.id, box(n)]));
-  const W = opt.narrow ? 360 : 1120; const H = opt.narrow ? (opt.proposed ? 1316 : 1024) : (opt.proposed ? 586 : 480);
-  const root = opt.root ?? './'; const mid = `m-ah-${opt.narrow ? 'n' : 'w'}${opt.proposed ? 'p' : ''}`;   // unique per layout (a hidden SVG's marker would not render)
-  const g: string[] = [];
-  // lanes (wide) / section labels
-  if (!opt.narrow) {
-    g.push(`<rect class="m-lane" x="8" y="22" width="618" height="214" rx="6"/><text class="m-lane-t" x="20" y="40">${esc(L(['ANATOMY · one MRI subject', '解剖 · 一名 MRI 受试者']))}</text>`);
-    g.push(`<rect class="m-lane" x="8" y="246" width="618" height="160" rx="6"/><text class="m-lane-t" x="20" y="264">${esc(L(['SIGNALS · UCI subject N1 (q and EMG measured together; another person)', '信号 · UCI 受试者 N1（q 与肌电同步测量；另一人）']))}</text>`);
-    g.push(`<text class="m-lane-t" x="648" y="40">${esc(L(['MECHANICS', '力学']))}</text><text class="m-lane-t" x="898" y="40">${esc(L(['PLAYBACK', '回放']))}</text>`);
-    if (opt.proposed) g.push(`<rect class="m-lane m-lane-prop" x="8" y="484" width="1104" height="96" rx="6"/><text class="m-lane-t" x="20" y="502">${esc(L(['PROPOSED, NOT RUN · prospective validation (technical report)', '拟议，未运行 · 前瞻性验证（技术报告）']))}</text>`);
-  } else {
-    const lab = (y: number, s: L2) => g.push(`<text class="m-lane-t" x="16" y="${y}">${esc(L(s))}</text>`);
-    lab(52, ['ANATOMY · one MRI subject', '解剖 · 一名 MRI 受试者']); lab(432, ['SIGNALS · UCI subject N1 (another person)', '信号 · UCI 受试者 N1（另一人）']);
-    lab(664, ['MECHANICS', '力学']); lab(782, ['PLAYBACK', '回放']); lab(942, ['SEPARATE EXAMPLE', '独立示例']);
-    if (opt.proposed) lab(1052, ['PROPOSED, NOT RUN', '拟议，未运行']);
-  }
-  // edges (drawn first, under boxes)
-  const port = (b: number[], s: string) => s === 'r' ? [b[0] + b[2], b[1] + b[3] / 2] : s === 'l' ? [b[0], b[1] + b[3] / 2] : s === 'b' ? [b[0] + b[2] / 2, b[1] + b[3]] : [b[0] + b[2] / 2, b[1]];
-  for (const e of EDGES) {
-    const A = at[e.a], B = at[e.b]; if (!A || !B) continue;
-    let d: string;
-    if (opt.narrow) {
-      // vertical flow: bottom → top, elbows through the gap
-      const sameRow = Math.abs(A[1] - B[1]) < 4;
-      if (sameRow) { const [x1, y1] = port(A, 'r'), [x2, y2] = port(B, 'l'); d = `M${x1},${y1} L${x2 - 2},${y2}`; }
-      else { const [x1, y1] = port(A, 'b'), [x2, y2] = port(B, 't'); const ym = y2 - 8; d = `M${x1},${y1} L${x1},${ym} L${x2},${ym} L${x2},${y2 - 2}`; }
-    } else {
-      const [x1, y1] = port(A, e.side ?? 'r'); const [x2, y2] = port(B, e.to ?? 'l');
-      if (e.side === 'b' && e.to === 't') d = `M${x1},${y1} L${x1},${(y1 + y2) / 2} L${x2},${(y1 + y2) / 2} L${x2},${y2 - 2}`;
-      else if (e.a === 'oc') d = `M${x1},${y1} L${630},${y1} L${630},${B[1] + B[3] - 20} L${x2 - 2},${B[1] + B[3] - 20}`;
-      else { const yy = Math.min(Math.max(y1, B[1] + 14), B[1] + B[3] - 14); d = Math.abs(yy - y1) < 1 ? `M${x1},${y1} L${x2 - 2},${yy}` : `M${x1},${y1} L${(x1 + x2) / 2},${y1} L${(x1 + x2) / 2},${yy} L${x2 - 2},${yy}`; }
+  const fill = (s: string) => s.replace('{tets}', d.nTets ? d.nTets.toLocaleString('en-US') : '—').replace('{dice}', d.diceVL ? d.diceVL.toFixed(2) : '—')
+    .replace('{gn}', d.gate ? String(d.gate.n) : '—').replace('{gN}', d.gate ? String(d.gate.N) : '—');
+  const D = root + 'demo-data/';
+  const inset = (n: Node) => {
+    switch (n.inset) {
+      case 'mri': return d.mri ? `<div class="mf-in mf-in-mri"><img src="${D}${d.mri.img}" width="176" height="182" alt=""><img class="mf-ov" src="${D}${d.mri.ref}" width="176" height="182" alt=""></div>` : '';
+      case 'loc': return d.locator ? `<div class="mf-in mf-in-loc plate"><img src="${D}${d.locator}" width="900" height="470" alt=""></div>` : '';
+      case 'q': return `<div class="mf-in mf-in-sp">${spark(d.time, d.knee, Math.min(...(d.knee ?? [0])), Math.max(...(d.knee ?? [1])), 'mf-sp-q')}</div>`;
+      case 'a': return `<div class="mf-in mf-in-sp">${spark(d.time, d.act, 0, 1, 'mf-sp-a')}</div>`;
+      case 'sec': {                                            // mid-belly section of the shown frame: activation on (solid) vs off (dashed)
+        const S = d.section; if (!S) return '';
+        const all = [...S.active, ...S.passive, ...S.femur].flat(); const xs = all.map((q) => q[0]), zs = all.map((q) => q[1]);
+        const x0 = Math.min(...xs) - 3, x1 = Math.max(...xs) + 3, z0 = Math.min(...zs) - 3, z1 = Math.max(...zs) + 3;
+        const path = (Ls: number[][][]) => Ls.map((Lp) => 'M' + Lp.map((q) => `${(q[1] - z0).toFixed(1)},${(x1 - q[0]).toFixed(1)}`).join('L') + 'Z').join('');
+        return `<figure class="mf-in mf-in-sec"><svg viewBox="0 0 ${(z1 - z0).toFixed(1)} ${(x1 - x0).toFixed(1)}" aria-hidden="true"><path class="mf-sec-b" d="${path(S.femur)}"/>` +
+          `<path class="mf-sec-off" d="${path(S.passive)}"/><path class="mf-sec-on" d="${path(S.active)}"/></svg>` +
+          `<figcaption data-mf-label>${esc(L(['mid-belly section at {knee}°: on (solid) vs off (dashed)', '肌腹中部截面（{knee}°）：开（实线）与关（虚线）']).replace('{knee}', d.frameKnee != null ? d.frameKnee.toFixed(1) : '—'))}</figcaption></figure>`;
+      }
+      case 'arms': return `<div class="mf-arms"><span class="mf-arm mf-on" data-mf-label>${esc(L(['activation on: a(t)', '激活开：a(t)']))}</span><span class="mf-arm mf-off" data-mf-label>${esc(L(['activation off: a = 0 (control)', '激活关：a = 0（对照）']))}</span></div>`;
+      case 'surf': return d.surf ? `<div class="mf-in mf-in-surf plate"><figure><img src="${D}${d.surf.on}" width="560" height="1160" alt=""><figcaption data-mf-label>${esc(L(['on', '开']))}</figcaption></figure><figure><img src="${D}${d.surf.off}" width="560" height="1160" alt=""><figcaption data-mf-label>${esc(L(['off', '关']))}</figcaption></figure></div>` : '';
+      case 'big': return `<div class="mf-big" data-mf-label><strong>${d.rms != null ? d.rms.toFixed(1) : '—'} mm</strong></div>`;
+      default: return '';
     }
-    g.push(`<path class="m-e ${e.cls ?? ''}" d="${d}" marker-end="url(#${mid})"/>`);
-    if (e.label && !opt.narrow) { const [x1, y1] = port(A, e.side ?? 'r'); g.push(`<text class="m-el" x="${x1 + 6}" y="${y1 - 6}">${esc(L(e.label))}</text>`); }
-  }
-  // nodes
-  for (const n of nodes) {
-    const [x, y, w, h] = box(n); const lines = (n.lines ?? []).map((l) => fill(L(l)));
-    const hasInset = !!n.inset; const ix = x + 8, iw = n.inset === 'mri' ? (opt.narrow ? 74 : 64) : 0;
-    g.push(`<g class="m-n ${n.cls}" data-node="${n.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`);
-    const tx = x + (n.inset === 'mri' ? iw + 16 : 10);
-    const titleY = n.inset === 'q' || n.inset === 'a' ? y + 16 : y + 20;
-    g.push(`<text class="m-t" x="${tx}" y="${titleY}">${esc(fill(L(n.title)))}</text>`);
-    lines.forEach((s, i) => g.push(`<text class="m-l" x="${tx}" y="${titleY + 17 + i * 15}">${esc(s)}</text>`));
-    if (hasInset && n.inset === 'mri' && data.mri) {
-      const ih = iw * 182 / 176, iy = y + (h - ih) / 2;
-      g.push(`<image href="${root}demo-data/${data.mri.img}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid meet"/>`);
-      g.push(`<image href="${root}demo-data/${data.mri.ref}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" opacity="0.55" preserveAspectRatio="xMidYMid meet"/>`);
-    }
-    if (n.inset === 'q' && data.knee) g.push(spark(x + 10, y + 24, w - 20, h - 30, data.time!, data.knee, Math.min(...data.knee), Math.max(...data.knee), 'm-sp-q'));
-    if (n.inset === 'a' && data.act) g.push(spark(x + 10, y + 24, w - 20, h - 30, data.time!, data.act, 0, 1, 'm-sp-a'));
-    g.push('</g>');
-  }
-  const aria = L(['Method: one MRI subject gives the VL tetrahedral mesh, attachment patches and fibre prior; automatic MuscleMap segmentation is only compared with expert labels. A different person\'s synchronized goniometer and VM sEMG give the knee angle q(t) and an activation proxy a(t). q(t) moves the bones and contact boundaries, a(t) drives the active fibres; the same offline ArtiSynth solve is run twice, with a(t) and with a set to zero. Bone transforms and the solved VL surface are played back together in the browser. An OpenCap video of a third person gives a separate passive example.',
-    '方法：一名 MRI 受试者提供 VL 四面体网格、附着区与纤维先验；自动 MuscleMap 分割仅与专家标注比较。另一人的同步测角仪与股内侧肌表面肌电给出膝角 q(t) 与激活代理 a(t)。q(t) 驱动骨骼与接触边界，a(t) 驱动主动纤维；同一离线 ArtiSynth 求解运行两次：使用 a(t) 与令 a 为零。骨骼变换与求解得到的 VL 表面在浏览器中同步回放。第三人的 OpenCap 视频给出独立的被动示例。']);
-  return `<svg class="mfig${opt.narrow ? ' mfig-n' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" xmlns="http://www.w3.org/2000/svg">` +
-    `<defs><marker id="${mid}" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" class="m-ahp"/></marker></defs>${g.join('')}</svg>`;
+  };
+  const node = (n: Node) => {
+    const lines = [...(n.lines ?? []), ...(variant === 'report' ? n.detail ?? [] : [])];
+    return `<div class="mf-n mf-n-${n.id}${n.cls ? ' ' + n.cls : ''}" data-mf="${n.id}">${n.inset && n.inset !== 'arms' && n.inset !== 'big' && n.inset !== 'sec' ? inset(n) : ''}<div class="mf-tx"><span class="mf-t" data-mf-title>${esc(fill(L(n.title)))}</span>` +
+      lines.map((l, i) => `<span class="mf-l${i >= (n.lines?.length ?? 0) ? ' mf-det' : ''}" data-mf-label>${esc(fill(L(l)))}</span>`).join('') + (n.inset === 'arms' || n.inset === 'big' ? inset(n) : '') + '</div>' +
+      (n.id === 'fem' ? inset({ ...n, inset: 'sec' }) : '') + '</div>';
+  };
+  const group = (g: typeof GROUPS[number]) => `<section class="mf-g mf-${g.id}" data-mf-group="${g.id}" aria-label="${esc(g.q + ' ' + L(g.title))}"><h3 class="mf-gt" data-mf-title><span class="mf-q">${g.q}</span> ${esc(L(g.title))}</h3>` +
+    (g.id === 'q2' ? `<p class="mf-note" data-mf-label>${esc(L(['Cross-subject transfer: motion and EMG come from another person than the MRI.', '跨受试者迁移：运动与肌电来自 MRI 受试者以外的另一人。']))}</p>` : '') +
+    `<div class="mf-body">${NODES.filter((n) => n.g === g.id).map(node).join('')}</div></section>`;
+  const prop = variant === 'report' ? `<section class="mf-g mf-prop-lane" data-mf-group="prop" aria-label="${esc(L(['Proposed, not run', '拟议，尚未运行']))}"><h3 class="mf-gt" data-mf-title>${esc(L(['Proposed, not run: prospective validation', '拟议，尚未运行：前瞻性验证']))}</h3><div class="mf-body">${PROPOSED.map(node).join('')}</div></section>` : '';
+  const c = CAP[variant];
+  return `<div class="mf mf-${variant}" data-variant="${variant}" data-lang="${lang}"><svg class="mf-wires" aria-hidden="true"></svg>${GROUPS.map(group).join('')}${prop}</div>` +
+    `<figcaption class="mf-cap"><b id="mf-cap-h-${variant}" data-mf-cap-h>${esc(L(c.h))}</b> <span>${esc(L(c.body))}</span></figcaption>`;
 }
 
-/** mount both layouts; CSS shows the one that fits (no JS resize logic) */
-export function mountMethodFigure(host: HTMLElement, lang: 'en' | 'zh', data: MethodData, opt: { proposed?: boolean; root?: string } = {}) {
-  host.innerHTML = `<div class="mfig-wide">${methodFigure(lang, data, { ...opt })}</div><div class="mfig-narrow">${methodFigure(lang, data, { ...opt, narrow: true })}</div>`;
+// ------------------------------------------------------------------ connector routing (runtime)
+type R = { l: number; t: number; r: number; b: number; cx: number; cy: number };
+function routeAll(fig: HTMLElement) {
+  const host = fig.querySelector<HTMLElement>('.mf'); const svg = fig.querySelector<SVGSVGElement>('.mf-wires'); if (!host || !svg) return;
+  const o = host.getBoundingClientRect(); if (!o.width) return;
+  const rect = (e: Element): R => { const b = e.getBoundingClientRect(); const l = b.left - o.left, t = b.top - o.top, r = b.right - o.left, bb = b.bottom - o.top; return { l, t, r, b: bb, cx: (l + r) / 2, cy: (t + bb) / 2 }; };
+  const nodes = new Map<string, R>(); host.querySelectorAll<HTMLElement>('[data-mf]').forEach((n) => nodes.set(n.dataset.mf!, rect(n)));
+  const all = [...nodes.entries()];
+  const blocked = (x1: number, y1: number, x2: number, y2: number, skip: string[]) => all.some(([id, q]) => !skip.includes(id) &&
+    Math.max(x1, x2) > q.l + 1 && Math.min(x1, x2) < q.r - 1 && Math.max(y1, y2) > q.t + 1 && Math.min(y1, y2) < q.b - 1);
+  const paths: string[] = []; let railL = 0, railR = 0;
+  const clampY = (y: number, q: R) => Math.min(Math.max(y, q.t + 14), q.b - 14);
+  for (const e of EDGES) {
+    const A = nodes.get(e.a), B = nodes.get(e.b); if (!A || !B) continue;
+    let d = '';
+    if (B.l >= A.r + 6) {                                  // target to the right: horizontal, elbow in the gap
+      const yS = clampY(B.cy, A), yE = clampY(yS, B);
+      if (Math.abs(yS - yE) < 1) { if (!blocked(A.r, yS, B.l, yS, [e.a, e.b])) d = `M${A.r},${yS} H${B.l - 3}`; }
+      else { const xm = (A.r + B.l) / 2; if (!blocked(A.r, A.cy, xm, A.cy, [e.a, e.b]) && !blocked(xm, Math.min(A.cy, yE), xm, Math.max(A.cy, yE), [e.a, e.b]) && !blocked(xm, yE, B.l, yE, [e.a, e.b])) d = `M${A.r},${A.cy} H${xm} V${yE} H${B.l - 3}`; }
+    } else if (B.t >= A.b + 6) {                           // target below: vertical, elbow in the gap
+      const ol = Math.max(A.l, B.l), or = Math.min(A.r, B.r);
+      if (or - ol > 28) { const x = (ol + or) / 2; d = `M${x},${A.b} V${B.t - 3}`; }
+      else { const ym = (A.b + B.t) / 2; d = `M${A.cx},${A.b} V${ym} H${B.cx} V${B.t - 3}`; }
+      const xs = or - ol > 28 ? (ol + or) / 2 : A.cx;
+      if (blocked(xs, A.b, xs, (A.b + B.t) / 2, [e.a, e.b]) || blocked(B.cx, (A.b + B.t) / 2, B.cx, B.t, [e.a, e.b])) d = '';
+    }
+    if (!d) {                                              // obstructed: rail inside the source group's padding strip, then into the target's side
+      const right = e.kind === 'ext'; const k = right ? railR++ : railL++;
+      const G = rect(host.querySelector(`[data-mf="${e.a}"]`)!.closest('[data-mf-group]')!);
+      const x = right ? G.r - 5 - 4 * k : G.l + 5 + 4 * k; const y2 = clampY(B.t + 22, B);
+      d = right ? `M${A.r},${A.cy} H${x} V${y2} H${B.r + 3}` : `M${A.l},${A.cy} H${x} V${y2} H${B.l - 3}`;
+    }
+    paths.push(`<path class="mf-e${e.kind ? ' mf-e-' + e.kind : ''}" d="${d}" marker-end="url(#mf-ah)"/>`);
+  }
+  svg.setAttribute('viewBox', `0 0 ${o.width.toFixed(1)} ${o.height.toFixed(1)}`); svg.setAttribute('width', String(o.width)); svg.setAttribute('height', String(o.height));
+  svg.innerHTML = `<defs><marker id="mf-ah" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="mf-ahp" d="M0,0 L8,4 L0,8 z"/></marker></defs>${paths.join('')}`;
+  host.dataset.routed = String(paths.length);
+}
+
+const observers = new WeakMap<HTMLElement, ResizeObserver>();
+/** render (or hydrate) the figure into host and route connectors once layout, fonts and images are ready; re-route on resize */
+export function mountMethodFigure(host: HTMLElement, lang: 'en' | 'zh', data: MethodData, opt: { variant?: Variant; root?: string } = {}) {
+  host.innerHTML = methodFigureHTML(lang, data, opt.variant ?? 'public', opt.root ?? './');
+  const go = () => routeAll(host);
+  go(); requestAnimationFrame(go);
+  (document as any).fonts?.ready?.then(go);
+  host.querySelectorAll('img').forEach((im) => { if (!(im as HTMLImageElement).complete) im.addEventListener('load', go, { once: true }); });
+  if (!observers.has(host) && typeof ResizeObserver === 'function') { const ro = new ResizeObserver(go); ro.observe(host); observers.set(host, ro); }
+}
+export const METHOD_GRAPH = { GROUPS, NODES, PROPOSED, EDGES };
+/** figure data from the published JSON (figure1.json, facts.json, evidence.json); used by the pages AND by the build (static HTML) */
+export function methodData(f1: any, facts: any, ev: any): MethodData {
+  const tr = f1?.trace; const pg = ev?.promotion;
+  return { time: tr?.time_s, knee: tr?.knee_deg, act: tr?.activation, mri: { img: 'mri/axial_08_img.png', ref: 'mri/axial_08_ref.png' }, diceVL: facts?.dice_vl, nTets: 10855,
+    rms: f1?.rigid_aligned_rms_mm, gate: pg ? { n: pg.n_admissible_frames, N: pg.n_frames } : undefined, surf: { on: 'figure1/active.webp', off: 'figure1/passive.webp' }, locator: 'figure1/locator.webp',
+    section: f1?.section?.contours_mm ? { active: f1.section.contours_mm.active, passive: f1.section.contours_mm.passive, femur: f1.section.contours_mm.femur } : undefined, frameKnee: f1?.knee_deg };
 }

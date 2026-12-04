@@ -38,10 +38,23 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | V4 | Integrity fixes: strict run reader, 08g attempts/exit codes, Java write loop, script 18 sampling/extrema/cache/slip/CSA/force sign, 18b compatibility | ✅ | E26, `src/mimdt/fem_runs.py`, tests 26 passed |
 | V4 | Input fixes: stage-05 single TPS fit, 08f trajectory gate, stage-10 anti-aliased EMG display, publication entry point | ✅ | E28, `scripts/publish_v4.sh`, `tests/test_v4_inputs.py` |
 | V4 | Cold-cache performance V3 vs V4 | ✅ | E29, `results/metrics/web_perf_v4.json` |
-| V4 | Deformable VL–VI coupling, distributed distal attachment (would remove the plate-edge J minimum and contact-force artefacts) | ⬜ | needs a VI volume mesh, attachments and material parameters (E25) |
+| V4→V5 | Distributed distal attachment (E30, pre-registered) | ✅ run | worst J 0.035 → 0.28, paired 16.63 mm, 110/110 admissible; not adopted for the released pair (M3 kept as recorded) |
+| V4→V5 | Deformable vastus intermedius (E30) | ❌ not solvable | all dynamic runs (pre-registered + dt 1 ms retries + revision r1) fail by VI inversion; needs an aponeurosis/tendon model |
 | V4 | Mesh-aware clip export (h4 pair) | ⬜ | optional; script 18 assumes the h6 node map |
 | — | Integrated-GPU browser benchmark | ⬜ | no such hardware available |
 | — | Cross-subject generalization | ⬜ | designed only (docs/04) |
+
+## V5 release (reader-facing audit, 2026-12-04)
+| Item | Status | Evidence |
+|---|---|---|
+| Light/dark from the OS at first paint and live, all pages, controls, charts, method nodes, WebGL clear colours | ✅ | `web/tests/e2e/theme.spec.ts`; `results/metrics/web_v5_audit_{before,after}.json` |
+| Method first: Figure 1 = shared method graph (HTML nodes, measured connectors, wide/stacked/narrow by container width), static markup at build | ✅ | `web/src/method_fig.ts`, `vite.config.ts`; e2e geometry at 390/768/1440 EN/ZH (labels ≥ 14 px, titles ≥ 16 px, 0 overflow) |
+| Figure 2 = paired activation-on/off; Q1–Q4 topic frames; glossary | ✅ | `web/index.html`, `web/src/home.ts` |
+| MRI pick by per-pixel label identity (ref/pred label rasters), localized, per overlay, rapid-change safe | ✅ | `scripts/06b_export_mri_label_rasters.py`; e2e MRI regression |
+| Proposal: short default (abstract, method, four answers with implementation/evidence links at 5a1505d, scope), full report in disclosures | ✅ | `web/src/proposal.ts`, `proposal_report.ts`; overstatements corrected (surface preservation, atlas comparison) |
+| Claude token usage header (Exp Logs + research log) from one aggregate | ✅ | `scripts/30_token_usage.py`, `docs/token_usage.json` |
+| Numerical sentinel: shipped clips recompute 16.487187 mm at frame 42, files identical to 5a1505d | ✅ | `scripts/31_clip_sentinel.py`, `results/metrics/clip_sentinel.json` |
+| E30 boundary-model investigation | ✅ (partial result) | `docs/fem_boundary_investigation.md` |
 
 ## V4 release checklist
 - [x] One canonical homepage at `/MIM-DT/` with the brief's title, subtitle, verified author and the four resources in order
@@ -98,3 +111,6 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed
 `MIMDT_UM_5T6TZ7_v1.2/processed_v1`; heavy data `$MIMDT_WORK`. See `environment_setup.md`.
+| 1541788, 1541797, 1541839 | V5 E30 boundary investigation (smoke, matrix, retries + r1) | ✅ completed (DA ✅; deformable VI ❌ documented) |
+| 1541857, 1541859 | V5 MRI label rasters + check | ✅ 0 mismatches |
+| 1541924 | V5 baseline audit (5a1505d) | ✅ |

@@ -26,11 +26,19 @@ export class Viewer {
   /** false while the canvas is scrolled out of view or the tab is hidden: rendering is suspended (needsRender is kept) */
   onScreen = true;
 
-  constructor(readonly el: HTMLElement, opts: { maxDpr?: number; background?: number } = {}) {
+  /** CSS custom property that gives the clear colour (resolved on the host element, so it follows the OS light/dark palette) */
+  readonly bgToken: string;
+  clearColor = '';
+  private mq: MediaQueryList | null = null; private onScheme = () => this.applyTheme();
+
+  constructor(readonly el: HTMLElement, opts: { maxDpr?: number; background?: string } = {}) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
     this.maxDpr = opts.maxDpr ?? 1.5;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.maxDpr));
-    this.renderer.setClearColor(opts.background ?? 0xf4f2ee, 1);
+    this.bgToken = opts.background ?? '--viewport-bg';
+    this.applyTheme();
+    this.mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+    this.mq?.addEventListener('change', this.onScheme);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(this.renderer.domElement);
     this.camera = new THREE.PerspectiveCamera(35, 1, 0.005, 50);
@@ -65,6 +73,12 @@ export class Viewer {
 
   setMaxDpr(dpr: number) { this.maxDpr = dpr; this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr)); this.resize(); }
   invalidate() { this.needsRender = true; }
+  /** clear colour from the computed token on the host; called at mount and on every OS scheme change (scene, camera, time and
+   *  material/tissue colours are untouched) */
+  applyTheme() {
+    const v = getComputedStyle(this.el).getPropertyValue(this.bgToken).trim() || '#edf1f4';
+    this.clearColor = v; this.renderer.setClearColor(new THREE.Color(v), 1); this.invalidate();
+  }
 
   resize() {
     const w = this.el.clientWidth || 300, h = this.el.clientHeight || 300;
@@ -118,7 +132,7 @@ export class Viewer {
   meanFrameMs(): number { const f = this.frameTimes; return f.length ? f.reduce((a, b) => a + b, 0) / f.length : NaN; }
 
   dispose() {
-    cancelAnimationFrame(this.raf);
+    cancelAnimationFrame(this.raf); this.mq?.removeEventListener('change', this.onScheme);
     this.root.traverse((o) => {
       const m = o as THREE.Mesh;
       if (m.isMesh) { m.geometry.dispose(); (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => x.dispose()); }

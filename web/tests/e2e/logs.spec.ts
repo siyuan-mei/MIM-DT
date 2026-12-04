@@ -1,4 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
+import { readFileSync, existsSync } from 'node:fs';
 const SHOTS = process.env.SHOT_DIR;
 const shot = async (p: Page, name: string) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}.png` }); };
 const clean = (e: string[]) => e.filter((x) => !/WebGL|GPU stall|swiftshader|GL Driver/i.test(x));
@@ -69,4 +70,28 @@ test('exp logs: mobile layout has no horizontal overflow', async ({ page }) => {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBeLessThanOrEqual(1);
   await shot(page, 'v3_logs_mobile');
+});
+
+test('exp logs: Claude token usage header precedes the first experiment and matches docs/token_usage.json', async ({ page }) => {
+  // repository copy of the aggregate (web/ in the checkout, or $MIMDT_ROOT when the suite runs from a build copy)
+  const src = ['../docs/token_usage.json', `${process.env.MIMDT_ROOT ?? '/nonexistent'}/docs/token_usage.json`].find((p) => existsSync(p))
+    ?? 'public/demo-data/exp_logs.json';
+  const raw = JSON.parse(readFileSync(src, 'utf8')); const u = raw.token_usage ?? raw;
+  const total: number = u.scopes.project.total;
+  const grouped = String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  await page.goto('./logs/'); await ready(page);
+  const head = page.locator('#usage');
+  await expect(head).toBeVisible();
+  await expect(head.locator('.u-proj')).toHaveAttribute('data-total', String(total));
+  await expect(head.locator('.u-proj')).toContainText(grouped);
+  if (u.scopes.release) await expect(head.locator('.u-rel')).toContainText(String(u.scopes.release.total).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  // header metadata sits above the experiment index and the first experiment, and is not an experiment entry
+  expect(await page.evaluate(() => { const h = document.getElementById('usage')!, i = document.getElementById('index')!, e = document.querySelector('.lg-exp')!;
+    return !!(h.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) && !h.classList.contains('lg-exp'); })).toBe(true);
+  await head.locator('summary').click();
+  await expect(head.locator('table.u-t')).toBeVisible();
+  await page.locator('#lang-switch button[data-lang="zh"]').click();
+  await expect(head).toContainText('Claude Token 用量'); await expect(head.locator('.u-proj')).toContainText(grouped);
+  await expect(head.locator('table.u-t')).toBeVisible();                    // breakdown stays open across the language switch
+  expect(await missing(page)).toEqual([]);
 });

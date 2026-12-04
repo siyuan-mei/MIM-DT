@@ -1,0 +1,71 @@
+{
+ "rules": "E30 \u2014 Inputs for the boundary-model investigation: deformable vastus intermedius (VI) and distributed distal VL attachment.\n\nRules are fixed here BEFORE any E30 run (pre-registration: docs/fem_boundary_investigation.md).\n\nDeformable VI (replaces the rigid obstacle vi_ground.obj by a passive FEM body with the SAME surface):\n  - surface: vi_ground.obj exactly (the de-overlapped VI surface used as the rigid obstacle; 0.5 mm clear of the VL rest surface);\n    Gmsh tetrahedralises it without remeshing (same settings as the VL, scripts/08b: Delaunay, Netgen optimisation, hmax 6 mm).\n  - origin (fixed nodes; VI arises from the anterior/lateral femoral shaft, upper two thirds): VI surface vertices within D_ORIG of the\n    femur surface and above 1/3 of the VI height, plus every VI surface vertex initially inside the femur (segmentation overlap;\n    these cannot be resolved by contact without an artificial initial impulse). Fallback if fewer than 30 vertices: D_ORIG = 4 mm.\n  - distal (insertion into the quadriceps tendon / patella base): VI surface vertices within D_DIST of the quadriceps tendon or\n    patella (same rule as the VL distal patch); fallbacks 4 mm, 6 mm if fewer than 10 vertices. Each distal node is tied to the\n    kinematic distal target by its own zero-length spring, k_i = k_tendon * A_i / sum(A) (lumped surface area A_i).\n  - fibres: Laplace prior u = 0 (origin) / 1 (distal), as for the VL (scripts/08b). Material: as the VL (same Mooney-Rivlin c10,\n    kappa, Blemker passive fibre law). Activation 0 unless a run states VI co-activation (sensitivity only).\nDistributed VL distal attachment (replaces the rigid aponeurosis plate): the SAME 23 distal nodes, each tied to the kinematic distal\n  target by its own zero-length spring, k_i = k_tendon * A_i / sum(A); total translational stiffness equals the plate's 4 x k/4.\nOutputs: $MIMDT_WORK/fem/boundary_v5/inputs/{vi/, vl_dist_weights.txt}; report results/fem_boundary/inputs.json.",
+ "vi_surface": {
+  "n_vertices": 3002,
+  "n_faces": 6000,
+  "watertight": true,
+  "volume_ml": 490.48019051520805
+ },
+ "vi_tet_mesh": {
+  "n_nodes": 3958,
+  "n_tets": 13947,
+  "volume_ml": 490.48019051520805,
+  "inverted": 0,
+  "quality_mean_ratio": {
+   "min": 0.033510071670184965,
+   "p01": 0.269312286371739,
+   "median": 0.7155361354019516
+  },
+  "gmsh_minSICN": {
+   "min": 0.011274561958981928,
+   "p01": 0.20871128082709933
+  },
+  "before_optimisation": {
+   "min": 0.033510071670184965,
+   "n_lt_0.15": 26,
+   "bad_tets_all_surface_nodes": 4,
+   "optimised": {
+    "min": 0.033510071670184965,
+    "median": 0.6877759264827547,
+    "relocated_interior_nodes": 325
+   },
+   "kept": "raw (optimisation does not raise the minimum)"
+  },
+  "hmax_mm": 6.0,
+  "surface_preserved_exactly": true
+ },
+ "vi_origin": {
+  "d_mm": 2.5,
+  "n_surface_vertices": 521,
+  "of_which_initially_inside_femur": 49,
+  "max_initial_femur_overlap_mm": 0.6889048798817557,
+  "removed_because_also_distal": 0,
+  "area_cm2": 109.62734603720845,
+  "height_fraction_range": [
+   0.10458792613696125,
+   0.9992876059051492
+  ]
+ },
+ "vi_distal": {
+  "d_mm": 2.5,
+  "n_surface_vertices": 87,
+  "area_cm2": 13.972448460116764,
+  "weight_range": [
+   0.0030189757058819416,
+   0.03025344357151254
+  ]
+ },
+ "vl_distributed_distal": {
+  "n_nodes": 23,
+  "area_cm2": 5.967397280849591,
+  "weight_range": [
+   0.015151714556232937,
+   0.1107637443417345
+  ]
+ },
+ "vl_vi_initial_clearance_mm": {
+  "min": -0.16022049017222534,
+  "vl_vertices_inside_vi": 5
+ },
+ "provenance": "VI surface: MIM-DT reconstruction of the published UM labels (de-overlapped, scripts/08f); attachment sets: image-derived contact proxies + anatomical prior (not confirmed insertions)"
+}

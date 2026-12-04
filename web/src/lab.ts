@@ -31,7 +31,7 @@ export class Lab {
     this.surf = await getJSON('deformation/vl_surface.json');
     const box = el('div', { class: 'tw-canvas lab-canvas', id: 'lab-canvas' });
     this.root.append(el('div', { class: 'tw-grid' }, el('div', { class: 'tw-viewport lab-vp' }, box, this.legend), this.side));
-    this.viewer = new Viewer(box, { maxDpr: 1.5, background: 0xf7f5f1 });
+    this.viewer = new Viewer(box, { maxDpr: 1.5, background: '--viewport-bg' });
     await this.buildScene();
     const per = this.surf.V0_femur_frame.length * 3; const V0 = this.surf.V0_femur_frame;
     if (this.lab.fem?.available) { const b = new Float32Array(await getBin(this.lab.fem.bin)); for (let i = 0; i < this.lab.fem.states.length; i++) this.fem.push(b.subarray(i * per, (i + 1) * per)); }

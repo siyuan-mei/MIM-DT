@@ -1,42 +1,46 @@
-/* Research Proposal page (self-contained: does not depend on homepage rules in site.css beyond tokens/topbar/tables). */
-.pp { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 30px; padding-top: 20px; }
+/* Research Proposal / Technical Report (V5): short default report + native disclosures. Tokens only (light/dark from site.css). */
+.pp { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; padding-top: 20px; }
 .pp > * { min-width: 0; }
-.pp .toc { position: sticky; top: 66px; align-self: start; display: flex; flex-direction: column; gap: 4px; font-size: 13px; max-height: calc(100vh - 80px); overflow-y: auto; }
+.pp .toc { position: sticky; top: 70px; align-self: start; display: flex; flex-direction: column; gap: 5px; font-size: var(--type-caption); max-height: calc(100vh - 84px); overflow-y: auto; }
 .pp .toc-t { font-weight: 650; margin-bottom: 2px; }
-.pp .toc a.toc-q { font-weight: 600; }
-.pp h1 { font-size: 30px; margin: 8px 0 6px; }
-.pp .hero-sub { color: var(--muted, #6a665e); max-width: 860px; }
-.pp .prop-sec { border-top: 1px solid var(--line, #e4e0d7); padding: 22px 0 8px; scroll-margin-top: 64px; }
-.pp .prop-sec h2 { font-size: 24px; line-height: 1.3; margin-bottom: 10px; }
-.pp .prop-sec h2 .sn { color: var(--accent, #9f3a30); margin-right: 4px; }
-.pp .pp-anchor { scroll-margin-top: 64px; }
-.pp h4 { font-size: 14px; margin: 14px 0 6px; }
-.pp .eq { background: var(--soft, #f4f1ea); padding: 8px 10px; margin: 8px 0; overflow-x: auto; }
-.pp .eq code { background: none; font-size: 13px; white-space: pre-wrap; }
+.pp .toc a.toc-sub { padding-left: 12px; } .pp .toc a.toc-more { font-size: var(--type-small); color: var(--muted); }
+.pp h1 { font-size: 2rem; margin: 8px 0 6px; }
+.pp .hero-sub, .hero-sub { color: var(--muted); max-width: 860px; font-size: 1.0625rem; }
+.pp article { max-width: 920px; }
+.pp .prop-sec { border-top: 1px solid var(--line); padding: 22px 0 8px; scroll-margin-top: 68px; }
+.pp .prop-sec h2 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 10px; }
+.pp .prop-sec h2 .sn, .pp details .sn { color: var(--accent); margin-right: 4px; }
+.pp .pp-abs { font-size: 1.0625rem; }
+.pp .pp-anchor, .pp .pp-ans, .pp details { scroll-margin-top: 68px; }
+/* four technical answers, framed like the Q sections */
+.pp-ans { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 18px 10px; margin: 12px 0; }
+.pp-ans h3 { margin: 0 0 6px; font-size: 1.125rem; }
+.pp-ans p { margin: 6px 0; }
+.pp-ans .qn { font-weight: 750; margin-right: 4px; }
+.pp-ans-q1 { border-color: var(--q1); background: var(--q1-bg); } .pp-ans-q1 .qn { color: var(--q1); }
+.pp-ans-q2 { border-color: var(--q2); background: var(--q2-bg); } .pp-ans-q2 .qn { color: var(--q2); }
+.pp-ans-q3 { border-color: var(--q3); background: var(--q3-bg); } .pp-ans-q3 .qn { color: var(--q3); }
+.pp-ans-q4 { border-color: var(--q4); background: var(--q4-bg); } .pp-ans-q4 .qn { color: var(--q4); }
+.pp-links { color: var(--muted); line-height: 1.8; } .pp-links a { overflow-wrap: anywhere; }
+/* disclosures (full report, appendix, link matrix) */
+.pp details.pp-more { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; margin: 8px 0; background: var(--bg); }
+.pp details.pp-more > summary { cursor: pointer; list-style: revert; }
+.pp details.pp-more > summary h3 { display: inline; font-size: 1.0625rem; margin: 0; }
+.pp details.pp-more[open] { padding-bottom: 12px; }
+.pp h4 { font-size: 1rem; margin: 14px 0 6px; }
+.pp .eq { background: var(--panel); padding: 8px 10px; margin: 8px 0; overflow-x: auto; border-radius: 6px; }
+.pp .eq code { background: none; font-size: .875rem; white-space: pre-wrap; }
 .pp .cmp { margin: 14px 0 20px; }
-.pp .cmp tbody th { color: var(--muted, #6a665e); font-weight: 500; width: 18%; }
-.pp table.pp-card th[scope="row"] { width: 22%; text-align: left; vertical-align: top; color: var(--muted, #6a665e); font-weight: 600; }
+.pp .cmp tbody th { color: var(--muted); font-weight: 500; width: 18%; }
+.pp table.pp-card th[scope="row"] { width: 22%; text-align: left; vertical-align: top; color: var(--muted); font-weight: 600; }
 .pp table.pp-card td { vertical-align: top; }
-.pp .pp-ev { color: var(--muted, #6a665e); margin-top: 10px; }
+.pp .pp-ev { color: var(--muted); margin-top: 10px; }
 .pp .table-wrap { overflow-x: auto; }
 .pp table.data td, .pp table.data th { vertical-align: top; }
-/* architecture */
-.pp-arch svg { width: 100%; height: auto; min-width: 640px; }
-.pp-arch { overflow-x: auto; margin: 8px 0 4px; }
-.pp-lane { fill: none; stroke: var(--line, #e4e0d7); stroke-dasharray: 5 4; }
-.pp-lane-t { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: var(--muted, #6a665e); }
-.pp-col { font-size: 11px; fill: var(--muted, #6a665e); font-style: italic; }
-.pp .mn rect { fill: #fff; stroke: var(--off, #9a958c); stroke-width: 1.2; }
-.pp .mn text { font-size: 11.5px; fill: var(--fg, #1c1b19); }
-.pp .mn.obs rect { stroke: var(--obs, #2f6db5); } .pp .mn.inf rect { stroke: var(--inf, #7a4ea0); } .pp .mn.sim rect { stroke: var(--sim, #c46a1a); }
-.pp .mn.val rect { stroke: var(--val, #2e7d4f); fill: #f2f8f4; } .pp .mn.ref rect { stroke: var(--ref, #6b7a55); } .pp .mn.out rect { stroke: var(--accent, #9f3a30); }
-.pp .mn.chk rect { stroke: var(--val, #2e7d4f); stroke-dasharray: 3 2; }
-.pp .me { fill: none; stroke: #8a857c; stroke-width: 1.2; } .pp .me.dash { stroke-dasharray: 4 3; }
+.pp-arch { margin: 8px 0 4px; }
 /* plan */
 .pp-gantt svg { width: 100%; height: auto; min-width: 640px; } .pp-gantt { overflow-x: auto; }
-.pp .gl { stroke: var(--line, #e4e0d7); } .pp .gt { font-size: 11px; fill: var(--muted, #6a665e); } .pp .gn { font-size: 12.5px; fill: var(--fg, #1c1b19); }
-.pp .gb { fill: #b9c6d8; } .pp .gb.cp { fill: var(--accent, #9f3a30); } .pp .gb.ext { fill-opacity: 0.55; stroke: var(--cross, #b0702a); stroke-dasharray: 3 2; }
 .pp table.pp-plan td:first-child { min-width: 200px; }
 .pp-bgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; }
 .pp-bgrid > * { min-width: 0; }
-@media (max-width: 900px) { .pp { grid-template-columns: 1fr; gap: 10px; } .pp .toc { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; } }
+@media (max-width: 900px) { .pp { grid-template-columns: 1fr; gap: 10px; } .pp .toc { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; } .pp .toc a.toc-more { display: none; } }

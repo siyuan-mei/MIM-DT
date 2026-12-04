@@ -33,7 +33,11 @@ diff review → secrets/size check (`scripts/publication_check.py`) → tests �
 `docs/implementation_status.md` + `docs/research_log.md` → commit → push → verify remote.
 No force-push. Identity is repo-local (GitHub noreply address).
 
-## Current state (2026-12-03) — see docs/implementation_status.md
+## Current state (2026-12-04) — see docs/implementation_status.md
+- V5 (reader audit): light/dark tokens in `site.css` (no hard-coded page colours; WebGL clear colour from `--viewport-bg`); Figure 1 = method graph
+  (`method_fig.ts`, HTML nodes + routed connectors, static markup injected by `vite.config.ts`), Figure 2 = paired render (`#paired`; legacy `#fig1`/`#fig2`
+  forwarded); MRI pick via `mri/*_lab.png` label rasters; Proposal = short default + disclosures; token header from `scripts/30_token_usage.py`.
+  E30: distributed distal attachment works (not adopted), deformable VI not solvable. Audit: `scripts/web_v5_audit.sh`, sentinel `scripts/31_clip_sentinel.py`.
 - V4 (branch v4-report-page): Home = research page (Figure 1 paired active vs activation-off at frame 42 → contributions + Figure 2 → Q1–Q4
   → PM; numbers only from `figure1/figure1.json`, `evidence.json`, facts/planning); 3D viewer moved to `/demo/` (`src/demo.ts`, `hero.ts`);
   `/proposal/` = technical report + Appendix A. Rebuild with `scripts/publish_v4.sh`. FEM runs are read only via `src/mimdt/fem_runs.py`

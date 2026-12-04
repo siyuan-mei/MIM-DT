@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=mimdt-v5audit
+#SBATCH --partition=preempt_cpu
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/slurm/mimdt-v5audit-%j.out
+# V5 audit capture (tests/capture/v5_audit.mjs). Usage: sbatch scripts/web_v5_audit.sh <tag> [git-rev|WORKTREE]
+#   tag: output prefix (e.g. before / after); rev: build web/ from that git revision (git archive) or the working tree (default).
+set -euo pipefail
+source "${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}/env.sh"; cd "$MIMDT_ROOT"; ls "$MIMDT_WORK" > /dev/null
+TAG=${1:-audit}; REV=${2:-WORKTREE}
+B=$MIMDT_WORK/webaudit_$TAG; rm -rf $B; mkdir -p $B
+if [ "$REV" = WORKTREE ]; then rsync -a --exclude node_modules --exclude dist web/ $B/; COMMIT=$(git rev-parse HEAD)+worktree
+else git archive "$REV" web | tar -x -C $B --strip-components=1; COMMIT=$(git rev-parse "$REV"); fi
+cp web/tests/capture/v5_audit.mjs $B/tests/capture/v5_audit.mjs   # same audit code for before and after
+ln -s $MIMDT_WORK/webbuild/node_modules $B/node_modules
+printf '{"commit":"%s","build_time":"%s","run_id":"local-audit-%s"}\n' "$COMMIT" "$(date -u +'%Y-%m-%d %H:%M UTC')" "${SLURM_JOB_ID:-none}" > $B/public/demo-data/build-info.json
+export MIMDT_DIST=$TMPDIR/dist
+apptainer exec --env MIMDT_DIST=$MIMDT_DIST,npm_config_cache=$MIMDT_WORK/cache/npm $SIF_NODE bash -c "cd $B && npm run build 2>&1 | tail -5"
+SITE=$TMPDIR/site; mkdir -p $SITE && cp -r $MIMDT_DIST $SITE/MIM-DT
+OUT=$MIMDT_ROOT/results/figures/web_v5_audit; mkdir -p $OUT results/metrics
+apptainer exec --env HOME=$TMPDIR,SHOT_DIR=$OUT,AUDIT_OUT=$MIMDT_ROOT/results/metrics/web_v5_audit_$TAG.json,AUDIT_TAG=$TAG,BASE_URL=http://127.0.0.1:4177/MIM-DT/ $SIF_PW bash -c \
+  "cd $B && (python3 -m http.server 4177 --bind 127.0.0.1 --directory $SITE > $TMPDIR/http.log 2>&1 &) && sleep 1 && node tests/capture/v5_audit.mjs"
+rm -rf $B

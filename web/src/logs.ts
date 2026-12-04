@@ -4,9 +4,11 @@
 // filter state and the scroll position are kept.
 import './site.css';
 import './logs.css';
+import './usage.css';
 import { initI18n, mountSwitch, onLang, t, getLang, setLang, registerDict } from './i18n';
 import { en as lgEn, zh as lgZh } from './locales/logs';
 import { DATA, el, getJSON } from './data';
+import { usageHtml, type TokenUsage } from './usage';
 
 registerDict(lgEn, lgZh);
 
@@ -24,7 +26,7 @@ type Exp = {
   blocker?: { attempted: string; reason: string; best_result: string; missing_input: string; acceptance_test: string };
 };
 
-let LOGS: { experiments: Exp[] } | null = null; let loadErr = '';
+let LOGS: { experiments: Exp[]; token_usage?: TokenUsage | null } | null = null; let loadErr = '';
 let M: any = null; let build: any = null;
 const filter = { status: '', evidence: '' };
 
@@ -61,7 +63,7 @@ const kv = (rows: [string, string | Node][]) => el('table', { class: 'lg-kv' }, 
 const visible = (e: Exp) => (!filter.status || e.status === filter.status) && (!filter.evidence || (filter.evidence === 'none' ? e.evidence.length === 0 : e.evidence.includes(filter.evidence)));
 
 function renderToc(exps: Exp[]) {
-  $('lg-toc').replaceChildren(el('div', { class: 't' }, t('lg.toc')), el('a', { href: '#index' }, t('lg.toc.index')),
+  $('lg-toc').replaceChildren(el('div', { class: 't' }, t('lg.toc')), el('a', { href: '#usage' }, t('lg.u.title')), el('a', { href: '#index' }, t('lg.toc.index')),
     el('div', { class: 't' }, t('lg.toc.exps')), ...exps.map((e) => el('a', { class: 'sub', href: `#${e.id}` }, `${e.id} · ${L(e.title)}`)),
     el('div', { class: 't' }, t('lg.toc.handover')),
     ...[['documents', 'lg.docs.list'], ['trace', 'lg.docs.trace'], ['overview', 'lg.docs.status'], ['validation', 'lg.docs.validation'], ['findings', 'lg.docs.findings'],
@@ -165,7 +167,16 @@ function renderHandover() {
     ['Datasets', r.datasets.join('; ')], ['Models', r.models.join('; ')], ['Licences', r.licenses]], 'lg-t data'), el('pre', { class: 'code' }, r.commands.join('\n')));
 }
 
-function renderAll() { renderLogs(); renderHandover(); }
+/** Claude token usage header above the experiment index (header metadata from exp_logs.json → token_usage). */
+function renderUsage() {
+  let root = document.getElementById('usage');
+  if (!root) { root = el('section', { id: 'usage', class: 'lg-sec lg-usage', 'aria-labelledby': 'usage-h' }); $('index').before(root); }
+  const open = root.querySelector('details')?.open ?? false;      // a language switch must not collapse the breakdown
+  root.innerHTML = usageHtml(LOGS?.token_usage, t, getLang());
+  if (open) root.querySelector('details')?.setAttribute('open', '');
+}
+
+function renderAll() { renderUsage(); renderLogs(); renderHandover(); }
 
 /** Re-render on language change while keeping the reading position: anchor on the first element in view. */
 function rerenderKeepingScroll() {

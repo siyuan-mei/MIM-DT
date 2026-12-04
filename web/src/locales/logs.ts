@@ -29,6 +29,16 @@ export const en: Record<string, string> = {
   'lg.err': 'Experiment archive could not be loaded: {e}',
   'lg.redirect': 'The technical documentation moved to Exp Logs.',
   'lg.foot': 'Source publicly viewable, All Rights Reserved. Third-party data and models under their own licences. Research prototype — not a medical device.',
+  // Claude token usage header (src/usage.ts; numbers from docs/token_usage.json via exp_logs.json → token_usage)
+  'lg.u.title': 'Claude token usage', 'lg.u.meta': 'header metadata — not an experiment',
+  'lg.u.proj': 'Project total: {n} tokens', 'lg.u.projMin': 'Verified project total: at least {n} tokens (history incomplete)', 'lg.u.projMinC': 'Verified project total: at least {n} tokens (some calls unlogged)',
+  'lg.u.rel': 'This release ({r}): {n} tokens, included in the project total', 'lg.u.relNone': 'This release ({r}): no verifiable usage yet',
+  'lg.u.none': 'No verifiable usage yet', 'lg.u.cutoff': 'Cutoff {c} · release window from {s}',
+  'lg.u.breakdown': 'Breakdown (four components)', 'lg.u.scope': 'Scope', 'lg.u.scope.project': 'Project', 'lg.u.scope.release': 'This release ({r})',
+  'lg.u.c.input': 'Input', 'lg.u.c.cache_creation': 'Cache creation', 'lg.u.c.cache_read': 'Cache read', 'lg.u.c.output': 'Output',
+  'lg.u.c.total': 'Total', 'lg.u.c.calls': 'API calls',
+  'lg.u.unit': 'Tokens counted across requests including cache reads; not unique text, not cost.',
+  'lg.u.calls': 'Project: {n} distinct API calls ({s} by sub-agents); {d} duplicate transcript records removed.',
   // former technical-documentation page (copied from en2 docs.*)
   'lg.docs.d.avail': "data availability report",
   'lg.docs.d.env': "environment setup and reproduction on Helma",
@@ -98,6 +108,16 @@ export const zh: Record<string, string> = {
   'lg.err': '无法加载实验档案：{e}',
   'lg.redirect': '技术文档已迁移至实验日志。',
   'lg.foot': '源代码公开可查看，保留所有权利。第三方数据与模型遵循各自许可。研究原型——非医疗器械。',
+  // Claude Token 用量（src/usage.ts；数字来自 docs/token_usage.json，经 exp_logs.json → token_usage）
+  'lg.u.title': 'Claude Token 用量', 'lg.u.meta': '记录头信息——非实验条目',
+  'lg.u.proj': '项目累计：{n} tokens', 'lg.u.projMin': '项目已核实累计：至少 {n} tokens（历史记录不完整）', 'lg.u.projMinC': '项目已核实累计：至少 {n} tokens（部分调用未记录用量）',
+  'lg.u.rel': '本次发布（{r}）：{n} tokens，已计入项目累计', 'lg.u.relNone': '本次发布（{r}）：暂无可核实用量',
+  'lg.u.none': '暂无可核实用量', 'lg.u.cutoff': '截止时间 {c} · 发布窗口起始 {s}',
+  'lg.u.breakdown': '分项（四个组成部分）', 'lg.u.scope': '范围', 'lg.u.scope.project': '项目', 'lg.u.scope.release': '本次发布（{r}）',
+  'lg.u.c.input': '输入', 'lg.u.c.cache_creation': '缓存写入', 'lg.u.c.cache_read': '缓存读取', 'lg.u.c.output': '输出',
+  'lg.u.c.total': '合计', 'lg.u.c.calls': 'API 调用',
+  'lg.u.unit': '按请求累计的 token 数（含缓存读取）；不代表去重文本量，也不代表费用。',
+  'lg.u.calls': '项目：{n} 次去重后的 API 调用（其中子代理 {s} 次）；已去除 {d} 条重复的会话记录。',
   // 原技术文档页面（复制自 zh2 docs.*）
   'lg.docs.d.avail': "数据可用性报告",
   'lg.docs.d.env': "Helma 上的环境配置与复现",

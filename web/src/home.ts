@@ -1,13 +1,14 @@
-// V4 homepage: research title, resources, Figure 1 (static solver-derived figure in the initial HTML, paired video on
-// request), abstract, contributions, Figure 2 (method), Table 1. No WebGL, no GLB and no FEM binary on this page:
-// the interactive 3D is a separate destination (demo/), loaded only when the reader opens it.
+// V5 homepage: title and resources → Figure 1 (method graph, static markup injected at build, hydrated here) → Figure 2 (paired
+// activation-on/off render, static in the initial HTML, paired video on request) → Q1–Q4 (topic frames) → project management →
+// glossary. No WebGL, no GLB and no FEM binary on this page: the interactive 3D is a separate destination (demo/).
 import './site.css';
 import './home.css';
-import { initI18n, mountSwitch, onLang, onBeforeLang, t, setLang, getLang, registerDict } from './i18n';
+import { initI18n, mountSwitch, onLang, onBeforeLang, t, setLang, getLang, registerDict, anatName } from './i18n';
 import { en as hmEn, zh as hmZh } from './locales/home';
 import { el, fmt, getJSON } from './data';
 import { LEGACY } from './home.legacy';
-import { mountMethodFigure } from './method_fig';
+import { mountMethodFigure, methodData } from './method_fig';
+import './method_fig.css';
 import { en as ppEn, zh as ppZh } from './locales/proposal';
 import { gantt, budget } from './planning_view';
 
@@ -90,7 +91,7 @@ function traceSvg() {
 
 function videoCtl() {
   const b = $('f1-play') as HTMLButtonElement; const box = document.querySelector('.f1-vid') as HTMLElement; const v = $('f1-video') as HTMLVideoElement;
-  const fig = $('fig1');
+  const fig = $('fig-paired');
   b.onclick = () => {
     const on = box.hidden; box.hidden = !on; fig.classList.toggle('f1-playing', on);
     if (on) { v.controls = true; v.play().catch(() => { /* autoplay refused: controls stay visible */ }); b.textContent = t('f1.still'); hooks.video = 'playing'; }
@@ -100,11 +101,7 @@ function videoCtl() {
   v.addEventListener('error', () => { if (v.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) return; box.hidden = true; fig.classList.remove('f1-playing'); b.disabled = true; b.textContent = t('f1.novideo'); hooks.video = 'error'; }, true);
 }
 
-function method() {
-  const tr = F1?.trace;
-  mountMethodFigure($('f2-root'), getLang(), { time: tr?.time_s, knee: tr?.knee_deg, act: tr?.activation, mri: { img: 'mri/axial_08_img.png', ref: 'mri/axial_08_ref.png' },
-    diceVL: FACTS.dice_vl, nTets: 10855 });
-}
+function method() { mountMethodFigure($('method'), getLang(), methodData(F1, FACTS, EV), { variant: 'public', root: './' }); }
 
 function evidence() {
   if (!EV) return; const L = getLang() === 'zh' ? 1 : 0;
@@ -124,7 +121,42 @@ function onNear(id: string, fn: () => void) {
 }
 
 // ---------------------------------------------------------------- Q1: MRI slice, expert vs automatic labels, click to identify
-let mriMode: 'ref' | 'pred' | 'err' = 'ref'; let mriIdx = 8; let mriSel = '';
+// V5: identity comes from per-pixel label rasters (ref_lab / pred_lab, same crop and orientation as the displayed overlays; RGB is not
+// unique: 38 structures share 33 colours). The selection is stored as identity (slice, pixel, label index per overlay); the readout is
+// generated from anatName(id) in the current language and the current overlay on every render.
+let mriMode: 'ref' | 'pred' | 'err' = 'ref'; let mriIdx = 8;
+type MriPick = { slice: number; x: number; y: number; ref: number | null; pred: number | null };
+let mriPick: MriPick | null = null; let pickSeq = 0;
+const labCache = new Map<string, Promise<{ w: number; h: number; d: Uint8ClampedArray } | null>>();
+function labels(path: string | undefined) {
+  if (!path) return Promise.resolve(null);
+  if (!labCache.has(path)) labCache.set(path, new Promise((res) => {
+    const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(im, 0, 0); res({ w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data }); };
+    im.onerror = () => res(null); im.src = `./demo-data/${path}`;
+  }));
+  return labCache.get(path)!;
+}
+const structOf = (idx: number | null) => (idx ? MRI?.structures.find((s: any) => s.index === idx) ?? null : null);
+function pickText(): string {
+  const p = mriPick; if (!p) return t('q1.pick');
+  const nm = (idx: number | null) => { const s = structOf(idx); return s ? anatName(s.id, s.name) : null; };
+  const score = (idx: number | null) => { const s = structOf(idx); if (!s) return t('q1.none'); const a = ANAT?.structures.find((x: any) => x.id === s.id);
+    return a?.dice != null ? t('q1.hit', { n: nm(idx)!, d: fmt(a.dice, 2), h: fmt(a.hd95_mm, 1) }) : t('q1.hit0', { n: nm(idx)! }); };
+  if (mriMode === 'ref') return p.ref === null ? t('q1.unavail') : `${t('q1.at.ref')} · ${score(p.ref)}`;
+  if (mriMode === 'pred') return p.pred === null ? t('q1.unavail') : `${t('q1.at.pred')} · ${score(p.pred)}`;
+  if (p.ref === null || p.pred === null) return t('q1.unavail');
+  if (!p.ref && !p.pred) return t('q1.e.bg');
+  if (p.ref === p.pred) return t('q1.e.agree', { n: nm(p.ref)! });
+  if (p.ref && !p.pred) return t('q1.e.fn', { n: nm(p.ref)! });
+  if (!p.ref && p.pred) return t('q1.e.fp', { n: nm(p.pred)! });
+  return t('q1.e.conf', { a: nm(p.ref)!, b: nm(p.pred)! });
+}
+function renderPick() {
+  const txt = pickText(); $('mri-info').textContent = txt;
+  const sid = (i: number | null) => structOf(i)?.id ?? (i === 0 ? 'background' : null);
+  hooks.mriPick = mriPick ? { slice: mriPick.slice, x: mriPick.x, y: mriPick.y, ref: sid(mriPick.ref), pred: sid(mriPick.pred), mode: mriMode, text: txt } : null;
+}
 function q1() {
   if (!MRI) return;
   const sl = MRI.views.axial.slices; const s = sl[mriIdx];
@@ -133,6 +165,7 @@ function q1() {
   $('mri-pos').textContent = t('q1.pos', { pos: fmt(s.position_mm, 0) });
   document.querySelectorAll<HTMLButtonElement>('#mri-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mriMode)));
   const f = FACTS;
+  $('q1-find').textContent = t('q1.find', { d: fmt(f.dice_vl ?? NaN, 2), m: fmt(f.dice_mean ?? NaN, 2), n: f.n_scored ?? '—' });
   $('q1-t').replaceChildren(el('tbody', {},
     row('q1.m.seg', t('q1.v.seg', { d: fmt(f.dice_mean ?? NaN, 2), n: f.n_scored ?? '—', med: fmt(f.dice_median ?? NaN, 2) })),
     row('q1.m.vl', t('q1.v.vl', { d: fmt(f.dice_vl ?? NaN, 2), h: fmt(f.hd95_vl ?? NaN, 1) })),
@@ -140,27 +173,22 @@ function q1() {
     row('q1.m.hard', t('q1.v.hard')),
     row('q1.m.mesh', t('q1.v.mesh')),
     row('q1.m.prov', t('q1.v.prov'))));
-  if (mriSel) $('mri-info').textContent = mriSel;
+  renderPick();
 }
 function q1Init() {
-  const s = $('mri-s') as HTMLInputElement; s.oninput = () => { mriIdx = +s.value; mriSel = ''; $('mri-info').textContent = t('q1.pick'); q1(); };
-  document.querySelectorAll<HTMLButtonElement>('#mri-mode button').forEach((b) => (b.onclick = () => { mriMode = b.dataset.m as any; q1(); }));
+  const s = $('mri-s') as HTMLInputElement; s.oninput = () => { mriIdx = +s.value; mriPick = null; pickSeq++; q1(); };
+  document.querySelectorAll<HTMLButtonElement>('#mri-mode button').forEach((b) => (b.onclick = () => { mriMode = b.dataset.m as any; q1(); }));   // same pixel, re-evaluated for the new overlay
   const cv = $('mri-pick') as HTMLCanvasElement;
-  cv.addEventListener('click', (e) => {
-    if (!MRI) return; const s = MRI.views.axial.slices[mriIdx]; const im = new Image(); im.src = `./demo-data/${s.ref}`;
-    im.onload = () => {
-      const c = cv.getContext('2d', { willReadFrequently: true })!; c.clearRect(0, 0, cv.width, cv.height); c.drawImage(im, 0, 0);
-      const r = cv.getBoundingClientRect(); const x = Math.floor(((e.clientX - r.left) / r.width) * cv.width), y = Math.floor(((e.clientY - r.top) / r.height) * cv.height);
-      const [R, G, B, A] = c.getImageData(x, y, 1, 1).data;
-      const hits = A < 10 ? [] : MRI.structures.filter((st: any) => st.rgb[0] === R && st.rgb[1] === G && st.rgb[2] === B);
-      if (!hits.length) { mriSel = t('q1.none'); }
-      else {
-        const info = (id: string) => ANAT?.structures.find((a: any) => a.id === id);
-        mriSel = hits.map((h: any) => { const a = info(h.id); return a?.dice != null ? t('q1.hit', { n: h.name, d: fmt(a.dice, 2), h: fmt(a.hd95_mm, 1) }) : t('q1.hit0', { n: h.name }); }).join(' · ');
-        if (hits.length > 1) mriSel = t('q1.shared') + ' ' + mriSel;
-      }
-      $('mri-info').textContent = mriSel; hooks.mriPick = mriSel;
-    };
+  cv.addEventListener('click', async (e) => {
+    if (!MRI) return; const slice = mriIdx; const s = MRI.views.axial.slices[slice]; const seq = ++pickSeq;
+    const im = $('mri-img') as HTMLImageElement; const r = im.getBoundingClientRect(); const W = im.naturalWidth || cv.width, H = im.naturalHeight || cv.height;
+    const k = Math.min(r.width / W, r.height / H), ox = r.left + (r.width - W * k) / 2, oy = r.top + (r.height - H * k) / 2;   // displayed content rectangle
+    const x = Math.floor((e.clientX - ox) / k), y = Math.floor((e.clientY - oy) / k);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const [lr, lp] = await Promise.all([labels(s.ref_lab), labels(s.pred_lab)]);
+    if (seq !== pickSeq || slice !== mriIdx) return;                                                 // a newer click or slice change wins
+    const at = (L: { w: number; h: number; d: Uint8ClampedArray } | null) => (L && L.w === W && L.h === H ? L.d[(y * W + x) * 4] : null);
+    mriPick = { slice, x, y, ref: at(lr), pred: at(lp) }; renderPick();
   });
 }
 
@@ -186,7 +214,7 @@ function q2() {
   // knee stick figure: thigh fixed (seated), shank at the recorded flexion angle (goniometer)
   const q = S.knee_deg[q2i]; const a = (q * Math.PI) / 180;
   $('q2-read').innerHTML = `${esc(t('q2.read', { t: fmt(S.time[q2i], 2), q: fmt(q, 1), a: fmt(vm.activation_50hz[q2i], 2), e: fmt(vm.excitation_50hz[q2i], 2) }))} ` +
-    `<svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true" style="vertical-align:middle"><line x1="4" y1="10" x2="30" y2="10" stroke="#4a4d52" stroke-width="3"/><line x1="30" y1="10" x2="${(30 + 24 * Math.cos(a)).toFixed(1)}" y2="${(10 + 24 * Math.sin(a)).toFixed(1)}" stroke="#b3473e" stroke-width="3"/><circle cx="30" cy="10" r="2.5" fill="#222"/></svg>`;
+    `<svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true" style="vertical-align:middle"><line class="stk-th" x1="4" y1="10" x2="30" y2="10"/><line class="stk-sh" x1="30" y1="10" x2="${(30 + 24 * Math.cos(a)).toFixed(1)}" y2="${(10 + 24 * Math.sin(a)).toFixed(1)}"/><circle class="stk-j" cx="30" cy="10" r="2.5"/></svg>`;
   const ch = Object.entries(S.channels).map(([k, v]: any) => `${k}${v.noise_level ? ' (' + t('q2.noise') + ')' : ''}`).join(', ');
   $('q2-t-info').replaceChildren(el('tbody', {},
     row('q2.m.clock', t('q2.v.clock', { n: n, dt: fmt((S.time[1] - S.time[0]) * 1000, 0) })),
@@ -220,7 +248,10 @@ function q4() {
     ['q4.r.emg', 'q4.c.emg', 'q4.d.emg', t('q4.v.emg'), 'part', 'E10'],
     ['q4.r.num', 'q4.c.num', 'q4.d.num', t('q4.v.num', { b: fmt(f.beam_err_pct ?? NaN, 2) }), 'done', 'E21'],
     ['q4.r.gate', 'q4.c.gate', 'q4.d.gate', g && pg ? t('q4.v.gate', { f: pg.frame, ja: fmt(pg.frame42.active.J_min, 2), jp: fmt(pg.frame42.passive.J_min, 2), pa: fmt(pg.frame42.active.penetration_VI_mm, 1),
-      pp: fmt(pg.frame42.passive.penetration_VI_mm, 1), v: fmt(g.active.volume_change_absmax * 100, 2), n: pg.n_admissible_frames, N: pg.n_frames, x: pg.inadmissible_frames.join(', ') }) : '—', pg?.admissible ? 'done' : 'part', 'E25'],
+      pp: fmt(pg.frame42.passive.penetration_VI_mm, 1), v: fmt(g.active.volume_change_absmax * 100, 2), n: pg.n_admissible_frames, N: pg.n_frames, x: pg.inadmissible_frames.join(', '),
+      rp: fmt(EV?.boundary?.rerun?.frame42_penetration_VI_mm ?? NaN, 2) }) : '—', 'part', 'E25'],
+    ['q4.r.bnd', 'q4.c.bnd', 'q4.d.bnd', EV?.boundary ? t('q4.v.bnd', { dr: fmt(EV.boundary.distributed.paired_frame42_mm, 1), da: EV.boundary.distributed.n_admissible_frames, N: EV.boundary.distributed.n_frames,
+      j0: fmt(EV.boundary.m3_full_worst_J, 3), j1: fmt(EV.boundary.distributed.full_worst_J, 2) }) : '—', 'part', 'E30'],
     ['q4.r.vivo', 'q4.c.vivo', 'q4.d.vivo', t('q4.v.vivo'), 'open', 'plan'],
     ['q4.r.gen', 'q4.c.gen', 'q4.d.gen', t('q4.v.gen'), 'open', 'plan'],
   ];
@@ -236,7 +267,7 @@ function q4() {
     $('q4-plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('q4.aria', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}" xmlns="${svgNS}">` +
       [0, 0.5, 1].map((v) => `<line class="sg-ax" x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}"/><text class="qj-tx" x="${l - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join('') +
       `<polyline class="qj-l" points="${J.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>` +
-      `<circle cx="${x(k)}" cy="${y(J[k])}" r="3.5" fill="#b3473e"/><text class="qj-tx" x="${x(k) + 6}" y="${y(J[k]) - 4}">${esc(t('q4.min', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}</text>` +
+      `<circle class="qj-pt" cx="${x(k)}" cy="${y(J[k])}" r="3.5"/><text class="qj-tx" x="${x(k) + 6}" y="${y(J[k]) - 4}">${esc(t('q4.min', { j: fmt(J[k], 3), tt: fmt(T[k], 2) }))}</text>` +
       `<text class="qj-tx" x="${l}" y="${H - 6}">0 s</text><text class="qj-tx" x="${W - r}" y="${H - 6}" text-anchor="end">${fmt(T[n - 1] - T[0], 1)} s</text>` +
       `<text class="qj-tx" x="${(l + W) / 2}" y="${H - 6}" text-anchor="middle">${esc(t('q4.ax'))}</text></svg>`;
   }
@@ -256,6 +287,9 @@ function pm() {
   root.replaceChildren(d);
 }
 
+const GLOSSARY = ['gl.vl', 'gl.vm', 'gl.vi', 'gl.semg', 'gl.proxy', 'gl.ctrl', 'gl.dice', 'gl.rms', 'gl.csa', 'gl.fem'];
+function glossary() { $('gl-list').replaceChildren(...GLOSSARY.flatMap((k) => { const [term, def] = t(k).split('|'); return [el('dt', {}, term), el('dd', {}, def ?? '')]; })); }
+
 function footer() { $('foot-build').textContent = build ? t('foot.build', { commit: String(build.commit).slice(0, 7), time: build.build_time }) : ''; }
 
 async function main() {
@@ -264,13 +298,13 @@ async function main() {
   const [f1, ev, facts, b] = await Promise.all([getJSON('figure1/figure1.json').catch(() => null), getJSON('evidence.json').catch(() => null),
     getJSON('facts.json').catch(() => ({})), getJSON('build-info.json').catch(() => null)]);
   F1 = f1; EV = ev; FACTS = facts; build = b; hooks.f1 = F1;
-  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); footer(); };
+  const all = () => { f1Text(); method(); evidence(); q1(); q2(); q3(); q4(); pm(); glossary(); footer(); };
   onNear('q1', async () => { [MRI, ANAT] = await Promise.all([getJSON('mri/mri.json'), getJSON('anatomy/anatomy.json')]); q1(); });
   onNear('pm', async () => { PLAN = await getJSON('planning.json').catch(() => null); pm(); });
   all(); onLang(all);
   // language switch keeps the reading position: anchor = first block whose top is at/below the header
   let keep: { el: Element; top: number } | null = null;
-  const blocks = () => [...document.querySelectorAll('main .tb, main figure, main h2, main h3, main .q-grid, main table, main .lim, main p.pr, main ol')];
+  const blocks = () => [...document.querySelectorAll('main .tb, main figure, main h2, main h3, main .q-grid, main table, main .lim, main p.pr, main dl')];
   onBeforeLang(() => { const hdr = (document.querySelector('.topbar') as HTMLElement | null)?.offsetHeight ?? 0;
     const el = blocks().find((e) => e.getBoundingClientRect().bottom > hdr + 4); keep = el ? { el, top: el.getBoundingClientRect().top } : null; });
   onLang(() => { if (keep && window.scrollY > 0) window.scrollBy(0, keep.el.getBoundingClientRect().top - keep.top); keep = null; });

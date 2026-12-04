@@ -1,0 +1,1812 @@
+{
+ "tag": "before",
+ "base": "http://127.0.0.1:4177/MIM-DT/",
+ "when": "2026-12-04T01:57:48.686Z",
+ "surfaces": [
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.435951232910156,
+    "min_title_px": 10.441520690917969,
+    "overflow": [
+     {
+      "node": "fem",
+      "text": "两次计算 q(t) 相同：",
+      "px": 8
+     },
+     {
+      "node": "fem",
+      "text": "计算 A：a(t) · 计算 B：a ≡ 0",
+      "px": 22.9
+     },
+     {
+      "node": "play",
+      "text": "同一时钟，不做仿真",
+      "px": 8
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3343,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 77,
+    "words": 8
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 7.5569824218749995,
+    "min_title_px": 6.899853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 8.8
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 6.7
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3356,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 88,
+    "words": 10
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.581982421874999,
+    "min_title_px": 10.574853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 13.4
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 10.4
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3356,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 136,
+    "words": 16
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.435951232910156,
+    "min_title_px": 10.441520690917969,
+    "overflow": [
+     {
+      "node": "fem",
+      "text": "两次计算 q(t) 相同：",
+      "px": 8
+     },
+     {
+      "node": "fem",
+      "text": "计算 A：a(t) · 计算 B：a ≡ 0",
+      "px": 22.9
+     },
+     {
+      "node": "play",
+      "text": "同一时钟，不做仿真",
+      "px": 8
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3343,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 77,
+    "words": 8
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 7.5569824218749995,
+    "min_title_px": 6.899853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 8.8
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 6.7
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3356,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 88,
+    "words": 10
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.581982421874999,
+    "min_title_px": 10.574853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 13.4
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 10.4
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 3356,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 136,
+    "words": 16
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.435951232910156,
+    "min_title_px": 10.441520690917969,
+    "overflow": [
+     {
+      "node": "cmp",
+      "text": "VL Dice 0.92 · evaluation only",
+      "px": 3.8
+     },
+     {
+      "node": "fem",
+      "text": "same q(t) for both runs:",
+      "px": 8
+     },
+     {
+      "node": "fem",
+      "text": "run A: a(t) · run B: a ≡ 0",
+      "px": 22.9
+     },
+     {
+      "node": "play",
+      "text": "one clock, no simulation",
+      "px": 8
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 7780,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 40
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.581982421874999,
+    "min_title_px": 10.574853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "MRI + expert labels",
+      "px": 6.3
+     },
+     {
+      "node": "mri",
+      "text": "T1 Dixon, one subject",
+      "px": 9.4
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 7809,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 89
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.435951232910156,
+    "min_title_px": 10.441520690917969,
+    "overflow": [
+     {
+      "node": "cmp",
+      "text": "VL Dice 0.92 · evaluation only",
+      "px": 3.8
+     },
+     {
+      "node": "fem",
+      "text": "same q(t) for both runs:",
+      "px": 8
+     },
+     {
+      "node": "fem",
+      "text": "run A: a(t) · run B: a ≡ 0",
+      "px": 22.9
+     },
+     {
+      "node": "play",
+      "text": "one clock, no simulation",
+      "px": 8
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 7780,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 40
+   },
+   "errors": []
+  },
+  {
+   "route": "home",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(255, 255, 255)",
+   "body_fg": "rgb(34, 36, 40)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 37,
+    "min_label_px": 11.581982421874999,
+    "min_title_px": 10.574853515625,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "MRI + expert labels",
+      "px": 6.3
+     },
+     {
+      "node": "mri",
+      "text": "T1 Dixon, one subject",
+      "px": 9.4
+     }
+    ],
+    "where": "#fig2"
+   },
+   "h2": 6,
+   "main_chars": 7809,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 89
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 252,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 188,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 380,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 213,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 380,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 138,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 252,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 188,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 380,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 213,
+    "words": 4
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 380,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 138,
+    "words": 3
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 687,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 116
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 900,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 73
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 12.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 687,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 116
+   },
+   "errors": []
+  },
+  {
+   "route": "demo",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": "rgb(247, 246, 243)",
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 1,
+   "main_chars": 900,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 73
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 20.444368588525837,
+    "min_title_px": 18.666597406914892,
+    "overflow": [
+     {
+      "node": "fem",
+      "text": "两次计算 q(t) 相同：",
+      "px": 14.9
+     },
+     {
+      "node": "fem",
+      "text": "计算 A：a(t) · 计算 B：a ≡ 0",
+      "px": 41.6
+     },
+     {
+      "node": "play",
+      "text": "同一时钟，不做仿真",
+      "px": 14.9
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17009,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 486,
+    "words": 15
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 7.5569939206484635,
+    "min_title_px": 6.899864014505119,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 8.8
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 6.7
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17034,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 789,
+    "words": 28
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 9.425621267064846,
+    "min_title_px": 8.606002026450511,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 11
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 8.3
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17034,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 894,
+    "words": 45
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 20.444368588525837,
+    "min_title_px": 18.666597406914892,
+    "overflow": [
+     {
+      "node": "fem",
+      "text": "两次计算 q(t) 相同：",
+      "px": 14.9
+     },
+     {
+      "node": "fem",
+      "text": "计算 A：a(t) · 计算 B：a ≡ 0",
+      "px": 41.6
+     },
+     {
+      "node": "play",
+      "text": "同一时钟，不做仿真",
+      "px": 14.9
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17009,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 486,
+    "words": 15
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 7.5569939206484635,
+    "min_title_px": 6.899864014505119,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 8.8
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 6.7
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17034,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 789,
+    "words": 28
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 9.425621267064846,
+    "min_title_px": 8.606002026450511,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "T1 Dixon，单一受试者",
+      "px": 11
+     },
+     {
+      "node": "mri",
+      "text": "（UM 数据集，CC0）",
+      "px": 8.3
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 17034,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 894,
+    "words": 45
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 20.444368588525837,
+    "min_title_px": 18.666597406914892,
+    "overflow": [
+     {
+      "node": "cmp",
+      "text": "VL Dice 0.92 · evaluation only",
+      "px": 7
+     },
+     {
+      "node": "fem",
+      "text": "same q(t) for both runs:",
+      "px": 14.9
+     },
+     {
+      "node": "fem",
+      "text": "run A: a(t) · run B: a ≡ 0",
+      "px": 41.6
+     },
+     {
+      "node": "play",
+      "text": "one clock, no simulation",
+      "px": 14.9
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 40708,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 155
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 9.425621267064846,
+    "min_title_px": 8.606002026450511,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "MRI + expert labels",
+      "px": 5.1
+     },
+     {
+      "node": "mri",
+      "text": "T1 Dixon, one subject",
+      "px": 7.3
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 40776,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 439
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 20.444368588525837,
+    "min_title_px": 18.666597406914892,
+    "overflow": [
+     {
+      "node": "cmp",
+      "text": "VL Dice 0.92 · evaluation only",
+      "px": 7
+     },
+     {
+      "node": "fem",
+      "text": "same q(t) for both runs:",
+      "px": 14.9
+     },
+     {
+      "node": "fem",
+      "text": "run A: a(t) · run B: a ≡ 0",
+      "px": 41.6
+     },
+     {
+      "node": "play",
+      "text": "one clock, no simulation",
+      "px": 14.9
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 40708,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 155
+   },
+   "errors": []
+  },
+  {
+   "route": "proposal",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "v4",
+    "n_labels": 45,
+    "min_label_px": 9.425621267064846,
+    "min_title_px": 8.606002026450511,
+    "overflow": [
+     {
+      "node": "mri",
+      "text": "MRI + expert labels",
+      "px": 5.1
+     },
+     {
+      "node": "mri",
+      "text": "T1 Dixon, one subject",
+      "px": 7.3
+     }
+    ],
+    "where": "#arch"
+   },
+   "h2": 22,
+   "main_chars": 40776,
+   "blob_links": 0,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 439
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 310,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 345,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 744,
+    "words": 51
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 310,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 768,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 345,
+    "words": 19
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "zh",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 55315,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 744,
+    "words": 51
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "light",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 67375,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 150
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "light",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 67375,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 350
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 390,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 67375,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 150
+   },
+   "errors": []
+  },
+  {
+   "route": "logs",
+   "lang": "en",
+   "scheme": "dark",
+   "w": 1440,
+   "body_bg": "rgb(252, 251, 248)",
+   "body_fg": "rgb(28, 27, 25)",
+   "body_font_px": 15,
+   "font_family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+   "topbar_bg": "rgba(252, 251, 248, 0.94)",
+   "nav_font_px": 13.5,
+   "lang_btn_bg": "rgb(28, 27, 25)",
+   "vp_bg": null,
+   "clear": null,
+   "method": {
+    "version": "none",
+    "n_labels": 0,
+    "min_label_px": null,
+    "min_title_px": null,
+    "overflow": []
+   },
+   "h2": 2,
+   "main_chars": 67375,
+   "blob_links": 280,
+   "doc_overflow_x": 0,
+   "missing_i18n": [],
+   "prose_first_view": {
+    "cjk": 0,
+    "words": 350
+   },
+   "errors": []
+  }
+ ],
+ "live_switch": [
+  {
+   "route": "home",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(255, 255, 255)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "demo",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "proposal",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "logs",
+   "seq": [
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "body": "rgb(252, 251, 248)",
+     "bar": "rgba(252, 251, 248, 0.94)",
+     "clear": null
+    }
+   ]
+  },
+  {
+   "route": "demo_webgl",
+   "seq": [
+    {
+     "scheme": "light",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": null
+    },
+    {
+     "scheme": "dark",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": null
+    },
+    {
+     "scheme": "light",
+     "snap": {
+      "clip": "uci_cycle_active",
+      "frame": 42,
+      "time": 0.84,
+      "playing": false,
+      "color": "anatomy",
+      "ghost": false,
+      "context": false,
+      "inset": true,
+      "cam": [
+       0.9511,
+       -0.1139,
+       1.6995
+      ]
+     },
+     "clear": null
+    }
+   ]
+  }
+ ],
+ "mri": {
+  "pred_zh": "Sartorius：Dice 0.85，HD95 2.7 mm（自动 vs 专家，整体结构）",
+  "ref_zh": "Sartorius：Dice 0.85，HD95 2.7 mm（自动 vs 专家，整体结构）",
+  "err_zh": "Sartorius：Dice 0.85，HD95 2.7 mm（自动 vs 专家，整体结构）",
+  "err_after_en": "Sartorius：Dice 0.85，HD95 2.7 mm（自动 vs 专家，整体结构）",
+  "err_after_zh": "Sartorius：Dice 0.85，HD95 2.7 mm（自动 vs 专家，整体结构）",
+  "bg_ref_zh": "该像素处没有标注结构。"
+ },
+ "timing": {
+  "desktop": {
+   "runs": [
+    {
+     "fig": 23.099999994039536,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 14.400000005960464,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 12.200000002980232,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "first_figure_ms": 14.400000005960464,
+   "bytes": 324728,
+   "glb": 0,
+   "fem": 0
+  },
+  "phone": {
+   "runs": [
+    {
+     "fig": 235,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 180.59999999403954,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    },
+    {
+     "fig": 181.5,
+     "lcp": null,
+     "bytes": 324728,
+     "glb": 0,
+     "fem": 0
+    }
+   ],
+   "first_figure_ms": 181.5,
+   "bytes": 324728,
+   "glb": 0,
+   "fem": 0
+  }
+ },
+ "prose": {}
+}

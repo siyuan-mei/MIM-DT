@@ -1791,6 +1791,210 @@
     "zh": "科学结果现在在任何三维代码加载之前即可见；交互查看器的开销约为 V3 首屏的一半。数据来自本机服务器、模拟限速与软件 WebGL，并非真实手机上的现场测量。"
    },
    "log_anchor": "e29--2026-12-03--v4-cold-cache-performance-v3-98d5896-vs-v4"
+  },
+  {
+   "id": "E30",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "RQ3",
+    "RQ4"
+   ],
+   "title": {
+    "en": "Boundary-model investigation: deformable vastus intermedius and distributed distal attachment (pre-registered)",
+    "zh": "边界模型研究：可变形股中间肌与分布式远端附着（预注册）"
+   },
+   "status": "partial",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "M3 trajectory model (VLFemTrajectory) through the new subclass VLFemBoundary; same mesh, material, trajectories and contact settings; hypotheses and thresholds fixed before the runs (docs/fem_boundary_investigation.md)",
+   "code": [
+    "src/artisynth/mimdt/VLFemBoundary.java",
+    "src/artisynth/mimdt/VLFemTrajectory.java",
+    "scripts/27_fem_boundary_inputs.py",
+    "scripts/28_fem_boundary_analysis.py",
+    "scripts/29_fem_boundary_runs.sh"
+   ],
+   "inputs": [
+    {
+     "path": "configs/fem_runs/boundary_v5.txt",
+     "units": "16 runs (control, DA, DVI, DVIDA, co-activated VI)"
+    },
+    {
+     "path": "configs/fem_runs/boundary_v5_r1.txt",
+     "units": "6 dt 1 ms retries + 10 runs of VI revision r1"
+    },
+    {
+     "path": "results/fem_boundary/inputs.json",
+     "units": "VI tet mesh (3,958 nodes, 13,947 tets) and attachment sets; mm, cm²"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/fem_boundary/boundary_results.json",
+     "units": "per-frame J, penetration (mm), forces (N), paired RMS (mm); hypothesis verdicts"
+    },
+    {
+     "path": "docs/fem_boundary_investigation.md",
+     "units": "pre-registration, amendments, results"
+    }
+   ],
+   "command": "sbatch scripts/29_fem_boundary_runs.sh configs/fem_runs/boundary_v5.txt 8; then python scripts/28_fem_boundary_analysis.py (imaging SIF)",
+   "slurm": [
+    "1541788",
+    "1541797",
+    "1541839"
+   ],
+   "metric": "H0 control reproduces M3 (paired frame-42 RMS within 0.25 mm); H1a full-trace worst J >= 0.15 with a distributed attachment; H1b lowest-J element > 2 rings from the distal nodes (runs with J < 0.5); H2 static 25 deg passive tendon force < 84 N with a deformable VI; H3 squat penetration <= 2 mm in >= 95 % of frames; H4 paired effect within 16.5 +- 3.0 mm for every variant; E25 gate per variant.",
+   "baseline": "Deployed M3 pair (traj_m3/M3_uci_cycle, M3_uci_cycle_passive) and E25 references (worst J 0.035, passive tendon 167.9 N, squat 965 N / 4.87 mm).",
+   "result": "H0 supported (16.483 vs 16.487 mm; arms 0.088 / 0.001 mm). Distributed attachment: full-trace worst J 0.035 -> 0.280 (H1a supported); lowest J still at the distal patch, element 8740, J 0.34-0.44 (H1b not supported); paired effect 16.63 mm at frame 42, 110/110 frames admissible. Static 25 deg tendon force 26.2 N with the deformable VI, 35.9 N with the distributed attachment alone (H2 supported, static only; VI insertion 410 N). All 8 dynamic deformable-VI runs, their 6 dt 1 ms retries and all 10 runs of the one declared revision failed by sudden VI element inversion in the preroll (H3 not supported; H4 not evaluable for VI variants). The control re-run puts frame 42 at 2.03 mm VI penetration (limit 2 mm): 101/110 admissible, frame 42 marginal.",
+   "interpretation": {
+    "en": "The rigid distal plate causes the extreme element compression and most of the passive tendon load; the 16.5 mm paired effect does not depend on it. A deformable VI with a fixed femoral origin and a moving tendon insertion cannot follow the 21-53 mm patellar excursion with image-proxy attachments; it needs an explicit aponeurosis/tendon model. The homepage pair stays M3 as recorded; the marginal gate at frame 42 is stated next to the claim.",
+    "zh": "刚性远端板导致了极端的单元压缩和大部分被动肌腱力；16.5 mm 的配对效应不依赖于它。以图像代理附着、股骨起点固定且止点随肌腱运动的可变形股中间肌无法适应 21–53 mm 的髌骨位移，需要显式的腱膜/肌腱模型。主页配对仍为记录的 M3；第 42 帧质量门处于临界这一点已在结论旁说明。"
+   },
+   "log_anchor": "e30--2026-12-04--v5-deformable-vi-and-distributed-distal-attachment-pre-registered"
+  },
+  {
+   "id": "E31",
+   "date": "2026-12-04",
+   "stage": "V5",
+   "rq": [
+    "infrastructure"
+   ],
+   "title": {
+    "en": "V5 reader-facing audit: theme, method figure first, semantic MRI pick, short report (before 5a1505d vs after)",
+    "zh": "V5 面向读者的审查：主题、方法图前置、语义化 MRI 点选、简要报告（5a1505d 前后对比）"
+   },
+   "status": "completed",
+   "evidence": [
+    "numerical"
+   ],
+   "source": "Same audit script on both builds (web/tests/capture/v5_audit.mjs): 4 routes x EN/ZH x light/dark x 390/768/1440 px, live OS scheme switch, MRI pick at axial slice 8 pixel (116, 104), cold timings (desktop and 10 Mbps / 100 ms / 4x CPU phone, median of 3), headless Chromium + SwiftShader",
+   "code": [
+    "web/src/site.css",
+    "web/src/method_fig.ts",
+    "web/src/home.ts",
+    "web/src/proposal.ts",
+    "web/src/viewer.ts",
+    "scripts/06b_export_mri_label_rasters.py",
+    "scripts/web_v5_audit.sh",
+    "scripts/31_clip_sentinel.py"
+   ],
+   "inputs": [
+    {
+     "path": "web/",
+     "units": "release tree (git archive 5a1505d) and the V5 working tree"
+    }
+   ],
+   "outputs": [
+    {
+     "path": "results/metrics/web_v5_audit_before.json",
+     "units": "computed colours, CSS px, character counts, ms, bytes"
+    },
+    {
+     "path": "results/metrics/web_v5_audit_after.json",
+     "units": "same"
+    },
+    {
+     "path": "results/metrics/clip_sentinel.json",
+     "units": "mm, sha256"
+    }
+   ],
+   "command": "sbatch scripts/web_v5_audit.sh before 5a1505d; sbatch scripts/web_v5_audit.sh after WORKTREE",
+   "slurm": [
+    "1541924",
+    "1542043",
+    "1542039"
+   ],
+   "metric": "Document/toolbar backgrounds per OS scheme (first paint and live); smallest method-figure label and title in screen CSS px and text outside its node; Proposal default h2 count and visible characters; MRI pick readout per overlay and after a language switch; first useful figure paint and landing bytes; numerical sentinel from the shipped clips.",
+   "baseline": "Release 5a1505d (V4), same machine, browser and protocol.",
+   "result": "Dark OS: body and toolbar #ffffff/#fcfbf8 and warm rgba(252,251,248,.94) -> #14181e on all four routes, also after a live switch; WebGL clear colours follow (#edf1f4/#e6ebf0 -> #212a33/#29333d) with clip, frame and camera kept. Method labels 11.4/7.6/11.6 px -> 14/14/14 px (titles >= 16 px), text outside its node 2-3 -> 0. Body 15 -> 17 px, navigation 13.5 -> 15 px. Proposal default 22 h2 / ~17,000 characters -> 5 h2 / ~3,100. MRI pick: automatic mode at the audited pixel 'Sartorius: Dice 0.85' (wrong; English name in Chinese) -> 'automatic segmentation: background'; English after a switch keeps no Chinese text. First useful figure (now the method graph): desktop 14 -> 34 ms, phone 182 -> 377 ms (target <= 2.5 s), landing bytes 325 -> 400 kB, 0 GLB/FEM requests. Sentinel: 16.487187 mm at frame 42 from the shipped clips; clip files identical to 5a1505d. Tests: unit 37/37, e2e 18/18 under /MIM-DT/ and 18/18 offline.",
+   "interpretation": {
+    "en": "All observable gates of the release brief are met on the built site; the method-first page costs about 75 kB and 0.2 s on the throttled phone profile. No scientific input changed (UI-only release checked by the sentinel). Measurements are localhost with emulated throttling and software WebGL.",
+    "zh": "构建后的站点满足发布简报中的全部可观测门槛；方法图前置在限速手机配置下约增加 75 kB 与 0.2 s。科学输入未改变（仅界面发布，已由哨兵检查确认）。测量来自本机服务器、模拟限速与软件 WebGL。"
+   },
+   "log_anchor": "e31--2026-12-04--v5-reader-facing-audit-theme-method-first-semantic-mri-pick-short-report"
   }
- ]
+ ],
+ "token_usage": {
+  "schema_version": 1,
+  "kind": "claude_token_usage",
+  "label": {
+   "en": "Claude token usage",
+   "zh": "Claude Token 用量"
+  },
+  "unit_note": {
+   "en": "tokens counted across requests including cache reads; not unique text, not cost",
+   "zh": "按请求累计的 token 数（含缓存读取）；不代表去重文本量，也不代表费用"
+  },
+  "generated_by": "scripts/30_token_usage.py",
+  "cutoff": "2026-12-04T02:28:17.935Z",
+  "cutoff_source": "latest attributed record",
+  "release": {
+   "id": "v5",
+   "window_start": "2026-12-04T01:43:09.724Z",
+   "window_end": "2026-12-04T02:28:17.935Z",
+   "start_rule": "timestamp of the first MIM-DT user record containing 'MIM-DT final delivery audit and visual polish'"
+  },
+  "scopes": {
+   "project": {
+    "total": 439099764,
+    "input": 2706,
+    "cache_creation": 3526172,
+    "cache_read": 433678682,
+    "output": 1892204,
+    "n_calls": 1313,
+    "n_sessions": 1,
+    "n_subagent_calls": 292,
+    "n_subagents": 7,
+    "first_call": "2026-12-03T03:46:04.790Z",
+    "last_call": "2026-12-04T02:28:17.935Z",
+    "calls_by_model": {
+     "claude-haiku-5-5": 5,
+     "claude-opus-5-5": 1308
+    }
+   },
+   "release": {
+    "total": 53218517,
+    "input": 312,
+    "cache_creation": 591222,
+    "cache_read": 52366904,
+    "output": 260079,
+    "n_calls": 155,
+    "n_sessions": 1,
+    "n_subagent_calls": 55,
+    "n_subagents": 2,
+    "first_call": "2026-12-04T01:43:17.045Z",
+    "last_call": "2026-12-04T02:28:17.935Z",
+    "calls_by_model": {
+     "claude-opus-5-5": 155
+    }
+   }
+  },
+  "coverage": {
+   "earliest_record": "2026-12-03T03:46:02.730Z",
+   "latest_record": "2026-12-04T02:28:26.280Z",
+   "project_start": "2026-12-03T04:02:28.000Z",
+   "project_start_rule": "date of the first git commit",
+   "history_complete": true,
+   "unlogged_compactions": 4,
+   "complete": false,
+   "reason": "unlogged_compactions",
+   "note": {
+    "en": "Transcripts start at 2026-12-03T03:46:02.730Z, before the first commit (2026-12-03T04:02:28.000Z), and run to the cutoff 2026-12-04T02:28:17.935Z: 1 session(s), 7 sub-agent(s), 1313 distinct API calls. 4 automatic context-compaction call(s) are recorded without token usage and are not counted; any other background request not written to the transcripts is not counted either, so the total is a lower bound.",
+    "zh": "会话记录始于 2026-12-03T03:46:02.730Z（早于首次提交 2026-12-03T04:02:28.000Z），至截止时间 2026-12-04T02:28:17.935Z：共 1 个会话、7 个子代理、1313 次去重后的 API 调用。另有 4 次自动上下文压缩调用在记录中没有 token 用量，未计入；其他未写入会话记录的后台请求同样未计入，因此总数为下限。"
+   }
+  },
+  "dedup": {
+   "key": "requestId, fallback message.id",
+   "usage_records_seen": 2924,
+   "records_in_window": 2924,
+   "distinct_calls": 1313,
+   "duplicate_records_removed": 1611,
+   "skipped_non_claude": 0,
+   "skipped_zero_or_unidentified": 0
+  },
+  "method": "Claude Code session transcripts (JSONL); records attributed to MIM-DT by working directory inside the MIM_DT checkout; one API call per requestId (fallback message.id), duplicates from streaming, resumed/forked sessions and sub-agent copies collapsed to the copy with the largest usage (not summed); Claude models only, synthetic/error/zero-usage records skipped; total = input + cache_creation + cache_read + output (ephemeral 5m/1h sub-buckets and usage.iterations not added again); summary/compaction records never added."
+ }
 }

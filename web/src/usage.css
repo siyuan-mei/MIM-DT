@@ -1,0 +1,14 @@
+/* Claude token usage header of the Exp Logs page (src/usage.ts). Uses only the shared custom properties of site.css. */
+.lg-usage { border: 1px solid var(--line); border-radius: 6px; background: var(--panel, var(--soft)); padding: 12px 16px 10px; margin: 14px 0 18px; }
+.lg-usage h2 { font-size: 16px; margin: 0 0 6px; }
+.lg-usage .u-meta { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.lg-usage .u-line { margin: 2px 0; font-size: 14.5px; color: var(--fg); overflow-wrap: anywhere; }
+.lg-usage .u-n { font-variant-numeric: tabular-nums; }
+.lg-usage .u-c { color: var(--muted); font-size: 12.5px; margin-left: 4px; white-space: nowrap; }
+.lg-usage .u-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.lg-usage details.u-bd { margin-top: 6px; font-size: 13px; }
+.lg-usage details.u-bd summary { cursor: pointer; color: var(--fg); }
+.lg-usage .u-wrap { overflow-x: auto; max-width: 100%; margin-top: 6px; }
+.lg-usage table.u-t { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; background: var(--bg); }
+.lg-usage table.u-t th, .lg-usage table.u-t td { border: 1px solid var(--line); padding: 3px 8px; text-align: right; white-space: nowrap; }
+.lg-usage table.u-t th:first-child, .lg-usage table.u-t th[scope="row"] { text-align: left; }

@@ -33,6 +33,8 @@ Experiment (all keys required unless marked optional):
   blocker         optional {"attempted", "reason", "best_result", "missing_input", "acceptance_test"}
                   (required when status == "blocked")
 Derived on export: "log_anchor" (GitHub slug of the matching '## Exx' heading in docs/research_log.md, or null).
+Header metadata on export: "token_usage" = docs/token_usage.json copied verbatim (Claude token usage aggregate written by
+scripts/30_token_usage.py; rendered above the first experiment on /logs/; null when the file is absent).
 
 Completed / partial / failed / blocked entries must have non-empty source, code, command, metric and result.
 
@@ -48,6 +50,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "docs/exp_logs.json"
 OUT = ROOT / "web/public/demo-data/exp_logs.json"
 LOG = ROOT / "docs/research_log.md"
+USAGE = ROOT / "docs/token_usage.json"
 
 STATUS = {"completed", "partial", "failed", "blocked", "in_progress"}
 EVIDENCE = {"measured", "numerical", "published", "in_vivo", "target"}
@@ -164,6 +167,11 @@ def main(argv):
         return 1
     for e in doc["experiments"]:
         e["log_anchor"] = anchors.get(e["id"])
+    usage = json.loads(USAGE.read_text(encoding="utf-8")) if USAGE.exists() else None
+    if usage is not None and (usage.get("schema_version") != 1 or usage.get("kind") != "claude_token_usage"):
+        print("docs/token_usage.json: unexpected schema (expected schema_version 1, kind claude_token_usage)")
+        return 1
+    doc["token_usage"] = usage                     # verbatim copy: the web header and the research-log block share it
     n = len(doc["experiments"])
     if "--check" not in argv:
         OUT.parent.mkdir(parents=True, exist_ok=True)

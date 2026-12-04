@@ -870,6 +870,24 @@
    }
   }
  },
+ "boundary": {
+  "exp": "E30",
+  "src": "results/fem_boundary/boundary_results.json",
+  "rerun": {
+   "frame42_penetration_VI_mm": 2.032954304096146,
+   "frame42_admissible": false,
+   "n_admissible_frames": 101,
+   "paired_frame42_mm": 16.48303653015443
+  },
+  "distributed": {
+   "paired_frame42_mm": 16.63287092196762,
+   "n_admissible_frames": 110,
+   "n_frames": 110,
+   "full_worst_J": 0.27991
+  },
+  "m3_full_worst_J": 0.035,
+  "deformable_vi": "no dynamic run solvable (pre-registered spec and one revision); static 25 deg only"
+ },
  "peak": {
   "rms_mm": 16.487,
   "frame": 42,

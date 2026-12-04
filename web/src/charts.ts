@@ -31,8 +31,8 @@ export class LineChart {
       const n = s.t.length, step = Math.max(1, Math.floor(n / 1200));
       let d = '';
       for (let i = 0; i < n; i += step) d += (i ? 'L' : 'M') + X(s.t[i]).toFixed(1) + ',' + Y(s.y[i]).toFixed(1);
-      g('path', { d, stroke: s.color, fill: 'none', 'stroke-width': String(s.width ?? 1.4), 'vector-effect': 'non-scaling-stroke' });
-      const lt = g('text', { x: String(this.pad.l + 6 + k * 150), y: String(this.pad.t + 12), class: 'chart-legend', fill: s.color }); lt.textContent = s.label;
+      g('path', { d, style: `stroke:${s.color}`, fill: 'none', 'stroke-width': String(s.width ?? 1.4), 'vector-effect': 'non-scaling-stroke' });   // style: series colours may be CSS tokens (light/dark)
+      const lt = g('text', { x: String(this.pad.l + 6 + k * 150), y: String(this.pad.t + 12), class: 'chart-legend', style: `fill:${s.color}` }); lt.textContent = s.label;
     });
     this.cursor = g('line', { y1: String(this.pad.t), y2: String(this.h - this.pad.b), class: 'chart-cursor' }) as SVGLineElement;
     this.setCursor(this.x0);

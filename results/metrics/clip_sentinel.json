@@ -1,0 +1,44 @@
+{
+ "commit": "5a1505debcc9ff82ad21b722ea878161f3f8b2ed",
+ "n_frames": 110,
+ "n_vertices": 1502,
+ "identical_arrays": {
+  "time": true,
+  "knee_deg": true,
+  "bones": true
+ },
+ "peak_rms_mm": 16.48718711877528,
+ "peak_frame": 42,
+ "peak_time_s": 0.84,
+ "stored_peak_rms_mm": 16.487,
+ "stored_peak_frame": 42,
+ "peak_matches_stored": true,
+ "gate_admissible_frames": 105,
+ "clip_files_identical_to_release": true,
+ "sha256": {
+  "clips/index.json": {
+   "now": "c389a581a1092800e61ed1be04f685d643ca9a35f9c565c14a352bdf4941eed4",
+   "release": "c389a581a1092800e61ed1be04f685d643ca9a35f9c565c14a352bdf4941eed4"
+  },
+  "clips/uci_cycle_active.json": {
+   "now": "b42b79649808b7672839cef81fb384c1ce6fc33629af04ab887425c741e6601f",
+   "release": "b42b79649808b7672839cef81fb384c1ce6fc33629af04ab887425c741e6601f"
+  },
+  "clips/uci_cycle_active_vl.bin": {
+   "now": "1fd3540aab82c2d10b8d6f634d0ff097796bfd6deedf5037b262531dd82b3f96",
+   "release": "1fd3540aab82c2d10b8d6f634d0ff097796bfd6deedf5037b262531dd82b3f96"
+  },
+  "clips/uci_cycle_passive.json": {
+   "now": "4b76a48553c45b7e95b25984ca42b14bf16e5b9ea4c6ba3c8439f2b375eaeeba",
+   "release": "4b76a48553c45b7e95b25984ca42b14bf16e5b9ea4c6ba3c8439f2b375eaeeba"
+  },
+  "clips/uci_cycle_passive_vl.bin": {
+   "now": "1d4e4f4bbcb5a799fd5d36c46784ccc558eb1b85ffe040905f085ee05ebfb95b",
+   "release": "1d4e4f4bbcb5a799fd5d36c46784ccc558eb1b85ffe040905f085ee05ebfb95b"
+  },
+  "deformation/vl_surface.json": {
+   "now": "aa8073f812f2aa2bf06be1a1cd6d2236703044e36a6fa50023b0673c42f909dd",
+   "release": "aa8073f812f2aa2bf06be1a1cd6d2236703044e36a6fa50023b0673c42f909dd"
+  }
+ }
+}

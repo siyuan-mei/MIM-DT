@@ -42,5 +42,14 @@ promotion = {"rule": PG["rule"], "frame": PG["representative_frame_by_rule"]["fr
              "trajectory": {arm: {"J_min": v["J_min"], "J_min_frame": v["J_min_frame"], "inverted_max": v["inverted_max"],
                                   "penetration_VI_max_mm": v["penetration_max_mm"]["VI"], "tendon_F_N_range": v["tendon_F_N_range"]}
                             for arm, v in PG["whole_trajectory"].items()}}
-out = {"numbers": numbers, "fullJ": fullJ, "gate": A["gate"], "promotion": promotion, "peak": A["peak"], "what": "one-factor comparisons on the deployed model variant M3 (one subject); effects vs numerical sensitivities", "variant": A["variant"], "rows": rows}
+# E30 boundary-model investigation (distributed distal attachment, deformable VI): re-run control and DA pair, same gate rule
+BR = json.load(open(ROOT / "results/fem_boundary/boundary_results.json")); BP = BR["pairs"]; BS = BR["single"]
+boundary = {"exp": "E30", "src": "results/fem_boundary/boundary_results.json",
+            "rerun": {"frame42_penetration_VI_mm": BP["C"]["frame42"]["active"]["penetration_mm"]["VI"], "frame42_admissible": BP["C"]["frame42"]["admissible"],
+                      "n_admissible_frames": BP["C"]["n_admissible_frames"], "paired_frame42_mm": BP["C"]["frame42"]["paired_rms_mm"]},
+            "distributed": {"paired_frame42_mm": BP["DA"]["frame42"]["paired_rms_mm"], "n_admissible_frames": BP["DA"]["n_admissible_frames"],
+                            "n_frames": len(BP["DA"]["paired_rms_mm"]), "full_worst_J": BS["DA_full"]["integrator_worst"]["worst_min_detF"]},
+            "m3_full_worst_J": BR["references_M3"]["M3_full_integrator_worst"]["J"],
+            "deformable_vi": "no dynamic run solvable (pre-registered spec and one revision); static 25 deg only"}
+out = {"numbers": numbers, "fullJ": fullJ, "gate": A["gate"], "promotion": promotion, "boundary": boundary, "peak": A["peak"], "what": "one-factor comparisons on the deployed model variant M3 (one subject); effects vs numerical sensitivities", "variant": A["variant"], "rows": rows}
 (ROOT / "web/public/demo-data/evidence.json").write_text(json.dumps(out, ensure_ascii=False, indent=1)); print(json.dumps([[r["id"], r["value"]] for r in rows], ensure_ascii=False))

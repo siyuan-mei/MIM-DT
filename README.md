@@ -9,12 +9,12 @@ offline demo: [latest release](https://github.com/siyuan-mei/MIM-DT/releases/lat
 ### ▶ Website (English / 简体中文)
 | Page | URL | Content |
 |---|---|---|
-| Home | <https://siyuan-mei.github.io/MIM-DT/> | research page: Figure 1 (simulated vastus lateralis with recorded activation vs activation-off at the same knee motion, frame 42: 16.5 mm rigid-aligned RMS), contributions and method figure, then Q1 anatomy, Q2 multimodal fusion, Q3 deformation (effects vs numerical sensitivities), Q4 evaluation (incl. the quality/contact gate) and project management |
+| Home | <https://siyuan-mei.github.io/MIM-DT/> | research page: Figure 1 method graph (how the muscle twin is built and driven, Q1–Q4), Figure 2 paired activation-on/off comparison (16.5 mm rigid-aligned RMS at frame 42), Q1–Q4 interactive sections, light/dark, EN/简中 |
 | Interactive demo | <https://siyuan-mei.github.io/MIM-DT/demo/> | 3D viewer of the exact FEM frames (whole limb + femur-fixed inset, clip switch, active ↔ activation-off); anatomy explorer and historical FEM-state lab on demand |
 | Research Proposal / Technical Report | <https://siyuan-mei.github.io/MIM-DT/proposal/> | technical report (methods, experiments, results R1–R4, limitations, prospective validation, Q/D cross-reference), followed by an appendix with the four assignment questions (anatomy, multimodal fusion, deformation, validation), seven deliverables, architecture (offline build / online path), 12-week PoC plan and budget |
 | Exp Logs | <https://siyuan-mei.github.io/MIM-DT/logs/> | every experiment with code, inputs/outputs, command, Slurm jobs, metric, baseline, result, failures and blockers; traceability and reproducibility (`/docs/` redirects here) |
 
-![Home](results/figures/web_screenshots_v4/home_1440_en_first.png)
+![Home](results/figures/web_v5_audit/after_home_zh_light_1440_first.png)
 
 ## Motivation and scope
 Muscle digital twins need subject-specific anatomy, motion, activation and tissue mechanics in one consistent

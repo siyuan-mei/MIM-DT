@@ -42,3 +42,7 @@ web/playwright-report/
 *.pem
 *token*
 !**/tokens.css
+# Claude token-usage aggregate (counts only, no credentials) and its generator/tests
+!scripts/30_token_usage.py
+!tests/test_token_usage.py
+!docs/token_usage.json
