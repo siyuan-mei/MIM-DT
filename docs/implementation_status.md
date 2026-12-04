@@ -109,6 +109,8 @@ Legend: ✅ done & verified · 🟡 partial · ❌ failed (documented) · ⬜ no
 | 1538928, 1538929 | V4 final web build/e2e/offline; full pytest (49) | ✅ |
 | 1539178, 1539182 | Figure 1 wrap regression check without / with fix | ❌ (22 px, expected) / ✅ |
 | 1539199 | V4 live e2e against the deployed site (e7a6ee4) | ✅ 10/10 |
+| 1542709, 1542811 | E34 demo mobile-overflow fix (local) and live e2e (d66e5b0) | ✅ 14/14, 27/27 |
+| 1542858 | E34 web build + unit + e2e + offline package/e2e → release v5.1.0-poc | ✅ 42/42, 27/27, 27/27 |
 
 ## Environment quick reference
 `source env.sh`; images in `$MIMDT_ENV_DIR`; raw data `$MIMDT_DATA/*/raw` (read-only); processed
